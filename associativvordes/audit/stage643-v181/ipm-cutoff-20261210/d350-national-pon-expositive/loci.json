@@ -1,0 +1,45 @@
+[
+  {
+    "census_id": "7c304a34fe505909efb2e996d1dda1ea9940ce64c427b68f7467be2078be530f",
+    "census_sha256": "ff26bbbeec4b0485eef61a37825104a18c93a11f72bb684bc2d082053d6b37d7",
+    "reference": "expositive\tadj",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      275031,
+      0,
+      "839c3e8322c77a14a90f282ebc0f71252f38ac6ae37fb19ec51d698f17c699b1",
+      "en-expositive-en-adj-hvADsFHo"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:pon",
+    "model": "stage643:development-model:pon:en:latin-pivot:expositivus",
+    "prior_overlay_sha256": null,
+    "formation": "Exact explanatory adjective. Original NED derives it from Latin expositivus, explicitly from exposit- participial stem of exponere plus -ive. Do not copy previous broad ex- candidate or merge with action noun expositio. Archive English segmentation exposit(ion) + -ive is preserved as an alternative local reanalysis, neither admission nor a rank assertion.",
+    "sources": [
+      [
+        "https://archive.org/download/oed03arch/oed03arch_djvu.txt",
+        "Original NED III OCR lines 524293–524310. Explicit Latin adjective; exact explanatory subsection and 1571 Golding, 1659 Pearson, 1846 Worcester. SHA-256 f6fe05cd2f313e94afbb0281f5e1aa9f0716b4834f03323783f36db50c2e543c."
+      ],
+      [
+        "https://archive.org/details/oed03arch",
+        "Original scanned volume III, adjacent expositive adjective and narrower obsolete explanatory noun."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:pon:en:prefix:out:ex",
+        "payload_sha256": "a856acb61395006d5423e4544371a1b239eeb2d291e742061db412690edff1a0",
+        "lower": 62.87177955305901,
+        "upper": 66.6763453898193,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:pon:en:prefix:out:ex",
+        "payload_sha256": "a856acb61395006d5423e4544371a1b239eeb2d291e742061db412690edff1a0",
+        "lower": 62.87177955305901,
+        "upper": 66.6763453898193,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
