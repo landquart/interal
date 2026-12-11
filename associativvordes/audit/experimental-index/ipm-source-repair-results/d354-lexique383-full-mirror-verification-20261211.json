@@ -1,0 +1,1007 @@
+{
+  "checkpoint": "IPM D354 mirror verification (separate from national formation checkpoints)",
+  "prior_audit_blob": "41f5536b8ba57dfa35f0ed70e16e0812c958c64a",
+  "prior_target_count": 106,
+  "source_mirror": {
+    "repository": "numediart/TIPAA-SSL",
+    "ref": "main",
+    "path": "data/Lexique383.tsv",
+    "git_blob": "1047dd6a0eef1a17694c8b1be931b35ef2b77b5a",
+    "encoding": "UTF-8",
+    "invalid_decoding_rows": 0,
+    "lines_including_header": 142695,
+    "columns_checked": [
+      "ortho",
+      "lemme"
+    ],
+    "frequency_column": "freqlemlivres"
+  },
+  "independent_mirror": {
+    "repository": "SekouDiaoNlp/pylexique",
+    "ref": "master",
+    "path": "pylexique/Lexique383/Lexique383.txt",
+    "git_blob": "3210669f7945071bdecf8ab3c9ad11abfa98fedd",
+    "lines_including_header": 142695,
+    "encoding_note": "first-pass Latin-1 byte mapping; definitive accent-sensitive result is from UTF-8 mirror"
+  },
+  "positive_controls": [
+    {
+      "lemma": "inconsidérément",
+      "freqlemlivres": 0.41,
+      "line": 69866
+    },
+    {
+      "lemma": "maison",
+      "freqlemlivres": 575.34,
+      "line": 79220
+    },
+    {
+      "lemma": "évolution",
+      "freqlemlivres": 14.19,
+      "line": 142593
+    }
+  ],
+  "normalization": [
+    "NFC lowercase",
+    "diagnostic NFD strip combining marks, hyphens, whitespace, apostrophes, œ→oe"
+  ],
+  "exact_match_count": 0,
+  "diagnostic_variant_match_count": 0,
+  "targets": [
+    {
+      "lexeme_id": "et11:lexeme:10149",
+      "word": "dessalement",
+      "registered_heads": [
+        "dessalement"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10340",
+      "word": "gastroscopie",
+      "registered_heads": [
+        "gastroscopie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10420",
+      "word": "sécante",
+      "registered_heads": [
+        "sécante"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10422",
+      "word": "segmentation",
+      "registered_heads": [
+        "segmentation"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10853",
+      "word": "insolvabilité",
+      "registered_heads": [
+        "insolvabilité"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11393",
+      "word": "subsumer",
+      "registered_heads": [
+        "subsumer"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11396",
+      "word": "présumément",
+      "registered_heads": [
+        "présumément"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11461",
+      "word": "tactilité",
+      "registered_heads": [
+        "tactilité"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11523",
+      "word": "technocratie",
+      "registered_heads": [
+        "technocratie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11526",
+      "word": "technologue",
+      "registered_heads": [
+        "technologue"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11653",
+      "word": "télémédecine",
+      "registered_heads": [
+        "télémédecine"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12016",
+      "word": "textualité",
+      "registered_heads": [
+        "textualité"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12087",
+      "word": "thermométrique",
+      "registered_heads": [
+        "thermométrique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12088",
+      "word": "thermoplastique",
+      "registered_heads": [
+        "thermoplastique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12091",
+      "word": "hydrothermal",
+      "registered_heads": [
+        "hydrothermal"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12262",
+      "word": "attributif",
+      "registered_heads": [
+        "attributif"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12634",
+      "word": "vivipare",
+      "registered_heads": [
+        "vivipare"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1275",
+      "word": "magnification",
+      "registered_heads": [
+        "magnification"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12836",
+      "word": "convolution",
+      "registered_heads": [
+        "convolution"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12837",
+      "word": "évolutionnaire",
+      "registered_heads": [
+        "évolutionnaire"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12948",
+      "word": "transvestite",
+      "registered_heads": [
+        "transvestite"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13012",
+      "word": "panure",
+      "registered_heads": [
+        "panure"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13015",
+      "word": "panifier",
+      "registered_heads": [
+        "panifier"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13016",
+      "word": "panifiable",
+      "registered_heads": [
+        "panifiable"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13019",
+      "word": "panettone",
+      "registered_heads": [
+        "panettone"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13120",
+      "word": "carnitine",
+      "registered_heads": [
+        "carnitine"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13174",
+      "word": "bronchopulmonaire",
+      "registered_heads": [
+        "bronchopulmonaire"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13175",
+      "word": "pulmonologie",
+      "registered_heads": [
+        "pulmonologie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13208",
+      "word": "adrénalinique",
+      "registered_heads": [
+        "adrénalinique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13209",
+      "word": "adrénergique",
+      "registered_heads": [
+        "adrénergique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13210",
+      "word": "adrénalectomie",
+      "registered_heads": [
+        "adrénalectomie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1875",
+      "word": "anthropocentrique",
+      "registered_heads": [
+        "anthropocentrique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2145",
+      "word": "bioéthique",
+      "registered_heads": [
+        "bioéthique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2148",
+      "word": "aérobie",
+      "registered_heads": [
+        "aérobie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2877",
+      "word": "métacognition",
+      "registered_heads": [
+        "métacognition"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3560",
+      "word": "dentine",
+      "registered_heads": [
+        "dentine"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:395",
+      "word": "interpersonnel",
+      "registered_heads": [
+        "interpersonnel"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3950",
+      "word": "erronément",
+      "registered_heads": [
+        "erronément"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4058",
+      "word": "référentiel",
+      "registered_heads": [
+        "référentiel"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4126",
+      "word": "ferromagnétique",
+      "registered_heads": [
+        "ferromagnétique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4127",
+      "word": "ferromagnétisme",
+      "registered_heads": [
+        "ferromagnétisme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4128",
+      "word": "ferritine",
+      "registered_heads": [
+        "ferritine"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4360",
+      "word": "fluent",
+      "registered_heads": [
+        "fluent"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4569",
+      "word": "centrifuger",
+      "registered_heads": [
+        "centrifuger"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4667",
+      "word": "gastro-entérologie",
+      "registered_heads": [],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4668",
+      "word": "gastroscopie",
+      "registered_heads": [
+        "gastroscopie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4889",
+      "word": "géodésie",
+      "registered_heads": [
+        "géodésie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4891",
+      "word": "géocentrique",
+      "registered_heads": [
+        "géocentrique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4894",
+      "word": "géochimie",
+      "registered_heads": [
+        "géochimie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5101",
+      "word": "phonogramme",
+      "registered_heads": [
+        "phonogramme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5341",
+      "word": "hétéronyme",
+      "registered_heads": [
+        "hétéronyme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5343",
+      "word": "hétérotrophe",
+      "registered_heads": [
+        "hétérotrophe"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5399",
+      "word": "homologie",
+      "registered_heads": [
+        "homologie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5532",
+      "word": "hydrothermal",
+      "registered_heads": [
+        "hydrothermal"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5877",
+      "word": "lactase",
+      "registered_heads": [
+        "lactase"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5878",
+      "word": "lactobacille",
+      "registered_heads": [
+        "lactobacille"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5879",
+      "word": "lactosérum",
+      "registered_heads": [
+        "lactosérum"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6030",
+      "word": "libéraliser",
+      "registered_heads": [
+        "libéraliser"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6033",
+      "word": "libertarisme",
+      "registered_heads": [
+        "libertarisme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6329",
+      "word": "logotype",
+      "registered_heads": [
+        "logotype"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6330",
+      "word": "logogramme",
+      "registered_heads": [
+        "logogramme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6351",
+      "word": "gastro-entérologie",
+      "registered_heads": [],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6368",
+      "word": "phonologique",
+      "registered_heads": [
+        "phonologique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6369",
+      "word": "phonologue",
+      "registered_heads": [
+        "phonologue"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6377",
+      "word": "technologue",
+      "registered_heads": [
+        "technologue"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6379",
+      "word": "audiologie",
+      "registered_heads": [
+        "audiologie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6794",
+      "word": "magnification",
+      "registered_heads": [
+        "magnification"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:686",
+      "word": "audiologie",
+      "registered_heads": [
+        "audiologie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7005",
+      "word": "mesurage",
+      "registered_heads": [
+        "mesurage"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7039",
+      "word": "mentalisme",
+      "registered_heads": [
+        "mentalisme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7040",
+      "word": "mentaliste",
+      "registered_heads": [
+        "mentaliste"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7171",
+      "word": "photométrie",
+      "registered_heads": [
+        "photométrie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7173",
+      "word": "métrologie",
+      "registered_heads": [
+        "métrologie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7174",
+      "word": "métrologique",
+      "registered_heads": [
+        "métrologique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7181",
+      "word": "thermométrique",
+      "registered_heads": [
+        "thermométrique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7185",
+      "word": "morphométrie",
+      "registered_heads": [
+        "morphométrie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7281",
+      "word": "micropuce",
+      "registered_heads": [
+        "micropuce"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7283",
+      "word": "microéconomie",
+      "registered_heads": [
+        "microéconomie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7286",
+      "word": "microélectronique",
+      "registered_heads": [
+        "microélectronique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7646",
+      "word": "modal",
+      "registered_heads": [
+        "modal"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7773",
+      "word": "isomorphisme",
+      "registered_heads": [
+        "isomorphisme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7775",
+      "word": "morphème",
+      "registered_heads": [
+        "morphème"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7776",
+      "word": "morphométrie",
+      "registered_heads": [
+        "morphométrie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7855",
+      "word": "mutagenèse",
+      "registered_heads": [
+        "mutagenèse"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8211",
+      "word": "nominalisme",
+      "registered_heads": [
+        "nominalisme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8433",
+      "word": "opérabilité",
+      "registered_heads": [
+        "opérabilité"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8436",
+      "word": "opérationnaliser",
+      "registered_heads": [
+        "opérationnaliser"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8680",
+      "word": "pathogenèse",
+      "registered_heads": [
+        "pathogenèse"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8919",
+      "word": "phonologique",
+      "registered_heads": [
+        "phonologique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8920",
+      "word": "phonologue",
+      "registered_heads": [
+        "phonologue"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8921",
+      "word": "phonémique",
+      "registered_heads": [
+        "phonémique"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8923",
+      "word": "phonogramme",
+      "registered_heads": [
+        "phonogramme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8996",
+      "word": "photochimie",
+      "registered_heads": [
+        "photochimie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8997",
+      "word": "photométrie",
+      "registered_heads": [
+        "photométrie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9002",
+      "word": "photothérapie",
+      "registered_heads": [
+        "photothérapie"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9003",
+      "word": "photorécepteur",
+      "registered_heads": [
+        "photorécepteur"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9280",
+      "word": "reporteur",
+      "registered_heads": [
+        "reporteur"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9443",
+      "word": "probabiliste",
+      "registered_heads": [
+        "probabiliste"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9570",
+      "word": "impugner",
+      "registered_heads": [
+        "impugner"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:965",
+      "word": "aperture",
+      "registered_heads": [
+        "aperture"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9670",
+      "word": "purisme",
+      "registered_heads": [
+        "purisme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9785",
+      "word": "radiance",
+      "registered_heads": [
+        "radiance"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:345b4fd4a0fbcbf0be3d1ce719f40632c0dd853ed7e30efe64592f8801581bf2",
+      "word": "automobilisme",
+      "registered_heads": [
+        "automobilisme"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:7e9307782e3788a760c4f6056df0ed4906aa00148af65e760ffd17f4d78e8269",
+      "word": "plurinationalité",
+      "registered_heads": [
+        "plurinationalité"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:822bb3f29d1204fd399b9d7e49c89f56998e695e7e1e2e14dad2b05880c93aa8",
+      "word": "antifracturaire",
+      "registered_heads": [
+        "antifracturaire"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:95d6aaa70098179b2b9b063b9a356360b2e0ed5f0ba3b39e460ef29164854022",
+      "word": "préterintentionnel",
+      "registered_heads": [
+        "préterintentionnel"
+      ],
+      "exact_rows": [],
+      "variant_rows": []
+    }
+  ],
+  "new_ipm": 0,
+  "source_roster_changed": false,
+  "methodology_changed": false,
+  "index_changed": false,
+  "conclusion": "The full native Lexique383 table in the UTF-8 mirror has no exact or diagnostic-normalized orthographic/lemma record for the 106 D344 pairs. Positive controls reproduce known book frequencies. This rules out the approved list's conversion as the cause for these pairs, but does not prove zero occurrence in the underlying book corpus. No values are promoted."
+}
