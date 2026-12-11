@@ -1,0 +1,87 @@
+[
+  {
+    "census_id": "30eea9449ca4eb87e47448f9f32db765ce59f2501d480e3f704eae1d588bd73a",
+    "census_sha256": "d8373b7080caf04ec921e2f6fc0bd27b328b9cc0cadb66ee95aa1a2835147ca3",
+    "family": "et11:family:form",
+    "reference": "conformist\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      104903,
+      1,
+      "a61f5956ab5d86ec2352e2adef4e652c1c3a07fef0cbff82d87cb1214e348ad4",
+      "en-conformist-en-noun-88A0lcq1"
+    ],
+    "view_slot": 1,
+    "model": "stage643:model:form:en:prefix:together:con",
+    "locks": [
+      [
+        "model",
+        "stage643:model:form:en:prefix:together:con",
+        "824a392c866eb92797a6bfbc6ed7d7f36b9d7345087f15b6e2c47deec2325a89"
+      ],
+      [
+        "membership",
+        "et11:membership:4403",
+        "8dbdd970a95a09d30195e9d984604bebc616b43e3c91f38a79ff382e158ac4df"
+      ]
+    ],
+    "prior_overlay_sha256": "c2daed158f9eabc119155fa6974d76a5c1c93a95f41c6a0071da3c5087e274ed",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "payload_sha256": "ff3be50e6cb5ebfbf72ba1e9e6d42de6e1e1c22cc7480682d5ccd21acb4b1ba1",
+        "floor_F": 35.728754401909335,
+        "head_edges": [
+          [
+            "conformist\tnoun",
+            7.902327449068681
+          ]
+        ]
+      },
+      "stage643_working_rank": {
+        "payload_sha256": "f8859bdd054bb4f0c38047f93662a46ed5a936cbea362a746e5ee93da95c0aea",
+        "floor_F": 35.728754401909335,
+        "head_edges": [
+          [
+            "conformist\tnoun",
+            7.902327449068681
+          ]
+        ]
+      }
+    },
+    "other_slots": [
+      [
+        0,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          104903,
+          0,
+          "a61f5956ab5d86ec2352e2adef4e652c1c3a07fef0cbff82d87cb1214e348ad4",
+          "en-conformist-en-noun-mjP5DL7h"
+        ],
+        null,
+        "stage643:model:form:en:prefix:together:con",
+        "documented_formation_admission_separate"
+      ]
+    ],
+    "formation": "Murray places the moth explicitly under the existing English conform-ist head and etymology, not in a separate Latin loan entry. Newman pairs The Conformist (then Xylina conformis) with The Nonconformist (Xylina Zinckenii), which cannot itself be a rendering of an opposite conformis binomial. Barrett’s contemporary original explanation identifies the pair as part of the production of English names, not as the scientific names. Read together they support transferring the already-attested English pair as collectors’ names: the Latin epithet plausibly prompted the choice but does not displace English -ist or the existing con- first formative. Modern Lithophane furcifera nomenclature preserves the exact reference documented by South.",
+    "boundary": "Exact taxonomic nickname only; do not generalize to another insect, create a Latin model, or overwrite the earlier social scope. Keep possible Latin wordplay as motivation; this is not a claim that the author explicitly described his psychological intention. Recorded dominance is not the reason for the formation.",
+    "sources": [
+      [
+        "https://archive.org/details/anillustratedna00newmgoog/page/427/mode/1up",
+        "Newman 1869 printed pp.427–428: paired vernacular headings over the two distinct scientific names. His earlier note on vernacular names explains a deliberate English nomenclature for young readers."
+      ],
+      [
+        "https://archive.org/details/lepidopteraofbri06barr/page/34/mode/1up",
+        "Barrett 1900 vol.6 printed p.34 expressly describes the paired names as a recent writer’s effort to furnish English names. Digitized original OCR SHA 2c5d6db6f20892b49750ff033bd813570bd03ba3c3f7572087df8eea7cb3a959."
+      ],
+      [
+        "https://www.wehd.com/18/Conformist.html",
+        "Murray New English Dictionary head etymology and sense 3 cite Newman as the collectors’ moth name under the same English formation."
+      ],
+      [
+        "https://www.gutenberg.org/cache/epub/41920/pg41920-images.html",
+        "South, second series pp.29–30: Conformist under Graptolitha (Xylina) furcifera and the different Nonconformist under lamda."
+      ]
+    ]
+  }
+]
