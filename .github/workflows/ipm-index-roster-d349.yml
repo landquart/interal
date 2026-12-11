@@ -6,6 +6,8 @@ on:
       - '.github/workflows/ipm-index-roster-d349.yml'
       - 'associativvordes/js/index-frequency-profile.js'
       - 'tests/index-frequency-roster.test.mjs'
+      - 'tests/rnc-current-observations.test.mjs'
+      - 'associativvordes/frequency lists/ru/observations/rnc-main-20261211.targeted-ipm6.json'
       - 'associativvordes/js/frequency-loader.js'
       - 'associativvordes/js/candidate-*.js'
       - 'associativvordes/js/associative-state.js'
@@ -24,6 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tests/rnc-current-observations.test.mjs
       - run: node tests/index-frequency-roster.test.mjs
       - run: npm ci
       - run: npm test
