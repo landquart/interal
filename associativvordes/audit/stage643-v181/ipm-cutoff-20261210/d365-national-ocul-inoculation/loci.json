@@ -1,0 +1,236 @@
+[
+  {
+    "census_id": "7e1c9390afbf1eb48877c93e8c861a8f7ca5d709844c4ec65aae9784bca93bbf",
+    "census_sha256": "124f1af7442be318a9ca6417ce65637c93d85383d5990265c25e24b72162ee24",
+    "reference": "inoculation\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      35035,
+      4,
+      "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+      "en-inoculation-en-noun-VVsJZK2-"
+    ],
+    "view_slot": 4,
+    "family": "et11:family:ocul",
+    "model": "stage643:model:ocul:en:prefix:direction:in",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://pubmed.ncbi.nlm.nih.gov/14483679/",
+        "Papageorgis and McGuire 1961 original article documents the psychological analogy as resistance to persuasion after weaker counterarguments."
+      ],
+      [
+        "https://journals.sagepub.com/eprint/GX32XS4FNPYDWGV2UF7X/full",
+        "Traberg, Roozenbeek and van der Linden trace the psychological term directly to the medical noun and explicitly describe the technical broad/narrow boundary of prebunking."
+      ],
+      [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/gch2.201600008",
+        "Original 2017 empirical use documents the misinformation-prevention sense of inoculation and the related term prebunking, narrower in this paper."
+      ],
+      [
+        "https://journals.sagepub.com/doi/10.1177/08901171211070958",
+        "Roozenbeek and van der Linden explicitly attest interchangeable use of psychological inoculation and prebunking in this specific domain."
+      ]
+    ],
+    "formation": "The misinformation-prevention usage of inoculation is documented as an explicit metaphorical extension of the medical meaning (exact scope 0), not another formation from the distinct historical horticultural noun. Authors attest both shorthand equivalence with prebunking and stricter technical distinctions, so the evidence is scoped to this domain and does not claim both terms are interchangeable in every use.",
+    "locks": [
+      [
+        "model",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "c1be527b8ed2caa380dc9c34cfe0c5894889c4266d11fe16c97ae40dae18821e"
+      ],
+      [
+        "membership",
+        "et11:membership:124",
+        "95830c63b38304ddc0a20cbba4005a1509dcbfb783d14d68879616fe4e23f4f8"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          0,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-7GjiMsEo"
+        ],
+        null,
+        "stage643:model:ocul:en:prefix:direction:in",
+        "documented_formation_admission_separate"
+      ],
+      [
+        1,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          1,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-4QZH60Ok"
+        ],
+        null,
+        null,
+        "undecided"
+      ],
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          2,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-egl1uHGf"
+        ],
+        "2231c8acdedf0c069b5840f26a27f328a14a519c5de6e889a1731c4ace5507cc",
+        "stage643:development-model:ocul:en:latin-pivot:inoculatio",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        3,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          3,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-MErq3FUw"
+        ],
+        null,
+        null,
+        "undecided"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:ocul:en:prefix:direction:in",
+        "payload_sha256": "00dc97ae304254a8f24582f0d46f2877f22f2e5af80df7855226acac40549626",
+        "lower": 0,
+        "upper": 10.407160420475766,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:ocul:en:prefix:direction:in",
+        "payload_sha256": "a02034958d53a01120ca1032f44d7f2851a832aa44b51d5da2477bad777b1218",
+        "lower": 0,
+        "upper": 10.407160420475766,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  },
+  {
+    "census_id": "7e1c9390afbf1eb48877c93e8c861a8f7ca5d709844c4ec65aae9784bca93bbf",
+    "census_sha256": "124f1af7442be318a9ca6417ce65637c93d85383d5990265c25e24b72162ee24",
+    "reference": "inoculation\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      35035,
+      5,
+      "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+      "en-inoculation-en-noun-HFT1evLl"
+    ],
+    "view_slot": 5,
+    "family": "et11:family:ocul",
+    "model": "stage643:model:ocul:en:prefix:direction:in",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://pubmed.ncbi.nlm.nih.gov/14483679/",
+        "Papageorgis and McGuire 1961 original article documents the psychological analogy as resistance to persuasion after weaker counterarguments."
+      ],
+      [
+        "https://journals.sagepub.com/eprint/GX32XS4FNPYDWGV2UF7X/full",
+        "Traberg, Roozenbeek and van der Linden trace the psychological term directly to the medical noun and explicitly describe the technical broad/narrow boundary of prebunking."
+      ],
+      [
+        "https://files.eric.ed.gov/fulltext/ED141673.pdf#page=14",
+        "Novaco original research describes stress inoculation for a different domain, anger management, using manageable exposure and separating it from persuasion or misinformation."
+      ],
+      [
+        "https://pubmed.ncbi.nlm.nih.gov/3854020/",
+        "Meichenbaum 1985 original article documents the established separate non-persuasion field of stress inoculation."
+      ]
+    ],
+    "formation": "The general figurative mechanism, using a lesser version of a difficulty to build resistance to a greater one, is documented in separate contexts: persuasion and stress/anger. Research authors explicitly trace the term to the medical analogy, the locked scope 0, not to the grafting sense or a new form. Clinical methods and their effectiveness are not being evaluated; only the shared meaning and word history are at issue.",
+    "locks": [
+      [
+        "model",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "c1be527b8ed2caa380dc9c34cfe0c5894889c4266d11fe16c97ae40dae18821e"
+      ],
+      [
+        "membership",
+        "et11:membership:124",
+        "95830c63b38304ddc0a20cbba4005a1509dcbfb783d14d68879616fe4e23f4f8"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          0,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-7GjiMsEo"
+        ],
+        null,
+        "stage643:model:ocul:en:prefix:direction:in",
+        "documented_formation_admission_separate"
+      ],
+      [
+        1,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          1,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-4QZH60Ok"
+        ],
+        null,
+        null,
+        "undecided"
+      ],
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          2,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-egl1uHGf"
+        ],
+        "2231c8acdedf0c069b5840f26a27f328a14a519c5de6e889a1731c4ace5507cc",
+        "stage643:development-model:ocul:en:latin-pivot:inoculatio",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        3,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          3,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-MErq3FUw"
+        ],
+        null,
+        null,
+        "undecided"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:ocul:en:prefix:direction:in",
+        "payload_sha256": "00dc97ae304254a8f24582f0d46f2877f22f2e5af80df7855226acac40549626",
+        "lower": 0,
+        "upper": 10.407160420475766,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:ocul:en:prefix:direction:in",
+        "payload_sha256": "a02034958d53a01120ca1032f44d7f2851a832aa44b51d5da2477bad777b1218",
+        "lower": 0,
+        "upper": 10.407160420475766,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
