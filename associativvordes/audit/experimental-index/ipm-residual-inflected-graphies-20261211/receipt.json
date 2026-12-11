@@ -1,0 +1,155 @@
+{
+  "source": "LeXiK v1.0",
+  "source_release_pinned": true,
+  "head_forms": {
+    "transvestite": [
+      "transvestite",
+      "transvestites"
+    ],
+    "pulmonologie": [
+      "pulmonologie",
+      "pulmonologies"
+    ],
+    "adrénalectomie": [
+      "adrénalectomie",
+      "adrénalectomies"
+    ],
+    "plurinationalité": [
+      "plurinationalité",
+      "plurinationalités",
+      "pluri-nationalité",
+      "pluri-nationalités"
+    ],
+    "préterintentionnel": [
+      "préterintentionnel",
+      "préterintentionnels",
+      "préterintentionnelle",
+      "préterintentionnelles",
+      "préter-intentionnel",
+      "préter-intentionnels",
+      "préter-intentionnelle",
+      "préter-intentionnelles"
+    ]
+  },
+  "reports": [
+    {
+      "file": "lexik_lemmes.tsv.gz",
+      "status": "verified",
+      "sha256": "a4ed2ad413883f1adc116fd99cabc1dc64568deed8e096247dbe749d6e819c23",
+      "rows": 752058,
+      "fields": [
+        "id_lemme",
+        "lemme",
+        "upos",
+        "proprietes",
+        "freq_opensubtitles",
+        "freq_wikipedia",
+        "freq_gutenberg"
+      ],
+      "hits": []
+    },
+    {
+      "file": "lexik_formes_mots.tsv.gz",
+      "status": "verified",
+      "sha256": "43df3316f4efb4b4192bbd04e15a2abf647b92839313132ffac470008f1bdf6d",
+      "rows": 2349919,
+      "fields": [
+        "ortho",
+        "lemme",
+        "id_lemme",
+        "upos",
+        "multext",
+        "phone",
+        "alignement",
+        "orthocode",
+        "composition",
+        "freq_opensubtitles",
+        "freq_wikipedia",
+        "freq_gutenberg",
+        "parts_opensubtitles",
+        "parts_wikipedia",
+        "parts_gutenberg",
+        "confiance"
+      ],
+      "hits": [
+        {
+          "line": 2221162,
+          "matched": {
+            "transvestite": "diagnostic_only"
+          },
+          "row": {
+            "lemme": "transvestir",
+            "ortho": "transvestîtes",
+            "id_lemme": "transvestir#VERB",
+            "upos": "VERB",
+            "freq_wikipedia": "",
+            "parts_wikipedia": ""
+          }
+        }
+      ]
+    },
+    {
+      "file": "lexik_formes_non_classes.tsv.gz",
+      "status": "verified",
+      "sha256": "b6a7a54039edd15610369cb5e0468c0eddb8b605040d7df93eb217f17824979f",
+      "rows": 103501,
+      "fields": [
+        "ortho",
+        "lemme",
+        "upos",
+        "multext",
+        "phone",
+        "type",
+        "proprietes",
+        "freq_opensubtitles",
+        "freq_wikipedia",
+        "freq_gutenberg",
+        "parts_opensubtitles",
+        "parts_wikipedia",
+        "parts_gutenberg",
+        "confiance"
+      ],
+      "hits": []
+    },
+    {
+      "file": "lexik_formes_speciaux.tsv.gz",
+      "status": "verified",
+      "sha256": "b19c7a6550c0c567da1abc486d11dd0f68100727a8a77d62ce498face8ebeab0",
+      "rows": 45919,
+      "fields": [
+        "ortho",
+        "upos",
+        "multext",
+        "phone",
+        "alignement",
+        "orthocode",
+        "type",
+        "developpement",
+        "developpement_pluriel",
+        "proprietes",
+        "freq_opensubtitles",
+        "freq_wikipedia",
+        "freq_gutenberg",
+        "confiance"
+      ],
+      "hits": []
+    }
+  ],
+  "new_exact_ipm": 0,
+  "automatic_integration": false,
+  "scope": "published graphy/head inventory, not certified full Wikipedia corpus count",
+  "ci": {
+    "run_id": 48783715719,
+    "artifact_id": 16520234195,
+    "artifact_sha256": "a6bc814852a93ed392555fed745efda4afeb4a4e023b2ff4a516eb2a101cf252",
+    "source_commit": "b4e6d3741b4c2709f75d5264120b8406fc5e51e7",
+    "conclusion": "success"
+  },
+  "result_summary": {
+    "rows": 3251397,
+    "exact_hits": 0,
+    "diagnostic_hits": 1,
+    "accepted_new_frequencies": 0,
+    "remaining_unknown_source_pairs_d344": 736
+  }
+}
