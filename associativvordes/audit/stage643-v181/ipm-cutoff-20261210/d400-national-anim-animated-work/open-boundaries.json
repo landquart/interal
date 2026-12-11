@@ -1,0 +1,102 @@
+{
+  "effect_on_database": "none",
+  "findings": [
+    {
+      "census_id": "0dee6f81bce4ca584c2c04f11ea86b3f7d8355a55701672db5f8b6c4d05fa5db",
+      "census_sha256": "8e1a557a1dcb3ae7d7a9fb90b3f02cde786e72835ede462803adc05bd8a76764",
+      "family": "et11:family:voc",
+      "reference": "Vocaloid\tnoun",
+      "view_slot": 2,
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        1241523,
+        2,
+        "79fc551360197e9f78253c529b663186d656e2d4b6659ff778fd704322dab50e",
+        "en-Vocaloid-en-noun-G2ym5TI5"
+      ],
+      "rank_reference": "Vocaloid\tnoun",
+      "prior_overlay_sha256": null,
+      "prior_rank_comparison": {
+        "stage643_model_rank": {
+          "payload_sha256": "77f4e1558cd17546cb42cec7873277b9055aae7e9dbd98b11c61ea1497d68572",
+          "floor_F": 19.583661959260766,
+          "head_edges": [
+            [
+              "Vocaloid\tnoun",
+              66.67089377989245
+            ]
+          ]
+        },
+        "stage643_working_rank": {
+          "payload_sha256": "f5bc3ddfc4a77fa5da32ed38293874ff57d3c6159ad1054e0781855420d552ba",
+          "floor_F": 19.583661959260766,
+          "head_edges": [
+            [
+              "Vocaloid\tnoun",
+              66.67089377989245
+            ]
+          ]
+        }
+      },
+      "sources": [
+        [
+          "https://orca.cardiff.ac.uk/id/eprint/110112/1/2018StarkANPhD.pdf#page=265",
+          "Alicia Stark, Cardiff University 2018, p. 261 calls UTAU a free Vocaloid software (capitalized), while separately naming simulated singers and programs. Original English usage."
+        ],
+        [
+          "https://www.youtube.com/watch?v=K0nOktiyfWw",
+          "Song author Csharp calls UTAU a free vocaloid software within the original song description and names its voicebank separately. Independent actual usage; lower-case corroboration only."
+        ],
+        [
+          "https://blog.spacehey.com/entry?id=2183396",
+          "User community witness reports application of the trademark as a generic term to a non-Yamaha singing synthesizer; explicitly contested use."
+        ],
+        [
+          "https://www.jas-audio.or.jp/jas-cms/wp-content/uploads/2014/04/007-012.pdf#page=3",
+          "Hideki Kenmochi, JAS Journal 54(2) 2014, p. 9, specifies vocal plus suffix -oid and a newly launched Yamaha name."
+        ],
+        [
+          "https://www.yamaha.com/en/stories/the-key/003-01/",
+          "Yamaha company English account calls the trademark short for vocal android. Distinguish from the coiner description; both give the unchanged vocal base."
+        ],
+        [
+          "https://www.merriam-webster.com/dictionary/vocal",
+          "Merriam-Webster entry for vocal traces English to Latin vocalis and Latin voc-, vox."
+        ],
+        [
+          "https://en.wiktionary.org/w/index.php?title=Vocaloid&oldid=91568488",
+          "Source sense marks specifically countable use and requests verification; capitalized generic definition and prior siblings stay frozen."
+        ]
+      ],
+      "status": "undecided",
+      "model_candidate_only": "stage643:model:voc:en:latin-pivot:uocalis",
+      "basis": "The original song description and original thesis call an independently made program Vocaloid software. The thesis footnote explicitly includes other software in its intended use of Vocaloid. Both ordinary examples retain software as the head noun, unlike the countable sense tagged for verification in the source headword; no bare noun reference to an actual non-Yamaha program established. The two origin accounts for the mark agree on intact vocal / vocalis. Keep the existing head-level comparator unchanged and do not infer a sense-specific frequency."
+    },
+    {
+      "id": [
+        126072,
+        0
+      ],
+      "status": "undecided",
+      "basis": "Murray’s original dictionary entry only says a textile, marks the German toponym conjectural, and cites a unique 1714 tariff term. The equivalent French tariff line identifies the exact fabric as ostade. Modern original research derives French ostade from English worsted, whose name comes from Worstead, Norfolk. The exact isolated English form stades could record initial-o loss, an editorial error, or a lexical shortening, not established by this match alone. Preserve the frozen gloss and any prior holds; neither assign to ST nor remove a canonical entry.",
+      "sources": [
+        [
+          "https://wehd.com/88/Stade4.html",
+          "Original NED Stade4 entry, conjectural town and 1714 tariff witness."
+        ],
+        [
+          "https://doi.org/10.1515/zrp-2026-0051",
+          "Wolfgang Schweickard, 2026, pp. 991–1006. Etymology of historical French ostade and ultimate Worstead provenance."
+        ],
+        [
+          "https://lecteur-few.atilf.fr/index.php/site/rechercheAvancee/Entree_sort/ent_loc.desc/Entree_page/5506",
+          "FEW vol. 17 p. 612b, separate Worsted classification for ostade."
+        ],
+        [
+          "https://catalog.folger.edu/record/806605",
+          "Candidate separate 1713 English tariff extract; its exact line not verified."
+        ]
+      ]
+    }
+  ]
+}

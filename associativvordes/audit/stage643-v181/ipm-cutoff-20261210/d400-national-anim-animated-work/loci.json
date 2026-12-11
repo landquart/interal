@@ -1,0 +1,117 @@
+[
+  {
+    "census_id": "af7e7782e35312783e8301d9c340505c4bd022cfb6e5190a92ff6dc1e0133aa2",
+    "census_sha256": "2e49abb5115ef9fe2d0f4645fbe0cd7b51047a0a63ebe55bcb24aa36ffe15ca1",
+    "family": "et11:family:anim",
+    "reference": "anime\tnoun",
+    "view_slot": 2,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      9714,
+      2,
+      "0fe3c7abcea15b41353964e4c0db14ac8a1f42ca6c7798c3f1d6ad29b5e102fe",
+      "en-anime-en-noun-llDmc08D"
+    ],
+    "model": "stage643:development-model:anim:en:japanese-clipping:anime",
+    "rank_reference": "anime\tnoun",
+    "prior_overlay_sha256": null,
+    "locks": [
+      [
+        "model",
+        "stage643:model:anim:en:-ation:process",
+        "099e4dbd4c4129ac2e177f3f83864e62f1c67cf99783e57fd13ff8d826aac3c2"
+      ],
+      [
+        "membership",
+        "et11:membership:1780",
+        "2e0f4887d57cebdbfc9665156d09d75950e815d2639a033bf72c0641f330bb73"
+      ],
+      [
+        "stage643_v373_development_model_registry",
+        "stage643:development-model:anim:en:japanese-clipping:anime",
+        "e50f349884f17c226534f7116c00254d47cd51d5353f0d30f78d7cc6282bd69d"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          9714,
+          0,
+          "0fe3c7abcea15b41353964e4c0db14ac8a1f42ca6c7798c3f1d6ad29b5e102fe",
+          "en-anime-en-noun-wcqAIppj"
+        ],
+        "a433f0f558f06c477348e21b8ee40578c22d47fe05a2e93ef81806490826052a",
+        "stage643:development-model:anim:en:japanese-clipping:anime",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        1,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          9714,
+          1,
+          "0fe3c7abcea15b41353964e4c0db14ac8a1f42ca6c7798c3f1d6ad29b5e102fe",
+          "en-anime-en-noun-FQSrkOfw"
+        ],
+        "324363b83321e559751c6a7402a322274a5477eab85c6e69816eb300afbd155e",
+        "stage643:development-model:anim:en:japanese-clipping:anime",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        3,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          9715,
+          0,
+          "f28cba55afe805113200025c407a34f54fa68259a28812d6c7a3cc26cc2b9253",
+          "en-anime-en-noun-m21cH7ao"
+        ],
+        null,
+        null,
+        "nonindependent_or_gloss_missing"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "payload_sha256": "d42c3c0c4e09f846824b31930f4486de7001784a10ab0f9ca2b70cda5b79ff2d",
+        "floor_F": 35.06339013005876,
+        "head_edges": []
+      },
+      "stage643_working_rank": {
+        "payload_sha256": "cbd2b4257e58a93a7a2e3eff848219ecc17ba26212290d11810ce61da56908ef",
+        "floor_F": 35.06339013005876,
+        "head_edges": []
+      }
+    },
+    "formation": "In the exact country-independent countable use, anime designates a particular animated work made outside Japan. An IGN writer calls the 2005 Nickelodeon series the anime, referring to the original animated work and not its style. This is the original frozen entry's specific cited reading. Independent franchise press language calls the American work RWBY an American anime production, and its creator argues against a national origin requirement. This is an extension of the previously documented English borrowing of a Japanese clipping; reuse the exact development model, not the canonical English -ation formation.",
+    "boundary": "The direct evidence is for a non-Japanese work designated by a countable noun, rather than an uncountable term for a characteristic style, a geographical synonym for Japanese animation, or the resin homograph. Both productions incorporate Japanese artistic influences. The frozen gloss makes country independent, not style independent; no claim that any animation regardless of form qualifies. Comparison snapshots and canonical data remain unchanged.",
+    "sources": [
+      [
+        "https://tech.yahoo.com/gaming/articles/avatar-legends-fighting-game-excited-160000457.html",
+        "IGN writer Will Borger, 30 June 2026, syndicated original: “the anime” designates the Nickelodeon animated work which the game adapts and resembles. Direct standalone reference to a non-Japanese animated work."
+      ],
+      [
+        "https://en.wiktionary.org/wiki/anime",
+        "Frozen lexical definition provenance: the same example is filed under the rare countable cross-country reading, explicitly not the uncountable style slot."
+      ],
+      [
+        "https://www.paramountpressexpress.com/nickelodeon/shows/avatar-the-last-airbender/releases/?view=104600-nickelodeon-establishes-avatar-studios-brand-new-content-division-devoted-to-expanding-the-world-of-avatar-last-airbender-and-the-legend-of-korra",
+        "Nickelodeon original press release identifies the source animated series and original creators."
+      ],
+      [
+        "https://www.tubefilter.com/2014/08/18/rooster-teeth-rwby-japan/",
+        "Matt Hullum original quoted press statement identifies American RWBY as an anime production; independent work, not the Avatar witness."
+      ],
+      [
+        "https://www.crunchyroll.com/news/latest/2013/7/12/feature-inside-rooster-teeths-rwby",
+        "Creator Monty Oum directly rejects the claim that only one country can produce anime, while describing stylistic influence."
+      ],
+      [
+        "https://www.flang.keio.ac.jp/webfile/kiyo/kiyo_second.pdf#page=147",
+        "Keio morphological source establishes Japanese anime clipping from animation, previously validated on both siblings."
+      ]
+    ]
+  }
+]
