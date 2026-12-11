@@ -1,0 +1,264 @@
+[
+  {
+    "census_id": "ddb1da394b78f12d15720684a2095bef6d29ef1d473e7bc7649963f29abfeb02",
+    "census_sha256": "4f7fb6a68aa7fcea426d3c2114733f8818dae36962c1bd4548114ac92abc6847",
+    "reference": "conformer\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      82135,
+      0,
+      "cf58ae8b73abb16cc05f03ff8bed0ff7fdb224b8ad8ed279b75065e24199e3f2",
+      "en-conformer-en-noun-lEk1iJe9"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:form",
+    "model": "stage643:development-model:form:en:native-blend:conform-isomer",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://asianlighthouse.com/cgi/dictionary.pl?word=Conformer",
+        "Oxford Dictionary of English and New Oxford American Dictionary entries reproduced by the Wordsmith dictionary: both explicitly parse chemical conformer as a blend of conformational and isomer; accompanying historical Webster records the unrelated person noun."
+      ],
+      [
+        "https://onlinelibrary.wiley.com/doi/10.1002/anie.196603851",
+        "Cahn, Ingold and Prelog, 1966, primary nomenclature paper. Conformational isomer and conformer name the same molecular state in the original article; it does not claim to coin or morphologically parse the word."
+      ],
+      [
+        "https://publications.iupac.org/pac/1976/pdf/4501x0011.pdf#page=15",
+        "IUPAC primary 1976 organic nomenclature §E-5.1 distinguishes and relates conformer and conformational isomer, not the person noun."
+      ],
+      [
+        "https://goldbook.iupac.org/terms/view/C01262",
+        "IUPAC official authoritative scope: stable stereoisomer corresponding to a distinct minimum."
+      ],
+      [
+        "https://www.degruyterbrill.com/de/document/doi/10.1515/pac-2018-1010/html",
+        "Modern IUPAC official physical organic chemistry term also recognizes a conformer as the conformation corresponding to an energy minimum, not only the member of a set."
+      ],
+      [
+        "https://www.rcsb.org/docs/general-help/glossary",
+        "RCSB PDB uses the same noun for the spatial arrangement of molecules and representative protein structures; corroborates technical extension, not a second coinage."
+      ]
+    ],
+    "registry": {
+      "id": "stage643:development-model:form:en:native-blend:conform-isomer",
+      "family": "et11:family:form",
+      "language": "en",
+      "status": "development_only_pending_admission",
+      "canonical_id": null,
+      "pivot": "English conformational isomer",
+      "formation_type": "native-blend",
+      "root": "form",
+      "formative": "clipped conform- (from conformational) + ending -er from isomer, not the English agent suffix",
+      "sources": [
+        [
+          "https://asianlighthouse.com/cgi/dictionary.pl?word=Conformer",
+          "Oxford Dictionary of English and New Oxford American Dictionary entries reproduced by the Wordsmith dictionary: both explicitly parse chemical conformer as a blend of conformational and isomer; accompanying historical Webster records the unrelated person noun."
+        ],
+        [
+          "https://onlinelibrary.wiley.com/doi/10.1002/anie.196603851",
+          "Cahn, Ingold and Prelog, 1966, primary nomenclature paper. Conformational isomer and conformer name the same molecular state in the original article; it does not claim to coin or morphologically parse the word."
+        ],
+        [
+          "https://publications.iupac.org/pac/1976/pdf/4501x0011.pdf#page=15",
+          "IUPAC primary 1976 organic nomenclature §E-5.1 distinguishes and relates conformer and conformational isomer, not the person noun."
+        ],
+        [
+          "https://goldbook.iupac.org/terms/view/C01262",
+          "IUPAC official authoritative scope: stable stereoisomer corresponding to a distinct minimum."
+        ],
+        [
+          "https://www.degruyterbrill.com/de/document/doi/10.1515/pac-2018-1010/html",
+          "Modern IUPAC official physical organic chemistry term also recognizes a conformer as the conformation corresponding to an energy minimum, not only the member of a set."
+        ],
+        [
+          "https://www.rcsb.org/docs/general-help/glossary",
+          "RCSB PDB uses the same noun for the spatial arrangement of molecules and representative protein structures; corroborates technical extension, not a second coinage."
+        ]
+      ]
+    },
+    "prior_source_lock": [
+      "stage643_v113_exact_cred_voc_form_sal",
+      "stage643:model:form:en:prefix:together:con",
+      "conformer\tnoun",
+      "en-conformer-en-noun-lEk1iJe9",
+      "96dacdcfa5855a4c56ae8f34ad9edf7303dcafc8c4e2a23ee736840e998fda20"
+    ],
+    "other_slots": [
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          82136,
+          0,
+          "e6e747c604d1df4362cd659839d897f198720988b7e28d1f6e0d40ae316a8103",
+          "en-conformer-en-noun-v1vGAMl2"
+        ],
+        null,
+        "stage643:model:form:en:prefix:together:con",
+        "documented_formation_admission_separate"
+      ],
+      [
+        3,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          82136,
+          1,
+          "e6e747c604d1df4362cd659839d897f198720988b7e28d1f6e0d40ae316a8103",
+          "en-conformer-en-noun-BLVTZZpL"
+        ],
+        "7555f0488e596ee8a181a449699d11c1fd1dbc766bfe856c300c20a8b826b30f",
+        "stage643:model:form:en:prefix:together:con",
+        "documented_formation_admission_separate"
+      ]
+    ],
+    "formation": "IUPAC exact stereochemical conformer is the established blend of conformational and isomer (Oxford etymology), not a person complying or an agent from conform.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:form:en:prefix:together:con",
+        "payload_sha256": "ff3be50e6cb5ebfbf72ba1e9e6d42de6e1e1c22cc7480682d5ccd21acb4b1ba1",
+        "lower": 35.728754401909335,
+        "upper": 67.68785567510974,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:form:en:prefix:together:con",
+        "payload_sha256": "f8859bdd054bb4f0c38047f93662a46ed5a936cbea362a746e5ee93da95c0aea",
+        "lower": 35.728754401909335,
+        "upper": 67.68785567510974,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  },
+  {
+    "census_id": "ddb1da394b78f12d15720684a2095bef6d29ef1d473e7bc7649963f29abfeb02",
+    "census_sha256": "4f7fb6a68aa7fcea426d3c2114733f8818dae36962c1bd4548114ac92abc6847",
+    "reference": "conformer\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      82135,
+      1,
+      "cf58ae8b73abb16cc05f03ff8bed0ff7fdb224b8ad8ed279b75065e24199e3f2",
+      "en-conformer-en-noun-p3XoTnw6"
+    ],
+    "view_slot": 1,
+    "family": "et11:family:form",
+    "model": "stage643:development-model:form:en:native-blend:conform-isomer",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://asianlighthouse.com/cgi/dictionary.pl?word=Conformer",
+        "Oxford Dictionary of English and New Oxford American Dictionary entries reproduced by the Wordsmith dictionary: both explicitly parse chemical conformer as a blend of conformational and isomer; accompanying historical Webster records the unrelated person noun."
+      ],
+      [
+        "https://onlinelibrary.wiley.com/doi/10.1002/anie.196603851",
+        "Cahn, Ingold and Prelog, 1966, primary nomenclature paper. Conformational isomer and conformer name the same molecular state in the original article; it does not claim to coin or morphologically parse the word."
+      ],
+      [
+        "https://publications.iupac.org/pac/1976/pdf/4501x0011.pdf#page=15",
+        "IUPAC primary 1976 organic nomenclature §E-5.1 distinguishes and relates conformer and conformational isomer, not the person noun."
+      ],
+      [
+        "https://goldbook.iupac.org/terms/view/C01262",
+        "IUPAC official authoritative scope: stable stereoisomer corresponding to a distinct minimum."
+      ],
+      [
+        "https://www.degruyterbrill.com/de/document/doi/10.1515/pac-2018-1010/html",
+        "Modern IUPAC official physical organic chemistry term also recognizes a conformer as the conformation corresponding to an energy minimum, not only the member of a set."
+      ],
+      [
+        "https://www.rcsb.org/docs/general-help/glossary",
+        "RCSB PDB uses the same noun for the spatial arrangement of molecules and representative protein structures; corroborates technical extension, not a second coinage."
+      ]
+    ],
+    "registry": {
+      "id": "stage643:development-model:form:en:native-blend:conform-isomer",
+      "family": "et11:family:form",
+      "language": "en",
+      "status": "development_only_pending_admission",
+      "canonical_id": null,
+      "pivot": "English conformational isomer",
+      "formation_type": "native-blend",
+      "root": "form",
+      "formative": "clipped conform- (from conformational) + ending -er from isomer, not the English agent suffix",
+      "sources": [
+        [
+          "https://asianlighthouse.com/cgi/dictionary.pl?word=Conformer",
+          "Oxford Dictionary of English and New Oxford American Dictionary entries reproduced by the Wordsmith dictionary: both explicitly parse chemical conformer as a blend of conformational and isomer; accompanying historical Webster records the unrelated person noun."
+        ],
+        [
+          "https://onlinelibrary.wiley.com/doi/10.1002/anie.196603851",
+          "Cahn, Ingold and Prelog, 1966, primary nomenclature paper. Conformational isomer and conformer name the same molecular state in the original article; it does not claim to coin or morphologically parse the word."
+        ],
+        [
+          "https://publications.iupac.org/pac/1976/pdf/4501x0011.pdf#page=15",
+          "IUPAC primary 1976 organic nomenclature §E-5.1 distinguishes and relates conformer and conformational isomer, not the person noun."
+        ],
+        [
+          "https://goldbook.iupac.org/terms/view/C01262",
+          "IUPAC official authoritative scope: stable stereoisomer corresponding to a distinct minimum."
+        ],
+        [
+          "https://www.degruyterbrill.com/de/document/doi/10.1515/pac-2018-1010/html",
+          "Modern IUPAC official physical organic chemistry term also recognizes a conformer as the conformation corresponding to an energy minimum, not only the member of a set."
+        ],
+        [
+          "https://www.rcsb.org/docs/general-help/glossary",
+          "RCSB PDB uses the same noun for the spatial arrangement of molecules and representative protein structures; corroborates technical extension, not a second coinage."
+        ]
+      ]
+    },
+    "prior_source_lock": [
+      "stage643_v113_exact_cred_voc_form_sal",
+      "stage643:model:form:en:prefix:together:con",
+      "conformer\tnoun",
+      "en-conformer-en-noun-p3XoTnw6",
+      "96dacdcfa5855a4c56ae8f34ad9edf7303dcafc8c4e2a23ee736840e998fda20"
+    ],
+    "other_slots": [
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          82136,
+          0,
+          "e6e747c604d1df4362cd659839d897f198720988b7e28d1f6e0d40ae316a8103",
+          "en-conformer-en-noun-v1vGAMl2"
+        ],
+        null,
+        "stage643:model:form:en:prefix:together:con",
+        "documented_formation_admission_separate"
+      ],
+      [
+        3,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          82136,
+          1,
+          "e6e747c604d1df4362cd659839d897f198720988b7e28d1f6e0d40ae316a8103",
+          "en-conformer-en-noun-BLVTZZpL"
+        ],
+        "7555f0488e596ee8a181a449699d11c1fd1dbc766bfe856c300c20a8b826b30f",
+        "stage643:model:form:en:prefix:together:con",
+        "documented_formation_admission_separate"
+      ]
+    ],
+    "formation": "In protein-structure vocabulary conformer names an individual folded molecular arrangement, a technical extension of the same conformational-isomer blend. The occasional narrower attribution in the archived gloss is not made a new etymology or a scope restriction.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:form:en:prefix:together:con",
+        "payload_sha256": "ff3be50e6cb5ebfbf72ba1e9e6d42de6e1e1c22cc7480682d5ccd21acb4b1ba1",
+        "lower": 35.728754401909335,
+        "upper": 67.68785567510974,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:form:en:prefix:together:con",
+        "payload_sha256": "f8859bdd054bb4f0c38047f93662a46ed5a936cbea362a746e5ee93da95c0aea",
+        "lower": 35.728754401909335,
+        "upper": 67.68785567510974,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]

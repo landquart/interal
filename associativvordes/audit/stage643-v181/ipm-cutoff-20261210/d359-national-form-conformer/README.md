@@ -1,0 +1,5 @@
+# D359N: two technical readings of conformer
+
+The scoped noun for stable stereochemical forms (#82135:0) and its established extension to individual molecular folds in protein-structure vocabulary (#82135:1) are not the two unchanged person readings. Oxford's English entries distinguish the science blend of *conformational* and *isomer* from the agent noun. Original nomenclature papers make the technical connection independently and the PDB identifies the folded-structure usage. Reuse the earlier exact hold as an identity lock, not as proof for the old prefix-only model. Record one blended development model across two individually keyed readings. The retained *form* is explicit; no restored *-ation* or ordinary agent *-er* is claimed.
+
+The previous together-prefix comparator is not strictly dominant for the recorded head/POS edge; that interval is not a measurement for either scoped reading. No canonical scope, protected membership, frequency, ranking, or production changed. 64 EN and 14 DE scopes remain open.
