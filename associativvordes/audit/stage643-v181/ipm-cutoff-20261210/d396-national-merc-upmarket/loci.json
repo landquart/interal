@@ -1,0 +1,73 @@
+[
+  {
+    "census_id": "a03a949024c6c7036cdd05eca80889c1e18ab4d6cf64f6c2a8f7ca9bbf2e81c4",
+    "census_sha256": "2c741b8848dda9091cccd88d545dd704821f5cfe21f30511c6f109307d8d220e",
+    "family": "et11:family:merc",
+    "reference": "upmarket\tverb",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      146610,
+      0,
+      "87af878a2bb2b6834489a013be3dabeb905203d8cf1f5577c053ce7e3c2c53f8",
+      "en-upmarket-en-verb-qjqAwNAK"
+    ],
+    "view_slot": 0,
+    "model": "stage643:model:merc:en:latin-pivot:mercor",
+    "locks": [
+      [
+        "model",
+        "stage643:model:merc:en:latin-pivot:mercor",
+        "681288fa8d65f69140c45ed8e1549efed189beea8d4fc18b1e717acbc806b4e7"
+      ],
+      [
+        "membership",
+        "et11:membership:7070",
+        "06ac6e746de5a9730c865e6cd57aa9ea72f7751e84fde219dada4988cba0d069"
+      ]
+    ],
+    "prior_overlay_sha256": null,
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "payload_sha256": "0675430b4a006600111e5254c1a6dc18a27c6cd3875609fd8906e8a5f5c41498",
+        "floor_F": 13.219638314216727,
+        "head_edges": [
+          [
+            "upmarket\tverb",
+            12.261576793303115
+          ]
+        ]
+      },
+      "stage643_working_rank": {
+        "payload_sha256": "11d34b5b1b55d2ef01fc333a5293d757ef5801f0c8099239a4bed7d95c744b89",
+        "floor_F": 13.219638314216727,
+        "head_edges": [
+          [
+            "upmarket\tverb",
+            12.261576793303115
+          ]
+        ]
+      }
+    },
+    "other_slots": [],
+    "formation": "Dated firsthand examples attest a district rendered more upscale and an app repositioned for a different market. Independent Cayman brokers context explicitly uses the active verb of brokers moving from one market mix to luxury specialization, not merely raising prices for the same mix. Its coordination leaves grammatical valency ambiguous; the underlying change in the brokers’ market position is explicit, and the frozen meaning does not stipulate a syntactic valency. Conversion from adjective/adverb upmarket and a construction based on market both retain the same existing historical market/mercatus route anchored by #7070; no competing first formative is supported.",
+    "boundary": "Do not infer either an unrelated after-market sale use or a separate historical event, and do not claim new POS syntactic rules. The recorded bound is contextual, not the basis for this morphological decision.",
+    "sources": [
+      [
+        "https://simonejackson.critical.coredev.nz/blog/the-precinct-area-of-dunedin",
+        "Dated 14 January 2021 original: district made more fashionable, contrasted against previous industrial setting."
+      ],
+      [
+        "https://devpost.com/software/clean-spots",
+        "Developer’s original project account: app has been upmarketed for a different target audience."
+      ],
+      [
+        "https://caymannewsservice.com/2026/09/real-estate-sector-reform-desperately-needed/",
+        "Sep 2026 first-person former brokerage member: active perfect upmarketed; explicitly documents movement away from prior mix to elite assets; does not disambiguate coordinated syntactic valency."
+      ],
+      [
+        "https://ewa.saw-leipzig.de/articles/97550/en",
+        "Etymologisches Wörterbuch des Althochdeutschen, vol. VI col. 175: English market and historical mercatus donor route."
+      ]
+    ]
+  }
+]
