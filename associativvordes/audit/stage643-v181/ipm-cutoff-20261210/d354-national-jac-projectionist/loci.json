@@ -1,0 +1,78 @@
+[
+  {
+    "census_id": "faec3af4553ff62df4b9168dc2ccb367bc5623a4dd893815f0423f8e18d76b47",
+    "census_sha256": "b0b098dfdbfdfc58cf875693998709d0be0bf9caac0c46978739c0fdd6a41855",
+    "reference": "projectionist\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      204503,
+      1,
+      "3080fe15eded03ff67ef0ea47b0ab576a2e492a8cce1fd4e4bb5a1d2f4e30a11",
+      "en-projectionist-en-noun-NPWvZ5kL"
+    ],
+    "view_slot": 1,
+    "family": "et11:family:jac",
+    "model": "stage643:model:jac:en:latin-pivot:projectio",
+    "prior_overlay_sha256": null,
+    "formation": "Philosophical adherent noun on projection, or via projectionism with the adherent ending -ist. Strong explicitly introduces the metaphor and theory with projection and uses projectionism and projectionist together; the first earlier carrier is the action noun in either formation. This is not a film operator meaning, not project + -ive and not evidence for a new Latin borrowing of the specialist term.",
+    "preserve_slot": {
+      "view_slot": 0,
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        204503,
+        0,
+        "3080fe15eded03ff67ef0ea47b0ab576a2e492a8cce1fd4e4bb5a1d2f4e30a11",
+        "en-projectionist-en-noun-f2wT7htH"
+      ],
+      "model": "stage643:model:jac:en:latin-pivot:projectio",
+      "state": "documented_formation_admission_separate",
+      "overlay_sha256": "07872b063d57e671b9fd0b4bb0632c417474bd629849cb9ac87c7a6da88c4942"
+    },
+    "membership_locks": [
+      [
+        "et11:membership:5584",
+        "28ef17e6def8b3b315f1449b52f232ae5c672bf3a13c8b974c3bbecedffece77",
+        "stage643:model:jac:en:latin-pivot:projectio"
+      ],
+      [
+        "et11:membership:5589",
+        "2dd3d8ead63569b9e77a89ca4bcd42fd0365eeb8bfde10698533fc9108d64c39",
+        "stage643:model:jac:en:latin-pivot:proiectum"
+      ]
+    ],
+    "sources": [
+      [
+        "https://archive.org/download/journalofphiloso09lancuoft/journalofphiloso09lancuoft_djvu.txt",
+        "C. A. Strong original 1912, pp. 599–601, lines 32107–32215. Metaphor projection, doctrine projectionism and adherent projectionist in connected authorial usage. OCR SHA-256 96d12004df86495888eb86662f7de0af60a10b8154dc9845d3538f63ba8e7482."
+      ],
+      [
+        "https://archive.org/details/journalofphiloso09lancuoft",
+        "Original scanned 1912 journal volume."
+      ],
+      [
+        "https://www.collinsdictionary.com/dictionary/english/projectionist",
+        "Editorial base projection + -ist, not alone sufficient to transfer the film sense."
+      ],
+      [
+        "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/134724/makledmi.pdf?sequence=1#page=10",
+        "Independent philosophical use linking Projection theory of perception and projectionist."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:jac:en:latin-pivot:projectio",
+        "payload_sha256": "da74e1aa8bbb3886154c7986b108a9b9587aa0c519f1f4baecd86c1a1df78c98",
+        "lower": 39.07880679406788,
+        "upper": null,
+        "strict_dominance_within_matching_recorded_edge": null
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:jac:en:latin-pivot:projectio",
+        "payload_sha256": "da74e1aa8bbb3886154c7986b108a9b9587aa0c519f1f4baecd86c1a1df78c98",
+        "lower": 39.07880679406788,
+        "upper": null,
+        "strict_dominance_within_matching_recorded_edge": null
+      }
+    }
+  }
+]
