@@ -1,0 +1,92 @@
+[
+  {
+    "census_id": "13288d17a64833edff9233ce565053b9a2ccb1da170b20682f5b47942762a3d9",
+    "census_sha256": "f68199b6b0bba3601baf601796324eb8976dbfc5eb55f583049632eafe850ba1",
+    "reference": "neif\tnoun",
+    "family": "et11:family:nasc",
+    "model": null,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      551377,
+      0,
+      "da8aa26bee05f4c91ac7074d828a9bfceb3f51936f9af48ae17a037c2363d367",
+      "en-neif-en-noun-dKQN3Erf"
+    ],
+    "view_slot": 0,
+    "prior_overlay_sha256": null,
+    "locks": [
+      [
+        "model",
+        "stage643:model:nasc:en:latin-pivot:natiuus",
+        "d2f87c7b24bfb79bfb8536fd6c767f9bf811f1ee9624add14233eb5acdf6e2b3"
+      ],
+      [
+        "membership",
+        "et11:membership:7899",
+        "d1de440a1496bd03580dd1e43c680a5c225aa664b4326dd54b73761b4333743d"
+      ]
+    ],
+    "other_slots": [
+      [
+        1,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          551378,
+          0,
+          "c9ce2586b51f936bee6593fb1d9008935a9cf39cbd6485917ceee5a5464ee359",
+          "en-neif-en-noun-LlFHGkCM"
+        ],
+        null,
+        null,
+        "nonindependent_or_gloss_missing"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "contrast": "stage643:model:nasc:en:latin-pivot:natiuus",
+        "payload_sha256": "22dafbbe3792d128bd5b7cadb1e73d19c360ff2d5ad963f4095513cc39c1b675",
+        "head_edges": [
+          [
+            "neif\tnoun",
+            66.66666666666667
+          ]
+        ],
+        "floor_F": 16.28473295758067
+      },
+      "stage643_working_rank": {
+        "contrast": "stage643:model:nasc:en:latin-pivot:natiuus",
+        "payload_sha256": "f82833341bcd731e5d79bc95d407b7037ad5b51524b21cffe7be98199771f23c",
+        "head_edges": [
+          [
+            "neif\tnoun",
+            66.66666666666667
+          ]
+        ],
+        "floor_F": 16.28473295758067
+      }
+    },
+    "sources": [
+      [
+        "https://anglo-norman.net/entry/naif",
+        "Original Anglo-Norman Dictionary cites neif/neife variants and separately attests the feminine legal bondwoman scope, explicitly indexed under Latin nativus."
+      ],
+      [
+        "https://lonang.com/library/reference/blackstone-commentaries-law-england/bla-206/",
+        "Blackstone Book II, ch. 6 puts the English feminine legal term together with the Latin native-status designation."
+      ],
+      [
+        "https://www.gutenberg.org/ebooks/673",
+        "Historical Webster identifies exact English neif/neife female serf via Old French neif/naif and Latin nativus; the separate fist homograph is not used."
+      ],
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/e/e7/An_etymological_dictionary_of_the_French_language_%28IA_etymologicaldict00bracrich%29.pdf#page=387",
+        "Brachet explicitly describes loss of the root consonant t and suffixal v > f on the French family route."
+      ],
+      [
+        "https://chatgpt.com/library?file_id=libfile_ecf9496037808191a81e525fdd7ee8f4&account_id=personal",
+        "Working assignment methodology, 29 November edition, extracted lines 632–635: root support consonants or recognizable reflexes must remain; restoration from an older etymon alone documents deformation."
+      ]
+    ],
+    "formation": "Exact female-serf neif is historically cognate with the nativus line; it does not retain the root support consonant t found in the locked NAT branch. The surviving f belongs to the documented -ivus suffix reflex, not to the root, and cannot restore t. Under the frozen methodology this is documentary non-eligibility for this exact external scope, not lack of shared ancestry. No canonical record is added or deleted, no homograph is treated, and no comparator is pruned."
+  }
+]
