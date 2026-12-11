@@ -1,0 +1,224 @@
+[
+  {
+    "census_id": "1382482bafceb80fb811386845719296058e1dde0a8dcc1fd6442743280dabea",
+    "census_sha256": "f2e8991f5a6946afb77fa53283655374af50aab595f6bf30289ad0d119205725",
+    "reference": "fine\tverb",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      24378,
+      0,
+      "aa8adf01a10ed83237ddcff1246b5cb91e75c7321392bfd86805fd12ecd8a1fd",
+      "en-fine-en-verb-en:punish"
+    ],
+    "view_slot": 6,
+    "family": "et11:family:fin",
+    "model": "stage643:development-model:fin:en:latin-pivot:finis-penalty",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://wehd.com/34/Fine_v2.html",
+        "NED 1901 fine v.2 explicitly from fine noun 1, sense 8 exact punitive transitive use with dated precedents (Fabyan, Locke and legal practice)."
+      ],
+      [
+        "https://anglo-norman.net/entry/fin_1",
+        "Original AND entry tracks Anglo-Norman source noun fin from FINIS, with separately documented monetary penalty and fee readings, rather than simply finish."
+      ],
+      [
+        "https://www.gutenberg.org/cache/epub/663/pg663-images.html",
+        "Original Webster wording directly derives punitive verb from noun and gives exact pecuniary punishment usage, already identified by V106 archival GCIDE."
+      ],
+      [
+        "https://newtonproject.ox.ac.uk/view/texts/diplomatic/MINT01863",
+        "Diplomatic Oxford transcription of original 1692 Locke usage contextualizes to fine men as imposing a penalty."
+      ],
+      [
+        "https://www.oxfordlearnersdictionaries.com/us/definition/english/fine_4",
+        "Oxford word origin traces monetary settlement to French fin from Latin finis, earlier preserved in V106 source receipts."
+      ],
+      [
+        "https://wehd.com/34/Fine_v1.html",
+        "Contrast independently inherited fine v.1 to end; not assumed to be the immediate source of v.2."
+      ]
+    ],
+    "registry": {
+      "id": "stage643:development-model:fin:en:latin-pivot:finis-penalty",
+      "family": "et11:family:fin",
+      "language": "en",
+      "status": "development_only_pending_admission",
+      "canonical_id": null,
+      "pivot": "Medieval Latin finis monetary settlement / penalty via Anglo-Norman fin and English fine noun",
+      "formation_type": "latin-pivot",
+      "root": "fin",
+      "formative": "denominal conversion from fine n.1 in the penalty sense, not inherited fīnīre",
+      "sources": [
+        [
+          "https://wehd.com/34/Fine_v2.html",
+          "NED 1901 fine v.2 explicitly from fine noun 1, sense 8 exact punitive transitive use with dated precedents (Fabyan, Locke and legal practice)."
+        ],
+        [
+          "https://anglo-norman.net/entry/fin_1",
+          "Original AND entry tracks Anglo-Norman source noun fin from FINIS, with separately documented monetary penalty and fee readings, rather than simply finish."
+        ],
+        [
+          "https://www.gutenberg.org/cache/epub/663/pg663-images.html",
+          "Original Webster wording directly derives punitive verb from noun and gives exact pecuniary punishment usage, already identified by V106 archival GCIDE."
+        ],
+        [
+          "https://newtonproject.ox.ac.uk/view/texts/diplomatic/MINT01863",
+          "Diplomatic Oxford transcription of original 1692 Locke usage contextualizes to fine men as imposing a penalty."
+        ],
+        [
+          "https://www.oxfordlearnersdictionaries.com/us/definition/english/fine_4",
+          "Oxford word origin traces monetary settlement to French fin from Latin finis, earlier preserved in V106 source receipts."
+        ],
+        [
+          "https://wehd.com/34/Fine_v1.html",
+          "Contrast independently inherited fine v.1 to end; not assumed to be the immediate source of v.2."
+        ]
+      ]
+    },
+    "prior_source_lock": [
+      "stage643_v106_exact_fine_and_action",
+      "stage643:model:fin:en:latin-pivot:finio",
+      "fine\tverb",
+      "en-fine-en-verb-en:punish",
+      "82a667df5e52cbc144cf2b6aac441bace3f94503138f20ecaff7d870bf60d82b"
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24376,
+          0,
+          "d8c3329fec694f842d79aa0ebba243a7dcbc3d24e8dae67893a127016517ac51",
+          "en-fine-en-verb-X0~5QAlK"
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        1,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24376,
+          1,
+          "d8c3329fec694f842d79aa0ebba243a7dcbc3d24e8dae67893a127016517ac51",
+          "en-fine-en-verb-mgqqUWKv"
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24376,
+          2,
+          "d8c3329fec694f842d79aa0ebba243a7dcbc3d24e8dae67893a127016517ac51",
+          "en-fine-en-verb-10zfBhHm"
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        3,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24376,
+          3,
+          "d8c3329fec694f842d79aa0ebba243a7dcbc3d24e8dae67893a127016517ac51",
+          "en-fine-en-verb-kCZmberG"
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        4,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24376,
+          4,
+          "d8c3329fec694f842d79aa0ebba243a7dcbc3d24e8dae67893a127016517ac51",
+          "en-fine-en-verb-30wvAcYE"
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        5,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24376,
+          5,
+          "d8c3329fec694f842d79aa0ebba243a7dcbc3d24e8dae67893a127016517ac51",
+          "en-fine-en-verb-faNlQAxb"
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        7,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24378,
+          1,
+          "aa8adf01a10ed83237ddcff1246b5cb91e75c7321392bfd86805fd12ecd8a1fd",
+          "en-fine-en-verb-yqQwckYg"
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        8,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24380,
+          0,
+          "d7f72e1ed39f105518fb8dedbb4cf6f164ecefadb0e0329b7dc8ea04c013cc42",
+          "en-fine-en-verb-y-bP4nmG"
+        ],
+        null,
+        "stage643:model:fin:en:latin-pivot:finio",
+        "documented_formation_admission_separate"
+      ],
+      [
+        9,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24380,
+          1,
+          "d7f72e1ed39f105518fb8dedbb4cf6f164ecefadb0e0329b7dc8ea04c013cc42",
+          "en-fine-en-verb-6-hbdROF"
+        ],
+        null,
+        "stage643:model:fin:en:latin-pivot:finio",
+        "documented_formation_admission_separate"
+      ]
+    ],
+    "formation": "Exact punitive transitive fine dates to the early modern English legal sense identified by NED fine v.2 sense 8 and explicitly traced to the monetary noun fine. The Anglo-Norman noun fin preserved legal monetary penalty with Latin finis as its source. The noun-mediated formation identifies the monetary nominal pivot independently of the separate verb from finir meaning cease or finish. The other nine meanings, including the opposite role of paying and the historical stop readings, retain their prior scope-specific decisions.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:fin:en:latin-pivot:finio",
+        "payload_sha256": "2b570e9b8f6b44f71054e3b15a6379025a015926c87bd1be1dd4bee2331da41b",
+        "lower": 0,
+        "upper": 92.87982244609309,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:fin:en:latin-pivot:finio",
+        "payload_sha256": "b818fe5b13e4e7da24071a8694f645fd9adea31292b0f5abba1bd4a26e1376be",
+        "lower": 0,
+        "upper": 92.87982244609309,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]

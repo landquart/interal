@@ -1,0 +1,3 @@
+# D361N: fine (impose a penalty)
+
+The original NED separates the exact punitive verb (#24378:0, view slot 6) derived from a monetary noun from the homographic inherited verb meaning end or cease. Anglo-Norman and primary use corroborate the nominal route. The existing V106 evidence already identified the exact difference; this patch reuses it with a distinct development pivot. The other nine readings are frozen, including the payment reading, the readings connected to refinement, and the two already documented readings on the cease branch. No source-specific frequency, canonical membership, rank or production change is inferred from this lexical outcome. 62 EN and 14 DE scopes remain open.
