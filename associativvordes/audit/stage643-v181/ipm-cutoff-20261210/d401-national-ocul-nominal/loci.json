@@ -1,0 +1,258 @@
+[
+  {
+    "census_id": "7e1c9390afbf1eb48877c93e8c861a8f7ca5d709844c4ec65aae9784bca93bbf",
+    "census_sha256": "124f1af7442be318a9ca6417ce65637c93d85383d5990265c25e24b72162ee24",
+    "family": "et11:family:ocul",
+    "reference": "inoculation\tnoun",
+    "view_slot": 1,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      35035,
+      1,
+      "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+      "en-inoculation-en-noun-4QZH60Ok"
+    ],
+    "model": "stage643:development-model:ocul:en:latin-pivot:inoculatio",
+    "rank_reference": "inoculation\tnoun",
+    "prior_overlay_sha256": null,
+    "locks": [
+      [
+        "model",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "c1be527b8ed2caa380dc9c34cfe0c5894889c4266d11fe16c97ae40dae18821e"
+      ],
+      [
+        "membership",
+        "et11:membership:124",
+        "95830c63b38304ddc0a20cbba4005a1509dcbfb783d14d68879616fe4e23f4f8"
+      ],
+      [
+        "stage643_v337_development_model_registry",
+        "stage643:development-model:ocul:en:latin-pivot:inoculatio",
+        "d14d2ebffa552b877a403e666a3a309dac0b0b06e5dc2905609b31893ea20ce6"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          0,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-7GjiMsEo"
+        ],
+        null,
+        "stage643:model:ocul:en:prefix:direction:in",
+        "documented_formation_admission_separate"
+      ],
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          2,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-egl1uHGf"
+        ],
+        "2231c8acdedf0c069b5840f26a27f328a14a519c5de6e889a1731c4ace5507cc",
+        "stage643:development-model:ocul:en:latin-pivot:inoculatio",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        4,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          4,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-VVsJZK2-"
+        ],
+        "f391890c624ee7ac669a499223aa1a6c01ff2aad0899d158d0cdfbfe7eb00b65",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        5,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          5,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-HFT1evLl"
+        ],
+        "2f68f020cc9e5b9af393c16f4177a989db33b70d2153c59b3ffd743a1c1eb3b5",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "development_documented_formation_admission_pending"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "payload_sha256": "00dc97ae304254a8f24582f0d46f2877f22f2e5af80df7855226acac40549626",
+        "floor_F": 0.0,
+        "head_edges": [
+          [
+            "inoculation\tnoun",
+            10.407160420475766
+          ]
+        ]
+      },
+      "stage643_working_rank": {
+        "payload_sha256": "a02034958d53a01120ca1032f44d7f2851a832aa44b51d5da2477bad777b1218",
+        "floor_F": 0.0,
+        "head_edges": [
+          [
+            "inoculation\tnoun",
+            10.407160420475766
+          ]
+        ]
+      }
+    },
+    "formation": "The historical Century Dictionary explicitly derives the wider scientific action reading by semantic extension of the earlier grafting noun, rather than a second English derivation from the verb. Merriam-Webster and Webster’s New World independently establish the exact later lexical meaning. Classical oculus is preserved; the nominal -io in inoculatio supports the existing development pivot also seen at #35035:2.",
+    "boundary": "Lexical classification only. Unchanged earlier medical formation and figurative meanings; historical gardening record remains separate and unchanged. Preserve both rank projections, with one title-level competitor, not separate entries or frequency evidence for these two meanings.",
+    "sources": [
+      [
+        "https://www.merriam-webster.com/dictionary/inoculation",
+        "Merriam-Webster separates the exact scientific action reading (Medical 1a) from the material reading (General 2, Kids 2 and Medical 2). Lexical evidence only."
+      ],
+      [
+        "https://www.collinsdictionary.com/us/dictionary/english/inoculation",
+        "Webster’s New World both records the scientific action noun and gives Latin inoculatio; Random House independently records transmission of the noun from the Latin nominal stem via late Middle English."
+      ],
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/1/14/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt1100whituoft%29.pdf#page=131",
+        "Printed p.3109 gives the Middle English noun from Latin inoculatio and introduces its widened scientific action usage with Hence from the earlier horticultural noun."
+      ]
+    ]
+  },
+  {
+    "census_id": "7e1c9390afbf1eb48877c93e8c861a8f7ca5d709844c4ec65aae9784bca93bbf",
+    "census_sha256": "124f1af7442be318a9ca6417ce65637c93d85383d5990265c25e24b72162ee24",
+    "family": "et11:family:ocul",
+    "reference": "inoculation\tnoun",
+    "view_slot": 3,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      35035,
+      3,
+      "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+      "en-inoculation-en-noun-MErq3FUw"
+    ],
+    "model": "stage643:development-model:ocul:en:latin-pivot:inoculatio",
+    "rank_reference": "inoculation\tnoun",
+    "prior_overlay_sha256": null,
+    "locks": [
+      [
+        "model",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "c1be527b8ed2caa380dc9c34cfe0c5894889c4266d11fe16c97ae40dae18821e"
+      ],
+      [
+        "membership",
+        "et11:membership:124",
+        "95830c63b38304ddc0a20cbba4005a1509dcbfb783d14d68879616fe4e23f4f8"
+      ],
+      [
+        "stage643_v337_development_model_registry",
+        "stage643:development-model:ocul:en:latin-pivot:inoculatio",
+        "d14d2ebffa552b877a403e666a3a309dac0b0b06e5dc2905609b31893ea20ce6"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          0,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-7GjiMsEo"
+        ],
+        null,
+        "stage643:model:ocul:en:prefix:direction:in",
+        "documented_formation_admission_separate"
+      ],
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          2,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-egl1uHGf"
+        ],
+        "2231c8acdedf0c069b5840f26a27f328a14a519c5de6e889a1731c4ace5507cc",
+        "stage643:development-model:ocul:en:latin-pivot:inoculatio",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        4,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          4,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-VVsJZK2-"
+        ],
+        "f391890c624ee7ac669a499223aa1a6c01ff2aad0899d158d0cdfbfe7eb00b65",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        5,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          35035,
+          5,
+          "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+          "en-inoculation-en-noun-HFT1evLl"
+        ],
+        "2f68f020cc9e5b9af393c16f4177a989db33b70d2153c59b3ffd743a1c1eb3b5",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "development_documented_formation_admission_pending"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "payload_sha256": "00dc97ae304254a8f24582f0d46f2877f22f2e5af80df7855226acac40549626",
+        "floor_F": 0.0,
+        "head_edges": [
+          [
+            "inoculation\tnoun",
+            10.407160420475766
+          ]
+        ]
+      },
+      "stage643_working_rank": {
+        "payload_sha256": "a02034958d53a01120ca1032f44d7f2851a832aa44b51d5da2477bad777b1218",
+        "floor_F": 0.0,
+        "head_edges": [
+          [
+            "inoculation\tnoun",
+            10.407160420475766
+          ]
+        ]
+      }
+    },
+    "formation": "Merriam-Webster lists the material as an explicit meaning of the independently attested noun inoculation, not of its verb or a separate spelling; it is a semantic extension of the established noun into a related concrete referent. Its definition using inoculum is synonymy, not its form’s etymology. English inoculum has a separate New Latin formation. On the evidence of the nominal headword, the existing inoculatio development pivot applies; exact date or immediate prior sense for this extension is not claimed.",
+    "boundary": "Lexical classification only. Unchanged earlier medical formation and figurative meanings; historical gardening record remains separate and unchanged. Preserve both rank projections, with one title-level competitor, not separate entries or frequency evidence for these two meanings.",
+    "sources": [
+      [
+        "https://www.merriam-webster.com/dictionary/inoculation",
+        "Merriam-Webster separates the exact scientific action reading (Medical 1a) from the material reading (General 2, Kids 2 and Medical 2). Lexical evidence only."
+      ],
+      [
+        "https://www.collinsdictionary.com/us/dictionary/english/inoculation",
+        "Webster’s New World both records the scientific action noun and gives Latin inoculatio; Random House independently records transmission of the noun from the Latin nominal stem via late Middle English."
+      ],
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/1/14/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt1100whituoft%29.pdf#page=131",
+        "Printed p.3109 gives the Middle English noun from Latin inoculatio and introduces its widened scientific action usage with Hence from the earlier horticultural noun."
+      ],
+      [
+        "https://www.merriam-webster.com/dictionary/inoculum",
+        "Separate English word inoculum comes from a distinct New Latin form; semantic cross-reference is not a formation arrow."
+      ]
+    ]
+  }
+]
