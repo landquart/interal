@@ -52,9 +52,13 @@ export function meanNonZero(values) {
 }
 
 export function ipmToScore(ipm) {
-  if (ipm == null || !Number.isFinite(Number(ipm))) return null;
-  if (ipm <= 0) return 0;
-  return Math.min(100, (Math.log10(1 + ipm) / Math.log10(1 + SCORE_CONFIG.ipmRef)) * 100);
+  if (typeof ipm !== 'number' && !(typeof ipm === 'string' && ipm.trim())) return null;
+  const value = Number(ipm);
+  if (!Number.isFinite(value) || value < 0) return null;
+  // Keep the stored index's log10 rounding for IPM6. Below its resolution
+  // log1p avoids losing the observation when adding it to 1.
+  if (value < 1e-8) return Math.log1p(value) * (100 / Math.log1p(SCORE_CONFIG.ipmRef));
+  return Math.min(100, (Math.log10(1 + value) / Math.log10(1 + SCORE_CONFIG.ipmRef)) * 100);
 }
 
 export function normalizeWord(value) {
@@ -126,7 +130,8 @@ async function loadFrequencyFile(language, fileName, { signal, basePath = FREQUE
 function extractIpm(data, word) {
   if (!data) return null;
   const key = normalizeWord(word);
-  if (data instanceof Map) return data.get(key) ?? data.get(key.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) ?? null;
+  // Search forms can collide (всё/все, найм/наим). Match the index's NFC lemma key.
+  if (data instanceof Map) return data.get(key) ?? null;
   return normalizeFrequencyData(data).get(key) ?? null;
 }
 
@@ -200,8 +205,13 @@ export async function getFrequencyProfile(language, word, { signal, basePath = F
     };
     category_breakdown[category] = { source_ids, ipm_intervals, category_interval, available: category_ipm != null, files_count: files.length, ipm_values, category_ipm, category_score, category_weight };
   }
-  if (!Object.keys(category_breakdown).length) frequency_score = null;
-  const frequency_interval={min:CATEGORY_ORDER.reduce((sum,c)=>sum+(category_breakdown[c]?.category_weight||0)*(category_breakdown[c]?.category_interval.min ?? 0),0),max:CATEGORY_ORDER.reduce((sum,c)=>sum+(category_breakdown[c]?.category_weight||0)*(category_breakdown[c]?.category_interval.max ?? 100),0)};
+  const categories = Object.values(category_breakdown);
+  if (!categories.length) frequency_score = null;
+  if (frequency_score != null) frequency_score = Math.min(100, frequency_score);
+  const weightedBound = bound => Math.min(100, categories.reduce(
+    (sum, category) => sum + category.category_weight * category.category_interval[bound], 0
+  ));
+  const frequency_interval = { min: weightedBound('min'), max: categories.length ? weightedBound('max') : 100 };
   return { methodology_version: METHODOLOGY_VERSION, frequency_interval, frequency_score, ...aggregateIpmFromBreakdown(category_breakdown), category_breakdown, warnings };
 }
 
