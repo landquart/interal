@@ -1,0 +1,82 @@
+[
+  {
+    "census_id": "4f56723bf3d630052029631e0a3798ee0864cc5caf71d00d884b20a876298ca5",
+    "census_sha256": "7bc3a21f6fef68b8b11cd28f03a496d8fb2458cc67a5e5ca2f412dc089bbc470",
+    "family": "et11:family:merc",
+    "reference": "aftermarket\tverb",
+    "view_slot": 0,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      133145,
+      0,
+      "1a3949dd6f1062535d0b2029c69f5fc26b8dc9c8dda2f3d23de92b51fa96f345",
+      "en-aftermarket-en-verb-wLnnNZWQ"
+    ],
+    "model": "stage643:model:merc:en:latin-pivot:mercor",
+    "rank_reference": "aftermarket\tverb",
+    "prior_overlay_sha256": null,
+    "locks": [
+      [
+        "model",
+        "stage643:model:merc:en:latin-pivot:mercor",
+        "681288fa8d65f69140c45ed8e1549efed189beea8d4fc18b1e717acbc806b4e7"
+      ],
+      [
+        "membership",
+        "et11:membership:7070",
+        "06ac6e746de5a9730c865e6cd57aa9ea72f7751e84fde219dada4988cba0d069"
+      ]
+    ],
+    "other_slots": [],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "payload_sha256": "0675430b4a006600111e5254c1a6dc18a27c6cd3875609fd8906e8a5f5c41498",
+        "floor_F": 13.219638314216727,
+        "head_edges": [
+          [
+            "aftermarket\tverb",
+            5.31951085262916
+          ]
+        ]
+      },
+      "stage643_working_rank": {
+        "payload_sha256": "11d34b5b1b55d2ef01fc333a5293d757ef5801f0c8099239a4bed7d95c744b89",
+        "floor_F": 13.219638314216727,
+        "head_edges": [
+          [
+            "aftermarket\tverb",
+            5.31951085262916
+          ]
+        ]
+      }
+    },
+    "formation": "The transitive business reading denotes selling or commercially offering goods/services through a market following sale of a primary product, not necessarily reselling that primary product. Independent 2005 and 2013 inflected usages in purchasing contexts establish that reading apart from modification. The exact gloss uses the already documented noun aftermarket #133144:0 to define the commercial channel. Denominal conversion via this noun and the qualified native analysis after- + market preserve the same documented initial mercari component. No assertion about which modern POS formed first is required or made.",
+    "boundary": "Preserve all noun readings and semantically distinct modify/install uses. The frozen gloss neither requires second-hand resale nor equates this use to finance. The recorded typed-head F inequality does not establish a global representative, justify exclusion, or assign a sense frequency.",
+    "sources": [
+      [
+        "https://www.yesterdaystractors.com/cgi-bin/viewit.cgi?bd=ttalk&th=415705",
+        "2005 post by txblu, lines 35–45: verb with commercially available fluid under a retail name and named outlet."
+      ],
+      [
+        "https://www.lexusownersclub.co.uk/forum/topic/82488-help-is200-parts/",
+        "2013 original discussion, lines 245–253: verb in response to where to buy, dealer contrast and prices actually paid."
+      ],
+      [
+        "https://en.wiktionary.org/wiki/aftermarket",
+        "Locked article revision 90596381, etymology and exact business verb; noun #133144:0 is already documented by V171."
+      ],
+      [
+        "https://www.collinsdictionary.com/dictionary/english/aftermarket",
+        "Independent original dictionary article shows noun after + market and commercial post-purchase sense, not evidence for verbal chronology."
+      ],
+      [
+        "https://www.merriam-webster.com/dictionary/market",
+        "Already approved historical marketplace noun anchor."
+      ],
+      [
+        "https://www.justice.gov/d9/case-documents/attachments/2017/05/26/339394.pdf#page=2",
+        "Official usage control for separately sold aftermarket products; not verbal attestation."
+      ]
+    ]
+  }
+]

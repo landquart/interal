@@ -1,0 +1,7 @@
+# D403N — MERC: aftermarket (verb)
+
+The exact frozen business sense #133145:0 is “To sell goods or services in the aftermarket.” Unlike an earlier Russian summary, it does not require the primary good to be used or sold again. Two independent purchasing contexts (2005 retail alternative oil, 2013 purchased replacement parts) attest the inflected verb in the original commercial sense. “Modify with aftermarket parts” is separate; no claim about a new finance verb is made.
+
+The exact already documented D402N noun #133144:0 supplies the semantic and morphological bridge. Conversion of this noun and a later English after- formation over market both preserve the approved market anchor et11:membership:7070 and the same first MERC component (mercari from merx); the immediate ordering in the modern POS history need not be fixed. Both frequencies and original noun readings stay intact. The typed-head recorded F upper (5.31951085262916) is below the documented floor (13.219638314216727) in both projections; this does not certify a global representative, alter frequencies, or change membership.
+
+Replay the exact CI D402N SQLite (artifact 16552071754) with `python replay.py D402N.sqlite result` in the repository. This adds one development-only overlay and one view, verifies both directions of all original table differences, SQLite integrity and foreign keys, and asserts 18 EN + 7 DE unresolved. All existing tables, normative membership, rank and production remain unchanged. See `loci.json` for source locators, exact IDs and locked hashes.
