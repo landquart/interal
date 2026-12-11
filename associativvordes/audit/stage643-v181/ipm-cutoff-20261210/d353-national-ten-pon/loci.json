@@ -1,0 +1,135 @@
+[
+  {
+    "census_id": "b0aadf68d0e020eb25193b191a49d448b8e7c09d6ffaea44cd35caa4f3ba9b62",
+    "census_sha256": "7396f64b13971c1992b3acb67f4d0c156c050d567050a59a6b832ead2291540f",
+    "reference": "biocontainment\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      290975,
+      0,
+      "1d3effa408c2a66482d74442b41872b4caefd163f227b6510bbb60020f56a2bf",
+      "en-biocontainment-en-noun-IFIZdN09"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:ten",
+    "model": "stage643:model:ten:en:prefix:together:con",
+    "prior_overlay_sha256": null,
+    "formation": "Lexical scope only: bio- + containment, with the established contain branch from Latin continere. The external bio- does not replace the first formative used by the existing TEN contain/containment conventional model. The English terminological sense of preventing the release of biological hazards is documented independently of the archived entry.",
+    "preserve_slot": {
+      "view_slot": 1,
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        290975,
+        1,
+        "1d3effa408c2a66482d74442b41872b4caefd163f227b6510bbb60020f56a2bf",
+        "en-biocontainment-en-noun-EHgb9fVO"
+      ],
+      "state": "undecided"
+    },
+    "membership_locks": [
+      [
+        "et11:membership:11751",
+        "4d645f6baf272bdea3e2910d5660f3601fb1c72d6e491c2261ed183def12db55",
+        "stage643:model:ten:en:prefix:together:con"
+      ],
+      [
+        "et11:membership:11763",
+        "5de20a6545a126c1de494eee7a2de13b6afadfa361c58d8fa345d16383599649",
+        "stage643:model:ten:en:prefix:together:con"
+      ]
+    ],
+    "sources": [
+      [
+        "https://www.dictionary.com/browse/biocontainment",
+        "Random House dictionary gives the lexical compound and prevention/confinement sense."
+      ],
+      [
+        "https://lod.nal.usda.gov/nalt/en/page/132568",
+        "USDA controlled vocabulary, exact prevention and containment terminology."
+      ],
+      [
+        "https://www.merriam-webster.com/dictionary/containment",
+        "Independent head containment, preserving the action or state of containing."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:ten:en:prefix:together:con",
+        "payload_sha256": "406eb31827f8c4d69208f2034ef206fb657e443b526dcb916e26994aa58caa00",
+        "lower": 83.26613932432944,
+        "upper": 66.74000694679359,
+        "strict_dominance_within_matching_recorded_edge": true
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:ten:en:prefix:together:con",
+        "payload_sha256": "406eb31827f8c4d69208f2034ef206fb657e443b526dcb916e26994aa58caa00",
+        "lower": 83.26613932432944,
+        "upper": 66.74000694679359,
+        "strict_dominance_within_matching_recorded_edge": true
+      }
+    }
+  },
+  {
+    "census_id": "92e37aeec2826875b73b9910191d742ad759e2c7339af4b0f42bd58dd202ef3b",
+    "census_sha256": "db4ed892d29de64bfc13b12e5da7fcd6d1f54caff29799761f58c85430679ea5",
+    "reference": "seropositive\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      274600,
+      0,
+      "47593571ddad47c59390da085cd30b17e326018d71f1f6606a2727b5978fb1af",
+      "en-seropositive-en-noun-wcKOv-Kf"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:pon",
+    "model": "stage643:model:pon:en:latin-pivot:positivus",
+    "prior_overlay_sha256": null,
+    "formation": "Lexical scope only: the adjective sero- + positive is used substantivally for a person whose serum reaction is positive. Published count-plural seropositives explicitly identifies people; no test methodology or diagnosis is inferred. Positive retains the historical Latin positivus adjectival branch; later external sero- and nominal conversion do not erase it.",
+    "membership_locks": [
+      [
+        "et11:membership:9146",
+        "cb5e9580d28847475a2e7aa89c0f0cda9c37c29f29094438bad5cee1d906ed19",
+        "stage643:model:pon:en:latin-pivot:positivus"
+      ],
+      [
+        "et11:membership:9147",
+        "03336bf8b13fb49d174f81b743b3ee5ef1d7a057a6e5f4ea52af33f6aae7c93d",
+        "stage643:model:pon:en:latin-pivot:positivus"
+      ]
+    ],
+    "sources": [
+      [
+        "https://www.collinsdictionary.com/dictionary/english/seropositive",
+        "Collins documents the modern English adjective and its sero- + positive formation."
+      ],
+      [
+        "https://www.oxfordlearnersdictionaries.com/definition/english/positive_1",
+        "Oxford gives positive < French positif or Latin positivus, from participial posit-."
+      ],
+      [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905701/",
+        "Lexical witness: count plural seropositives explicitly means people with a positive result, contrasted with seronegatives."
+      ],
+      [
+        "https://pubmed.ncbi.nlm.nih.gov/2044710/",
+        "Independent older scholarly count noun in a 1991 article title."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:pon:en:latin-pivot:positivus",
+        "payload_sha256": "1d071bf658a8a1fd4fd21eaa829696f49c6f40a8ee93a0d9961cfe9885c89de0",
+        "lower": 6.825421621478523,
+        "upper": 2.72592825209166,
+        "strict_dominance_within_matching_recorded_edge": true
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:pon:en:latin-pivot:positivus",
+        "payload_sha256": "9093d16df1d63ade2fb1256175e186f65c632b2cfc2bda0ef73b2f45ac45c6f6",
+        "lower": 6.825421621478523,
+        "upper": 2.72592825209166,
+        "strict_dominance_within_matching_recorded_edge": true
+      }
+    }
+  }
+]
