@@ -1,0 +1,56 @@
+{
+  "parent_d344": {
+    "artifact_id": 16455603367,
+    "sqlite_sha256": "8c89e2dd56e2225c13cf1b8cca276b981e0744f64baf72e15654b1b557612905",
+    "verified_checksums": 7,
+    "residual_source_pairs": 736
+  },
+  "lexique_2014": {
+    "repo": "SinaC/Lexique",
+    "commit": "c1672f1445e1bd4cbc83f27a516a69559183fe42",
+    "blob": "4065ab746aa244993dc678762912637a7a57253c",
+    "bytes": 22392564,
+    "lines_including_header": 142694,
+    "unique_targets": 94,
+    "exact_lemma_or_orthography_hits": 0,
+    "control_ipm": {
+      "maison": 575.34,
+      "chat": 130.74
+    }
+  },
+  "lexique383_inflected_graphy_diagnostic": {
+    "blob": "1047dd6a0eef1a17694c8b1be931b35ef2b77b5a",
+    "rows": 142694,
+    "unique_targets": 94,
+    "candidate_graphies": 424,
+    "hits": [
+      {
+        "graphy": "centrifuge",
+        "pos": "ADJ",
+        "ipm": 2.03
+      },
+      {
+        "graphy": "centrifuges",
+        "pos": "ADJ",
+        "ipm": 0.34
+      }
+    ],
+    "decision": "No transfer to verb centrifuger."
+  },
+  "rnc_variant": {
+    "head": "текстовый",
+    "variant": "текстовой",
+    "source": "https://orfo.ruslang.ru/",
+    "head_id": "et11:lexeme:12043",
+    "variant_id": "s642:lexeme:5ee52edf386a52ee31d531ae8c3d359e1516bbfbbdc580712608ae8d89be6894",
+    "rnc_native_row": "текстовый_a\t336\t293\t19\t159",
+    "rnc_ipm_already_assigned": 5.230277,
+    "ruwac_distinct_rows": [
+      "текстовый_a\t25713\t23257\t2726\t18236",
+      "текстовой_a\t2334\t2190\t290\t2026"
+    ],
+    "decision": "Preserve both IDs. No duplicate frequency transfer. Shared dictionary variant evidence requires canonical grouping before any aggregation. No missing corpus value certified."
+  },
+  "production_changed": false,
+  "new_exact_ipm": 0
+}

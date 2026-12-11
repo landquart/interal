@@ -1,0 +1,32 @@
+name: Residual IPM full LeXiK inflected graphy scan
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-residual-inflected-graphies.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-residual-inflected-graphies-20261211
+      - name: Acquire exact LeXiK release
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/lexik"
+          cd "$RUNNER_TEMP/lexik"
+          for n in lexik_lemmes.tsv.gz lexik_formes_mots.tsv.gz lexik_formes_non_classes.tsv.gz lexik_formes_speciaux.tsv.gz; do
+            curl -fLsS --retry 1 --max-time 120 "https://lexique.lectura.world/telechargements/lexik/$n" -o "$n" || rm -f "$n"
+          done
+      - name: Run exact and diagnostic inflected graphy scan
+        run: python associativvordes/audit/experimental-index/ipm-residual-inflected-graphies-20261211/scan.py "$RUNNER_TEMP/lexik" "$RUNNER_TEMP/lexik-result"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: residual-ipm-inflected-graphies
+          path: ${{ runner.temp }}/lexik-result
+          if-no-files-found: error
