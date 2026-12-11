@@ -1176,6 +1176,9 @@ ${renderCandidateEvidenceDetails(item, labels, currentLang(), { developerDiagnos
         item.analysis = analysis;
         recordQwenUsedModels(item.analysis);
         if (item.analysis.warnings?.some?.(warning => String(warning).startsWith('review_failed'))) incrementDiagnostic('qwenFailedRequestCount');
+        item.frequencyProfile = analysis.frequency;
+        item.frequency_interval = analysis.frequency.frequency_interval ?? null;
+        item.category_breakdown = analysis.frequency.category_breakdown ?? {};
         item.frequency_score = item.analysis.frequency.frequency_score;
         item.association_score = item.analysis.association.association_score;
         item.final_score = item.analysis.final_score;
@@ -1564,7 +1567,7 @@ ${renderCandidateEvidenceDetails(item, labels, currentLang(), { developerDiagnos
       const id = String(source.id || source.reference || source.ref || '').trim();
       const file = sourceFileNameForState(source.file || source.filename || source.path || source.source || source.reference || source.ref);
       const category = String(source.category || source.corpus_category || source.type || source.name || '').trim();
-      const ipm = finiteOrNull(source.ipm ?? source.IPM ?? source.frequency_ipm ?? source.value ?? source.score ?? source.frequency ?? source.count);
+      const ipm = finiteOrNull(source.ipm ?? source.IPM ?? source.frequency_ipm);
       if (!id || !file || !category || ipm == null) return null;
       return { id, file, category, ipm };
     }

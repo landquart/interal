@@ -1,3 +1,4 @@
+import { aggregateIpmFromBreakdown } from './ipm-aggregate.js';
 import { finiteNumberOrNull as finiteOrNull } from '../../shared/finite-number.mjs';
 const DEFAULT_LANGUAGE_CODES = ['en', 'de', 'fr', 'es', 'it', 'ru'];
 const PAGE_STATE_VERSION = 2;
@@ -111,7 +112,7 @@ function compactStateSource(source) {
   const id = String(source.id || source.reference || source.ref || '').trim();
   const file = sourceFileNameForState(source.file || source.filename || source.path || source.source || source.reference || source.ref);
   const category = String(source.category || source.corpus_category || source.type || source.name || '').trim();
-  const ipm = finiteOrNull(source.ipm ?? source.IPM ?? source.frequency_ipm ?? source.value ?? source.score ?? source.frequency ?? source.count);
+  const ipm = finiteOrNull(source.ipm ?? source.IPM ?? source.frequency_ipm);
   if (!id || !file || !category || ipm == null) return null;
   return { id, file, category, ipm };
 }
@@ -219,8 +220,18 @@ export function addManualCandidate(state, lang, candidate = {}) {
 export function updateCandidate(state, lang, idx, key, value, { inferModel = () => '', normalizeText = value => String(value || '').trim() } = {}) {
   const item = state.languages?.[lang]?.[idx];
   if (!item) return null;
+  const changedWord = key === 'word' && item.word !== value;
   item[key] = value;
-  if (key === 'word') {
+  if (changedWord) {
+    // The analyzer reuses a complete profile. Never attach the previous
+    // lemma's observations or rank to a new word while it is being analyzed.
+    Object.assign(item, {
+      frequencyProfile: null, frequency_interval: null, frequency_review_required: true,
+      combined_ipm: null, combined_ipm_interval: null, category_breakdown: {},
+      category_score: null, category_weight: null, rank: null,
+      sources: [], source_count: 0, sources_truncated: false,
+      normalized: '', search_form: '', match: null, selected: false
+    });
     item.model = inferModel(value, state.root, state.elementType);
     item.model_key = '';
     item.analysisStatus = normalizeText(value) ? 'analyzing' : 'unavailable';
@@ -241,6 +252,20 @@ export function deleteCandidate(state, lang, idx) {
   return removed || null;
 }
 
+function compactFrequencyProfile(profile) {
+  if (!profile || typeof profile !== 'object') return null;
+  return {
+    methodology_version: profile.methodology_version,
+    frequency_interval: profile.frequency_interval,
+    category_breakdown: profile.category_breakdown,
+    ...aggregateIpmFromBreakdown(profile.category_breakdown),
+    frequency_score: finiteOrNull(profile.frequency_score),
+    rank: finiteOrNull(profile.rank),
+    category_score: finiteOrNull(profile.category_score),
+    category_weight: finiteOrNull(profile.category_weight)
+  };
+}
+
 function compactAssociativeLanguages(languages, languageList = DEFAULT_LANGUAGE_CODES) {
   const output = {};
   for (const code of languageCodes(languageList)) {
@@ -257,7 +282,7 @@ function compactAssociativeLanguages(languages, languageList = DEFAULT_LANGUAGE_
           sources: sourceState.sources, source_count: sourceState.source_count, sources_truncated: sourceState.sources_truncated,
           warnings: Array.isArray(item.warnings) ? item.warnings.slice(0, 8).map(w => truncateStateText(w, MAX_STATE_WARNING_LENGTH)) : [],
           category_score: finiteOrNull(item.category_score), category_weight: finiteOrNull(item.category_weight),
-          frequencyProfile: item.frequencyProfile && typeof item.frequencyProfile === 'object' ? { methodology_version:item.frequencyProfile.methodology_version,frequency_interval:item.frequencyProfile.frequency_interval,category_breakdown:item.frequencyProfile.category_breakdown,frequency_score: finiteOrNull(item.frequencyProfile.frequency_score), rank: finiteOrNull(item.frequencyProfile.rank), category_score: finiteOrNull(item.frequencyProfile.category_score), category_weight: finiteOrNull(item.frequencyProfile.category_weight) } : null,
+          frequencyProfile: compactFrequencyProfile(item.frequencyProfile),
           model: String(item.model || ''), model_label: String(item.model_label || item.model || ''), model_key: String(item.model_key || item.model_family_key || ''), parser_version: String(item.parser_version || item.morpheme_analysis?.parser_version || ''), morpheme_analysis: item.morpheme_analysis && typeof item.morpheme_analysis === 'object' ? {
              parser_version: String(item.morpheme_analysis.parser_version || item.parser_version || ''), language: String(item.morpheme_analysis.language || ''), element_type: String(item.morpheme_analysis.element_type || ''), canonical_root: String(item.morpheme_analysis.canonical_root || ''), matched_root_variant: String(item.morpheme_analysis.matched_root_variant || ''), prefix_chain: Array.isArray(item.morpheme_analysis.prefix_chain) ? item.morpheme_analysis.prefix_chain.map(String) : [], first_meaningful_derivational_element: String(item.morpheme_analysis.first_meaningful_derivational_element || ''), first_lexical_root_after_preposition: String(item.morpheme_analysis.first_lexical_root_after_preposition || ''), model_key: String(item.morpheme_analysis.model_key || item.model_key || ''), model_label: String(item.morpheme_analysis.model_label || item.model_label || item.model || ''), analysis_confidence: String(item.morpheme_analysis.analysis_confidence || ''), diagnostic_reason: String(item.morpheme_analysis.diagnostic_reason || ''), warnings: Array.isArray(item.morpheme_analysis.warnings) ? item.morpheme_analysis.warnings.slice(0, 8).map(String) : []
            } : null, selected: Boolean(item.selected), association_score: finiteOrNull(item.association_score), final_score: finiteOrNull(item.final_score), analysisStatus: item.analysisStatus || null,

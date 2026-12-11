@@ -86,13 +86,36 @@ export function formatSimilarity(value, digits = 1) {
   return `${(Number(value) * 100).toFixed(digits)}%`;
 }
 
+// A direct lookup can have a complete source roster even when the candidate
+// was entered manually and has no index sources. Use one representation only.
+function profileSources(breakdown) {
+  const sources = [];
+  for (const [category, details] of Object.entries(breakdown)) {
+    if (!categoryIpmInterval(details) || !Array.isArray(details.source_ids) ||
+        details.source_ids.length !== details.files_count) return null;
+    for (const [i, id] of details.source_ids.entries()) {
+      if (typeof id !== 'string' || !id) return null;
+      const interval = details.ipm_intervals[i];
+      sources.push({ id, category, interval, ipm: interval.min === interval.max ? interval.min : null });
+    }
+  }
+  return sources.length ? sources : null;
+}
+
+function formatSourceIpm(value) {
+  if (!Number.isFinite(value)) return '—';
+  return Number(value.toFixed(3)) === value ? value.toFixed(3) : value.toString();
+}
+
 export function renderCandidateEvidenceDetails(item = {}, labels = {}, lang = 'ru', { sourceLimit = 5, developerDiagnostics = false } = {}) {
   const match = item.match || null;
   const analysisWarnings = Array.isArray(item.analysis?.warnings) ? item.analysis.warnings : [];
   const itemWarnings = Array.isArray(item.warnings) ? item.warnings : [];
-  const sourceSummary = summarizeCandidateSources(item.sources);
-  const sourceCount = item.sources_truncated && Number.isFinite(Number(item.source_count)) ? Math.max(sourceSummary.count, Number(item.source_count)) : sourceSummary.count;
-  const truncationWarnings = item.sources_truncated ? ['sources_truncated'] : [];
+  const breakdown = item.analysis?.frequency?.category_breakdown || item.frequencyProfile?.category_breakdown || item.category_breakdown || {};
+  const roster = profileSources(breakdown);
+  const sourceSummary = summarizeCandidateSources(roster ?? item.sources);
+  const sourceCount = !roster && item.sources_truncated && Number.isFinite(Number(item.source_count)) ? Math.max(sourceSummary.count, Number(item.source_count)) : sourceSummary.count;
+  const truncationWarnings = !roster && item.sources_truncated ? ['sources_truncated'] : [];
   const warnings = [...new Set([...itemWarnings, ...sourceSummary.warnings, ...truncationWarnings, ...analysisWarnings])];
   const shownSources = sourceSummary.details.slice(0, sourceLimit);
   const more = Math.max(0, sourceCount - shownSources.length);
@@ -101,14 +124,19 @@ export function renderCandidateEvidenceDetails(item = {}, labels = {}, lang = 'r
   } : {
     matchType: 'Тип совпадения', fragment: 'Фрагмент', distance: 'Distance', similarity: 'Similarity', frequencyScore: 'frequency_score', sourceCount: 'Источники', shown: 'Показано', more: 'Ещё', sourceIds: 'Файлы источников', categories: 'Категории', ipmByCategory: 'IPM по категориям', categoryScore: 'category_score', categoryWeight: 'category_weight', warnings: 'Предупреждения', warningCodes: 'Коды предупреждений'
   };
-  const sourceEntries = shownSources.map(source => `${escapeHtml(source.file)} <span class="muted">— ${escapeHtml(categoryLabel(source.category, lang))} · IPM ${formatMetric(source.ipm, 3)}</span>`);
+  const sourceEntries = shownSources.map((source, i) => {
+    const interval = roster?.[i].interval;
+    const ipm = interval && interval.min !== interval.max
+      ? (interval.min === 0 && interval.max === null ? '—' : formatIpmInterval(interval))
+      : formatSourceIpm(source.ipm);
+    return `${escapeHtml(source.file)} <span class="muted">— ${escapeHtml(categoryLabel(source.category, lang))} · IPM ${ipm}</span>`;
+  });
   const categoryEntries = sourceSummary.categories.map(category => `${escapeHtml(categoryLabel(category, lang))} <span class="mono">(${escapeHtml(category)})</span>`);
-  const breakdown = item.analysis?.frequency?.category_breakdown || item.frequencyProfile?.category_breakdown || item.category_breakdown || {};
   const aggregate = aggregateIpmFromBreakdown(breakdown);
   const rosterEntries = Object.entries(breakdown).filter(([, details]) => categoryIpmInterval(details) !== null);
   const ipmEntries = rosterEntries.length
     ? rosterEntries.map(([category, details]) => `${escapeHtml(categoryLabel(category, lang))}: ${formatIpmInterval(categoryIpmInterval(details))}`)
-    : Object.entries(sourceSummary.ipmByCategory).map(([category, ipm]) => `${escapeHtml(categoryLabel(category, lang))}: ${formatMetric(ipm, 3)} (${lang === 'en' ? 'observed sum' : 'сумма наблюдений'})`);
+    : Object.entries(sourceSummary.ipmByCategory).map(([category, ipm]) => `${escapeHtml(categoryLabel(category, lang))}: ${formatSourceIpm(ipm)} (${lang === 'en' ? 'observed sum' : 'сумма наблюдений'})`);
   const warningText = warnings.length ? warnings.map(code => escapeHtml(warningLabel(code, lang))).join('<br>') : '—';
   const warningCodes = developerDiagnostics && warnings.length ? `<dt>${t.warningCodes}</dt><dd class="mono">${warnings.map(escapeHtml).join('<br>')}</dd>` : '';
   return `
