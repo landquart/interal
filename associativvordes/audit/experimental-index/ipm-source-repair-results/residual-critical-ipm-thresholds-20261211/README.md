@@ -1,0 +1,1 @@
+Conditional sensitivity audit only. `python replay.py ../final-source-lock-audit-20261211 > replay.json`. No source frequencies assigned. A threshold is the strict sufficient upper IPM limit, not a measured corpus bound. All prior source intervals and production data unchanged.

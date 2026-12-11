@@ -1,0 +1,124 @@
+{
+  "checkpoint": "residual critical IPM thresholds",
+  "input_commit": "b7bd60e85deb1ced4a1fff7b80880cda45b2ad98",
+  "inputs": {
+    "model_impact_git_blob": "afc7d58bfdd9a49b979a683431176628607e487a",
+    "lexeme_impact_git_blob": "84c774c94480891aec8046a051eea94702a276bf",
+    "receipt_git_blob": "989950285f3408c1304fd477ad363dfabdff09e4"
+  },
+  "source_pairs": 736,
+  "affected_lexemes": 726,
+  "models_with_residual": 245,
+  "documented_winner_exists": 123,
+  "changed_possible_winner_sets": 32,
+  "critical_lexemes": 37,
+  "source_counts": {
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 31,
+    "fr/lexique383.livres.lemma.cleaned_ipm6.json": 6,
+    "fr/lexik.wikipedia.lemma.cleaned_ipm6.json": 2
+  },
+  "conditional_scenarios": [
+    {
+      "hypothetical_common_upper_ipm": 0,
+      "eliminated_possible_candidates": 37,
+      "models_with_zero_case_winner_set": 32,
+      "of_which_single_documented_candidate": 10
+    },
+    {
+      "hypothetical_common_upper_ipm": 0.05,
+      "eliminated_possible_candidates": 37,
+      "models_with_zero_case_winner_set": 32,
+      "of_which_single_documented_candidate": 10
+    },
+    {
+      "hypothetical_common_upper_ipm": 0.1,
+      "eliminated_possible_candidates": 36,
+      "models_with_zero_case_winner_set": 31,
+      "of_which_single_documented_candidate": 9
+    },
+    {
+      "hypothetical_common_upper_ipm": 0.25,
+      "eliminated_possible_candidates": 35,
+      "models_with_zero_case_winner_set": 30,
+      "of_which_single_documented_candidate": 9
+    },
+    {
+      "hypothetical_common_upper_ipm": 0.5,
+      "eliminated_possible_candidates": 33,
+      "models_with_zero_case_winner_set": 28,
+      "of_which_single_documented_candidate": 9
+    },
+    {
+      "hypothetical_common_upper_ipm": 1,
+      "eliminated_possible_candidates": 31,
+      "models_with_zero_case_winner_set": 26,
+      "of_which_single_documented_candidate": 9
+    },
+    {
+      "hypothetical_common_upper_ipm": 3,
+      "eliminated_possible_candidates": 20,
+      "models_with_zero_case_winner_set": 16,
+      "of_which_single_documented_candidate": 6
+    },
+    {
+      "hypothetical_common_upper_ipm": 10,
+      "eliminated_possible_candidates": 10,
+      "models_with_zero_case_winner_set": 9,
+      "of_which_single_documented_candidate": 4
+    },
+    {
+      "hypothetical_common_upper_ipm": 30,
+      "eliminated_possible_candidates": 6,
+      "models_with_zero_case_winner_set": 6,
+      "of_which_single_documented_candidate": 3
+    },
+    {
+      "hypothetical_common_upper_ipm": 100,
+      "eliminated_possible_candidates": 3,
+      "models_with_zero_case_winner_set": 3,
+      "of_which_single_documented_candidate": 1
+    },
+    {
+      "hypothetical_common_upper_ipm": 299,
+      "eliminated_possible_candidates": 1,
+      "models_with_zero_case_winner_set": 1,
+      "of_which_single_documented_candidate": 1
+    }
+  ],
+  "inequality": "F_upper(new) <= F_upper(all missing set at lower) + sum_j w_j * min(100,100*log(1+deltaIPM_j/n_j)/log(301)); follows from concavity and cap. Use strict inequality against max documented candidate F lower. Equal allocation of margin across unknown sources is sufficient, not necessary. Thresholds rounded down to avoid ties; not observed bounds. Prior lower=0 assumed for these residuals, verified RNC; if nonzero, bounding absolute IPM is still conservative.",
+  "validation": {
+    "input_blob_pins": true,
+    "critical_model_count_reproduced": true,
+    "concavity_numeric_checks": 273
+  },
+  "acquisition": {
+    "leeds": {
+      "url": "https://www.latl.leeds.ac.uk/resources/corpora-and-corpus-tools/",
+      "finding": "University explicitly reports external access to corpora temporarily unavailable."
+    },
+    "sharoff": {
+      "url": "https://ssharoff.github.io/frqc/",
+      "code": "https://github.com/ssharoff/robust/blob/master/robustpython.py",
+      "finding": "Document count threshold is not token count; no useful IPM bound from threshold alone."
+    },
+    "ruwac": {
+      "url": "https://comparable.limsi.fr/bucc2020/bucc2020-task.html",
+      "finding": "Raw 3.1GB RUWAC download documented at Leeds. Exact source identity remains unproven; Sketch Engine 140M version cannot substitute.",
+      "other": "https://www.sketchengine.eu/russian-web-corpus/"
+    },
+    "lexique": {
+      "url": "https://openlexicon.fr/datasets-info/Lexique382/Manuel_Lexique3.html",
+      "finding": "Historical unrestricted string query existed; current online Lexique 4.15 is different. No same-corpus prefilter counts recovered."
+    },
+    "rnc": {
+      "url": "https://ruscorpora.ru/en/page/corpora-datasets/",
+      "finding": "Offline licensing required; exact original source edition must be established."
+    }
+  },
+  "new_exact_ipm": 0,
+  "new_certified_source_bounds": 0,
+  "production_changed": false,
+  "index_changed": false,
+  "methodology_changed": false,
+  "global_certified": false
+}
