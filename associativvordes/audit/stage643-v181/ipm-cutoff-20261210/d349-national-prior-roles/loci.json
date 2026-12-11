@@ -1,0 +1,135 @@
+[
+  {
+    "census_id": "04e9c6bdd89ff9b4d7193cec0653d8b06216e508571c19693ed2283385a3e4a7",
+    "census_sha256": "7322a5754ec9797768fa6348dc28aa9380413993ef05054b1a6863466b585f1f",
+    "reference": "segnen\tverb",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      249096,
+      0,
+      "d366c735d2c1ddf4a401ce9141d0a6cdd9a9124ce56ab1322deadca4164f20bc",
+      null
+    ],
+    "view_slot": 0,
+    "family": "et11:family:sign",
+    "model": "stage643:model:sign:de:latin-pivot:signo",
+    "prior_overlay_sha256": null,
+    "formation": "Existing V33 formal route: church Latin signāre, cross marking, through Old High German seganōn. Duden matches the exact modern bestowing-blessing sense and the EWA documents the intermediate path. Earlier uncertainty on normative sign→segn acceptability remains untouched.",
+    "prior_documentary_role": {
+      "table": "stage643_v33_exact_national_native_scoped_population",
+      "key": "de-scope:segnen",
+      "sha256": "cd7570107562d1facc97a848c10f0895826225e6af8c33e5a78cc0cefe978d50"
+    },
+    "preserved_other_slots": [],
+    "membership_locks": [
+      [
+        "et11:membership:10648",
+        "ad723c22ca43ac8d1ab75412f60cb0c5e89d5a3c34f21a9af00bd46c0af7aeb4",
+        "stage643:model:sign:de:latin-pivot:signo",
+        "signare_denominative_verb_from_signum"
+      ]
+    ],
+    "sources": [
+      [
+        "https://ewa.saw-leipzig.de/articles/122740/de",
+        "Original EWA, exact OHG derivation and inherited ecclesiastical sense."
+      ],
+      [
+        "https://www.duden.de/rechtschreibung/segnen",
+        "Duden word history and bestowing a blessing, distinguishing figurative usage."
+      ]
+    ],
+    "formal_admissibility_hold_preserved": true,
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:sign:de:latin-pivot:signo",
+        "payload_sha256": "8091bec691171f11a45423076db12de8fd23b95607cfca8355e6c2cf288317fd",
+        "lower": 33.03500448195252,
+        "upper": 45.59300235470123,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:sign:de:latin-pivot:signo",
+        "payload_sha256": "9b234447f8c5e5374449b662a64c8aeae9b7105b212cf0ad46e37d0032095f3f",
+        "lower": 33.03500448195252,
+        "upper": 45.59300235470123,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  },
+  {
+    "census_id": "89a4b356ee4ca8475afde9878e6b615e1928af6509ca8b777abbba8e51b9d587",
+    "census_sha256": "ee063e0154ab656ab99b422a4c0eab0bc9042fee8bb6f182a18256a38984e249",
+    "reference": "liefern\tverb",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      77871,
+      0,
+      "1943e1e413ec81b44d4e2b4d43d52462b1c906b8eec96fe74b98129ad4fb2711",
+      null
+    ],
+    "view_slot": 0,
+    "family": "et11:family:liber",
+    "model": "stage643:model:liber:de:latin-pivot:libero",
+    "prior_overlay_sha256": null,
+    "formation": "Existing V33 formal route for commercial delivery only: Low German via French livrer to Medieval Latin liberare. Earlier uncertainty on normative liber→lief remains unchanged; do not extend the adjudication to the other figurative uses.",
+    "prior_documentary_role": {
+      "table": "stage643_v33_exact_national_native_scoped_population",
+      "key": "de-scope:liefern",
+      "sha256": "4826fae30b738c9c3b1886a2928cbe01cdeab42f011ee5f84e659c1c71698ad8"
+    },
+    "preserved_other_slots": [
+      [
+        1,
+        "prior_exact_scope_hold"
+      ],
+      [
+        2,
+        "undecided"
+      ],
+      [
+        3,
+        "undecided"
+      ],
+      [
+        4,
+        "prior_exact_scope_hold"
+      ],
+      [
+        5,
+        "prior_exact_scope_hold"
+      ]
+    ],
+    "membership_locks": [
+      [
+        "et11:membership:6018",
+        "ffa02fb2541d77c071f0bc500e7709543359aaca71771eb41e8f9b8d7aa6d300",
+        "stage643:model:liber:de:latin-pivot:libero",
+        "-are:denominative_verb"
+      ]
+    ],
+    "sources": [
+      [
+        "https://www.duden.de/rechtschreibung/liefern",
+        "Duden historical chain and commercial delivery; other figurative readings are not in this packet."
+      ]
+    ],
+    "formal_admissibility_hold_preserved": true,
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:liber:de:latin-pivot:libero",
+        "payload_sha256": "350eb0b931612302716a860b676d92f68b79778c2d151a708625e4fe17f22140",
+        "lower": 0,
+        "upper": 74.25790806383895,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:liber:de:latin-pivot:libero",
+        "payload_sha256": "6626f229d26ce444a0d23a00c6e47dd7f1cbf68b6e8fd16fee312b3f97824908",
+        "lower": 0,
+        "upper": 74.25790806383895,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
