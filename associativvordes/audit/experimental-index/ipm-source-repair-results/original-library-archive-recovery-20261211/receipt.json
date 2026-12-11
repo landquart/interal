@@ -1,0 +1,103 @@
+{
+  "checkpoint": "Original Library archives recovered and scanned, 2026-12-11",
+  "parent": "bad51dc8d8ea620ab7d8a474740f27d8672eb1ad",
+  "target_total": 736,
+  "newly_replayed_records": 630,
+  "new_exact_ipm": 0,
+  "production_changed": false,
+  "remaining_unknown_upper": 736,
+  "rnc": {
+    "targets": 620,
+    "distinct_heads": 567,
+    "raw_rows": 55425,
+    "raw_total": 66577252,
+    "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+    "archive_sha256": "3d792549f9ab01b55175cc27f40051393c43b0b4f2d9ddb8815fd4351bba687f",
+    "cleaned_git_blob": "a82fc72b9f4f04a93f7ab112e033a5c624bd4804",
+    "target_head_sequence_fnv1a32": "034c2dda",
+    "exact_matches": 0,
+    "diagnostic_matches": 0,
+    "raw_simple_cyrillic_missing_from_cleaned": 0,
+    "interpretation": "No requested head in the June publisher export. Its upstream document filter prevents treating non-observation as corpus zero."
+  },
+  "ruwac": {
+    "targets": 5,
+    "raw_rows": 493246,
+    "raw_total": 1581955656,
+    "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+    "archive_sha256": "c427bab2c5971536e96cdf474e03c84073dee92fa151615bce39735e5eb959ee",
+    "cleaned_git_blob": "7226c5bd8c077fcacc5986572e29fda79fb623f9",
+    "exact_matches": 0,
+    "diagnostic_matches": 1,
+    "variant": {
+      "lexeme_id": "et11:lexeme:1774",
+      "target": "альтер эго",
+      "source": "альтер-эго",
+      "raw_rows": [
+        [
+          136026,
+          "a",
+          190,
+          175,
+          31,
+          179
+        ],
+        [
+          143820,
+          "n",
+          173,
+          160,
+          28,
+          167
+        ]
+      ],
+      "full_eligible_denominator": 1474385835,
+      "observed_hyphenated_string_ipm": 0.24620421017541858,
+      "previously_observed_in": "final-source-lock-audit-20261211/ruwac-acquisition.jsonl",
+      "interpretation": "Previously recorded variant confirmed in original file; no separate-spelling phrase counts, no full lexical or sense IPM certification. See https://ru.wiktionary.org/wiki/альтер_эго for documented variant. Do not assign variant-only IPM to full phrase."
+    }
+  },
+  "lexik": {
+    "targets": 5,
+    "archive": "Interal_frequency_audit.zip",
+    "archive_sha256": "5527212fc6a6fb892a8c0392b8ff34795a201f3cc4c114eec322ba7ac98439c7",
+    "archive_crc_test": "pass",
+    "accepted_wikipedia_rows": 145369,
+    "excluded_wikipedia_rows": 606689,
+    "total": 752058,
+    "raw_id_count": 752058,
+    "raw_lexik_source_sha256": "a4ed2ad413883f1adc116fd99cabc1dc64568deed8e096247dbe749d6e819c23",
+    "exact_matches": 0,
+    "diagnostic_matches": 0,
+    "interpretation": "All recorded raw lemma IDs covered by archive journals. Five targets absent even before local cleaning. Native raw .gz Library materialization failed; logs tested."
+  },
+  "lexique383": {
+    "targets": 106,
+    "prior_report": "d354-lexique383-full-mirror-verification-20261211.json",
+    "prior_exact_matches": 0,
+    "prior_diagnostic_matches": 0,
+    "prior_mirror_rows_with_header": 142695,
+    "new_independent_replay": false,
+    "interpretation": "Original Library export not located; rely on previous full-mirror report, not a new independent result."
+  },
+  "missing_archive": "Interal_locked_frequency.zip was not found in scanned Library date range or exact-name Actions artifacts",
+  "tests": [
+    "archive CRC validation for LeXiK",
+    "local Python full scan of two raw XZ and two LeXiK audit logs",
+    "cleaned Russian source Git blob parity",
+    "620-head target sequence checksum and cardinality",
+    "no production or membership mutation"
+  ],
+  "reproduce": "python audit.py /path/to/recovered-originals rnc-target-heads.txt result.json",
+  "required_files": [
+    "rnc-orig.out.lpos-clean2-biwt.tsv.xz",
+    "ruwac.out.gz.lpos-clean2-biwt.tsv.xz",
+    "rnc_lpos_clean2_cleaned_ipm6_json.zip",
+    "ruwac_lpos_clean2_cleaned_ipm6_json.zip",
+    "Interal_frequency_audit.zip"
+  ],
+  "attribution": [
+    "Serge Sharoff, https://ssharoff.github.io/frqc/ (CC BY-SA)",
+    "Maxime Carrière, LeXiK v1.0, ORTOLANG (CC BY-SA 4.0)"
+  ]
+}
