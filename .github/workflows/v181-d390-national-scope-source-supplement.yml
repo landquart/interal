@@ -37,3 +37,10 @@ jobs:
           cd associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d390-national-source-boundary-supplement
           python check.py "$RUNNER_TEMP/d390/D390N.sqlite" "$RUNNER_TEMP/research.json"
           cmp verified.json "$RUNNER_TEMP/research.json"
+      - name: Replay all recorded head-level comparisons independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d390-national-source-boundary-supplement
+          python front.py "$RUNNER_TEMP/d390/D390N.sqlite" "$RUNNER_TEMP/frontier.json"
+          cmp frontier.json "$RUNNER_TEMP/frontier.json"
