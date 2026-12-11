@@ -1,0 +1,132 @@
+{
+  "base": "a3fefbfe4f8c76d926b5828a91d08cfd8ef5be8d",
+  "checkpoint": "RNC classic raw-count and document-vector identity test",
+  "conclusion": "The 2009 candidate cannot reconstruct the approved RNC raw frequency vector merely by adjusting the normalization denominator; even unambiguous and identically POS-tagged controls fail the identity test. Document counts are independently inconsistent. No candidate values migrated. This does not exclude other unknown versions or establish corpus zero.",
+  "control_examples": [
+    {
+      "classic_IPM": "12160.7",
+      "classic_document_count": 34184,
+      "lemma": "быть",
+      "locked_document_count": 35009,
+      "locked_raw_count": 771202,
+      "pos": "v",
+      "required_denominator_max": "63417827.17206728258769062509",
+      "required_denominator_min": "63417305.67604794112205250499"
+    },
+    {
+      "classic_IPM": "3727.5",
+      "classic_document_count": 29477,
+      "lemma": "год",
+      "locked_document_count": 29103,
+      "locked_raw_count": 235965,
+      "pos": "s",
+      "required_denominator_max": "63304672.09486378086895867148",
+      "required_denominator_min": "63302973.80316830089468954139"
+    },
+    {
+      "classic_IPM": "2723.0",
+      "classic_document_count": 20423,
+      "lemma": "человек",
+      "locked_document_count": 21256,
+      "locked_raw_count": 182856,
+      "pos": "s",
+      "required_denominator_max": "67153638.51704952349473916157",
+      "required_denominator_min": "67151172.39859716127136850223"
+    },
+    {
+      "classic_IPM": "2015.7",
+      "classic_document_count": 24342,
+      "lemma": "время",
+      "locked_document_count": 25478,
+      "locked_raw_count": 139681,
+      "pos": "s",
+      "required_denominator_max": "69298241.26212388063403864758",
+      "required_denominator_min": "69294803.42304353218405060151"
+    },
+    {
+      "classic_IPM": "2396.6",
+      "classic_document_count": 15426,
+      "lemma": "сказать",
+      "locked_document_count": 15345,
+      "locked_raw_count": 134534,
+      "pos": "v",
+      "required_denominator_max": "56136529.59462560764432204627",
+      "required_denominator_min": "56134187.30311059186781549246"
+    },
+    {
+      "classic_IPM": "1755.0",
+      "classic_document_count": 17120,
+      "lemma": "говорить",
+      "locked_document_count": 17144,
+      "locked_raw_count": 106720,
+      "pos": "v",
+      "required_denominator_max": "60810849.31194620929371207157",
+      "required_denominator_min": "60807384.40500270647559898578"
+    },
+    {
+      "classic_IPM": "1389.8",
+      "classic_document_count": 14894,
+      "lemma": "жизнь",
+      "locked_document_count": 15482,
+      "locked_raw_count": 93736,
+      "pos": "s",
+      "required_denominator_max": "67448102.17665047670444324519",
+      "required_denominator_min": "67443249.27150411914954851243"
+    },
+    {
+      "classic_IPM": "1412.1",
+      "classic_document_count": 18240,
+      "lemma": "дело",
+      "locked_document_count": 18784,
+      "locked_raw_count": 93141,
+      "pos": "s",
+      "required_denominator_max": "65961545.27105980666406996919",
+      "required_denominator_min": "65956874.26973055270332471763"
+    },
+    {
+      "classic_IPM": "1217.5",
+      "classic_document_count": 21161,
+      "lemma": "новый",
+      "locked_document_count": 22155,
+      "locked_raw_count": 92135,
+      "pos": "a",
+      "required_denominator_max": "75678672.63542650622202143825",
+      "required_denominator_min": "75672456.98328610734672087389"
+    },
+    {
+      "classic_IPM": "1058.3",
+      "classic_document_count": 18222,
+      "lemma": "работа",
+      "locked_document_count": 19411,
+      "locked_raw_count": 83071,
+      "pos": "s",
+      "required_denominator_max": "78498464.44601937160406331207",
+      "required_denominator_min": "78491047.38508054991259980158"
+    }
+  ],
+  "equal_document_counts": 573,
+  "exact_unique_head_and_POS_controls": 41137,
+  "hypothetical_common_normalization_interval": {
+    "max": "6011131.725417439703153988868",
+    "min": "7.6720000E+9",
+    "nonempty": false
+  },
+  "membership_changed": false,
+  "methodology_changed": false,
+  "new_exact_IPM": 0,
+  "production_changed": false,
+  "publisher_method": "https://ssharoff.github.io/frqc/",
+  "remaining_unverified_individual_observations": 736,
+  "source_pins": {
+    "classic_candidate": {
+      "sha256": "a3742a5656a54e4ae164e8030769c4242e2ad8f5d73660d8614153e2f3c44f94",
+      "url": "https://github.com/appomsk/russian-words/blob/849f7099e23dfc78dc98427661aa386614ffda0a/russian-freq.csv"
+    },
+    "locked_native": {
+      "sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+      "url": "https://github.com/ssharoff/ssharoff.github.io/blob/49cd2ac2ee339bfa6fde4ad170e07d5a1211d419/frqc/ru/rnc-orig.out.lpos-clean2-biwt.tsv.xz"
+    }
+  },
+  "source_roster_changed": false,
+  "unequal_document_counts": 40564
+}
