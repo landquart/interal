@@ -1,0 +1,104 @@
+[
+  {
+    "census_id": "c995b8de5b71c98020fe7f21b651b0acb26fdc3b6e5a1e629e8233b7644a376e",
+    "census_sha256": "1ea87d272fa12ac62555bf4f3b92fc776b43a9b62ffe395d1a105e3525ba4cff",
+    "reference": "informed\tadj",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      61067,
+      2,
+      "3f5de92fcb390b933ad0d0f231c8f8b5c28e77faf0ca443cf292cbf72819249b",
+      "en-informed-en-adj-SAQxMMIp"
+    ],
+    "view_slot": 4,
+    "family": "et11:family:form",
+    "model": "stage643:development-model:form:en:prefix:negative:in-form",
+    "prior_overlay_sha256": "1c9af5ad4ae2a1717e90fb4c7cc7a3bafffecf067121e4203e8ec1ac39781c7c",
+    "formation": "English obsolete astronomical informed stars, stated by Century as a specialized use of its homonym informed² with negative in- and formed. Contemporary astronomy vocabulary directly equates it with unformed stars, outside the figures. Earlier Greek and Latin labels corroborate negative meaning; a calque does not turn English in- into the directional prefix. Exact date and order of intermediaries in transmission are not asserted.",
+    "registry_lock": [
+      "stage643_v341_development_model_registry",
+      "stage643:development-model:form:en:prefix:negative:in-form",
+      "be6ae6f90ab972d21b5fd637761c1bedb8fb9e3c28bc26c0ffa0418269f777d8"
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          61066,
+          0,
+          "a097ae83d41792f19ddf4dc3fdc5e8b0021db36155e76c069980f15254354529",
+          "en-informed-en-adj-wg3psuMO"
+        ],
+        null,
+        "stage643:model:form:en:prefix:direction:in",
+        "documented_formation_admission_separate"
+      ],
+      [
+        1,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          61066,
+          1,
+          "a097ae83d41792f19ddf4dc3fdc5e8b0021db36155e76c069980f15254354529",
+          "en-informed-en-adj-ybuNtz5E"
+        ],
+        null,
+        "stage643:model:form:en:prefix:direction:in",
+        "documented_formation_admission_separate"
+      ],
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          61067,
+          0,
+          "3f5de92fcb390b933ad0d0f231c8f8b5c28e77faf0ca443cf292cbf72819249b",
+          "en-informed-en-adj-9ACK17EU"
+        ],
+        "036a564e973ded1b84a7d1a2a43df6b9f27828e18fe2a17fa0453a3dfd790a5a",
+        "stage643:model:form:en:prefix:direction:in",
+        "documented_formation_admission_separate"
+      ],
+      [
+        3,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          61067,
+          1,
+          "3f5de92fcb390b933ad0d0f231c8f8b5c28e77faf0ca443cf292cbf72819249b",
+          "en-informed-en-adj-EQ774FAx"
+        ],
+        "8f8cff7d2b775083e27cb2b08d06eb6bb41c8d484dee807d1dd64edb7ea8c9b0",
+        "stage643:development-model:form:en:prefix:negative:in-form",
+        "development_documented_formation_admission_pending"
+      ]
+    ],
+    "sources": [
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/1/14/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt1100whituoft%29.pdf#page=111",
+        "Original Century Dictionary p. 3089 informed² parses negative in- + formed and explicitly includes exact astronomical term, comparing stellae informes."
+      ],
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/f/fc/First_book_in_astronomy_%28IA_firstbookinastro00blak%29.pdf#page=133",
+        "Primary period astronomy dictionary p. 111 equates the term with unformed stars formerly outside constellations."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:form:en:prefix:direction:in",
+        "payload_sha256": "c32ef978465c24df1cf34364f06caf46540216f5201fb6d72ed80642fb7fc961",
+        "lower": 21.19847671305951,
+        "upper": 70.77963193387282,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:form:en:prefix:direction:in",
+        "payload_sha256": "c32ef978465c24df1cf34364f06caf46540216f5201fb6d72ed80642fb7fc961",
+        "lower": 21.19847671305951,
+        "upper": 70.77963193387282,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
