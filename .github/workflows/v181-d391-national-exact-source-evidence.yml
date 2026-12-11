@@ -1,0 +1,39 @@
+name: V181 D391 National earlier and exact source evidence
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d391-national-exact-source-evidence.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d391-national-exact-source-evidence/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D391N
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/d391"
+          cd "$RUNNER_TEMP/d391"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16488344357/zip" -o base.zip
+          echo '1163328c4da0d8935a6d58343113077a72138a3cb22d9b1c876069ae9e7a751f  base.zip' | sha256sum -c
+          unzip -q base.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D391N.sqlite.zst
+      - name: Verify the seven exact source keys and scope boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d391-national-exact-source-evidence
+          python verify.py "$RUNNER_TEMP/d391/D391N.sqlite" "$RUNNER_TEMP/research.json"
+          cmp local.json "$RUNNER_TEMP/research.json"
