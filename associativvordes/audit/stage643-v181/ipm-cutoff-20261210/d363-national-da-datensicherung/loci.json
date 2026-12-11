@@ -1,0 +1,93 @@
+[
+  {
+    "census_id": "f39d581c670a894b9c963f93cdfa39d3d1cbdbbdd696acea4278e5fc28ff389e",
+    "census_sha256": "6434b9f13f99b2432fbc146912f3cfe3da466f5a899d13e9d3eb0cd98544af22",
+    "reference": "Datensicherung\tnoun",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      58912,
+      1,
+      "7c144768109f99fc9da5697df516859657bc617d0fc75b8b18e5d8189ae39f6e",
+      null
+    ],
+    "view_slot": 1,
+    "family": "et11:family:da",
+    "model": "stage643:model:da:de:latin-pivot:data",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://mobil.bfr.bund.de/cm/349/OECD_GLP_Nr._22_%28Original%29.pdf#page=15",
+        "Official BfR translation of OECD terminology expressly defines German Datensicherung as copy, not only the action."
+      ],
+      [
+        "https://www.downloads.netgear.com/files/GDC/READYNAS%20ARM-PLATFORM%20%28DUO%20V2%2C%20NV%2B%20V2%29/RAIDiator5-3_Home_SW_GR_21Dec11.pdf#page=77",
+        "Original 2011 German manual expressly defines Datensicherung as the backup copy."
+      ],
+      [
+        "https://hhoegl.informatik.hs-augsburg.de/oss/hostsharing-vereinshandbuch.pdf#page=18",
+        "Original German handbook explicitly uses the same noun both for copying and for its resulting data copy on a physical medium."
+      ],
+      [
+        "https://aws.amazon.com/de/what-is/data-backup/",
+        "Original AWS German technical definition likewise uses the term for the resulting backup, not only the process."
+      ],
+      [
+        "https://de.wikibooks.org/wiki/Datensicherung/_Theorie/_Druckversion",
+        "The authored German handbook distinguishes copying from the colloquial metonymic use for the physical medium holding the copy; does not support a claim that the medium sense is generally more frequent."
+      ],
+      [
+        "https://www.sicherheitshandbuch.gv.at/siha.php",
+        "Official Austrian technical handbook calls the backups those on the media, corroborating the standard distinction between copy and carrier."
+      ]
+    ],
+    "locks": [
+      [
+        "model",
+        "stage643:model:da:de:latin-pivot:data",
+        "1b4af3a5a8c198ef9e4d3ea5abe0c9ef505addc288f0aeecf5bfafdab27e5be3"
+      ],
+      [
+        "membership",
+        "et11:membership:3412",
+        "351d127f948ee055e1328ca52e272a7170b89abedf0d821ee135d20ae7dbde89"
+      ],
+      [
+        "membership",
+        "et11:membership:3419",
+        "f94fcf4330ee1b5e39e670c2341bde1557c3c46678343e893169fef7a7dd1a9f"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          58912,
+          0,
+          "7c144768109f99fc9da5697df516859657bc617d0fc75b8b18e5d8189ae39f6e",
+          null
+        ],
+        "a91c61b6c293e7669afe7f52434650219003d30aaad764d20a89c8f1c0245c00",
+        "stage643:model:da:de:latin-pivot:data",
+        "documented_formation_admission_separate"
+      ]
+    ],
+    "formation": "The result of the documented German Daten + Sicherung action is named Datensicherung as a data copy; several independent manuals define this directly. Informal application to the carrier of that copy is a further metonymy of the same noun, not a new root or a separately borrowed form. The source gloss and established action scope are unchanged. No claim is made that the carrier meaning is formally preferred or statistically usual.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:da:de:latin-pivot:data",
+        "payload_sha256": "53b3719a738f49a4afce6c1894fd9a135bbbe0f95ffe5fa249a18761315f7f88",
+        "lower": 68.68048504027638,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:da:de:latin-pivot:data",
+        "payload_sha256": "348bf9a12b4c1b254bd15e9c1d26d252ecad58cba3b5e53a5b283c95b64704b4",
+        "lower": 68.68048504027638,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
