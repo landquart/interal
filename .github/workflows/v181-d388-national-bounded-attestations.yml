@@ -1,0 +1,53 @@
+name: V181 D388 National bounded attestations
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d388-national-bounded-attestations.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d388-national-bounded-attestations/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D387N checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16484546206/zip" -o parent.zip
+          echo '02e054a15507b14b31faacbf538d10d29b083382d03aa37dd32d39a7282b7061  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D387N.sqlite.zst -o D387N.sqlite
+      - name: Record four evidence bounds and verify all prior tables
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d388-national-bounded-attestations"
+          cd "$RUNNER_TEMP"
+          python "$P/replay.py" D387N.sqlite result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for d in (p,q): d.pop('physical_sha256')
+          assert p==q
+          PY
+          zstd -q -3 -T0 result/D388N.sqlite -o result/D388N.sqlite.zst
+          rm result/D388N.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d388-national-bounded-attestations-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
