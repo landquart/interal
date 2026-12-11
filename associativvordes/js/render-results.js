@@ -1,5 +1,15 @@
 import { classifyScore, normalizeLanguageStatus } from './association-analyzer.js';
 import { finiteNumberOrNull } from '../../shared/finite-number.mjs';
+import { aggregateIpmFromBreakdown, categoryIpmInterval } from './ipm-aggregate.js';
+
+export function formatIpmInterval(interval) {
+  if (!interval || !Number.isFinite(interval.min)) return '—';
+  const fmt = n => Number(n.toPrecision(10)).toString();
+  if (interval.max === null) return '≥ ' + fmt(interval.min);
+  if (interval.min === interval.max) return fmt(interval.min);
+  return fmt(interval.min) + '–' + fmt(interval.max);
+}
+
 export function formatMetric(value, digits = 1) {
   if (finiteNumberOrNull(value) === null) return '—';
   return Number(value).toFixed(digits);
@@ -93,7 +103,12 @@ export function renderCandidateEvidenceDetails(item = {}, labels = {}, lang = 'r
   };
   const sourceEntries = shownSources.map(source => `${escapeHtml(source.file)} <span class="muted">— ${escapeHtml(categoryLabel(source.category, lang))} · IPM ${formatMetric(source.ipm, 3)}</span>`);
   const categoryEntries = sourceSummary.categories.map(category => `${escapeHtml(categoryLabel(category, lang))} <span class="mono">(${escapeHtml(category)})</span>`);
-  const ipmEntries = Object.entries(sourceSummary.ipmByCategory).map(([category, ipm]) => `${escapeHtml(categoryLabel(category, lang))}: ${formatMetric(ipm, 3)}`);
+  const breakdown = item.analysis?.frequency?.category_breakdown || item.frequencyProfile?.category_breakdown || item.category_breakdown || {};
+  const aggregate = aggregateIpmFromBreakdown(breakdown);
+  const rosterEntries = Object.entries(breakdown).filter(([, details]) => categoryIpmInterval(details) !== null);
+  const ipmEntries = rosterEntries.length
+    ? rosterEntries.map(([category, details]) => `${escapeHtml(categoryLabel(category, lang))}: ${formatIpmInterval(categoryIpmInterval(details))}`)
+    : Object.entries(sourceSummary.ipmByCategory).map(([category, ipm]) => `${escapeHtml(categoryLabel(category, lang))}: ${formatMetric(ipm, 3)} (${lang === 'en' ? 'observed sum' : 'сумма наблюдений'})`);
   const warningText = warnings.length ? warnings.map(code => escapeHtml(warningLabel(code, lang))).join('<br>') : '—';
   const warningCodes = developerDiagnostics && warnings.length ? `<dt>${t.warningCodes}</dt><dd class="mono">${warnings.map(escapeHtml).join('<br>')}</dd>` : '';
   return `
@@ -105,6 +120,7 @@ export function renderCandidateEvidenceDetails(item = {}, labels = {}, lang = 'r
                 <dt>${t.sourceCount}</dt><dd>${sourceCount}<br><span class="muted">${t.shown}: ${shownSources.length}; ${t.more}: ${more}</span></dd>
                 <dt>${t.sourceIds}</dt><dd>${sourceEntries.length ? sourceEntries.join('<br>') : '—'}</dd>
                 <dt>${t.categories}</dt><dd>${categoryEntries.length ? categoryEntries.join('<br>') : '—'}</dd>
+                <dt>${lang === 'en' ? 'Weighted IPM (exact or interval)' : 'Взвешенный IPM (точный или интервал)'}</dt><dd>${formatIpmInterval(aggregate.combined_ipm_interval)}</dd>
                 <dt>${t.ipmByCategory}</dt><dd>${ipmEntries.length ? ipmEntries.join('<br>') : '—'}</dd>
                 <dt>${t.categoryScore}</dt><dd>${formatMetric(item.category_score ?? item.frequencyProfile?.category_score, 3)}</dd>
                 <dt>${t.categoryWeight}</dt><dd>${formatMetric(item.category_weight ?? item.frequencyProfile?.category_weight, 3)}</dd>

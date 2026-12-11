@@ -4,6 +4,8 @@ import { BASE_CATEGORY_WEIGHTS, CATEGORY_ORDER, FREQUENCY_LIST_BASE_PATH, LANGUA
 import { normalizeLanguageSource } from './language-source-descriptor.js';
 import { isAbortError, normalizeAbortError } from './qwen-client.js';
 
+import { aggregateIpmFromBreakdown } from './ipm-aggregate.js';
+
 // Cache only fully loaded maps so cancellation of one run cannot poison another run.
 const frequencyCache = new Map();
 export const SCORE_CONFIG = { ipmRef: 300 };
@@ -199,12 +201,8 @@ export async function getFrequencyProfile(language, word, { signal, basePath = F
     category_breakdown[category] = { source_ids, ipm_intervals, category_interval, available: category_ipm != null, files_count: files.length, ipm_values, category_ipm, category_score, category_weight };
   }
   if (!Object.keys(category_breakdown).length) frequency_score = null;
-  const combined_ipm = CATEGORY_ORDER.reduce((sum, category) => {
-    const details = category_breakdown[category];
-    return sum + (Number(details?.category_ipm) || 0) * (Number(details?.category_weight) || 0);
-  }, 0);
   const frequency_interval={min:CATEGORY_ORDER.reduce((sum,c)=>sum+(category_breakdown[c]?.category_weight||0)*(category_breakdown[c]?.category_interval.min ?? 0),0),max:CATEGORY_ORDER.reduce((sum,c)=>sum+(category_breakdown[c]?.category_weight||0)*(category_breakdown[c]?.category_interval.max ?? 100),0)};
-  return { methodology_version: METHODOLOGY_VERSION, frequency_interval, frequency_score, combined_ipm: frequency_score == null ? null : combined_ipm, category_breakdown, warnings };
+  return { methodology_version: METHODOLOGY_VERSION, frequency_interval, frequency_score, ...aggregateIpmFromBreakdown(category_breakdown), category_breakdown, warnings };
 }
 
 export function clearFrequencyCacheForTests() {

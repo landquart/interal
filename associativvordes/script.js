@@ -1,6 +1,7 @@
 import { createCandidateTaskRegistry } from './js/candidate-task-registry.js';
 import { finiteNumberOrNull as finiteOrNull } from '../shared/finite-number.mjs';
 import { getFrequencyProfile } from './js/frequency-loader.js';
+import { aggregateIpmFromBreakdown } from './js/ipm-aggregate.js';
 import { analyzeAssociativeWord, finalAssociationPassesThreshold, averageAssociationPassesThreshold, calculateLanguageScore, calculateFinalAssociation, buildDecisionReasons, decisionStatusForResult, canCreateAssociativeJsonCard, normalizeLanguageStatus, summarizeLanguageStatuses, deriveGlobalStatusFromLanguageStatuses } from './js/association-analyzer.js';
 import { QWEN_RUNTIME_CONFIG, QWEN_ERROR_CODES, createReviewBudget, refineCandidatesWithQwenAudit, validateFinalCandidatesWithQwen, selectBestFinalModels, compareFinalModelCandidates, isAbortError, normalizeAbortError } from './js/qwen-client.js';
 import { escapeHtml, formatMetric, renderCandidateEvidenceDetails, resultRowClasses, swowLabel, thresholdStatusLabel, thresholdStatusForResult, semanticWarningLabel, languageStatusLabel, renderLanguageCalculationRows, formatCount } from './js/render-results.js';
@@ -574,6 +575,7 @@ const TEXT_I18N = {
 
     function frequencyProfileFromCandidate(candidate) {
       return {
+        ...aggregateIpmFromBreakdown(candidate.category_breakdown),
         frequency_score: candidate.frequency_score,
         ...(candidate.frequency_interval ? {frequency_interval:candidate.frequency_interval} : {}),
         category_breakdown: candidate.category_breakdown || {},

@@ -48,9 +48,13 @@ try {
       if(mode==='missing'||mode==='empty'){
         assert.equal(p.frequency_score,null);
         assert.equal(p.combined_ipm,null);
+        assert.ok(p.combined_ipm_interval.min > 0);
+        assert.equal(p.combined_ipm_interval.max,null);
         assert.ok(p.frequency_interval.max>p.frequency_interval.min);
       }else{
         assert.ok(Math.abs(p.frequency_score-ipmToScore(mode==='zero'?0:9))<1e-10);
+        assert.ok(Math.abs(p.combined_ipm-(mode==='zero'?0:9))<1e-10);
+        assert.equal(p.combined_ipm_interval.min,p.combined_ipm_interval.max);
       }
     }
   }

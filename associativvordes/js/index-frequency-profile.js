@@ -2,6 +2,8 @@ import { BASE_CATEGORY_WEIGHTS, CATEGORY_ORDER, LANGUAGE_SOURCES } from './confi
 import { normalizeLanguageSource } from './language-source-descriptor.js';
 import { ipmToScore, meanNonZero, isIncompleteFrequencySource } from './frequency-loader.js';
 
+import { aggregateIpmFromBreakdown } from './ipm-aggregate.js';
+
 export const INDEX_FREQUENCY_PROFILE_VERSION='table-roster-1';
 // Table observations are not whole-lexeme, POS or sense certification.
 export function compileIndexFrequencyProfile(language, fullyReadSourceIds=[]) {
@@ -38,7 +40,7 @@ export function compileIndexFrequencyProfile(language, fullyReadSourceIds=[]) {
       category_breakdown[category]={source_ids,ipm_values,ipm_intervals,category_ipm,category_score,category_weight:weight,category_interval,files_count:n,available:category_ipm!=null};
     }
     return {frequency_score:frequency_score==null?null:Math.min(100,frequency_score),
-      frequency_interval:{min:Math.min(100,min),max:categories.length?Math.min(100,max):100},category_breakdown};
+      frequency_interval:{min:Math.min(100,min),max:categories.length?Math.min(100,max):100},...aggregateIpmFromBreakdown(category_breakdown),category_breakdown};
   };
 }
 export function validIndexFrequency(score,interval){

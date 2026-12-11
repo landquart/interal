@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/ipm-loader-regression-d347.yml'
       - 'associativvordes/js/frequency-loader.js'
+      - 'associativvordes/js/ipm-aggregate.js'
+      - 'tests/ipm-aggregate-bounds.test.mjs'
+      - 'scripts/replay-historical-ipm-aggregate.mjs'
       - 'tests/frequency-incomplete-source-regression.test.mjs'
       - 'tests/methodology-20260909.test.mjs'
       - 'scripts/audit-ipm-loader-d347.mjs'
@@ -21,6 +24,9 @@ jobs:
           node-version: '22'
       - run: node tests/frequency-incomplete-source-regression.test.mjs
       - run: node scripts/audit-ipm-loader-d347.mjs
+      - run: node tests/ipm-aggregate-bounds.test.mjs
+      - run: git fetch --depth=1 origin e924caed1e6944ef286ecb15d41b916214033267
+      - run: node scripts/replay-historical-ipm-aggregate.mjs
       - run: npm ci
       - run: npm test
       - run: node scripts/build-associative-candidate-index.mjs --dry-run --no-write --languages=en
