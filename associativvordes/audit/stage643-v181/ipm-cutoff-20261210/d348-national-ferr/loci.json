@@ -1,0 +1,64 @@
+[
+  {
+    "census_id": "5df41ba04717aeb7bdc7bd113fe783b6d8e070fef37a3ba6cf0e920d25189701",
+    "census_sha256": "40c828b15febc948128544187468234182310872720f33a6cb34174b31c07088",
+    "reference": "antiferromagnetisch\tadj",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      245756,
+      0,
+      "e31f5b643a1c7f69d18f4c9466e14e8749e0f6114f1efed4a4988ba42bb505a8",
+      null
+    ],
+    "view_slot": 0,
+    "family": "et11:family:ferr",
+    "model": "stage643:model:ferr:de:native-compound:magnet",
+    "prior_overlay_sha256": null,
+    "formation": "Scientific adjective on ferro-magnet- with external anti-. Both historically possible transmission as an international term and German anti- + ferromagnetisch preserve the independently confirmed ferro + magnet compound; anti- is not the first significant post-root formative. No claim about first German coiner. Do not equate antiparallel spin order with simply being unmagnetized.",
+    "membership_locks": [
+      [
+        "et11:membership:4120",
+        "8f7df0cb71ddcd355848b2f317fdebea74cfadd17d0c7fb3611a39014a8118f4",
+        "stage643:model:ferr:de:native-compound:magnet"
+      ]
+    ],
+    "sources": [
+      [
+        "https://www.duden.de/rechtschreibung/antiferromagnetisch",
+        "Duden documents the technical adjective and Greek + Latin + Greek composition."
+      ],
+      [
+        "https://www.research-collection.ethz.ch/server/api/core/bitstreams/69c62148-98ef-4645-932a-8834733ef0b3/content#page=131",
+        "ETH institutional technical material exact named contrast of ferromagnetisch and antiferromagnetisch as parallel versus antiparallel arrangements."
+      ],
+      [
+        "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/860d3aa4-30cc-4491-982e-38237a5be78d/content#page=43",
+        "Mainz scientific account supplies below-Néel compensated net magnetization in the disclosed scope."
+      ],
+      [
+        "https://www.nobelprize.org/uploads/2018/06/neel-lecture.pdf#page=7",
+        "Original researcher account: zero external field at low temperature and opposing sub-lattice magnetizations."
+      ],
+      [
+        "https://aif.centre-mersenne.org/item/AIF_1949__1__163_0/",
+        "Néel original paper attests cognate scientific contrast between ferro- and antiferromagnetic terms, without assigning German borrowing to French."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:ferr:de:native-compound:magnet",
+        "payload_sha256": "66a6e9c60961dd9cd2b6a9014625ede948f6ad287f12c091abfb7b369a397615",
+        "lower": 0.21100855365144378,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:ferr:de:native-compound:magnet",
+        "payload_sha256": "ca94f56f50e8d5a6d7cb3e536676443675cf836d389b2145487f0ae0c956ceba",
+        "lower": 0.21100855365144378,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
