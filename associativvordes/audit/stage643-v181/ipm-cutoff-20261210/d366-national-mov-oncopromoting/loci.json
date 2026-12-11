@@ -1,0 +1,62 @@
+[
+  {
+    "census_id": "a2109c41f3af00123bdaef2971ef4be81011a8beb28f365a3a91000e75d03bcf",
+    "census_sha256": "2d7ca2d867a65cad3b6413fff87f82898511036874ab38205961fae3ff37b23c",
+    "reference": "oncopromoting\tadj",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      1053444,
+      0,
+      "292fc813ef58e601764072bbdd39f0b55d37a9fc1823d03cbf152091fb032146",
+      "en-oncopromoting-en-adj-LjSdL9qh"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:mov",
+    "model": "stage643:model:mov:en:prefix:forward:pro",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://journals.plos.org/plosgenetics/article?id=10.1371%2Fjournal.pgen.1003996",
+        "Original 2014 article uses oncopromoting adjectivally with factor in the target cancer sense."
+      ],
+      [
+        "https://pubmed.ncbi.nlm.nih.gov/39900560/",
+        "Independent 2025 original article illustrates the exact adjective in its title and pairs it with the conjugated verb promotes in its textual explanation."
+      ],
+      [
+        "https://doi.org/10.1155/2013/835956",
+        "Original 2013 authors explicitly equate the related oncopromotion with promotion of tumour progression, confirming the object relationship of the combining term; this is semantic corroboration, not an asserted direct adjective-to-noun derivation."
+      ]
+    ],
+    "locks": [
+      [
+        "model",
+        "stage643:model:mov:en:prefix:forward:pro",
+        "9f90eb55918d8b772b9e0425ce950ab64fcb90ca075266e9b17e32de0b6028d0"
+      ],
+      [
+        "membership",
+        "et11:membership:740",
+        "29ea7f13fd8236c7a34778e6d151f7ad0ce587d4883bba8028cf61d650ec1061"
+      ]
+    ],
+    "other_slots": [],
+    "formation": "Two independent exact attributive instances mean promoting cancer; the verbal paraphrase is independently explicit. The onco combining form supplies the affected domain to the retained existing promote, not a simultaneous piece at the target MOV root or a different inherited stem. Here -ing is participial (that promotes), not a newly compounded noun. The first forming element relative to the locked MOV route of promote is therefore the established directional pro-. No extrapolation to other uses or medical claims.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:mov:en:prefix:forward:pro",
+        "payload_sha256": "b1a59a2a9507e046d26a05f45630712319858a72939698f3b77e102d43947e7c",
+        "lower": 70.63545550790819,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:mov:en:prefix:forward:pro",
+        "payload_sha256": "572e497d773a973c8aa779510f42977c1d1ec641613d0fbb6d2cc854891cb828",
+        "lower": 70.63545550790819,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
