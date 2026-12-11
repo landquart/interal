@@ -1,0 +1,99 @@
+[
+  {
+    "census_id": "881ca7f1a1745ddf1d85c3639ee153ae95c86fa868481fd2b0b7936c557babdb",
+    "census_sha256": "f20751cac8de346456ecab6e769ff06d12f676fb0e23910255d1194c9303986c",
+    "reference": "projective\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      122763,
+      1,
+      "9f2f03a9e6ec5174509e0aed33de4b442b650fb5bc6d11f3887a80d571f74fc5",
+      "en-projective-en-noun-TftQcx8E"
+    ],
+    "view_slot": 1,
+    "family": "et11:family:jac",
+    "model": "stage643:development-model:jac:en:adjectival-stem:project-ive",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://pages.jh.edu/rrynasi1/NewFoundations4Math/Literature/Textbooks/Mitchell1965TheoryOfCategories.pdf#page=112",
+        "Bruce Mitchell 1965 original textbook printed p.109 uses bare count plural projectives for objects in a category; the same book introduces projective objects in section 15."
+      ],
+      [
+        "https://arxiv.org/pdf/1610.07589#page=2",
+        "Independent original Haruhisa Enomoto 2017 paper cross-identifies categories with enough projectives with the category of projective objects in the same paragraph."
+      ],
+      [
+        "https://rksmvv.ac.in/wp-content/uploads/2021/04/David_S_Dummit_Richard_M_Foote_Abstract_Algeb_230928_225848.pdf#page=404",
+        "Original mathematical term explanation cited in already verified adjective scope; recited here only to preserve exact connection."
+      ]
+    ],
+    "formation": "Two independent exact uses attest count noun projectives for the projective objects of a category, in the same authors’ passages distinguishing or explaining object membership. This is substantivization of the documented categorical adjective, not a quotation from geometry, clinical testing or semantic conditional theory.",
+    "donor_lock": [
+      "99a7c685f1eb9b514e8d20eab1b4bf40be19c2408abf8f95aba2e8be7614d1b3",
+      5,
+      "1150a8c057c195a18b9c7821267fc9b6fbc28dd2e31a998d7810399905562c5f"
+    ],
+    "locks": [
+      [
+        "stage643_v342_development_model_registry",
+        "stage643:development-model:jac:en:adjectival-stem:project-ive",
+        "3625c5cd25bd15c4c62ec8014ff000fa6df8a93d45014234f35ef8b8c6494b91"
+      ],
+      [
+        "model",
+        "stage643:model:jac:en:latin-pivot:projectio",
+        "3e108f7b8a8739e22a7d7353907eaf7cfb2115d0ca2f9ab405343244330f601b"
+      ],
+      [
+        "membership",
+        "et11:membership:5584",
+        "28ef17e6def8b3b315f1449b52f232ae5c672bf3a13c8b974c3bbecedffece77"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          122763,
+          0,
+          "9f2f03a9e6ec5174509e0aed33de4b442b650fb5bc6d11f3887a80d571f74fc5",
+          "en-projective-en-noun-7Xu326jc"
+        ],
+        null,
+        null,
+        "undecided"
+      ],
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          122763,
+          2,
+          "9f2f03a9e6ec5174509e0aed33de4b442b650fb5bc6d11f3887a80d571f74fc5",
+          "en-projective-en-noun-dOPuir8i"
+        ],
+        null,
+        null,
+        "undecided"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "contrast": "stage643:model:jac:en:latin-pivot:projectio",
+        "payload_sha256": "da74e1aa8bbb3886154c7986b108a9b9587aa0c519f1f4baecd86c1a1df78c98",
+        "development_edge": null,
+        "contrast_exact_head_edge": null,
+        "strict_dominance_within_matching_recorded_edge": null
+      },
+      "stage643_working_rank": {
+        "contrast": "stage643:model:jac:en:latin-pivot:projectio",
+        "payload_sha256": "da74e1aa8bbb3886154c7986b108a9b9587aa0c519f1f4baecd86c1a1df78c98",
+        "development_edge": null,
+        "contrast_exact_head_edge": null,
+        "strict_dominance_within_matching_recorded_edge": null
+      }
+    }
+  }
+]
