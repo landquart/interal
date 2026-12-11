@@ -1,0 +1,92 @@
+[
+  {
+    "census_id": "bd7fe9796adda972c5a259a31f2e214b01ec770675036ba4c3617831a35c1597",
+    "census_sha256": "433b1aa1e5e14bf11679c00cd6a0f970dc2507bba0686eee7bbd26c2943fe887",
+    "reference": "reinvention\tnoun",
+    "family": "et11:family:ven",
+    "model": "stage643:model:ven:en:latin-pivot:inventio",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      222988,
+      0,
+      "43a44500edbe3a868511132cab74762da51d7b61ef871e7d91fb9934d29ae131",
+      "en-reinvention-en-noun-ZpwEnm5e"
+    ],
+    "view_slot": 0,
+    "prior_overlay_sha256": null,
+    "locks": [
+      [
+        "model",
+        "stage643:model:ven:en:latin-pivot:inventio",
+        "04efe961ba39ebfe351fc06c785bf49e2ec5bfdfad2724a2edb166246202d275"
+      ],
+      [
+        "membership",
+        "et11:membership:1019",
+        "11784cb1771243ee286a1df361cc0c832f2ca7377a99ea54d4dbb48ce76629c3"
+      ],
+      [
+        "model",
+        "stage643:model:ven:en:prefix:direction:in",
+        "53de896378428fd7bb2ad250604197c0e4be5b5f2f3ed8d1eeaf12ce0b8b5399"
+      ],
+      [
+        "membership",
+        "et11:membership:1002",
+        "682c65836e5accd039c8c72fa679a7cf4be9d52fb314f834f6364aa418f79974"
+      ]
+    ],
+    "other_slots": [
+      [
+        1,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          222988,
+          1,
+          "43a44500edbe3a868511132cab74762da51d7b61ef871e7d91fb9934d29ae131",
+          "en-reinvention-en-noun-GyO2YCfo"
+        ],
+        null,
+        null,
+        "undecided"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "contrast": "stage643:model:ven:en:latin-pivot:inventio",
+        "payload_sha256": "d40868350447c44b361faf18707efe3557f69fbfbb899d03eda190d14cedd850",
+        "head_edges": [],
+        "floor_F": 44.76412746212622
+      },
+      "stage643_working_rank": {
+        "contrast": "stage643:model:ven:en:latin-pivot:inventio",
+        "payload_sha256": "d40868350447c44b361faf18707efe3557f69fbfbb899d03eda190d14cedd850",
+        "head_edges": [],
+        "floor_F": 44.76412746212622
+      }
+    },
+    "sources": [
+      [
+        "https://dictionary.cambridge.org/dictionary/english/reinvention",
+        "Cambridge exact documented action sense: producing something new based on an existing thing; distinguishes action from the new thing."
+      ],
+      [
+        "https://www.collinsdictionary.com/dictionary/english/reinvention",
+        "Independent Collins original dictionary defines the act or instance and refers the derivatives to reinvent."
+      ],
+      [
+        "https://dictionary.cambridge.org/dictionary/english/invention",
+        "Original Cambridge entry independently distinguishes the act of inventing from thing invented, establishing action under the same noun that is the alternative lexical carrier. No transfer of the exact result membership."
+      ],
+      [
+        "https://www.etymonline.com/word/reinvention",
+        "Historical source explicitly preserves the alternative prefixation of invention and noun corresponding to reinvent, without choosing one."
+      ],
+      [
+        "https://scholarworks.waldenu.edu/context/dissertations/article/9048/viewcontent/Wood_waldenu_0543D_23389.pdf#page=43",
+        "Original text uses both reinventing an innovation and its reinvention process in the same discussion, which corroborates the exact action reading."
+      ]
+    ],
+    "formation": "The exact action reading is independently attested and explicitly linked to reinventing. On the prefixation analysis, re- is outer to the already nominal invention; on the action-noun analysis, -ion is visibly present on the same retained invent- stem with the same inner in- and later outer re-. Both exhibit the nominal formative relative to the family; the bare in- verb does not retain it. This is a carrier comparison, not a claim about first historical direction, semantic equivalence with the incumbent result sense of invention, independent membership, or the adjacent state reading."
+  }
+]
