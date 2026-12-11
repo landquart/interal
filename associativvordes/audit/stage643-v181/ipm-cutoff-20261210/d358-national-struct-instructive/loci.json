@@ -1,0 +1,91 @@
+[
+  {
+    "census_id": "0e638c6ae25f8e39d19fc57643d198e6da73001e98addcde2859b0e738a802aa",
+    "census_sha256": "10254240275329dfce53614a7653f75b432b1494d88f6fd68647a1962b40ef8b",
+    "reference": "instructive\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      41754,
+      0,
+      "ceed93f314e6f9a399140b2e039b2f594d8d55ff1f03b2a876d86cd02b073e2a",
+      "en-instructive-en-noun-KrfZm1bA"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:struct",
+    "model": "stage643:development-model:struct:en:latin-pivot:instructivus",
+    "prior_overlay_sha256": null,
+    "other_slots": [],
+    "formation": "Finnic grammatical case label instructive, corresponding to the specifically documented Neo-Latin term Instructivus vel Descriptivus of Vhael 1733. His instrumental example with hands recurs under the English substantive in Eliot. This is the established technical adjectival pivot substantivized as a case name, not a bare directional in- model or a formation from instructio. No uniquely sourced intervening language or equivalence of productivity in Finnish and Estonian is asserted.",
+    "sources": [
+      [
+        "https://www.doria.fi/bitstream/handle/10024/118743/Grammatica_fennica.Sectio_I.Generalis.pdf?isAllowed=y&sequence=1#page=15",
+        "Vhael 1733 original Latin grammar p. 15 explicitly introduces Instructivus as a name for how something is done, including Finnish käsin, with the hands."
+      ],
+      [
+        "https://www.gutenberg.org/files/59795/59795-h/59795-h.htm",
+        "Eliot 1890 original English grammar pp. 160–161: exact noun denotes the Finnish instrument/manner case, using a corresponding hands example."
+      ],
+      [
+        "https://sgr.fi/manuscripta/files/original/c72c0d158eb42a5b8524f00819d24122.pdf#page=17",
+        "Castrén original manuscript uses the historical Latin technical label in Swedish and cites doing something by means of something else; his system partly combines it with the comitative."
+      ],
+      [
+        "https://arhiiv.rakenduslingvistika.ee/ajakirjad/index.php/lahivordlusi/article/download/LV28.04/446#page=12",
+        "Kok 2018 p.154 independently reconstructs the naming history from primary grammars and attributes the instructive label to Vhael."
+      ],
+      [
+        "https://users.utu.fi/jumyli/wp-content/uploads/sites/1378/2022/09/estonian_cases_distributive.pdf#page=41",
+        "Ylikoski original study uses the English noun for the Estonian extension; its status as a productive case is debated."
+      ]
+    ],
+    "registry": {
+      "id": "stage643:development-model:struct:en:latin-pivot:instructivus",
+      "family": "et11:family:struct",
+      "language": "en",
+      "status": "development_only_pending_admission",
+      "canonical_id": null,
+      "pivot": "Neo-Latin casus instructivus",
+      "formation_type": "latin-pivot",
+      "root": "struct",
+      "formative": "-ivus on instruct- in the documented name Instructivus, substantivized in English grammar",
+      "sources": [
+        [
+          "https://www.doria.fi/bitstream/handle/10024/118743/Grammatica_fennica.Sectio_I.Generalis.pdf?isAllowed=y&sequence=1#page=15",
+          "Vhael 1733 original Latin grammar p. 15 explicitly introduces Instructivus as a name for how something is done, including Finnish käsin, with the hands."
+        ],
+        [
+          "https://www.gutenberg.org/files/59795/59795-h/59795-h.htm",
+          "Eliot 1890 original English grammar pp. 160–161: exact noun denotes the Finnish instrument/manner case, using a corresponding hands example."
+        ],
+        [
+          "https://sgr.fi/manuscripta/files/original/c72c0d158eb42a5b8524f00819d24122.pdf#page=17",
+          "Castrén original manuscript uses the historical Latin technical label in Swedish and cites doing something by means of something else; his system partly combines it with the comitative."
+        ],
+        [
+          "https://arhiiv.rakenduslingvistika.ee/ajakirjad/index.php/lahivordlusi/article/download/LV28.04/446#page=12",
+          "Kok 2018 p.154 independently reconstructs the naming history from primary grammars and attributes the instructive label to Vhael."
+        ],
+        [
+          "https://users.utu.fi/jumyli/wp-content/uploads/sites/1378/2022/09/estonian_cases_distributive.pdf#page=41",
+          "Ylikoski original study uses the English noun for the Estonian extension; its status as a productive case is debated."
+        ]
+      ]
+    },
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:struct:en:prefix:direction:in",
+        "payload_sha256": "6932463023c4d16cea2f95ee6fa9b6ab5ff06fcaae247f741efecbc8c838f677",
+        "lower": 0.0,
+        "upper": 16.916786224840745,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:struct:en:prefix:direction:in",
+        "payload_sha256": "6932463023c4d16cea2f95ee6fa9b6ab5ff06fcaae247f741efecbc8c838f677",
+        "lower": 0.0,
+        "upper": 16.916786224840745,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
