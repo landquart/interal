@@ -1,0 +1,67 @@
+[
+  {
+    "census_id": "e467874a4b71cf48195b07d1e0323d936c56d360f787705b3a230f052243053c",
+    "census_sha256": "c3f8fd52cee35234af364d861f121ed9d5674ff34b9db54216fc1f9618c96cec",
+    "reference": "autoactivity\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      935043,
+      0,
+      "e167f61c0d5e5d9399d20aa97af0b7322aeca259c66af585c6dffadd734ac03b",
+      "en-autoactivity-en-noun-GuVvKsK1"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:ag",
+    "model": "stage643:model:ag:en:latin-pivot:activus",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://jamanetwork.com/journals/jamainternalmedicine/article-abstract/561700",
+        "Primary 1957 abstract uses autoactivity as the distinctive self-directed property of antibodies."
+      ],
+      [
+        "https://pubmed.ncbi.nlm.nih.gov/1954289/",
+        "Independent primary 1991 abstract uses autoactivity of immune cells in the same self-directed sense."
+      ],
+      [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1553421/",
+        "The 1995 authors use autoactivity in the title and autoreactivity in the subtitle and text for the same property. Only lexical identity is asserted; methods are outside scope."
+      ]
+    ],
+    "locks": [
+      [
+        "model",
+        "stage643:model:ag:en:latin-pivot:activus",
+        "b54f92ca5770aab9a4671e4c5150d8baacf2c82ee6187342032169a66b673439"
+      ],
+      [
+        "membership",
+        "et11:membership:1545",
+        "1a0837c3e6dd567dc3b328d20d01a98b01dfa20fceded03b25d3717295e72784"
+      ],
+      [
+        "membership",
+        "et11:membership:1539",
+        "a467ae93b9a25bc5b52e0d461cc3472218ec13af9e37047c02b5c5e5b1498b5b"
+      ]
+    ],
+    "other_slots": [],
+    "formation": "Three independent original sources document the exact self-directed scope, and within one source autoactivity and autoreactivity refer to the same property. The word is built on the retained English activity base, with self-referential auto-. Even if the immediate verbal history were instead mediated by adjective autoactive plus -ity, the previously documented first active element relative to AG remains the same activus pivot; both English base members are locked. The semantic synonym autoreactivity is not used as a morphological donor. This is documentary etymology, not a medical assessment.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:ag:en:latin-pivot:activus",
+        "payload_sha256": "2109c983d0d3bd6c416b0adbf7f7550584ce149449d1dce3606d60e49ac77dc9",
+        "lower": 84.81979995856724,
+        "upper": 66.66666666666667,
+        "strict_dominance_within_matching_recorded_edge": true
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:ag:en:latin-pivot:activus",
+        "payload_sha256": "485c277de590bbc153d6227520e08a0396dfbf58eccb12064fca8e91cef93973",
+        "lower": 84.81979995856724,
+        "upper": 66.66666666666667,
+        "strict_dominance_within_matching_recorded_edge": true
+      }
+    }
+  }
+]
