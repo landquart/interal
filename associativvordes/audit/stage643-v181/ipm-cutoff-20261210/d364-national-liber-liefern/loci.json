@@ -1,0 +1,136 @@
+[
+  {
+    "census_id": "89a4b356ee4ca8475afde9878e6b615e1928af6509ca8b777abbba8e51b9d587",
+    "census_sha256": "ee063e0154ab656ab99b422a4c0eab0bc9042fee8bb6f182a18256a38984e249",
+    "reference": "liefern\tverb",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      77871,
+      3,
+      "1943e1e413ec81b44d4e2b4d43d52462b1c906b8eec96fe74b98129ad4fb2711",
+      null
+    ],
+    "view_slot": 3,
+    "family": "et11:family:liber",
+    "model": "stage643:model:liber:de:latin-pivot:libero",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://fwb-online.de/lemma/liefern.s.3v",
+        "Original FWB historical lexicography explicitly gives Old French livrer through Middle Dutch and cites the historical chain of senses; the Mainz example concerns handing a formal address to the council and is not on its own a performance attestation."
+      ],
+      [
+        "https://wortschaetze.uni-graz.at/de/wortschaetze/wortschaetze-nach-themen/belegdatenbank-recht/g/geliefert/",
+        "Original University of Graz documentation supports the historical medieval Latin liberare deliver/provide branch, not the German date of innovation in the performance use."
+      ],
+      [
+        "https://kks-itzehoe.de/newsbeitrag-zeigen/sommerkonzert-der-kks-in-der-st-laurentii-kirche-ein-voller-erfolg.html",
+        "Firsthand school concert account: the ensemble presented a stirring performance to an audience."
+      ],
+      [
+        "https://dpn-epaper-neu.gnz.de/mhb/xml_epaper/Region%20Spessart/28_03_2026/pla_702_Region_Spessart/pdf_pags/702.pdf#page=4",
+        "Contemporaneous event report provides a human-subject example: choir belcanto performed a song on stage before about 900 listeners."
+      ],
+      [
+        "https://www.derkilchberger.ch/fileadmin/user_upload/KIBG_24_10_09.pdf#page=22",
+        "Firsthand institutional concert notice likewise uses the construction of the quartet performing before residents and relatives."
+      ]
+    ],
+    "locks": [
+      [
+        "model",
+        "stage643:model:liber:de:latin-pivot:libero",
+        "17aeedd5d3c2a03520d86d1f17625e7657e06a0a6afc6994f3e4d4e4a7bac725"
+      ],
+      [
+        "membership",
+        "et11:membership:6018",
+        "ffa02fb2541d77c071f0bc500e7709543359aaca71771eb41e8f9b8d7aa6d300"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          77871,
+          0,
+          "1943e1e413ec81b44d4e2b4d43d52462b1c906b8eec96fe74b98129ad4fb2711",
+          null
+        ],
+        "2e2f5f68e2218ea4f412592b95d85c0d7c82d180294f75899b83aa38beb560db",
+        "stage643:model:liber:de:latin-pivot:libero",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        1,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          77871,
+          1,
+          "1943e1e413ec81b44d4e2b4d43d52462b1c906b8eec96fe74b98129ad4fb2711",
+          null
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        2,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          77871,
+          2,
+          "1943e1e413ec81b44d4e2b4d43d52462b1c906b8eec96fe74b98129ad4fb2711",
+          null
+        ],
+        null,
+        null,
+        "undecided"
+      ],
+      [
+        4,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          77871,
+          4,
+          "1943e1e413ec81b44d4e2b4d43d52462b1c906b8eec96fe74b98129ad4fb2711",
+          null
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        5,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          77871,
+          5,
+          "1943e1e413ec81b44d4e2b4d43d52462b1c906b8eec96fe74b98129ad4fb2711",
+          null
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ]
+    ],
+    "formation": "Authentic German examples directly attest liefern with an action noun Darbietung in the sense of executing a performance for listeners and viewers. This supplies positive evidence of the exact archived action-noun construction. It is an extended use of the documented polysemous German provision verb, not a separately formed lexeme; the German inherited loan route and pivot are locked to the prior literal scope. This does not resolve slot 2: information may be supplied by an entity that did not itself research it. Protected slots 1, 4 and 5 are retained intact.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:liber:de:latin-pivot:libero",
+        "payload_sha256": "350eb0b931612302716a860b676d92f68b79778c2d151a708625e4fe17f22140",
+        "lower": 0,
+        "upper": 74.25790806383895,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:liber:de:latin-pivot:libero",
+        "payload_sha256": "6626f229d26ce444a0d23a00c6e47dd7f1cbf68b6e8fd16fee312b3f97824908",
+        "lower": 0,
+        "upper": 74.25790806383895,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
