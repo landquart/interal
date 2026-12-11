@@ -1,0 +1,5 @@
+# D356N: botanical sanicle
+
+For the exact English botanical noun #105162:0, the Dictionary of Medieval Latin from British Sources identifies *sanicula* as Latin *sānus* plus *-cula* and records the medieval *sanicla/sanicle* association. The Anglo-Norman historical dictionary separately attests the same species and distinguishes other plant senses. The historical *English Flora* and MeSH support English *sanicle* for the genus itself. The proposed development model is the documented *sanicula* pivot, not the existing *sanare* or *sanitas* branch or an independently coined modern English suffix. The documentary record does not establish a unique intermediary for all spellings; an older speculation about Saint Nicholas is noted without treating it as attested transmission.
+
+Both rank projections still retain the previous *sanare* comparator. Its recorded lower bound does not strictly dominate the prior head/POS edge; that is not frequency evidence for the new model. No canonical scope, protected membership, frequency, rank, or production changed. 68 EN and 14 DE scopes remain open.
