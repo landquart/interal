@@ -1,0 +1,77 @@
+[
+  {
+    "census_id": "e28671f4335f768f874bef44b66a028e707c77a298cf959ed70087233a828b41",
+    "census_sha256": "8dcf6b77e9184b972b0ea79096b2aecb3b5628a887c2ba23a6a75da677f52cfd",
+    "family": "et11:family:trah",
+    "reference": "subcontract\tverb",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      148195,
+      0,
+      "bcf15f10ad995d5b95895db643c2a4c87e37a05706d3cbfc4faf000570c86e62",
+      "en-subcontract-en-verb-rRwigPE7"
+    ],
+    "view_slot": 0,
+    "model": "stage643:model:trah:en:prefix:together:con",
+    "locks": [
+      [
+        "model",
+        "stage643:model:trah:en:prefix:together:con",
+        "b5f0fd683d072d1fb10473698d746980f2e02cdb9251301676f361715c0fb911"
+      ],
+      [
+        "membership",
+        "et11:membership:12145",
+        "da43f9d8fa6bc353edb4e247531ca76944be2cbe60574b952de85ca34ea5516d"
+      ]
+    ],
+    "prior_overlay_sha256": null,
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "payload_sha256": "fa539bb8f031d454c464df17447bc15512d73af2ed50ce8132e7e9a89c70ed8d",
+        "floor_F": 0.0,
+        "head_edges": [
+          [
+            "subcontract\tverb",
+            11.830083738761983
+          ]
+        ]
+      },
+      "stage643_working_rank": {
+        "payload_sha256": "fa539bb8f031d454c464df17447bc15512d73af2ed50ce8132e7e9a89c70ed8d",
+        "floor_F": 0.0,
+        "head_edges": [
+          [
+            "subcontract\tverb",
+            11.830083738761983
+          ]
+        ]
+      }
+    },
+    "other_slots": [],
+    "formation": "The original NED sub-prefix §9(b) uses subcontract noun and verb as examples of independently productive sub-, with the verb entry explicitly cross-referring to §9 and quoting the modern exact transitive delegation of work. The New International Dictionary differentiates the noun (prefix plus noun) from the verb (prefix plus contract v.) and lists the exact transitive departure to a third party. An original 1889 business-delegation witness uses the verb with the preposition with and an expressly delegated part of work; it corroborates the construction but is not itself the transitive quotation. NED contract v. derives the English verb from the Latin verbal stem of contrahere and gives the legal agreement senses as part of that verb. Therefore outer sub- is added in English to the already derived verbal base retaining con- within the TRAH family; the nominal contractus path remains separate.",
+    "boundary": "The probable semantic analogy with the noun, and older use for betrothal, do not establish a formal conversion of this exact modern transitive use. Only the exact source slot is resolved; no changes to the earlier separate noun, membership or frequency and no global claim of rank dominance.",
+    "sources": [
+      [
+        "https://archive.org/download/oed9barch/oed9barch_djvu.txt",
+        "Original NED IX(2), sub- p.5 §9(b) and subcontract v. p.18 with distinct historical and commercial senses; transitive 1898 Westminster Gazette exact delegation."
+      ],
+      [
+        "https://slovar-vocab.com/english/websters-international-vocab/subcontract-8688710.html",
+        "Transcription of Webster’s New International Dictionary explicitly contrasts verb sub- + contract (v.) from separate noun sub- + contract (n.), and includes the exact delegate work sense."
+      ],
+      [
+        "https://archive.org/details/sim_the-lancet_1889-03-09_1_3419/page/498/mode/1up",
+        "Original Lancet, 9 March 1889, p.498: hands over work to others with whom he subcontracts. Intransitive with, but precisely business delegation context."
+      ],
+      [
+        "https://wehd.com/19/Contract_v.html",
+        "Original NED contract v. derivation from verbal stem contract- of contrahere; business agreement senses 1–2."
+      ],
+      [
+        "https://www.merriam-webster.com/dictionary/subcontract",
+        "Publisher’s current dictionary explicitly records the exact transitive delegation sense separately from undertaking work and from the separate noun."
+      ]
+    ]
+  }
+]
