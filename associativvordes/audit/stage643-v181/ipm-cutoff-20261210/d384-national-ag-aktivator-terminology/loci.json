@@ -1,0 +1,122 @@
+[
+  {
+    "census_id": "31518c4e6cdca874dea7e68cbcb74972d07d10744137b5f1ca747c9146bfb86f",
+    "census_sha256": "cb944001cad8fad11d212f455c9c6564f6eb5ff42c3a55be8924f8b7c542251c",
+    "reference": "Aktivator\tnoun",
+    "family": "et11:family:ag",
+    "model": "stage643:model:ag:de:iv",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      1160899,
+      2,
+      "a421671966112b6bac837177bde43b31526c7c18c9917e3408210a83eccd339d",
+      null
+    ],
+    "view_slot": 2,
+    "prior_overlay_sha256": null,
+    "locks": [
+      [
+        "model",
+        "stage643:model:ag:de:iv",
+        "38bcc7786bd437f1e3632627df5b1ef01064557a50e2ab5cb9cba3be81c66483"
+      ],
+      [
+        "membership",
+        "et11:membership:1565",
+        "84b76d68b989eec268c51a358a1dab39c0450cd348b9b5bf1461f8c2a09f6aab"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          1160899,
+          0,
+          "a421671966112b6bac837177bde43b31526c7c18c9917e3408210a83eccd339d",
+          null
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        1,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          1160899,
+          1,
+          "a421671966112b6bac837177bde43b31526c7c18c9917e3408210a83eccd339d",
+          null
+        ],
+        "55f99a8474b61ee78d4cb5952435ef8ade85b4fc6e15836553bc43641f9c0304",
+        "stage643:model:ag:de:iv",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        3,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          1160899,
+          3,
+          "a421671966112b6bac837177bde43b31526c7c18c9917e3408210a83eccd339d",
+          null
+        ],
+        "13ee7f53354b3e75727da07fa0f3a69de39878c6400113be766316e0fec37dab",
+        "stage643:model:ag:de:iv",
+        "documented_formation_admission_separate"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "contrast": "stage643:model:ag:de:iv",
+        "payload_sha256": "fda199795bd8ffccad39e05e0384074b1914e5e34b4a40854925a4449a291577",
+        "head_edges": [
+          [
+            "Aktivator\tnoun",
+            66.85169249064187
+          ]
+        ],
+        "floor_F": 48.38491154524854
+      },
+      "stage643_working_rank": {
+        "contrast": "stage643:model:ag:de:iv",
+        "payload_sha256": "f9e6646c2a0b1d9c3458c6665f83359018999be8dc4159b4fbe6533b4a5dbb53",
+        "head_edges": [
+          [
+            "Aktivator\tnoun",
+            66.85169249064187
+          ]
+        ],
+        "floor_F": 48.38491154524854
+      }
+    },
+    "sources": [
+      [
+        "https://www.lehrbuch-biologie.springernature.com/lexikon/a",
+        "Purves Biology translation glossary explicitly pairs German Aktivator with English activator for the exact technical reading."
+      ],
+      [
+        "https://www.lehrbuch-biologie.springernature.com/lexikon/5212",
+        "Boenigk original German textbook glossary independently records the scoped terminology."
+      ],
+      [
+        "https://kups.ub.uni-koeln.de/576/1/11w1079.pdf#page=9",
+        "The original German academic text contrasts the scoped noun Aktivator with activating and repressing roles using the same lexical base, providing independent usage."
+      ],
+      [
+        "https://www.duden.de/rechtschreibung/Aktivator",
+        "Original Duden records Latin/New Latin general provenance; it does not decide which language supplied this precise modern technical reading."
+      ],
+      [
+        "https://www.duden.de/rechtschreibung/aktiv",
+        "Original Duden traces German aktiv through the adjectival activus branch."
+      ],
+      [
+        "https://www.merriam-webster.com/dictionary/active",
+        "Original Merriam-Webster word history identifies the same Latin activus basis in English active."
+      ]
+    ],
+    "formation": "The exact scoped German term is independently recorded and explicitly paired with English activator in an original published translation glossary. The preserved first adjectival activ/aktiv formative is shared across the documented productive German and English naming possibilities, preceding the later agent suffix; neither exact historical priority nor reuse of the separately attested industrial coinage is claimed. This is a lexical formation record only. Protected, industrial and orthodontic scopes and all prior frequency and ranking data are unchanged."
+  }
+]
