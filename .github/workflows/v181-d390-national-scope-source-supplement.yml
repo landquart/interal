@@ -1,0 +1,39 @@
+name: V181 D390 National source-boundary supplement
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d390-national-scope-source-supplement.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d390-national-source-boundary-supplement/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D390N
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/d390"
+          cd "$RUNNER_TEMP/d390"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16484842346/zip" -o d390.zip
+          echo 'e3e65a88d5842012969fd6906f673acad2f8c4a5421568714c9ce5a761f4ee93  d390.zip' | sha256sum -c
+          unzip -q d390.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D390N.sqlite.zst
+      - name: Verify the seven exact source scopes without writing the index
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d390-national-source-boundary-supplement
+          python check.py "$RUNNER_TEMP/d390/D390N.sqlite" "$RUNNER_TEMP/research.json"
+          cmp verified.json "$RUNNER_TEMP/research.json"
