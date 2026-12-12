@@ -1,0 +1,58 @@
+name: Unified experimental associative index
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/interal-unified-index.yml'
+      - 'associativvordes/audit/experimental-index/unified-index/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: associativvordes/audit/experimental-index/unified-index
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify the two immutable source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16590960448/zip" > ipm-input.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16568810454/zip" > national-input.zip
+          printf '%s\n' \
+            'e8b7d7e8fe1a803e5116c1ea0456053c1a349d03cbad9422c2172ee9ba404e51  ipm-input.zip' \
+            '2c706f816f2f23b5c3ffce8437497c064741e5b4566b0ddc6106edbbc16f2297  national-input.zip' | sha256sum -c
+          unzip -q ipm-input.zip -d ipm-input
+          unzip -q national-input.zip -d national-input
+          (cd ipm-input; sha256sum -c SHA256SUMS)
+          (cd national-input; sha256sum -c SHA256SUMS)
+          zstd -dq national-input/D403N.sqlite.zst
+      - name: Build twice and independently verify the one-file output
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          build="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/unified-index/build.py"
+          mkdir first second
+          for directory in first second; do
+            python "$build" --ipm ipm-input/index.sqlite.zst --national national-input/D403N.sqlite \
+              --out "$directory/interal-associative-index.sqlite" | tee "$directory/receipt.json"
+          done
+          cmp first/receipt.json second/receipt.json
+          cmp first/interal-associative-index.sqlite second/interal-associative-index.sqlite
+          cat first/receipt.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interal-associative-index
+          path: ${{ runner.temp }}/first/interal-associative-index.sqlite
+          if-no-files-found: error
+          compression-level: 1
