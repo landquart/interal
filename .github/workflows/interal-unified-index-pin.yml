@@ -1,0 +1,67 @@
+name: Pin verified unified SQLite snapshot in Git
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/interal-unified-index-pin.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  pin:
+    if: github.repository == 'landquart/interal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      AUDIT_BRANCH: audit/associative-index-retrieval-optimization-20261202
+      RAW_SHA: ccd5f009fe3cf293ca92c958cef88113455d3d7f0ada74ca2f53f0e6733bfc19
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/audit/experimental-index/unified-index
+      - name: Fetch and authenticate the exact independently rebuilt SQLite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16597499243/zip" > verified-unified.zip
+          echo '3aac76be8270459943a5b63f3bb26184117c411e60fdf996ae4b1d153c3718bb  verified-unified.zip' | sha256sum -c
+          test "$(unzip -Z1 verified-unified.zip)" = 'interal-associative-index.sqlite'
+          unzip -q verified-unified.zip
+          echo "$RAW_SHA  interal-associative-index.sqlite" | sha256sum -c
+      - name: Compress without altering any SQLite bytes
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          db=interal-associative-index.sqlite
+          echo "Raw SQLite: $(stat -c '%s' "$db") bytes" | tee -a "$GITHUB_STEP_SUMMARY"
+          zstd -q -19 -T2 "$db" -o "$db.zst"
+          echo "Zstandard level 19: $(stat -c '%s' "$db.zst") bytes" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$(stat -c '%s' "$db.zst")" -ge 104857600 ]; then
+            zstd -q --ultra -22 -T2 -f "$db" -o "$db.zst"
+            echo "Zstandard level 22: $(stat -c '%s' "$db.zst") bytes" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          zstd -dc "$db.zst" | sha256sum | grep -Fx "$RAW_SHA  -"
+          sha256sum "$db.zst" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish one ordinary Git blob on the audit branch, only if it fits
+        run: |
+          set -euo pipefail
+          binary="$RUNNER_TEMP/interal-associative-index.sqlite.zst"
+          if [ "$(stat -c '%s' "$binary")" -ge 104857600 ]; then
+            echo "Not published to Git: compressed bytes exceed the GitHub single-file limit." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          test "$(git ls-remote origin "refs/heads/$AUDIT_BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          target=associativvordes/audit/experimental-index/unified-index/interal-associative-index.sqlite.zst
+          test ! -e "$target"
+          cp "$binary" "$target"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$target"
+          git diff --cached --name-only | grep -Fx "$target"
+          git commit -m 'Track the verified single-file associative index snapshot'
+          git push origin "HEAD:refs/heads/$AUDIT_BRANCH"
+          commit=$(git rev-parse HEAD)
+          test "$(git ls-remote origin "refs/heads/$AUDIT_BRANCH" | cut -f1)" = "$commit"
+          git show "$commit:$target" | sha256sum | grep -F "$(sha256sum "$binary" | cut -d' ' -f1)"
+          echo "Published commit: $commit" | tee -a "$GITHUB_STEP_SUMMARY"
