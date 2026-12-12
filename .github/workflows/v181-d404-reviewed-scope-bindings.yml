@@ -1,0 +1,51 @@
+name: V181 D404 Reviewed national scope bindings
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d404-reviewed-scope-bindings.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d404-reviewed-scope-bindings/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable published SQLite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/landquart/interal/88686291c26c98617abb13f401394843a194f08f/associativvordes/audit/experimental-index/unified-index/interal-associative-index.sqlite.zst' -o d403-unified.sqlite.zst
+          echo 'f5507bda894e126a5feeac5278f5c369802a7c308b89365473ad9e5bc8768e48  d403-unified.sqlite.zst' | sha256sum -c
+          zstd -dq d403-unified.sqlite.zst -o d403-unified.sqlite
+          echo 'ccd5f009fe3cf293ca92c958cef88113455d3d7f0ada74ca2f53f0e6733bfc19  d403-unified.sqlite' | sha256sum -c
+      - name: Validate dry run and reproduce exact reviewed-scope bindings
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d404-reviewed-scope-bindings"
+          cd "$RUNNER_TEMP"
+          mkdir d404-receipt
+          python "$P/replay.py" d403-unified.sqlite --dry-run > d404-receipt/dry-run.json
+          python "$P/replay.py" d403-unified.sqlite d404-reviewed.sqlite > d404-receipt/integration-receipt.json
+          python - "$P/local-verified.json" d404-receipt/integration-receipt.json <<'PY'
+          import json, sys
+          left, right = [json.load(open(p)) for p in sys.argv[1:]]
+          # SQLite versions may differ in physical layout; logical evidence and invariants must match.
+          for obj in (left, right): obj.pop('output_sha256')
+          assert left == right, (left, right)
+          PY
+          (cd d404-receipt; sha256sum dry-run.json integration-receipt.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d404-reviewed-scope-bindings-verified
+          path: ${{ runner.temp }}/d404-receipt/
+          if-no-files-found: error

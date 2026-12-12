@@ -1,0 +1,171 @@
+[
+  {
+    "census_id": "dd27b706231354a36a3629dcfd5cce66824c0cc217951294196aa3c3405c8058",
+    "census_sha256": "05c62da582bfe01ab760223705b38789ffc00f069528e7cb9462d81849c99176",
+    "raw_slot_sha256": "f32576879ccf11a46064b224e37b47a0f6ea750deb91ed14a42276f6b82d26cb",
+    "prior_overlay_sha256": null,
+    "language": "en",
+    "family": "et11:family:fac",
+    "reference": "effective\tadj",
+    "source_slot": 5,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      44349,
+      5,
+      "e66a73d81e44171a094caa69b1f6c7f3070c2cd6f88878330623a4e709ab7055",
+      "en-effective-en-adj-rdwLHI5r"
+    ],
+    "reviewed_gloss": "Of a group action: the identity is the only group element that fixes every point.",
+    "development_model": "stage643:development-model:fac:en:latin-pivot:effectivus",
+    "formation": "The established English adjective is specialized to distinguish actions in which nonidentity group elements have a nontrivial effect somewhere. The lexical use does not introduce a new formative. Use the existing D335 effectivus adjective pivot (participial effect- plus -ivus), not the separate abstract-noun effectus pivot; direct and French-mediated paths converge. This does not claim independent group-action word coinage or a new membership. D403 has separately documented :0–4 and :6 on this same model.",
+    "sources": [
+      [
+        "https://www.math.ias.edu/~goresky/pdf/Master.pdf#page=184",
+        "Appendix B.1 establishes effectiveness and distinguishes it from freeness."
+      ],
+      [
+        "https://kconrad.math.uconn.edu/blurbs/grouptheory/gpaction.pdf#page=9",
+        "Group actions; exact mathematical adjective and nontrivial effect on at least one point."
+      ],
+      [
+        "https://www.merriam-webster.com/dictionary/effective",
+        "Historical effectivus / participial effectus + -ivus."
+      ],
+      [
+        "https://www.cnrtl.fr/etymologie/effectif",
+        "French effectif independently traces to effectivus."
+      ]
+    ],
+    "locks": [
+      [
+        "stage643_v335_development_model_registry",
+        {
+          "id": "stage643:development-model:fac:en:latin-pivot:effectivus"
+        },
+        "4522997c0b30147ffc7de80451288a5e8617f5777933430604de33251b14257c"
+      ]
+    ]
+  },
+  {
+    "census_id": "7ae151418bf9b3c24eb86e681ed0e7c7d1077609673947149c83a273d4168618",
+    "census_sha256": "78351522d38a02b10c3c82de70d38633f89edc42f5be390fd863dfce7576bc6f",
+    "raw_slot_sha256": "08c053a076b8f62dcd1cf2cf0f5f8d9f00cab97488361f419c90499bcc4e737d",
+    "prior_overlay_sha256": null,
+    "language": "de",
+    "family": "et11:family:tex",
+    "reference": "kontextsensitiv\tadj",
+    "source_slot": 3,
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      110454,
+      3,
+      "82a232d598a76d8c79b50f7b377293b0a28177940b4eddbd709d0829c827c54f",
+      null
+    ],
+    "reviewed_gloss": "Kontextsensitive Sprache: eine Sprache, die durch eine kontextsensitive Grammatik erzeugt werden kann (Typ 1 der Chomsky-Hierarchie).",
+    "development_model": "stage643:model:tex:de:prefix:together:con",
+    "formation": "The D109 exact formal-language (not rule/grammar) evidence and the D403 same-adjective slots :0–2 are locked. The German adjective explicitly retains Kontext, from Latin contextus and con- + texere. Independent German formation or a calque on English context-sensitive preserve the TEX first component con-. This is not a claim about chronological priority or a SENT assignment. The member used as anchor is Kontext, not this external candidate.",
+    "sources": [
+      [
+        "https://theo.cs.ovgu.de/lehre04w/ti_lab/skript/script4.pdf#page=6",
+        "Definitions 4.12–13 and Theorem 4.16 define Typ 1 and explain the role of lexical Kontext."
+      ],
+      [
+        "https://doi.org/10.1016/S0019-9958(59)90362-6",
+        "Chomsky, formal-language hierarchy, original printed pages 143, 147–148."
+      ],
+      [
+        "https://www.duden.de/rechtschreibung/Kontext",
+        "Kontext, contextus, contexere, texere."
+      ]
+    ],
+    "locks": [
+      [
+        "model",
+        {
+          "id": "stage643:model:tex:de:prefix:together:con"
+        },
+        "07a9694b05c69c14c7cff81c52b23aaa9c30f686d34347819dcf79a43f9983b7"
+      ],
+      [
+        "membership",
+        {
+          "id": "et11:membership:12002"
+        },
+        "c9a791e637298da0dffd2a05f2124bff620058c41fd1df6b17e67ad2a8baf7fe"
+      ],
+      [
+        "stage643_v109_exact_univers_maintain_context",
+        {
+          "model": "stage643:model:tex:de:prefix:together:con",
+          "reference": "kontextsensitiv\tadj",
+          "reading": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe:110454:3"
+        },
+        "0b0d9df2ea37d6b046d354c85c748d56e83821163d00e6637a3578d6de95b926"
+      ]
+    ]
+  },
+  {
+    "census_id": "303aa09ec4a15c1790ea29ed17acd2002679496d949a50132126be573fb3fbfc",
+    "census_sha256": "0ecae4e8f85f1c1dc4a05d57a740dabfc7ebccc5e15b82d9f9f7ce02c61d02fd",
+    "raw_slot_sha256": "cf560b9853c26f1c34690f7901b191fa9591bea905dbc84d9748ae1b65444208",
+    "prior_overlay_sha256": "a3f573b0de57356e6a0fe0c128f98411decc65207db9136a679ddd613ebc78d0",
+    "language": "de",
+    "family": "et11:family:mir",
+    "reference": "Mirakelfrucht\tnoun",
+    "source_slot": 0,
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      578819,
+      0,
+      "07c957a6df3be0b2f4fe051db62bcce9dc1ebeb4faa8215fffab6b68a3daf2f5",
+      null
+    ],
+    "reviewed_gloss": "Wunderbeere (Synsepalum dulcificum), ein Sapotengewächs mit roten, ovalen Früchten, die Mirakulin enthalten.",
+    "development_model": "stage643:model:mir:de:latin-pivot:miraculum",
+    "formation": "The exact prior overlay already proves retained Mirakel + Frucht with anchor et11:membership:7464 and blocks whole-scope documentary clearance until the Sapotaceae gloss is annotated. The documented taxon/name and nickname explanation support the MIR miraculum pivot; independent German compounding or calquing both retain the same first constituent. No admission, date of transference, or distinct Ericaceae sense is claimed.",
+    "sources": [
+      [
+        "https://www.boga.unibe.ch/der_garten/bluehende_pflanzenvielfalt/2023/index_ger.html",
+        "Original Bern botanical garden account, November entry, ties the synonym to the species and Sapotaceae."
+      ],
+      [
+        "https://www.biuz.de/index.php/biuz/article/download/4876/4562/22747#page=1",
+        "German scientific usage of the exact name and genus/species (Sapotaceae)."
+      ],
+      [
+        "https://www.duden.de/rechtschreibung/Mirakel",
+        "German Mirakel directly continues Latin miraculum."
+      ],
+      [
+        "https://fwb-online.de/lemma/mirakel.s.2n",
+        "Historical direct account of Mirackel from Latin miraculum."
+      ]
+    ],
+    "locks": [
+      [
+        "model",
+        {
+          "id": "stage643:model:mir:de:latin-pivot:miraculum"
+        },
+        "c306e25520f0d2f345713144aa90644860ac7664c7dc7ac0eaa1fc3e42d2bc7e"
+      ],
+      [
+        "membership",
+        {
+          "id": "et11:membership:7464"
+        },
+        "e5ea21c537f9804304aa80a221abbd48506731ba76573afb844933ce923e24e6"
+      ],
+      [
+        "stage643_v23_shared_exact_morphology_cohorts",
+        {
+          "model": "stage643:model:mir:de:latin-pivot:miraculum",
+          "reference": "Mirakelfrucht\tnoun",
+          "reading": "de-scoped-native:Mirakelfrucht"
+        },
+        "a4c2131179a60a116113ea92937109b8e3dfded04c312214f9fefcd088ed54ff"
+      ]
+    ]
+  }
+]
