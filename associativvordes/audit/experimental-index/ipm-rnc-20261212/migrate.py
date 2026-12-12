@@ -16,6 +16,8 @@ import sys
 import tempfile
 import zipfile
 
+import lexique_heads as books
+
 from observations import (
     ASSOC, DIR, INPUTS, LABELS, NEW, OLD, PROFILE, TEXTS, TOKENS,
     canonical as dump, ipm, need, read_observations, sha,
@@ -35,6 +37,7 @@ D344_LOCK = REPAIR / "d344-residual-native-20261211/source-manifest-d344.json"
 DE_LOCK = REPAIR / "d332-contextual-experimental-20261210/leipzig-source-lock-d332.json"
 LANGS = ("de", "en", "es", "fr", "it", "ru")
 POS = {"noun": "S", "verb": "V", "adj": "A", "adv": "ADV"}
+INDEX_PROFILE = PROFILE + "+lexique383.1"
 J = json.loads
 COUNTER = collections.Counter
 
@@ -283,12 +286,12 @@ def same(x, y):
                for a, b in zip(x, y)) and len(x) == len(y)
 
 
-def profiles(c, out, roster):
+def profiles(c, out, roster, french):
     """Update every affected projection. Recheck all six languages from 56,650 pairs."""
-    for tab, selector in (("ipm_lexeme", "language='ru'"),
-                          ("stage643_frequency_replay", "lexeme_id in (select lexeme_id from rnc_current_head)"),
-                          ("binding", "membership_id in (select id from membership where language='ru')"),
-                          ("direct_preferred_model", "lexeme_id in (select lexeme_id from rnc_current_head)")):
+    for tab, selector in (("ipm_lexeme", "language='ru' or id in (select lexeme_id from lexique383_verified_head)"),
+                          ("stage643_frequency_replay", "lexeme_id in (select lexeme_id from rnc_current_head union select lexeme_id from lexique383_verified_head)"),
+                          ("binding", "membership_id in (select id from membership where language='ru' or lexeme_id in (select lexeme_id from lexique383_verified_head))"),
+                          ("direct_preferred_model", "lexeme_id in (select lexeme_id from rnc_current_head union select lexeme_id from lexique383_verified_head)")):
         history(c, tab, selector)
     cfg = collections.defaultdict(dict)
     sources = []
@@ -316,15 +319,22 @@ def profiles(c, out, roster):
                 typed, weighted = meta["typed_frequency"], meta["weighted_IPM"]
                 profile = J(p)
                 replay = J(c.execute("select payload from stage643_frequency_replay where lexeme_id=?", (i,)).fetchone()[0])
-                if lang == "ru":
+                if lang == "ru" or i in french:
                     old_ipm, old_f = profile["weighted_IPM"], [lo, hi]
-                    need(i in new_heads and OLD in profile["IPM"], "mixed or absent parent")
+                    if lang == "ru":
+                        need(i in new_heads and OLD in profile["IPM"], "mixed or absent parent")
+                        source, new_row = OLD, new_heads[i]
+                    else:
+                        need(lang == "fr" and books.SOURCE_ID in profile["IPM"], "book evidence identity")
+                        source, new_row = books.SOURCE_ID, french[i]
+                        need(profile["IPM"][source] == new_row["prior_IPM"] and f[0] == lo and f[1] <= hi + 1e-10,
+                             "unrelated change in book interval")
                     need(not profile.get("sense_IPM_certified"), "approved sense requires explicit handling")
                     n_changes += not same([lo, hi], f)
                     for x in (profile, replay):
                         x["source_evidence"] = [s for s in x.get("source_evidence", [])
-                                                if OLD not in dump(s)] + [new_heads[i]]
-                        x.update(F=f, source_F=f, IPM=values, frequency_revision=PROFILE)
+                                                if source not in dump(s)] + [new_row]
+                        x.update(F=f, source_F=f, IPM=values, frequency_revision=INDEX_PROFILE)
                         apply_metadata(x, cats, meta)
                         need(OLD not in dump(x), "legacy source in current projection")
                     c.execute("update ipm_lexeme set F_lower=?,F_upper=?,payload=? where id=?", (*f, dump(profile), i))
@@ -353,17 +363,17 @@ def profiles(c, out, roster):
                 n += 1
         files[lang] = dict(rows=n, sha256=sha(path))
     need(originals.keys() == roster.keys(), "missing original pair")
-    manifest = dict(schema="interal-ipm-index/1", profile=PROFILE, files=files, sources=sources)
+    manifest = dict(schema="interal-ipm-index/1", profile=INDEX_PROFILE, files=files, sources=sources)
     digest = write_json(out / "profiles.json", manifest)
     updated = collections.Counter()
     for mid, i in c.execute("select b.membership_id,m.lexeme_id from binding b "
-                            "join membership m on b.membership_id=m.id where m.language='ru' order by 1").fetchall():
+                            "join membership m on b.membership_id=m.id where m.language='ru' or m.lexeme_id in (select lexeme_id from lexique383_verified_head) order by 1").fetchall():
         f, typed = freq[i]
         c.execute("update binding set F_lower=?,F_upper=?,typed_frequency=? where membership_id=?",
                   (*f, int(typed), mid))
         updated["binding"] += 1
     for scope, i, p in c.execute("select scope,lexeme_id,payload from direct_preferred_model order by 1").fetchall():
-        if i in new_heads:
+        if i in new_heads or i in french:
             x = J(p)
             f = freq[i][0]
             x.update(F=f, F_upper=f[1], updated_F_upper=f[1])
@@ -374,9 +384,10 @@ def profiles(c, out, roster):
     return freq, digest, updated, originals
 
 
-def ranks(c, out, freq, extra):
+def ranks(c, out, freq, extra, french):
     """Scope: D344 recorded pools. No inheritance of a discarded competitor by stale F thresholds."""
     stats = {}
+    book_words = {v["word"] for v in french.values()}
     with (out / "representatives.jsonl").open("w", encoding="utf-8") as log:
         for table in RANKS:
             cnt = COUNTER()
@@ -391,9 +402,14 @@ def ranks(c, out, freq, extra):
                 old_set = curr["possible_documented_representatives"]
                 strict_before = pool["strict_recorded_representative"]
                 candidates = curr["documented_candidates"]
+                books_changed = any(x["lexeme"] in french for x in candidates)
+                if curr["language"] == "fr":
+                    for _, ref, *_ in pool["recorded_competitors"]:
+                        need(ref not in french and str(ref).split("\t")[0] not in book_words,
+                             "new French external/internal competitor identity")
                 for x in candidates:
                     f, typed = freq[x["lexeme"]]
-                    if curr["language"] != "ru":
+                    if curr["language"] != "ru" and x["lexeme"] not in french:
                         need(same(x["F"], f), "other language candidate mismatch")
                     x.update(F=f, typed_frequency=typed)
                 candidate_map = {x["lexeme"]: x["F"] for x in candidates}
@@ -404,7 +420,15 @@ def ranks(c, out, freq, extra):
                                if all(high >= low for low, _ in candidate_map.values()))
                 need(proof == possible, "dominance mismatch")
                 cnt["checked"] += 1
-                if curr["language"] != "ru":
+                if books_changed:
+                    # Only the recorded French bucket's upper endpoint moves; unrelated
+                    # external bounds and empty-coverage safeguards are not replaced.
+                    need(curr["language"] == "fr" and strict_before is None
+                         and curr["new_or_changed_model_competitor_coverage_requires_recheck"]
+                         and same([curr["frequency_bounds"][0]], [bounds[0]]), "French coverage drift")
+                    history(c, table, "model=?", (model,))
+                    history(c, "stage643_current_recorded_pool", "model=? and rank_table=?", (model, table))
+                elif curr["language"] != "ru":
                     need(prior == winner and old_set == possible, "unrelated rank drift " + model)
                     continue
                 floor = bounds[0]
@@ -412,7 +436,9 @@ def ranks(c, out, freq, extra):
                 revised_caps = {}
                 for competitor in pool["recorded_competitors"]:
                     kind, ref, original, previous_cap = competitor
-                    if kind == "external":
+                    if books_changed:
+                        pass  # The source of this unaffected recorded competitor has not changed.
+                    elif kind == "external":
                         word = ref.split("\t")[0]
                         obs = extra.get(word)
                         # Unknown web + subtitle sources retain the absolute F ceiling.
@@ -426,7 +452,8 @@ def ranks(c, out, freq, extra):
                     if competitor[-1] >= floor:
                         held.append(competitor)
                 for x in curr["open_external_competitors"]:
-                    x[-1] = revised_caps.get(x[0], 100.0)
+                    if not books_changed:
+                        x[-1] = revised_caps.get(x[0], 100.0)
                 recheck = curr["new_or_changed_model_competitor_coverage_requires_recheck"]
                 status = ("no_confirmed_candidate" if not possible else
                           "documented_intervals_overlap" if not winner else
@@ -448,15 +475,19 @@ def ranks(c, out, freq, extra):
                 c.execute(f"update {table} set payload=? where model=?", (dump(curr), model))
                 c.execute("update stage643_current_recorded_pool set payload=? where rank_table=? and model=?",
                           (dump(pool), table, model))
-                cnt.update({"RU": 1, "documented_before": int(bool(prior)), "documented_after": int(bool(winner)),
+                metrics = {"RU": 1, "documented_before": int(bool(prior)), "documented_after": int(bool(winner)),
                             "new_documented": int(bool(winner and not prior)), "lost_documented": int(bool(prior and not winner)),
                             "different_documented_id": int(bool(winner and prior and prior != winner)),
                             "possible_changed": int(old_set != possible), "recorded_strict_before": int(bool(strict_before)),
-                            "recorded_strict_after": int(bool(strict)), "recorded_strict_changed": int(strict_before != strict)})
+                            "recorded_strict_after": int(bool(strict)), "recorded_strict_changed": int(strict_before != strict)}
+                if books_changed:
+                    del metrics["RU"]
+                    metrics = {"FR_touched":1, **{"FR_" + k:v for k,v in metrics.items()}}
+                cnt.update(metrics)
                 log.write(dump(dict(table=table, model=model, before=prior, after=winner, old_possible=old_set,
                                     possible=possible, old_strict=strict_before, strict=strict, floor=floor,
                                     bounds=candidate_map, competitors=pool["recorded_competitors"], status=status)) + "\n")
-            need(cnt["RU"] == 460, "rank census")
+            need(cnt["RU"] == 460 and cnt["FR_touched"] == 56, "rank census")
             stats[table] = cnt
     return stats
 
@@ -472,9 +503,10 @@ def validation(c, out, roster, originals, before, image_hash):
     need(not c.execute("select 1 from ipm_lexeme_source a left join ipm_spelling b using(language,word,source_id) "
                        "where a.observed_spelling_ipm is not b.observed_ipm limit 1").fetchone(), "head projection")
     need(not c.execute("select 1 from stage643_membership_ipm m join ipm_lexeme_source a using(lexeme_id,source_id) "
-                       "where m.source_id=? and (m.ipm_lower is not a.ipm_lower or m.ipm_upper is not a.ipm_upper or "
+                       "where (m.source_id=? or m.source_id=? and m.lexeme_id in (select lexeme_id from lexique383_verified_head)) "
+                       "and (m.ipm_lower is not a.ipm_lower or m.ipm_upper is not a.ipm_upper or "
                        "m.lexical_point_ipm is not a.lexical_point_ipm or m.observed_spelling_ipm is not a.observed_spelling_ipm "
-                       "or m.state is not a.state) limit 1", (NEW,)).fetchone(), "membership frequency")
+                       "or m.state is not a.state) limit 1", (NEW,books.SOURCE_ID)).fetchone(), "membership frequency")
     need(not c.execute("select 1 from binding b join membership m on b.membership_id=m.id "
                        "join ipm_lexeme l on l.id=m.lexeme_id where b.F_lower is not l.F_lower "
                        "or b.F_upper is not l.F_upper limit 1").fetchone(), "binding projection")
@@ -516,6 +548,7 @@ def main():
     out = args.out.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     inputs = {p.name: sha(p) for p in (DIR / "observations.py", DIR / "migrate.py",
+              DIR / "lexique_heads.py", books.EVIDENCE,
               ENGINE / "engine_adapter.py", ENGINE / "frequency_profile_contract.py", D344_LOCK, DE_LOCK, *INPUTS)}
     if out.exists():
         receipt = J((out / "receipt.json").read_text())
@@ -540,8 +573,11 @@ def main():
             snapshot = protected(c)
             roster = original_scope(c)
             slots, external = migrate_slots(c, stage)
-            freq, profile_digest, changed, original = profiles(c, stage, roster)
-            ranking = ranks(c, stage, freq, external)
+            french = books.apply(c, stage, history)
+            need(not set(french).intersection(i for i, _ in roster), "overlap with original cohort")
+            slots["additional_explicit_FR_book_zero"] = len(french)
+            freq, profile_digest, changed, original = profiles(c, stage, roster, french)
+            ranking = ranks(c, stage, freq, external, french)
             after = validation(c, stage, roster, original, before, snapshot)
             # Original model and membership JSON are historical review products.
             # Expose recalculated F and rankings via explicitly current projections.
@@ -552,7 +588,7 @@ def main():
             c.execute("create view rnc_current_model as select r.model,r.payload as ranking,p.payload as competitor_pool "
                       "from stage643_model_rank r join stage643_current_recorded_pool p on p.model=r.model "
                       "and p.rank_table='stage643_model_rank'")
-            delta = dict(schema="interal-experimental-rnc-migration/1", profile=PROFILE, inputs=inputs,
+            delta = dict(schema="interal-experimental-rnc-migration/1", profile=INDEX_PROFILE, inputs=inputs,
                          parent=BASE, source_sha256=SOURCE, profile_sha256=profile_digest,
                          before=before, after=after, observed=slots, updates=changed, ranks=ranking,
                          protected_sha256=snapshot, historical_evidence_tables=c.execute(

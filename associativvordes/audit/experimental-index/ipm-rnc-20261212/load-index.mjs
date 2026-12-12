@@ -8,7 +8,11 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SCHEMA = 'interal-ipm-index/1';
-const PROFILE = 'rnc-main-426191860-20261212';
+const PROFILE = 'rnc-main-426191860-20261212+lexique383.1';
+const LEX383 = 'fr/lexique383.livres.lemma.cleaned_ipm6.json';
+const BOOK_SHA = 'da34b16b3f3b047e8425e95d1fc7859f4b5488820011c11412a4810cb6cbb9dd';
+const BOOK_IDS = '8a9d23f1775882403faa92577a270c04dbf649018551c05d871e3b81bfd2ca1b';
+
 const LANGS = Object.freeze(['de', 'en', 'es', 'fr', 'it', 'ru']);
 const WEIGHT = Object.freeze({ mixed: 1, normative: 3, subtitles: 3, web: 3 });
 const RNC_SHA = '78ac2738ec349b8a8fb4135aa927bc044861a35411cf70796c5a7d37e0e2ad2d';
@@ -310,6 +314,11 @@ export function createIndexLoader(contract = productionIndependentContract) {
       payloads.set(lang, payload);
     }
     // Check the separately pinned evidence file even on a cache hit.
+    const bookChecks = [];
+    if (contract === productionIndependentContract) {
+      const bookBytes = readBounded(join(dir,'lexique383-book-heads.json'), 128 * 1024);
+      need(sha(bookBytes) === BOOK_SHA, 'Lexique book witness SHA-256 mismatch');
+    }
     const rncEvidence = contract.lockedRncData ? readRncEvidence(dir, manifest) : null;
     need(sha(readBounded(indexPath, 256 * 1024)) === profileSha256, 'Profile changed during load; retry the generation');
     // Recheck the file hashes even on cache hits. Only validated identical bytes
@@ -327,6 +336,14 @@ export function createIndexLoader(contract = productionIndependentContract) {
       need(lines.length === manifest.files[lang].rows, 'Shard row count mismatch: ' + lang);
       for (const line of lines) {
         const row = checkRow(JSON.parse(line), lang, manifest.sources, counts.get(lang));
+        if (lang === 'fr' && contract === productionIndependentContract) {
+          const book = row.sources.find(src => src.id === LEX383);
+          if (book.status === 'lexique383_explicit_published_head_zero' || book.point === 0 || book.head === 0) {
+            need(book.status === 'lexique383_explicit_published_head_zero' && book.point === 0 && book.head === 0,
+                 'Unlicensed French book point: ' + row.id);
+            bookChecks.push(JSON.stringify([row.id,row.word]));
+          }
+        }
         if (lang === 'ru' && rncEvidence) {
           const obs = rncEvidence.get(row.id);
           const normative = row.sources.find(src => src.id === RNC);
@@ -368,6 +385,7 @@ export function createIndexLoader(contract = productionIndependentContract) {
     }
     need(allIds.size === contract.lexemes && pairs === contract.pairs, 'Index lexeme/source-pair census drift');
     if (contract === productionIndependentContract) {
+      need(sha(bookChecks.sort(byText).join('\n') + '\n') === BOOK_IDS, 'Lexique head identity drift');
       need(sha(tagged.sort(byText).join('\n') + '\n') === POS_IDS_SHA, 'POS identity evidence drift');
     }
     const empty = Object.freeze([]);

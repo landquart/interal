@@ -208,6 +208,15 @@ test('optional integration: run the real CLI and read all 56,650 pairs', {
   assert.equal(output.profileSha256,manifest.profileSha256);
   assert.deepEqual(output.row,manifest.get('ru','et11:lexeme:10012','ректификация'));
   assert.ok(output.row.sources.some(s=>s.id===currentRNC));
+  const book = row => row.sources.find(s => s.id.startsWith('fr/lexique383.'));
+  const head = book(manifest.get('fr', 'et11:lexeme:10195', 'salvation'));
+  assert.equal(head.status, 'lexique383_explicit_published_head_zero');
+  assert.equal(head.point, 0);
+  assert.equal(head.head, 0);
+  const missing = book(manifest.get('fr', 'et11:lexeme:10149', 'dessalement'));
+  assert.equal(missing.hi, null);
+  assert.equal(missing.point, null);
+  assert.equal(book(manifest.get('fr', 'et11:lexeme:13173', 'cardiopulmonaire')).point, null);
 });
 
 test('authoritative RNC head data reject mutated rows and whole-head lexical points', t => {

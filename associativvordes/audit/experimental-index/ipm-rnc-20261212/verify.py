@@ -1,4 +1,5 @@
 import copy
+import lexique_heads as books
 import json
 from pathlib import Path
 import sqlite3
@@ -11,6 +12,25 @@ from migrate import BASE, SOURCE, documented
 
 
 class Capture(unittest.TestCase):
+    def test_lexique_only_explicit_same_head_zero(self):
+        self.assertEqual(sha(books.EVIDENCE), books.DIGEST)
+        proof = json.loads(books.EVIDENCE.read_bytes())
+        rows = proof["native_lines"]
+        self.assertEqual(len(rows), 227)
+        self.assertTrue(all(x[2:4] == ["0.00", "0.00"] for x in rows.values()))
+        entries = [int(n) for n,r in rows.items() if r[0] == "salvation"]
+        self.assertEqual(entries, [117922])
+        direct = dict(scope=books.SCOPE, word="salvation", lexeme="id", source=books.SOURCE_ID,
+                      source_sha256=books.TABLE_SHA, raw_sha256=books.RAW_SHA, IPM=[0,.01],
+                      approved_spelling_rows=[], evidence_id="checked",
+                      raw_loci=[["salvation","NOM",None,"0.00",117922,rows["117922"][4]]])
+        check = lambda row: books.validate_head("salvation","id",dict(proofs=[row]),.01,rows)
+        self.assertEqual(check(direct)["IPM"], [0,0])
+        for bad in (dict(raw_loci=[]),dict(word="autre"),dict(raw_sha256="wrong edition"),
+                    dict(raw_loci=[["salvation","NOM",None,"0.07",117922,rows["117922"][4]]])):
+            with self.assertRaises(ValueError):
+                check({**direct,**bad})
+
     def test_all_counter_forms(self):
         for text, value in (("1 пример", 1), ("2 примера", 2), ("5 примеров", 5),
                             ("296 754 примера", 296754), ("296\u00a0754 примера", 296754),
@@ -65,9 +85,25 @@ def audit(folder):
         assert one("select id from ipm_source where language='ru' and category='normative'") == NEW
         assert one("select count(*) from rnc_current_membership where language='ru'") == 846
         assert one("select count(*) from rnc_current_model") == 4008
-        assert one("select count(*) from rnc_revision_before where table_name='ipm_lexeme_source'") == 1740
+        assert one("select count(*) from rnc_revision_before where table_name='ipm_lexeme_source'") == 1937
+        assert sha(folder / books.EVIDENCE.name) == books.DIGEST
+        nums = json.loads((folder / books.EVIDENCE.name).read_bytes())["native_lines"]
+        fr = list(db.execute("select b.lexeme_id,b.word,b.payload,s.ipm_lower,s.ipm_upper,s.lexical_point_ipm,"
+                             "s.observed_spelling_ipm,s.state from lexique383_verified_head b "
+                             "join ipm_lexeme_source s using(lexeme_id) where s.source_id=? order by b.lexeme_id",
+                             (books.SOURCE_ID,)))
+        assert len(fr) == 197 and len({r[1] for r in fr}) == 163
+        for i,w,p,*v in fr:
+            assert v == [0,0,0,0,books.STATUS]
+            evidence = json.loads(p)
+            assert evidence["lexeme"] == i and evidence["word"] == w and evidence["head_lines"]
+            assert all(nums[str(n)][0] == w and nums[str(n)][2:4] == ["0.00","0.00"] for n in evidence["head_lines"])
+        assert one("select count(*) from stage643_membership_ipm where state='lexique383_explicit_published_head_zero'") == 62
+        assert one("select count(*) from ipm_lexeme_source where source_id like 'fr/lexique%' and ipm_upper is null") == 106
+        assert one("select count(*) from ipm_lexeme_source where word='cardiopulmonaire' and source_id like "
+                   "'fr/lexique%' and lexical_point_ipm is null") == 2
         assert one("select count(*) from ipm_lexeme_source where ipm_upper is null") == 116
-        assert one("select count(*) from ipm_lexeme_source where lexical_point_ipm is not null") == 6885
+        assert one("select count(*) from ipm_lexeme_source where lexical_point_ipm is not null") == 7082
         assert one("select count(*) from ipm_lexeme where F_lower=F_upper") == 1
         # For each of 736 old slots verify the DB, not just generated output.
         items = [json.loads(s) for s in (folder / "original-736.jsonl").read_text().splitlines()]
