@@ -15,7 +15,7 @@ export const normalizeLemma = normalizeText;
 export { buildSearchForm, isUsableSearchForm, stripDiacritics, transliterateRussianForSearch };
 
 function finitePositiveNumber(value) {
-  if (value === '' || value == null) return null;
+  if (typeof value !== 'number' && !(typeof value === 'string' && value.trim())) return null;
   const number = Number(value);
   return Number.isFinite(number) && number >= 0 ? number : null;
 }

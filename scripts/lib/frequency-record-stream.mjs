@@ -6,7 +6,7 @@ const IPM_FIELDS = ['ipm', 'IPM', 'frequency', 'freq'];
 const WORD_FIELDS = ['word', 'lemma', 'form'];
 
 function finitePositiveNumber(value) {
-  if (value === '' || value == null) return null;
+  if (typeof value !== 'number' && !(typeof value === 'string' && value.trim())) return null;
   const number = Number(value);
   return Number.isFinite(number) && number >= 0 ? number : null;
 }
@@ -89,7 +89,7 @@ function parseJsonStringAt(buffer, start) {
 }
 
 function skipWhitespace(buffer, index) {
-  while (index < buffer.length && /\s/.test(buffer[index])) index += 1;
+  while (index < buffer.length && /[ \t\n\r]/.test(buffer[index])) index += 1;
   return index;
 }
 
@@ -121,49 +121,61 @@ function findJsonValueEnd(buffer, start) {
 async function* topLevelEntries(filePath) {
   const stream = createReadStream(filePath, { encoding: 'utf8' });
   try {
-  let buffer = '';
-  let index = 0;
-  let container = null;
-  let arrayIndex = 0;
-  for await (const chunk of stream) {
-    buffer += chunk;
-    parseLoop: while (true) {
-      index = skipWhitespace(buffer, index);
-      if (!container) {
+    let buffer = '';
+    let index = 0;
+    let container = null;
+    let closed = false;
+    let needSeparator = false;
+    let afterComma = false;
+    let arrayIndex = 0;
+    for await (const chunk of stream) {
+      buffer = buffer.slice(index) + chunk;
+      index = 0;
+      while (true) {
+        index = skipWhitespace(buffer, index);
         if (index >= buffer.length) break;
-        container = buffer[index];
-        if (container !== '[' && container !== '{') throw new Error(`Unsupported JSON root in ${filePath}`);
-        index += 1;
-      }
-      index = skipWhitespace(buffer, index);
-      if (index >= buffer.length) break;
-      if ((container === '[' && buffer[index] === ']') || (container === '{' && buffer[index] === '}')) break parseLoop;
-      if (buffer[index] === ',') { index += 1; continue; }
-
-      if (container === '[') {
-        const end = findJsonValueEnd(buffer, index);
-        if (end == null) break;
-        yield { key: String(arrayIndex++), value: JSON.parse(buffer.slice(index, end)), root: 'array' };
-        index = end;
-      } else {
-        if (buffer[index] !== '"') throw new Error(`Expected object key in ${filePath}`);
-        const parsedKey = parseJsonStringAt(buffer, index);
-        if (!parsedKey) break;
-        let valueStart = skipWhitespace(buffer, parsedKey.end);
-        if (valueStart >= buffer.length) break;
-        if (buffer[valueStart] !== ':') throw new Error(`Expected colon after object key in ${filePath}`);
-        valueStart = skipWhitespace(buffer, valueStart + 1);
-        const end = findJsonValueEnd(buffer, valueStart);
-        if (end == null) break;
-        yield { key: parsedKey.value, value: JSON.parse(buffer.slice(valueStart, end)), root: 'object' };
-        index = end;
-      }
-      if (index > 1024 * 1024) {
-        buffer = buffer.slice(index);
-        index = 0;
+        if (closed) throw new Error(`Trailing data after JSON root in ${filePath}`);
+        if (!container) {
+          container = buffer[index++];
+          if (container !== '[' && container !== '{') throw new Error(`Unsupported JSON root in ${filePath}`);
+          continue;
+        }
+        const closer = container === '[' ? ']' : '}';
+        if (buffer[index] === closer && !afterComma) {
+          index += 1;
+          closed = true;
+          continue;
+        }
+        if (needSeparator) {
+          if (buffer[index] !== ',') throw new Error(`Expected JSON delimiter in ${filePath}`);
+          index += 1;
+          needSeparator = false;
+          afterComma = true;
+          continue;
+        }
+        if (container === '[') {
+          const end = findJsonValueEnd(buffer, index);
+          if (end == null) break;
+          yield { key: String(arrayIndex++), value: JSON.parse(buffer.slice(index, end)), root: 'array' };
+          index = end;
+        } else {
+          if (buffer[index] !== '"') throw new Error(`Expected JSON object key in ${filePath}`);
+          const parsedKey = parseJsonStringAt(buffer, index);
+          if (!parsedKey) break;
+          let valueStart = skipWhitespace(buffer, parsedKey.end);
+          if (valueStart >= buffer.length) break;
+          if (buffer[valueStart] !== ':') throw new Error(`Expected colon after JSON object key in ${filePath}`);
+          valueStart = skipWhitespace(buffer, valueStart + 1);
+          const end = findJsonValueEnd(buffer, valueStart);
+          if (end == null) break;
+          yield { key: parsedKey.value, value: JSON.parse(buffer.slice(valueStart, end)), root: 'object' };
+          index = end;
+        }
+        needSeparator = true;
+        afterComma = false;
       }
     }
-  }
+    if (!closed) throw new Error(`Truncated JSON root in ${filePath}`);
   } finally {
     stream.destroy();
   }

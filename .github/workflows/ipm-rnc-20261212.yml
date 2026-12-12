@@ -1,0 +1,105 @@
+name: Experimental IPM D344 to NKRJa main 426191860
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-rnc-20261212.yml'
+      - 'associativvordes/audit/experimental-index/ipm-rnc-20261212/**'
+      - 'associativvordes/frequency lists/ru/observations/rnc-main-20261212.supplement.json'
+      - 'tests/ipm-rnc-migration.test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IPM: associativvordes/audit/experimental-index/ipm-rnc-20261212
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          show-progress: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/bibliotheca/
+            !/associativvordes/swow_association_strength/
+            !/associativvordes/retrieval-optimization/
+            !/associativvordes/audit/
+            /associativvordes/audit/experimental-index/
+            !/associativvordes/audit/experimental-index/**/*.gz
+            !/associativvordes/audit/experimental-index/ipm-source-repair-results/wacky-denominators-20261210/
+            !/associativvordes/audit/experimental-index/ipm-source-repair-results/itwac-denominator-20261210/
+            !/associativvordes/audit/experimental-index/ipm-source-repair-results/leipzig-contextual-20261210/
+            /associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds/
+            !/audit/
+            !/data/
+            /data/morphology-evidence/sources/
+            /audit/associative-family-v5/
+            /audit/associative-family-normative/
+            /audit/associative-external-preparation/import-validation/*-manifest.json
+            /audit/associative-external-preparation/import-validation/GLOBAL-CATALOG.json
+            /audit/associative-external-preparation/verification08/
+            /audit/associative-external-preparation/pilot-validation/CASES.ndjson.gz
+            /audit/associative-external-preparation/certification01/CATALOG.json
+            /audit/associative-index-stage-2.3/
+            /audit/associative-index-stage-4.3/source-replay-receipt.json
+            /audit/associative-index-stage-2.2/reviewed-cases.json
+            /audit/associative-index-stage-3.1/results/*.json
+            /audit/associative-index-stage-4.9/source-lock.json
+            /audit/associative-index-stage-4.9/summary.json
+            /audit/associative-index-stage-5.4/final-receipt.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch and authenticate immutable D344, check observed batches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16455603367/zip" > "$RUNNER_TEMP/d344.zip"
+          echo "66905468c70d891915255d2d66d3dd9c366e46c6d4018e770b512e91b7d95e14  $RUNNER_TEMP/d344.zip" | sha256sum -c
+          python "$IPM/verify.py"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Stream all original tables, validate known losses and dry-run the migration
+        run: |
+          set -euo pipefail
+          node "$IPM/replay-history.mjs" "$RUNNER_TEMP/history" &
+          history=$!
+          python "$IPM/migrate.py" --archive "$RUNNER_TEMP/d344.zip" --out "$RUNNER_TEMP/dry" --dry-run
+          wait "$history"
+      - name: Independently rebuild twice, verify SQLite and all six search shards
+        run: |
+          set -euo pipefail
+          for output in index second; do
+            python "$IPM/migrate.py" --archive "$RUNNER_TEMP/d344.zip" --expect "$RUNNER_TEMP/dry/receipt.json" --out "$RUNNER_TEMP/$output"
+          done
+          cmp "$RUNNER_TEMP/index/index.sqlite" "$RUNNER_TEMP/second/index.sqlite"
+          cmp "$RUNNER_TEMP/index/receipt.json" "$RUNNER_TEMP/second/receipt.json"
+          python "$IPM/verify.py" "$RUNNER_TEMP/index"
+          cp "$RUNNER_TEMP/history/history.json" "$RUNNER_TEMP/index/"
+          node "$IPM/calculate.mjs" "$RUNNER_TEMP/index" --verify "$RUNNER_TEMP/index/history.json" | tee "$RUNNER_TEMP/index/runtime.json"
+          node "$IPM/calculate.mjs" "$RUNNER_TEMP/index" ru et11:lexeme:10012 ректификация
+      - name: All repository tests including actual migrated data
+        run: INTERAL_EXPERIMENTAL_IPM_INDEX="$RUNNER_TEMP/index" npm test
+      - name: Package immutable experimental outputs only
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/index"
+          zstd -q -6 -T2 --rm index.sqlite
+          echo "$GITHUB_SHA" > source-commit.txt
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-ipm-rnc-426191860
+          path: ${{ runner.temp }}/index/
+          if-no-files-found: error
+          compression-level: 1
