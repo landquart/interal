@@ -1,4 +1,28 @@
-# Unified associative index (development)
+# D414 development index
+
+Use [D414](https://github.com/landquart/interal/actions/runs/49084389416) for development. D411 and D413 are superseded. Their auxiliary archive views included internal validation data and a review proposal for a validation-only family. Do not use those views to train, tune, evaluate or select candidates. No change was made to production or to previously confirmed decisions. Prior inspection of the validation example means it cannot be claimed as unseen.
+
+The immutable D407 substrate retains historical data from multiple partitions. Only the d414_* projection and its exports are intended for development. split_lock.py reconstructs split.b64 from the original v25 SQLite. It checks disjoint family and lexical IDs. The 7,651 development rows include 545 records removed from the old working register. Later decisions stay separate. There are 112 original development families and 28 internal validation families. Within D414, scopes.jsonl covers the 8,188 current bindings including owner decisions. family-coverage.jsonl covers the original 112 × 6 development cells. The primary rank projection contains 4,007 nonempty models. The working projection includes an extra counterfactual. Never add these projections together.
+
+To reproduce the artifact use [the workflow](../../../../.github/workflows/interal-d414.yml) or supply the uncompressed D407 SQLite and the pinned ET1.1 database directory. Use an unused output path.
+
+```sh
+python d414.py source.db database output --dry-run
+python d414.py source.db database output
+python lineage.py v25/intake-v25.sqlite output/interal-d414.sqlite > fresh.jsonl
+base64 -d lineage.b64 | gzip -dc | cmp - fresh.jsonl
+```
+
+The lineage ledger records 395 bases, 84 unresolved roles, 44 owner dispositions and 45 historical derivative records. For the last 45, 13 have historical alternatives, two have protected holds, one needs membership review, six more have frozen unbound status, two more have v25 queue dispositions and 21 lack these links. These categories describe the audit and cannot authorize new membership. The 33 successor links use an explicit owner reference and equal lexeme and sense IDs.
+
+Source details
+
+- pack_v26.py reconstructs the compressed gloss projection from the v26 handoff with the original identity table. Every row is bound to an ordered eight-field identity digest. The owner meaning hints come from v25 owner_family and are unapproved.
+- Kaikki.org / Wiktextract (Tatu Ylonen, LREC 2022), English Wiktionary contributors, [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Per-article URLs and hashes are in readings.json. The 66 supplementary articles differ from frozen rows. They provide no automatic substitution. Source histories remain with the corresponding Wiktionary entries.
+- F intervals come from D407. A and Pe follow the methodology dated 11 December, pp. 30–32 (PDF SHA-256 69a4c634bba62d433144e056afc845a8e8da9335e59accbea079de415d1a3552). With no paired Qwen and DeepSeek assessment, the conservative range is A ∈ [0,100] and Pe ∈ [0,Fmax]. Nominal scores are null. No final ranking or approval follows from these bounds. Primary-word and SWOW checks remain pending.
+- D414 retains 116 unknown upper limits. It never writes to the original IPM tables. To roll back, select the unmodified D407 source.
+
+## Historical D403 build
 
 The [unified index workflow](../../../../.github/workflows/interal-unified-index.yml)
 produces **one standalone file**: `interal-associative-index.sqlite`. Download the
