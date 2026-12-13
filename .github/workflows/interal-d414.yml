@@ -1,0 +1,65 @@
+name: D414 integrated development index
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/interal-d414.yml'
+      - 'associativvordes/audit/experimental-index/unified-index/d414.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /associativvordes/audit/experimental-index/unified-index/d414.py
+            /associativvordes/audit/experimental-index/unified-index/split.b64
+            /associativvordes/audit/experimental-index/unified-index/v26.b64
+            /associativvordes/audit/experimental-index/unified-index/readings.json
+      - uses: actions/checkout@v4
+        with:
+          ref: f31c799cc43341cc7f977df8677549de8db79504
+          path: et
+          persist-credentials: false
+          sparse-checkout: associativvordes/etalon-stage-1.1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49050587083
+          name: interal-unified-d407
+          path: parent
+      - name: Check both inputs and independently replay all decisions
+        run: |
+          set -euo pipefail
+          (cd parent && sha256sum -c SHA256SUMS)
+          zstd -qd parent/interal-associative-index.sqlite.zst -o source.db
+          E=et/associativvordes/etalon-stage-1.1
+          python "$E/assemble.py" "$E" unpacked
+          D=$(dirname "$(find unpacked -name memberships.jsonl -print -quit)")
+          P=associativvordes/audit/experimental-index/unified-index/d414.py
+          python "$P" source.db "$D" final --dry-run > dry.json
+          python "$P" source.db "$D" final | tee receipt.jsonl
+          head -1 receipt.jsonl | cmp - dry.json
+          grep -F '6869255f4c062b07a3a5db8e18ad34ab8db8d34f764ab70de694b92168d89983' receipt.jsonl
+          python "$P" source.db "$D" repeat > repeat.jsonl
+          cmp receipt.jsonl repeat.jsonl
+          diff -r final repeat
+          echo "57f3ba741a595b5df5644ab6ab77278fd2b5d5e0ca20e7d6601d9d8dd129becb  final/scopes.jsonl" | sha256sum -c
+          echo "d917f829425884b5a1870948b64de6c8b177d68eea0789ca911abdf4db768d92  final/family-coverage.jsonl" | sha256sum -c
+          mv receipt.jsonl final/
+          cd final
+          zstd -q -T2 -4 --rm interal-d414.sqlite
+          echo "$GITHUB_SHA" > source-commit.txt
+          sha256sum *.zst *.jsonl source-commit.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interal-d414
+          path: final/
+          compression-level: 0
+          if-no-files-found: error
