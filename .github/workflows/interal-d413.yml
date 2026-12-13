@@ -1,0 +1,51 @@
+name: D413 verified sense inputs
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/interal-d413.yml'
+      - 'associativvordes/audit/experimental-index/unified-index/prepare_d413.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /associativvordes/audit/experimental-index/unified-index/prepare_d413.py
+            /associativvordes/audit/experimental-index/unified-index/v26.b64
+            /associativvordes/audit/experimental-index/unified-index/readings.json
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49082848526
+          name: interal-d411
+          path: parent
+      - name: Validate inputs, compare separate builds and publish development data
+        run: |
+          set -euo pipefail
+          (cd parent && sha256sum -c SHA256SUMS && grep -Fx 68bb0cb8cee85ccd48f4387fb70b331c53b3bf61 source-commit.txt)
+          zstd -qd parent/interal-d411.sqlite.zst -o source.db
+          P=associativvordes/audit/experimental-index/unified-index/prepare_d413.py
+          python "$P" source.db final result.db
+          python "$P" source.db repeat repeat.db
+          cmp result.db repeat.db
+          diff -r final repeat
+          echo "57f3ba741a595b5df5644ab6ab77278fd2b5d5e0ca20e7d6601d9d8dd129becb  final/scopes.jsonl" | sha256sum -c
+          echo "1f9fd2df7d503c2f61e850ad2f79416d8577683e29a16203ac5fb57ca20f4c5e  final/family-coverage.jsonl" | sha256sum -c
+          zstd -q -T2 -4 result.db -o final/interal-d413.sqlite.zst
+          cd final
+          echo "$GITHUB_SHA" > source-commit.txt
+          sha256sum *.zst *.jsonl source-commit.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interal-d413
+          path: final/
+          compression-level: 0
+          if-no-files-found: error
