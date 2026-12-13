@@ -1,0 +1,56 @@
+name: D410 French SERV binding audit
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/interal-d410.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /associativvordes/audit/experimental-index/unified-index/*.py
+            /associativvordes/audit/experimental-index/unified-index/*.json
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49050587083
+          name: interal-unified-d407
+          path: checked
+      - run: |
+          set -euo pipefail
+          (cd checked && sha256sum -c SHA256SUMS && cd review && sha256sum -c SHA256SUMS)
+          grep -Fx '4af5d15e8ac948bbfafcb2942bfa268d5cb60f60' checked/source-commit.txt
+          zstd -qd checked/interal-associative-index.sqlite.zst -o audit.sqlite
+          python - <<'PY' | tee evidence.txt
+          import sqlite3,json
+          db=sqlite3.connect('file:audit.sqlite?mode=ro&immutable=1',uri=True)
+          target='stage643:model:serv:fr:native-suffix:instrument_or_material:-iette'
+          print('TLFi https://www.cnrtl.fr/etymologie/serviette section 2, final derivation statement. Candidate only, no transfer of sense or frequency.')
+          for t in ['model','membership','binding','lexical_identity','direct_preferred_model','ipm_lexeme']:
+              print(t,[c[1] for c in db.execute('pragma table_info('+t+')')])
+          for t in ['stage643_model_rank','stage643_working_rank']:
+              entry=json.loads(db.execute('select payload from '+t+' where model=?',(target,)).fetchone()[0])
+              assert not entry['documented_candidates']
+              print('RANK',str(entry)[:1300])
+          for t,cond in [('model',"id=?"),('binding',"model_id=?"),('lexical_identity',"lower(word)='serviette'"),('ipm_lexeme',"lower(word)='serviette'")]:
+              for row in db.execute('select * from '+t+' where '+cond,(target,) if '?' in cond else ()):
+                  print('DETAIL',t,str(row)[:1200])
+          for t in ['membership','binding','direct_preferred_model']:
+              cols=[c[1] for c in db.execute('pragma table_info('+t+')')]
+              for row in db.execute('select * from '+t):
+                  if 'serviette' in str(row).lower():
+                      print('MATCH',t,str(dict(zip(cols,row)))[:950])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d410-serviette-evidence
+          path: evidence.txt
