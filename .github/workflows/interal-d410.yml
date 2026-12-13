@@ -49,6 +49,12 @@ jobs:
               for row in db.execute('select * from '+t):
                   if 'serviette' in str(row).lower():
                       print('MATCH',t,str(dict(zip(cols,row)))[:950])
+          lex='et11:lexeme:10608'
+          for (t,) in db.execute("select name from sqlite_master where type='table' and (name like '%exclu%' or name like '%reject%' or name like '%owner%' or name like '%decision%' or name in ('lexical_identity','membership','stage643_v181_reconciled_census')) order by name"):
+              cols=[x[1] for x in db.execute(f'pragma table_info("{t}")')]
+              where=' or '.join(f'(instr("{col}",?) or instr(lower("{col}"),?))' for col in cols)
+              for row in db.execute(f'select * from "{t}" where '+where,[lex,'serviette']*len(cols)):
+                  print('HISTORY',t,str(row)[:1250])
           PY
       - uses: actions/upload-artifact@v4
         with:
