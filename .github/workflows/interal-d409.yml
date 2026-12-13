@@ -1,0 +1,44 @@
+name: D409 provisional leaders and remaining competition
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/interal-d409.yml'
+      - 'associativvordes/audit/experimental-index/unified-index/select_d409.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /associativvordes/audit/experimental-index/unified-index/*.py
+            /associativvordes/audit/experimental-index/unified-index/*.json
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49050587083
+          name: interal-unified-d407
+          path: checked
+      - run: |
+          set -euo pipefail
+          (cd checked && sha256sum -c SHA256SUMS && cd review && sha256sum -c SHA256SUMS)
+          grep -Fx '4af5d15e8ac948bbfafcb2942bfa268d5cb60f60' checked/source-commit.txt
+          P=associativvordes/audit/experimental-index/unified-index
+          python "$P/join_deferred.py" checked/review | tee evidence.txt
+          python "$P/select_d409.py" checked/review selection
+          python "$P/select_d409.py" checked/review second
+          diff -r selection second
+          cp evidence.txt selection/
+          cp "$P/deferred-d406.json" selection/
+          (cd selection && sha256sum */*.json* evidence.txt deferred-d406.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d409-provisional-leaders
+          path: selection/
