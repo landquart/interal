@@ -1,0 +1,28 @@
+name: D415 SWOW source verification
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/interal-d415-swow.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4e51bc81a2b1f2208cbb5fd2d30c344f1be59ea9
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /associativvordes/swow_association_strength/*/strength*.csv
+      - run: |
+          cd associativvordes/swow_association_strength
+          sha256sum */strength*.csv
+          for i in */strength*.csv; do head -2 "$i"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d415-source-check
+          path: associativvordes/swow_association_strength/*/strength*.csv
+          retention-days: 1
