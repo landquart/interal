@@ -1,6 +1,12 @@
-# D414 development index
+# D416 · Структурный индекс
 
-Use [D414](https://github.com/landquart/interal/actions/runs/49084389416) for development. D411 and D413 are superseded. Their auxiliary archive views included internal validation data and a review proposal for a validation-only family. Do not use those views to train, tune, evaluate or select candidates. No change was made to production or to previously confirmed decisions. Prior inspection of the validation example means it cannot be claimed as unseen.
+[Открыть описание и файлы D416](d416/README.md) · [Скачать SQLite](d416/interal.sqlite)
+
+Рабочая сборка содержит семьи, модели, лексемы, значения и ссылки на исходные данные. Частотный расчёт и оценка ассоциативности вынесены за пределы сборки. D415 и более ранние этапы сохранены для истории и воспроизведения.
+
+## Historical D414 development index
+
+The previous baseline was [D414](https://github.com/landquart/interal/actions/runs/49084389416). D411 and D413 are superseded. Their auxiliary archive views included internal validation data and a review proposal for a validation-only family. Do not use those views to train, tune, evaluate or select candidates. No change was made to production or to previously confirmed decisions. Prior inspection of the validation example means it cannot be claimed as unseen.
 
 The immutable D407 substrate retains historical data from multiple partitions. Only the d414_* projection and its exports are intended for development. split_lock.py reconstructs split.b64 from the original v25 SQLite. It checks disjoint family and lexical IDs. The 7,651 development rows include 545 records removed from the old working register. Later decisions stay separate. There are 112 original development families and 28 internal validation families. Within D414, scopes.jsonl covers the 8,188 current bindings including owner decisions. family-coverage.jsonl covers the original 112 × 6 development cells. The primary rank projection contains 4,007 nonempty models. The working projection includes an extra counterfactual. Never add these projections together.
 
@@ -19,7 +25,7 @@ Source details
 
 - pack_v26.py reconstructs the compressed gloss projection from the v26 handoff with the original identity table. Every row is bound to an ordered eight-field identity digest. The owner meaning hints come from v25 owner_family and are unapproved.
 - Kaikki.org / Wiktextract (Tatu Ylonen, LREC 2022), English Wiktionary contributors, [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Per-article URLs and hashes are in readings.json. The 66 supplementary articles differ from frozen rows. They provide no automatic substitution. Source histories remain with the corresponding Wiktionary entries.
-- F intervals come from D407. A and Pe follow the methodology dated 11 December, pp. 30–32 (PDF SHA-256 69a4c634bba62d433144e056afc845a8e8da9335e59accbea079de415d1a3552). With no paired Qwen and DeepSeek assessment, the conservative range is A ∈ [0,100] and Pe ∈ [0,Fmax]. Nominal scores are null. No final ranking or approval follows from these bounds. Primary-word and SWOW checks remain pending.
+- Historical intervals are preserved only in the archived source. No score, model service, frequency assignment or representative selection is required to build D416.
 - D414 retains 116 unknown upper limits. It never writes to the original IPM tables. To roll back, select the unmodified D407 source.
 
 ## Historical D403 build
