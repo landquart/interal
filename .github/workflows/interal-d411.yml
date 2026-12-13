@@ -1,0 +1,60 @@
+name: D411 integrated development index
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/interal-d411.yml'
+      - 'associativvordes/audit/experimental-index/unified-index/integrate_d411.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /associativvordes/audit/experimental-index/unified-index/integrate_d411.py
+      - uses: actions/checkout@v4
+        with:
+          ref: f31c799cc43341cc7f977df8677549de8db79504
+          path: et
+          persist-credentials: false
+          sparse-checkout: associativvordes/etalon-stage-1.1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49050587083
+          name: interal-unified-d407
+          path: parent
+      - name: Check both inputs and independently replay all decisions
+        run: |
+          set -euo pipefail
+          (cd parent && sha256sum -c SHA256SUMS)
+          zstd -qd parent/interal-associative-index.sqlite.zst -o source.db
+          E=et/associativvordes/etalon-stage-1.1
+          python "$E/assemble.py" "$E" unpacked
+          D=$(dirname "$(find unpacked -name memberships.jsonl -print -quit)")
+          P=associativvordes/audit/experimental-index/unified-index/integrate_d411.py
+          mkdir final
+          python "$P" source.db "$D" result.db --dry-run > dry.json
+          python "$P" source.db "$D" result.db | tee final/receipt.json
+          cmp dry.json final/receipt.json
+          python "$P" source.db "$D" second.db > repeat.json
+          cmp repeat.json final/receipt.json
+          cmp result.db second.db
+          grep -F 'c3fb5eecb92cae8ae6ea701ddf475b7d758bccccb3d500e7bc01df12aadb45b5' final/receipt.json
+          zstd -q -T2 -4 result.db -o final/interal-d411.sqlite.zst
+          cd final
+          echo "$GITHUB_SHA" > source-commit.txt
+          sha256sum *.zst receipt.json source-commit.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interal-d411
+          path: final/
+          compression-level: 0
+          if-no-files-found: error
