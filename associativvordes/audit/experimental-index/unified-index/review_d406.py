@@ -14,7 +14,7 @@ def assess(row, pool):
     possible = sorted(k for k,(_,hi) in bounds.items() if hi >= floor)
     blocked = [c for c in pool['recorded_competitors'] if c[-1] >= floor]
     winner = possible[0] if len(possible)==1 else None
-    status = ('empty' if not possible else 'overlap' if not winner else
+    status = ('empty' if not possible else 'overlap' if winner is None else
               'recheck' if row['new_or_changed_model_competitor_coverage_requires_recheck'] else
               'competitor' if blocked else 'unique_in_pool')
     return dict(possible=possible, documented=winner, status=status,
