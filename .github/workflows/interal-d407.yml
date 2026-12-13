@@ -1,0 +1,72 @@
+
+name: D407 unified reviewed index and strict representatives
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/interal-d407.yml'
+      - 'associativvordes/audit/experimental-index/unified-index/review_d406.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable published SQLite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/landquart/interal/88686291c26c98617abb13f401394843a194f08f/associativvordes/audit/experimental-index/unified-index/interal-associative-index.sqlite.zst' -o d403-unified.sqlite.zst
+          echo 'f5507bda894e126a5feeac5278f5c369802a7c308b89365473ad9e5bc8768e48  d403-unified.sqlite.zst' | sha256sum -c
+          zstd -dq d403-unified.sqlite.zst -o d403-unified.sqlite
+          echo 'ccd5f009fe3cf293ca92c958cef88113455d3d7f0ada74ca2f53f0e6733bfc19  d403-unified.sqlite' | sha256sum -c
+      - name: Reproduce D405 and compare D406 owner exclusion
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210"
+          cd "$RUNNER_TEMP"
+          mkdir d406-receipt
+          python "$P/d404-reviewed-scope-bindings/replay.py" d403-unified.sqlite d404-reviewed.sqlite > d406-receipt/d404.json
+          rm d403-unified.sqlite
+          python "$P/d405-reviewed-scope-bindings/replay.py" d404-reviewed.sqlite d405-reviewed.sqlite > d406-receipt/d405.json
+          rm d404-reviewed.sqlite
+          python "$P/d406-reviewed-scope-exclusions/replay.py" d405-reviewed.sqlite --dry-run > d406-receipt/dry-run.json
+          python "$P/d406-reviewed-scope-exclusions/replay.py" d405-reviewed.sqlite d406-reviewed.sqlite > d406-receipt/d406.json
+          python - "$P/d406-reviewed-scope-exclusions/local-verified.json" d406-receipt/d406.json <<'PY'
+          import json, sys
+          left, right = [json.load(open(p)) for p in sys.argv[1:]]
+          # SQLite versions may differ in physical layout; logical evidence and invariants must match.
+          for obj in (left, right): obj.pop('output_sha256')
+          assert left == right, (left, right)
+          PY
+          (cd d406-receipt; sha256sum d404.json d405.json dry-run.json d406.json > SHA256SUMS)
+      - name: Check both rankings twice and package development SQLite
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/unified-index"
+          cd "$RUNNER_TEMP"
+          python "$P/review_d406.py" d406-reviewed.sqlite review
+          python "$P/review_d406.py" d406-reviewed.sqlite repeat > repeat.log
+          diff -r review repeat
+          mkdir final
+          mv review d406-receipt final/
+          zstd -q -T2 -6 d406-reviewed.sqlite -o final/interal-associative-index.sqlite.zst
+          cd final
+          echo "$GITHUB_SHA" > source-commit.txt
+          sha256sum *.zst source-commit.txt > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interal-unified-d407
+          path: ${{ runner.temp }}/final/
+          compression-level: 0
+          if-no-files-found: error
