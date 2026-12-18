@@ -16,8 +16,8 @@ with (base/'clean.txt').open('w',encoding='utf8') as out:
             parts.append(text[i:a]);i=b
         parts.append(text[i:])
         clean=' '.join(' '.join(parts).split())
-        forms=words.findall(clean.lower())
-        assert len(forms)==r['words']
+        forms=[w.lower() for w in words.findall(clean)]
+        assert len(forms)==r['words'], (key,len(forms),r['words'])
         counts.update(forms);totals[key[0]]+=len(forms)
         if forms:out.write(clean+'\n')
 assert len(ids)==sum(s['rows'] for s in stats.values())

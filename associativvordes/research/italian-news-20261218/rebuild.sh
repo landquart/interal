@@ -19,5 +19,6 @@ done
 (cd "$work/input" && sha256sum -c ../../inputs.sha256)
 python3 merge.py "$work/input" "$work/data"
 python3 check.py "$work/data"
+python3 verify.py "$work/data"
 (cd "$work/data" && sha256sum -c ../../outputs.sha256)
 echo "$work/data"
