@@ -16,5 +16,7 @@ python3 "$here/tests.py" "$src" "$work"
 cat "$work"/p???.words | "$work/repeats.bin" > "$work/repeats"
 python3 "$here/finish.py" "$src" "$work" "$out"
 python3 "$here/verify.py" "$src" "$out"
-(cd "$out" && sha256sum corpus.jsonl clean.txt report.json audit.jsonl review.jsonl > results.sha256)
+python3 "$here/review.py" "$src" "$work" "$out"
+python3 "$here/check_export.py" "$src" "$out"
+(cd "$out" && sha256sum corpus.jsonl clean.txt report.json audit.jsonl review.jsonl review.tsv > results.sha256)
 if test -f "$here/results.sha256";then (cd "$out" && sha256sum -c "$here/results.sha256");fi

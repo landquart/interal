@@ -19,4 +19,11 @@ assert test('La casa è in via Roma.')[0]
 s=' '.join('word'+str(i) for i in range(24))
 r=subprocess.run([prep.work/'repeats.bin'],input=(s+'\n'+s+'\nnew '+s+' end\n'+' '.join(s.split()[:-1])+'\n').encode(),capture_output=True,check=True)
 assert r.stdout.splitlines()==[b'1 0 24 0 0 exact',b'2 1 25 0 0 span'],r.stdout
+assert test("Leggi tutto il quotidiano dalla prima pagina.")[0].startswith("Leggi tutto")
+assert test("I termini sono cambiati. Leggi tutto.")[0]=="I termini sono cambiati."
+assert test("La serata inizia. Clicca qui per la soluzione")[0]=="La serata inizia."
+assert test("Il club organizza una festa. www.")[0]=="Il club organizza una festa."
+assert test("Il testo. https://")[0]=="Il testo."
+assert test("La rivista. #gallery-5 img{border:2px")[0]=="La rivista."
+assert test("A casa. Scopri di più su Amazon Prime Student!")[0]=="A casa."
 print('OK')

@@ -39,6 +39,7 @@ def language(s):
  return (v[0][1][9:],round(v[0][0],5)) if v else ('und',0.)
 embedded=re.compile(r"""if\s*\(!window\.setAttributes[^{}]*\{.{0,700}?return tag;\s*\}\s*\}\s*window\._fpcmp\.push\(function \(gdpr\)\s*|!function\(d,s,id\).{0,500}?twitter-wjs.\);|!function\(\)\{.{0,220}?datawrapper-height.{0,440}?(?:\}\(\);?|for\(var r=0;r\s*$)""",re.S)
 remnants=re.compile(r"(?i)#gallery-\d+\s+img\s*\{border:2px(?:\s*solid\s*#cfcfcf\}?)?|https?://|www\.")
+calls=re.compile(r"""(?i)\(clicca qui[^()\n]{0,80}\)|(?:per (?:saperne di più|ulteriori informazioni|proseguire l’articolo) )?clicca qui(?: per (?:la soluzione|saperne di più|ulteriori informazioni|acquistare i biglietti[^.?!\n]{0,100}))?|leggi tutto\s*[.…]+\s*$|scopri di più (?:leggendo il resto [^!\n]{1,40}|su Amazon Prime Student)!|iscriviti alla newsletter per ricevere altre informazioni sugli omaggi|manda email con gmail condividi su reddit""")
 def process(r):
  key=r['id']; raw=r['text'];i=0;parts=[];flags=[];drop=[];review=[]
  for a,b,other in r.get('exclude',[]):
@@ -71,6 +72,7 @@ def process(r):
   sub(apost,'’','apostrophe')
   if "' " in s or "’ " in s:sub(glue,r'\1’','elision')
  if 'www.' in s.lower() or 'http' in s.lower() or '#gallery-' in s:sub(remnants,' ','template_fragment')
+ if any(c in s.lower() for c in ('clicca qui','leggi tutto','scopri di più','iscriviti alla newsletter','condividi su reddit')):sub(calls,' ','call_to_action')
  s=s.strip()
  result=[];labels=collections.Counter()
  for j,part in enumerate(breaks.split(s)):
