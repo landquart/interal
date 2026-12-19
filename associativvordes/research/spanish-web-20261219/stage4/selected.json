@@ -1,0 +1,13 @@
+{
+  "language": "es",
+  "stanza": "1.10.1",
+  "resources": "1.10.0",
+  "package": null,
+  "processors": {"tokenize":"combined","mwt":"combined","pos":"combined_nocharlm","lemma":"combined_nocharlm"},
+  "pretrain": "conll17",
+  "use_gpu": false,
+  "threads_per_process_tested": 2,
+  "bulk_size_tested": 64,
+  "stage2_commit": "4524b098e4a1cb8644fd090de2d43ad3d2d5a52f",
+  "status": "selected_for_initial_annotation"
+}
