@@ -1,0 +1,50 @@
+{
+  "Stage1_cleaning": {
+    "additional_language_model": "pycld2 0.42",
+    "dependency_manifest": "stage01_requirements.txt",
+    "fastText_python_wheel": "0.9.2",
+    "input_archive_pins": "stage00_original_inputs.sha256",
+    "language_weights": "lid.176.bin",
+    "weights_sha256": "7e69ec5451bc261cc7844e49e4792a85d7f09c06789ec800fc4a44aec362764e"
+  },
+  "Stage3_base": {
+    "Italian_model_release": "v1.10.0",
+    "Stanza_code": "1.10.1",
+    "implementation_dependencies": "stage03_requirements.txt",
+    "model_checkpoints_sha256": "stage02_model_and_benchmark_sources.tsv",
+    "models": "combined tokenize and mwt; lemma+POS combined_nocharlm; conll17 pretrained vectors",
+    "official_model_repository": "https://huggingface.co/stanfordnlp/stanza-it/tree/v1.10.0",
+    "torch": "2.8.0+cpu"
+  },
+  "Stage7_contextual_repairs": {
+    "Stanza_contextual_teacher_for_previous_accepted_scoped_packets": {
+      "POS": "combined_electra",
+      "electra_safetensors_sha256": "3c61e8a2a3c8c722d558f7127fcdb1d02527163e21b469af61b17cdb96910e1a",
+      "lemma_and_tokenizer": "combined_charlm",
+      "mwt": "combined",
+      "python_Stanza": "1.15.1",
+      "resource_manifest": "v1.15.0",
+      "resource_manifest_sha256": "f8eebdb790561144f7bf34b1d61eb1ff33019b7e3dcdd2cf236c6c0a40c574c7",
+      "tokenizers": "0.22.2",
+      "torch": "2.6.0 CPU",
+      "transformers": "4.57.6"
+    },
+    "artifact_only_export": "Stage7 corrections proven by independent address review; no model run in Stage8",
+    "exact_address_validation": "Rule-language annotation and two/three independent readings of exact source addresses; not autonomous broad heuristic",
+    "no_R7_experimental_model_applied_to_export": true,
+    "source_replay_base_sha256": "1d06c559aea42d8e87574f3365173996abcbe6c1952e451ce8beacd91a1116f6"
+  },
+  "Stage8_export": {
+    "Python": "3.12.16",
+    "dependencies": "Python stdlib only for export; zstandard for offline exclusion report reconstruction",
+    "does_not_call_model_or_open_examples": true,
+    "script": "scripts/export_italian_news.py"
+  },
+  "Stages4_5_lexical_adjudication": {
+    "UDPipe_model_pins": "stage05_udpipe_weights.tsv",
+    "UDPipe_runtime_models": "Italian ISDT and VIT, UD 2.5 binary release 191206",
+    "UfAL_UDPipe": "1.4.0.1",
+    "lexical_evidence": "Morph-it! 0.48 and separately Wiktionary/Wikizionario snapshots + UD ISDT/VIT r2.15",
+    "source_pins": "stage04_lexical_inputs.tsv"
+  }
+}

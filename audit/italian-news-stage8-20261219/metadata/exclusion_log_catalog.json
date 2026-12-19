@@ -1,0 +1,136 @@
+{
+  "granularity_not_additive": true,
+  "raw_article_text_or_context_not_included": true,
+  "stage1_full_document_exclusions": {
+    "by_source": {
+      "F": 3,
+      "I": 7,
+      "L": 3192
+    },
+    "discarded_complete": 3202,
+    "document_audit_rows": 392764,
+    "documents_input": 1117958,
+    "documents_retained": 1114756,
+    "source_summaries": {
+      "F": {
+        "cross_source_cuts": 133,
+        "discarded": 3,
+        "input": 81360,
+        "output": 81357,
+        "residual_words": 60,
+        "review_rows": 2288,
+        "span_cuts": 2327,
+        "span_words": 80539,
+        "word_input": 23985187,
+        "word_output": 23720579,
+        "word_pre_dedup": 23801178
+      },
+      "I": {
+        "cross_source_cuts": 33,
+        "discarded": 7,
+        "input": 36906,
+        "output": 36899,
+        "residual_words": 59,
+        "review_rows": 534,
+        "span_cuts": 1469,
+        "span_words": 48286,
+        "word_input": 6163350,
+        "word_output": 6055937,
+        "word_pre_dedup": 6104282
+      },
+      "L": {
+        "discarded": 3192,
+        "exact_cuts": 2801,
+        "exact_words": 43801,
+        "input": 999692,
+        "output": 996500,
+        "residual_words": 105,
+        "review_rows": 1087,
+        "span_cuts": 1467,
+        "span_words": 40494,
+        "word_input": 19334664,
+        "word_output": 19245957,
+        "word_pre_dedup": 19330357
+      }
+    }
+  },
+  "stage4_5_lexical_decisions": {
+    "raw_forms_and_text_not_in_export": true,
+    "stage4_pending_and_stage5_review_rows": 115616,
+    "stage5_context_adjudication": {
+      "actions": {
+        "context_recovered": 1672,
+        "editorial": 22,
+        "moved_primarie": 2243,
+        "two_models_same_lemma": 299,
+        "unchanged": 46802,
+        "withheld": 103627
+      },
+      "added": 852,
+      "contexts": 154665,
+      "decisions": {
+        "equal_maximum": 98,
+        "exclude_context": 13,
+        "exclude_homonym": 848,
+        "lexical_review": 63,
+        "model_conflict": 288,
+        "noncanonical": 31,
+        "pos_review": 741,
+        "reject_analysis": 20,
+        "sense_review": 48,
+        "separate_readings": 10
+      },
+      "excluded": 1308,
+      "homonym_occurrences": 1455536,
+      "selected": 44685
+    },
+    "stage5_head_exclusions": 1308,
+    "types_in_decision_register": 595227,
+    "unit_counts": {
+      "after_tokenization_repairs": 61628761,
+      "drop": 11957632,
+      "hold": 946293,
+      "input": 61658935,
+      "ok": 48724836
+    }
+  },
+  "stage7_source_distribution": {
+    "active_head_POS_by_source_role": {
+      "kept_export": 44262,
+      "protected": 47
+    },
+    "all_recognized_source_occurrences": 48750420,
+    "counted_by_projection_and_role": {
+      "exported": {
+        "kept_export": 45933197,
+        "protected": 47
+      },
+      "not_exported": {
+        "inactive_verified_reading": 1838134,
+        "protected": 978964,
+        "withheld_head": 78
+      }
+    },
+    "historical_cases_total": 173,
+    "new_acceptance_run": false,
+    "nonexported_positive_head_POS_by_source_role": {
+      "inactive_verified_reading": 3849,
+      "protected": 1544,
+      "withheld_head": 27
+    },
+    "original_exact_dispositions": {
+      "fix_exact_active_lemma_POS": 21,
+      "fix_exact_existing_head_minority_POS": 63,
+      "fix_exact_false_dall_components_retain_protected_ora": 1,
+      "fix_exact_remove_source_outside_lexical_scope": 6,
+      "fix_exact_segmentation_non_fiction": 1,
+      "fix_exact_segmentation_remove_spurious_si": 1,
+      "fix_exact_source_reading_remains_outside_active_lexicon": 3,
+      "hold_ambiguous": 12,
+      "hold_no_consensus": 16,
+      "hold_protected_reading": 3,
+      "retain_current_reading": 46
+    },
+    "source_classification_replay_SHA": "fdb175f4e82c0cc4a7c725968d2784628f1f63f0166579b4977dfdb94f27b224"
+  }
+}
