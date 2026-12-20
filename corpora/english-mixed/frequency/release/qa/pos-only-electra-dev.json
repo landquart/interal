@@ -1,0 +1,157 @@
+{
+  "all_cpu_seconds_elapsed": 249.053,
+  "baseline_lemma_not_recomputed": true,
+  "blind_800_frames_not_read": true,
+  "candidate": {
+    "backbone_hf_revision": "c13c3df7efadc2162f42588bd28eb4e187d602a5",
+    "backbone_name": "google/electra-large-discriminator",
+    "backbone_sha256_by_file": {
+      "config.json": "9df6e6aeb17dbb95a44b31c3ba081dc84478f168ec0d56d1e94e397a8d876ac6",
+      "pytorch_model.bin": "070894f07d07a499d73946378afa5548d64aca2418d17e67d398233692497e63",
+      "tokenizer.json": "a23e7b62fb92e2cacc11087144ff99699f5575758cec85318a31f5295ae02f3b",
+      "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "candidate": "Official Stanford combined_electra-large POS, Stanza resource v1.10.0 and fixed Stanza Fast Word sequence",
+    "candidate_load_and_tag_seconds": 239.37,
+    "transformers_version": "4.51.3",
+    "weights_file_sha256": "bbfee56955dabf3f62f3813ce5f5d7b9d666fbfaf4a25f1b7a1ef41098b2210a"
+  },
+  "dev_contexts": 120,
+  "gold_is_model_judged": true,
+  "input_dev_packet_hashes": {
+    "dev-1-gold.json": "5dd8b3c059a9b6f73dcc33c0ab4677a113971a7a603f1ff97cb8648dd3dd1832",
+    "dev-1.json": "6727a0dd664776f130fd257f714225a88321a782673b3282a7efa168556eb1b8",
+    "dev-2-gold.json": "8602fa8d6f7e5c9c4c6026f7d8957c90e61f398d19922b240fdf1a6d207c54eb",
+    "dev-2.json": "08cf87046500fd5a71336cd000871a68ae71c23632383dc5cc308b77b35eb07a",
+    "dev-3-gold.json": "be24c98b84f12b8c63d80658c4f1a680855057a7792aa10d742caa147d17ac5c",
+    "dev-3.json": "12686c801602eb9df4f304eb0714849a958b7b0ae4f12c045c2445ca2d829072"
+  },
+  "mcnemar_exact_two_sided_all": 0.0625,
+  "minimum_candidate_screen_not_acceptance": ">=7 net POS changes over all 158 opportunity labels, >=4 net on preset homograph or medial capitalization slices, two-sided exact discordance p<=0.05; scope targeted larger pilot only, not automatic promotion",
+  "new_acceptance_test_not_performed": true,
+  "no_sentence_retokenization": true,
+  "peak_rss_kib": 2982008,
+  "per_scope": {
+    "ALL": {
+      "base_pos_correct": 146,
+      "candidate_pos_correct": 151,
+      "different_POS": 5,
+      "gains": 5,
+      "no_span_alignment": 1,
+      "positions": 158,
+      "regressions": 0
+    },
+    "genre:blog": {
+      "base_pos_correct": 19,
+      "candidate_pos_correct": 20,
+      "different_POS": 1,
+      "gains": 1,
+      "no_span_alignment": 0,
+      "positions": 20,
+      "regressions": 0
+    },
+    "genre:conversation": {
+      "base_pos_correct": 18,
+      "candidate_pos_correct": 19,
+      "different_POS": 1,
+      "gains": 1,
+      "no_span_alignment": 0,
+      "positions": 19,
+      "regressions": 0
+    },
+    "genre:encyclopedia": {
+      "base_pos_correct": 19,
+      "candidate_pos_correct": 20,
+      "different_POS": 1,
+      "gains": 1,
+      "no_span_alignment": 0,
+      "positions": 20,
+      "regressions": 0
+    },
+    "genre:fiction": {
+      "base_pos_correct": 18,
+      "candidate_pos_correct": 19,
+      "different_POS": 1,
+      "gains": 1,
+      "no_span_alignment": 0,
+      "positions": 20,
+      "regressions": 0
+    },
+    "genre:forum": {
+      "base_pos_correct": 19,
+      "candidate_pos_correct": 20,
+      "different_POS": 1,
+      "gains": 1,
+      "no_span_alignment": 0,
+      "positions": 20,
+      "regressions": 0
+    },
+    "genre:journalism": {
+      "base_pos_correct": 17,
+      "candidate_pos_correct": 17,
+      "different_POS": 0,
+      "gains": 0,
+      "no_span_alignment": 1,
+      "positions": 20,
+      "regressions": 0
+    },
+    "genre:news": {
+      "base_pos_correct": 18,
+      "candidate_pos_correct": 18,
+      "different_POS": 0,
+      "gains": 0,
+      "no_span_alignment": 0,
+      "positions": 19,
+      "regressions": 0
+    },
+    "genre:speech": {
+      "base_pos_correct": 18,
+      "candidate_pos_correct": 18,
+      "different_POS": 0,
+      "gains": 0,
+      "no_span_alignment": 0,
+      "positions": 20,
+      "regressions": 0
+    },
+    "prespecified_ambiguity_and_caps": {
+      "base_pos_correct": 67,
+      "candidate_pos_correct": 72,
+      "different_POS": 5,
+      "gains": 5,
+      "no_span_alignment": 1,
+      "positions": 78,
+      "regressions": 0
+    },
+    "stress:contraction": {
+      "base_pos_correct": 79,
+      "candidate_pos_correct": 79,
+      "different_POS": 0,
+      "gains": 0,
+      "no_span_alignment": 0,
+      "positions": 80,
+      "regressions": 0
+    },
+    "stress:homograph": {
+      "base_pos_correct": 33,
+      "candidate_pos_correct": 36,
+      "different_POS": 3,
+      "gains": 3,
+      "no_span_alignment": 1,
+      "positions": 38,
+      "regressions": 0
+    },
+    "stress:medial_caps": {
+      "base_pos_correct": 34,
+      "candidate_pos_correct": 36,
+      "different_POS": 2,
+      "gains": 2,
+      "no_span_alignment": 0,
+      "positions": 40,
+      "regressions": 0
+    }
+  },
+  "pinned_stanza_fast_version": "1.10.1",
+  "same_word_forms_and_offsets": true,
+  "screen_eligible_for_larger_independent_pilot": false
+}
