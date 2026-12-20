@@ -1,11 +1,18 @@
 """Optional, no-raw-text sensitivity check: can a whole-book five-million-word pool meet a stricter age policy? Not a territorial copyright opinion or a second corpus."""
-import argparse, collections, json, sqlite3
+import argparse,csv
+import json
 from pathlib import Path
 import build
+def catalog(path):
+ if path.suffix!='.tsv':
+  yield from build.zlines(path);return
+ with path.open() as f:
+  for r in csv.DictReader(f,delimiter='\t'):
+   yield {'id':r['id'],'words':int(r['words']),'rights_author_dates':r['death_years'].split(','),'genre':'fiction'}
 def measure(paths,cutoff):
  rows={}; allbooks=[]
  for path in paths:
-  for d in build.zlines(path):
+  for d in catalog(path):
    if d['genre']!='fiction':continue
    if d['id'] in rows:raise ValueError('duplicate book')
    rows[d['id']]=1; ys=d.get('rights_author_dates') or []
