@@ -1,2 +1,7 @@
+# Python 3.12; zstd command-line and libarchive.so.13 for the verification/source adapter
 zstandard==0.25.0
 pycld2==0.42
+lxml==6.1.1
+# source adapters only:
+pyarrow==26.0.1
+mwparserfromhell==0.7.3

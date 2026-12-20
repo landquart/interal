@@ -38,6 +38,8 @@ def country_ok(c):
 def author_keys(d):
     # A provider may set human_author(s) separately when author is a collective attribution.
     v=d.get('human_authors',d.get("author",d.get("authors")))
+    if not v and d.get('speaker_id'): v=[d['speaker_id']]
+    if not v and d.get('speaker_ids'): v=d['speaker_ids']
     if not v: return []
     if not isinstance(v,list): v=[v]
     keys=[]
@@ -45,6 +47,7 @@ def author_keys(d):
         if isinstance(a,dict): a=a.get('name') or a.get('display_name')
         if a and isinstance(a,str):
             k=' '.join(a.casefold().split())
+            if d.get('source')=='Voice of America' and k in ('voa','voa news','voice of america','voa staff','voa news staff','voice of america staff'): continue
             if k not in ('unknown','anonymous','various','contributors','wikipedia contributors','wikinews contributors','multiple','various authors','collective') and not re.search(r'wikipedia.*contributors|wikinews.*contributors|contributors to .*wiki|wikimedia editors|english wikinews|unknown author',k):
                 keys.append(k)
     return sorted(set(keys))
@@ -95,6 +98,10 @@ def load_manifest(p):
         if not spec['accepted_sources'] or not spec['accepted_licenses'] or not spec['rights_evidence_urls']: raise ValueError("rights not attested")
     if not seen: raise ValueError("no corpus source packages")
     return m
+def rank(d):
+    # Prefer demonstrably recent journalism in the news genre, preserving provenance. Classical fiction is deliberately not reassigned dates.
+    recency='1:' if d['genre']=='news' and str(d.get('date') or '')[:4]<'2014' else '0:'
+    return recency+HASH(SEEDBYTES+b'\0'+d['id'].encode())
 def ingest(base,manifest,db):
     rows_db(db); z=zs.ZstdCompressor(level=3)
     old={n:h for n,h in db.execute("SELECT name,sha FROM files")}
@@ -123,9 +130,10 @@ def ingest(base,manifest,db):
                     i,s,sh,nn=prev[0]; exact=any(x[2]==h for x in prev)
                     cat=('exact' if exact else 'whitespace_case_unicode')+('_within_source' if s==d['source'] else '_cross_source')
                     stats['excluded_duplicate_'+cat]+=1;dup[f"{s} <-> {d['source']} ({cat})"]+=1;continue
-                order=HASH(SEEDBYTES+b'\0'+d['id'].encode())
+                order=rank(d)
                 db.execute("INSERT INTO docs VALUES(?,?,?,?,?,?,?,?,?,?,?)",(d['id'],d['source'],d['genre'],d['words'],h,nh,site(d),dump(author_keys(d)),d['country'],order,z.compress(dump(d).encode())))
                 stats['eligible_documents']+=1;stats['eligible_words']+=d['words'];per_source[d['source']]+=1
+            if strong(path)!=sha: raise ValueError('input changed while reading: '+name)
             db.execute("INSERT INTO files VALUES(?,?,?)",(name,receipt,dump(dict(counts=stats,duplicates=dup,eligible_documents_by_source=per_source))))
         print(name,dict(stats),flush=True)
 
@@ -236,18 +244,29 @@ def balanced(rows,genre,target):
         if any(au[a]+n>author_cap for a in authors):excluded['author_cap_documents']+=1;continue
         for a in authors: au[a]+=n
         sites[host]+=n
-        buckets[host].append((ident,n,host))
+        buckets[host].append((ident,n,host,1 if ordkey.startswith('1:') else 0))
     # Weighted-by-words fair sampling across distinct available original hosts.
-    h=[(0,k,0) for k,v in sorted(buckets.items()) if v]; heapq.heapify(h); out=[]
+    h=[(v[0][3],0,k,0) for k,v in sorted(buckets.items()) if v]; heapq.heapify(h); out=[]
     while h:
-        total,k,i=heapq.heappop(h); r=buckets[k][i];out.append(r)
-        if i+1<len(buckets[k]):heapq.heappush(h,(total+r[1],k,i+1))
+        _,total,k,i=heapq.heappop(h); r=buckets[k][i];out.append(r[:3])
+        if i+1<len(buckets[k]):heapq.heappush(h,(buckets[k][i+1][3],total+r[1],k,i+1))
     return out,dict(excluded)
 def choose(db,target):
     chosen=set();report={}
     for g,t in target.items():
         rows=db.execute("SELECT id,words,site,authors,ordinal FROM docs WHERE genre=? AND NOT EXISTS (SELECT 1 FROM overlap_result o WHERE o.id=docs.id) ORDER BY ordinal,id",(g,))
         candidates,ex=balanced(rows,g,t)
+        members={}
+        if g=='forum':
+            dec=zs.ZstdDecompressor();parent={i:json.loads(dec.decompress(b)).get('thread_id') for i,b in db.execute("SELECT id,blob FROM docs WHERE genre='forum'")}
+            validids={r[0] for r in candidates}; blocks={}
+            for i,n,h in candidates:
+                group=parent.get(i) or i
+                if group not in validids:
+                    ex['orphan_answer_documents']=ex.get('orphan_answer_documents',0)+1;continue
+                if group not in blocks: blocks[group]=[0,h];members[group]=[]
+                blocks[group][0]+=n;members[group].append(i)
+            candidates=[(key,v[0],v[1]) for key,v in blocks.items()]
         have=sum(r[1] for r in candidates)
         if have<=t: selected=candidates
         else:
@@ -260,11 +279,24 @@ def choose(db,target):
             if sum(r[1] for r in selected)<t: # never invent short docs/alter prior counts to reach an exact total
                 alt=tail_subset(candidates,t)
                 if sum(r[1] for r in alt)>sum(r[1] for r in selected):selected=alt
-        words=sum(r[1] for r in selected);chosen.update(r[0] for r in selected)
-        report[g]={"target":t,"word_count":words,"shortfall":t-words,"documents":len(selected),"eligible_after_caps":have,"cap_rejections":ex}
+        words=sum(r[1] for r in selected);ids=[ident for r in selected for ident in (members.get(r[0]) or [r[0]])];chosen.update(ids)
+        report[g]={"target":t,"word_count":words,"shortfall":t-words,"documents":len(ids),"intact_selection_units":len(selected),"eligible_after_caps":have,"cap_rejections":ex}
     return chosen,report
+def release_metadata(d,eula):
+    if d['source'].startswith('OANC/'):
+        if not eula:raise ValueError('full OANC human-readable end-user license required for export')
+        d['license_full_text']=eula
+    cc=re.fullmatch(r'CC[ -](BY(?:-NC)?(?:-SA)?)[ -](\d\.\d)',d['license'])
+    if cc and not d.get('license_url'):d['license_url']='https://creativecommons.org/licenses/'+cc[1].lower()+'/'+cc[2]+'/'
+    if d['genre']=='forum':
+        d.setdefault('attribution',{'author':d.get('author'),'author_url':d.get('author_url'),'source':d['source'],'original_post':d['url'],'license':d.get('license_url')})
+        d.setdefault('changes','Original complete eligible post rendered as text from HTML; title retained for questions; markup and page furniture removed.')
+    return d
+
 def build(base,manifest,db,out):
     ingest(base,manifest,db)
+    return export_ready(base,db,out)
+def export_ready(base,db,out):
     overlaps=overlap_audit(db)
     chosen,report=choose(db,TARGET)
     count=sum(x["word_count"] for x in report.values())
@@ -274,9 +306,12 @@ def build(base,manifest,db,out):
     origins=collections.Counter();sums=collections.Counter(); language_evidence=collections.Counter()
     known_formats=collections.Counter(); writers=collections.Counter(); sites=collections.Counter(); title_count=0; decompress=zs.ZstdDecompressor()
     with open(tmp,"wb") as raw, zs.ZstdCompressor(level=8,threads=0,write_checksum=True).stream_writer(raw,closefd=False) as w:
+        licfile=base/'oanc_hansard'/'OANC-license.txt'
+        eula=licfile.read_text('utf-8') if licfile.exists() else None
         for id,blob in db.execute("SELECT id,blob FROM docs ORDER BY genre,ordinal,id"):
             if id not in chosen:continue
             ser=decompress.decompress(blob);d=json.loads(ser); n=d['words'];g=d['genre'];src=d['source']
+            d=release_metadata(d,eula);ser=dump(d).encode('utf-8')
             if 'title' in d and d['title']:title_count+=1
             w.write(ser+b'\n');wh.update(ser+b'\n')
             for k,v in [('genre',g),('source',src),('genre_source',g+': '+src),('country',d['country'] or '[unknown]'),('license',d['license']),('original_site',site(d)),('year',str(d.get('date') or '[unknown]')[:4] if d.get('date') else '[unknown]')]:
@@ -305,8 +340,13 @@ def verify(path,meta):
     assert h.hexdigest()==meta['sha256_jsonl'] and strong(path)==meta['sha256_compressed']
     return {"verified_documents":len(ids),"verified_words":sum(ns.values()),"unique_exact":len(sh),"unique_normalized":len(nh),"all_word_counts_and_text_sha256_recomputed":True,"compressed_sha256":strong(path),"uncompressed_sha256":h.hexdigest()}
 def main():
-    a=argparse.ArgumentParser();a.add_argument("command",choices=["build","verify"]);a.add_argument("--base",type=Path,default=BASE);a.add_argument("--manifest",type=Path);a.add_argument("--db",type=Path);a.add_argument("--out",type=Path);args=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("command",choices=["build","ingest","verify"]);a.add_argument("--base",type=Path,default=BASE);a.add_argument("--manifest",type=Path);a.add_argument("--db",type=Path);a.add_argument("--out",type=Path);args=a.parse_args()
     base=args.base.resolve();out=(args.out or base/'output').resolve()
+    if args.command=='ingest':
+        with sqlite3.connect(str(args.db or base/'checkpoints'/'accepted.sqlite')) as db:
+            ingest(base,load_manifest(args.manifest or base/'source-manifest.json'),db)
+            print(dump({'eligible_by_genre':list(db.execute('SELECT genre,count(*),sum(words) FROM docs GROUP BY genre'))}))
+        return
     if args.command=='build':
         mp=args.manifest or base/'source-manifest.json'
         with sqlite3.connect(str(args.db or base/'checkpoints'/'accepted.sqlite')) as db: s=build(base,load_manifest(mp),db,out)
@@ -314,3 +354,4 @@ def main():
     v=verify(out/s['filename'],s); put_json(out/'verified.json',v)
     print(dump({"documents":v['verified_documents'],"words":v['verified_words'],"checksum":v['compressed_sha256'],"status":s['status']}),flush=True)
 if __name__=="__main__":main()
+

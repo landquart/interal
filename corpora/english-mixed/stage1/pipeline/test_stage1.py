@@ -29,3 +29,4 @@ class Tests(unittest.TestCase):
             for doc in ({'files':[]},{'files':[{'path':'../escape','accepted_sources':['x'],'accepted_licenses':['x'],'rights_evidence_urls':['x']}]},):
                 p.write_text(json.dumps(doc));self.assertRaises(ValueError,build.load_manifest,p)
 if __name__=="__main__":unittest.main()
+

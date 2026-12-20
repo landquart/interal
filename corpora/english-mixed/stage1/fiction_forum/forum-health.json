@@ -1,0 +1,23 @@
+{
+  "algorithm": "v2",
+  "site": "health.stackexchange.com",
+  "docs": 3520,
+  "words": 669993,
+  "archive": "https://archive.org/download/stackexchange/health.stackexchange.com.7z",
+  "archive_sha256": "640567b3dc94910db67fb776f371069e9f5786dee8239473e3240036b072abfb",
+  "artifact_sha256": "b4fd6ccdfe42c32a9bf948264702bed58d3cb9ab546d27903f63c2ccdf00ef13",
+  "artifact_bytes": 1651516,
+  "unique_authors": 1706,
+  "author_word_max": 27997,
+  "exclusions": {
+    "not question or answer": 446,
+    "closed or negative vote": 1383,
+    "empty or code": 205,
+    "outside date window; pre-ChatGPT": 596,
+    "explicit machine text or translation marker": 5,
+    "post size or author cap": 111,
+    "parent question not selected": 86,
+    "site word cap": 14
+  },
+  "provenance": "Archive.org Stack Exchange public dump, April 2024; explicit ContentLicense"
+}

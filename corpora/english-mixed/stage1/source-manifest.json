@@ -1,0 +1,879 @@
+{
+  "files": [
+    {
+      "accepted_licenses": [
+        "CC-BY-SA-4.0"
+      ],
+      "accepted_sources": [
+        "Wikipedia"
+      ],
+      "input_documents": 7885,
+      "path": "wiki_news/wikipedia.candidates.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://huggingface.co/datasets/wikimedia/wikipedia"
+      ],
+      "sha256": "1672e3020869321ada85e879d638d4f99a6b343a8c2bbf36259e8bd37e030b70",
+      "snapshot": "20231101.en; see frozen shard digests",
+      "source_group": "enwiki"
+    },
+    {
+      "accepted_licenses": [
+        "CC-BY-2.5",
+        "CC-BY-4.0"
+      ],
+      "accepted_sources": [
+        "Wikinews"
+      ],
+      "input_documents": 17915,
+      "path": "wiki_news/wikinews.candidates.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://en.wikinews.org/wiki/Wikinews:Copyright",
+        "https://creativecommons.org/licenses/by/2.5/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "sha256": "4961a3daee14e40463ae3297a8bdc421ff6b77f78338e4e9c494e904959adb3c",
+      "snapshot": "20261201 XML",
+      "source_group": "wikinews"
+    },
+    {
+      "accepted_licenses": [
+        "O-ANC End User License, §2b"
+      ],
+      "accepted_sources": [
+        "OANC/switchboard"
+      ],
+      "input_documents": 2400,
+      "path": "oanc_hansard/conversation.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://anc.org/OANC/license.txt",
+        "https://anc.org/OANC/"
+      ],
+      "sha256": "340eef212b4e1c2b4e90560e0e5043c2726d62c15e0a705e194408e6aa474173",
+      "snapshot": null,
+      "source_group": "conversation_primary"
+    },
+    {
+      "accepted_licenses": [
+        "O-ANC End User License, §2b"
+      ],
+      "accepted_sources": [
+        "OANC/slate"
+      ],
+      "input_documents": 4531,
+      "path": "oanc_hansard/journalism.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://anc.org/OANC/license.txt",
+        "https://anc.org/OANC/"
+      ],
+      "sha256": "d9969bce681194e5785503755472e4c8e6f0ee1fba00a58a94bf00b71eac38dc",
+      "snapshot": null,
+      "source_group": "journalism_primary"
+    },
+    {
+      "accepted_licenses": [
+        "OGL-UK-Parliament-3.0; CC-BY-4.0 (ParlaMint edition)"
+      ],
+      "accepted_sources": [
+        "Hansard/ParlaMint-GB-4.0"
+      ],
+      "input_documents": 48865,
+      "path": "oanc_hansard/speech.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+        "https://www.clarin.si/repository/xmlui/handle/11356/1859"
+      ],
+      "sha256": "e4952abe5dd3e95d720cacebb0e19fed0368f6e73b5a8236a0a4a63cc47dafd3",
+      "snapshot": null,
+      "source_group": "speech_primary"
+    },
+    {
+      "accepted_licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "accepted_sources": [
+        "CORAAL/DCB-2018.10.06"
+      ],
+      "input_documents": 63,
+      "path": "oanc_hansard/conversation-coraal-dcb.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://oraal.github.io/coraal",
+        "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      ],
+      "sha256": "bfbad4bce2e1d5f052d3983f2133da38f5e2a2cab8aed0b8f755fe00f2030660",
+      "snapshot": null,
+      "source_group": "coraal"
+    },
+    {
+      "accepted_licenses": [
+        "CC-BY-4.0"
+      ],
+      "accepted_sources": [
+        "360info"
+      ],
+      "input_documents": 1261,
+      "path": "wiki_news/360info.candidates.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://360info.org/about-us/disclaimer-and-copyright/",
+        "https://huggingface.co/datasets/common-pile/news"
+      ],
+      "sha256": "1ae00467dbfabd178e986245997996cb69a6ee2e08ca28951276de665f554b1c",
+      "snapshot": null,
+      "source_group": "360info"
+    },
+    {
+      "accepted_licenses": [
+        "CC-BY-3.0"
+      ],
+      "accepted_sources": [
+        "Global Voices"
+      ],
+      "input_documents": 4226,
+      "path": "wiki_news/globalvoices.candidates.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "https://huggingface.co/datasets/common-pile/news"
+      ],
+      "sha256": "fd7937326b6bdf77288b0ac8d77a400528fb3245746eceb2af30f3afa539af81",
+      "snapshot": null,
+      "source_group": "globalvoices"
+    },
+    {
+      "accepted_licenses": [
+        "CC-BY-SA-4.0"
+      ],
+      "accepted_sources": [
+        "Oxpeckers"
+      ],
+      "input_documents": 362,
+      "path": "wiki_news/oxpeckers.candidates.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://oxpeckers.org/"
+      ],
+      "sha256": "09e894a7636324b31f26881b1ba4ee6288d4009b5111949da1dca1848d1bab71",
+      "snapshot": null,
+      "source_group": "oxpeckers"
+    },
+    {
+      "accepted_licenses": [
+        "PD-US-GOV"
+      ],
+      "accepted_sources": [
+        "Voice of America"
+      ],
+      "input_documents": 8256,
+      "path": "wiki_news/voa.candidates.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://www.voanews.com/p/5338.html",
+        "https://aclanthology.org/2022.lrec-1.224/",
+        "https://github.com/bltlab/mot/releases/tag/v1.11"
+      ],
+      "sha256": "4872ad170cf317ffbdd32b055823a923c4cc8aa1f8d32c9bb3d5c606057d934c",
+      "snapshot": null,
+      "source_group": "voa"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / academia.stackexchange.com"
+      ],
+      "input_documents": 3608,
+      "path": "fiction_forum/forum-academia.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "302ae857ae47ee7e6cd6e331e42966d1f0cdbe783985a8534335c25d51709b18",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / aviation.stackexchange.com"
+      ],
+      "input_documents": 3882,
+      "path": "fiction_forum/forum-aviation.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "99fab25d1699a621ef561b88b578f6726d3fdbadd6e92a290d000916dd69a83a",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / bicycles.stackexchange.com"
+      ],
+      "input_documents": 4157,
+      "path": "fiction_forum/forum-bicycles.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "c4a4d9bac7413e287e8db2c289b98c402cd920ea7481243d03d9392267b8a0e2",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / boardgames.stackexchange.com"
+      ],
+      "input_documents": 4403,
+      "path": "fiction_forum/forum-boardgames.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "742bc1aa6e7072f4e07674825123b151cde3cd2b953438625501d3fa2fc15317",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / coffee.stackexchange.com"
+      ],
+      "input_documents": 3619,
+      "path": "fiction_forum/forum-coffee.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "972aaed83307fc85499a3476c3666701893b13f150a4f6fefec605e13fc0a498",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / cooking.stackexchange.com"
+      ],
+      "input_documents": 4889,
+      "path": "fiction_forum/forum-cooking.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "444970132e3acf0b7ee6ea879864dc9610eeef4607ac9f2d16a3ce711f8acb57",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / crafts.stackexchange.com"
+      ],
+      "input_documents": 4036,
+      "path": "fiction_forum/forum-crafts.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "eb16aa8cd6aa0c416ec26be0fa119afed44161e68ce019a6e5912e02caafc211",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / diy.stackexchange.com"
+      ],
+      "input_documents": 4608,
+      "path": "fiction_forum/forum-diy.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "4fe6d0ecf295d32e2a98f302dac18b30c5ea541283bb6341016c3ab8a1b6c2cf",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / gardening.stackexchange.com"
+      ],
+      "input_documents": 4937,
+      "path": "fiction_forum/forum-gardening.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "7b82593d9b6c7f04d64586e74f4d7cc4a3676af83c9b67a2aa25d227102e071c",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / health.stackexchange.com"
+      ],
+      "input_documents": 3520,
+      "path": "fiction_forum/forum-health.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "b4fd6ccdfe42c32a9bf948264702bed58d3cb9ab546d27903f63c2ccdf00ef13",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / history.stackexchange.com"
+      ],
+      "input_documents": 2730,
+      "path": "fiction_forum/forum-history.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "b75ad72a51aac169ad7d1223ea5c4cea0d3252dfd2349e665408b13f1f5c4505",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / law.stackexchange.com"
+      ],
+      "input_documents": 3378,
+      "path": "fiction_forum/forum-law.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "1e6dc7172c3db0468b72f570f77cc8202534f798cebb0a14812b28da8d52f135",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / literature.stackexchange.com"
+      ],
+      "input_documents": 2942,
+      "path": "fiction_forum/forum-literature.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "1ad07090a1aec7019a1cd30bd3bb7706cd2118adc40157c86cdcbb4d9a9d0d98",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / money.stackexchange.com"
+      ],
+      "input_documents": 3796,
+      "path": "fiction_forum/forum-money.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "9bd671d1c0212b6ad1d0ee9ff4a0838fdee4730ab42e5665251fa0879cd6f90b",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / movies.stackexchange.com"
+      ],
+      "input_documents": 4136,
+      "path": "fiction_forum/forum-movies.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "9c8df446cf552041f8ee1da926f8a286822b4738a6a33a27a4562d097fa9df04",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / music.stackexchange.com"
+      ],
+      "input_documents": 3955,
+      "path": "fiction_forum/forum-music.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "c61e19f5089f3d58e2433f0da10fad7c3bbe0aada236af08b02d4370fba371d8",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / outdoors.stackexchange.com"
+      ],
+      "input_documents": 3433,
+      "path": "fiction_forum/forum-outdoors.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "75ad0dfcabd7810ecf34ac752be4f8077fcb9563621d1dcf430c51c7ccd51dd8",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / parenting.stackexchange.com"
+      ],
+      "input_documents": 2474,
+      "path": "fiction_forum/forum-parenting.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "745fa54a998a7057c35a10dff8959dc7576844be80ca744e70ae7a94e8bb8ce9",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / pets.stackexchange.com"
+      ],
+      "input_documents": 3389,
+      "path": "fiction_forum/forum-pets.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "44f015960b8f3dc9faa28e6ed9d57f79a04b0edd6f61c012534f0dab0f006072",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / scifi.stackexchange.com"
+      ],
+      "input_documents": 3655,
+      "path": "fiction_forum/forum-scifi.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "670feabce81307c4de4cf946fbed15814dce5f0675e2f98f00cf95e1bf24ef03",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / sports.stackexchange.com"
+      ],
+      "input_documents": 4511,
+      "path": "fiction_forum/forum-sports.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "f60b46f64216b1ca53d61f82ef8ed718ae84b7d7b4e7cb5d3f3bedb313743314",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / travel.stackexchange.com"
+      ],
+      "input_documents": 4406,
+      "path": "fiction_forum/forum-travel.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "49687d295c93df90bae0f98d23698c412a890c6753a706b14ab0ebae1e288bb3",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / woodworking.stackexchange.com"
+      ],
+      "input_documents": 4089,
+      "path": "fiction_forum/forum-woodworking.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "386583131914195d4cb115a35743ff233d74a027573c243064f53ef338c9bb99",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / workplace.stackexchange.com"
+      ],
+      "input_documents": 3060,
+      "path": "fiction_forum/forum-workplace.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "4ba3850dc309915a8a25bea9be10daf65f4587cbfb1b87f0c9f8e4286a8b7864",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "accepted_sources": [
+        "Stack Exchange / worldbuilding.stackexchange.com"
+      ],
+      "input_documents": 2688,
+      "path": "fiction_forum/forum-worldbuilding.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ],
+      "sha256": "567258a601a8bed98ce4076cae605afe5ae8c905fed0c6922d12aa8727be93bb",
+      "snapshot": null,
+      "source_group": "se_forum"
+    },
+    {
+      "accepted_licenses": [
+        "Public domain in the United States (original book text only)"
+      ],
+      "accepted_sources": [
+        "Project Gutenberg"
+      ],
+      "input_documents": 100,
+      "path": "fiction_forum/fiction-verified.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://www.gutenberg.org/policy/permission.html",
+        "https://www.gutenberg.org/ebooks/offline_catalogs.html"
+      ],
+      "sha256": "f6fe8ccec5922c6493dd361f6c61d9530ce7438a38ea796220f792823060398b",
+      "snapshot": null,
+      "source_group": "gutenberg"
+    },
+    {
+      "accepted_licenses": [
+        "CC BY 4.0",
+        "OGL-UK-3.0"
+      ],
+      "accepted_sources": [
+        "aarontay.substack.com",
+        "abhishek-tiwari.com",
+        "absolutelymaybe.plos.org",
+        "adaptresearchwriting.com",
+        "adrian-valente.github.io",
+        "alexholcombe.wordpress.com",
+        "andrewheiss.com",
+        "anil.recoil.org",
+        "antoinevernet.com",
+        "avuer.hypotheses.org",
+        "bauhiniagenome.hk",
+        "bayesically-speaking.com",
+        "bertiewooster.github.io",
+        "biblioblog.si",
+        "biogarabatos.blogspot.com",
+        "bitfieldconsulting.com",
+        "bjoern.brembs.net",
+        "blakelw.substack.com",
+        "blastedbio.blogspot.com",
+        "blog.dblp.org",
+        "blog.dini.de",
+        "blog.europepmc.org",
+        "blog.front-matter.de",
+        "blog.joss.theoj.org",
+        "blog.khinsen.net",
+        "blog.oa.works",
+        "blog.pensoft.net",
+        "blog.stephenturner.us",
+        "blog.tib.eu",
+        "blogatarraya.com",
+        "blogs.ch.cam.ac.uk",
+        "blogs.fu-berlin.de",
+        "bmkramer.github.io",
+        "c-monaghan.github.io",
+        "cdsouthan.blogspot.com",
+        "ch.ic.ac.uk",
+        "ch.imperial.ac.uk",
+        "chem-bla-ics.linkedchemistry.info",
+        "chjh.nl",
+        "chrisvoncsefalvay.com",
+        "chroknowlogy.ca",
+        "citationstyles.org",
+        "clearskiesadam.medium.com",
+        "cnsyoung.com",
+        "connectedideasproject.com",
+        "coref.project.re3data.org",
+        "crossref.org",
+        "cstonline.net",
+        "cthoyt.com",
+        "cwagen.substack.com",
+        "daniellakens.blogspot.com",
+        "danielskatzblog.wordpress.com",
+        "data-diction.com",
+        "dataand.me",
+        "datacite.org",
+        "defradigital.blog.gov.uk",
+        "depth-first.com",
+        "dhlab.hypotheses.org",
+        "donnywinston.com",
+        "dualpower.supply",
+        "duncan.hull.name",
+        "dustinstoltz.com",
+        "economicsfromthetopdown.com",
+        "environmentagency.blog.gov.uk",
+        "epiforecasts.io",
+        "epiverse-trace.github.io",
+        "ernestopriego.com",
+        "eve.gd",
+        "existentialcrunch.substack.com",
+        "fairdata.substack.com",
+        "fharrell.com",
+        "flavoursofopen.science",
+        "fluchtforschung.net",
+        "freaktakes.com",
+        "gbilder.com",
+        "geo-down-under.org.au",
+        "geocompx.org",
+        "gettinggeneticsdone.blogspot.com",
+        "gigasciencejournal.com",
+        "giorgioluciano.github.io",
+        "grieve-smith.com",
+        "gustavofrosi.com.br",
+        "heidiseibold.com",
+        "henriqueqrm.netlify.app",
+        "hub.researchgraph.org",
+        "ideasurg.pub",
+        "ideophone.org",
+        "infomgnt.org",
+        "infrawissblogs.org",
+        "ingorohlfing.wordpress.com",
+        "inveniosoftware.org",
+        "iphylo.blogspot.com",
+        "irights.info",
+        "irishplants.org",
+        "jabberwocky.weecology.org",
+        "jache.re",
+        "jakubnowosad.com",
+        "jgpausas.blogs.uv.es",
+        "joaquinbarroso.com",
+        "jofrhwld.github.io",
+        "jonswain.github.io",
+        "jpmonteagudo.com",
+        "justapa.thologi.st",
+        "kalz.cc",
+        "kumulonimb.us",
+        "lab.sub.uni-goettingen.de",
+        "larsgw.blogspot.com",
+        "leidenmadtrics.nl",
+        "libreas.wordpress.com",
+        "libscie.org",
+        "lismob.blogspot.com",
+        "livingpixel.io",
+        "localhost",
+        "makedatacount.org",
+        "markrubin.substack.com",
+        "martinmodrak.cz",
+        "medium.com",
+        "metadatagamechangers.com",
+        "mpievolbio-scicomp.pages.gwdg.de",
+        "naturalengland.blog.gov.uk",
+        "naturepoker.wordpress.com",
+        "nickbearman.github.io",
+        "nicolaromano.net",
+        "occamstypewriter.org",
+        "open-bio.org",
+        "opencitations.hypotheses.org",
+        "openmake.de",
+        "oxford-ihtm.io",
+        "pkp.sfu.ca",
+        "pulse49.com",
+        "qdr.syr.edu",
+        "quantixed.org",
+        "r-dcm.org",
+        "recology.info",
+        "redasadki.me",
+        "reeserichardson.blog",
+        "renebekkers.wordpress.com",
+        "researchsoft.org",
+        "roger-beecham.com",
+        "ropensci.org",
+        "ror.org",
+        "rossmounce.co.uk",
+        "rubinpsyc.medium.com",
+        "ryan.freumh.org",
+        "samuelmoore.org",
+        "scholcommlab.ca",
+        "scidebug.com",
+        "sfmatheson.blogspot.com",
+        "shkspr.mobi",
+        "sigcse.cs.manchester.ac.uk",
+        "silsesquioxane.blogspot.com",
+        "simplyecologist.com",
+        "socialworkwithadults.blog.gov.uk",
+        "solomoneshun.com",
+        "soundstudiesblog.com",
+        "sven-lieber.org",
+        "svpow.com",
+        "tarleb.com",
+        "thebibliomagician.wordpress.com",
+        "thebsps.org",
+        "thorproject2014.wordpress.com",
+        "tritonstation.com",
+        "tzovar.as",
+        "underworldcode.org",
+        "upstream.force11.org",
+        "vgrass.de",
+        "wakeforestid.com",
+        "winoda.de",
+        "wisspub.net",
+        "wvanwezenbeek.github.io",
+        "x-dev.pages.jsc.fz-juelich.de",
+        "zotero.hypotheses.org"
+      ],
+      "input_documents": 10615,
+      "path": "blogs/blogs-origin.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://docs.rogue-scholar.org/guidelines",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      ],
+      "sha256": "3c741ec4841cdb82286e609b33a93ae0c4e011ec5043a57a185024d851edcc85",
+      "snapshot": null,
+      "source_group": "blog_pooled"
+    },
+    {
+      "accepted_licenses": [
+        "CC-BY-3.0"
+      ],
+      "accepted_sources": [
+        "Foodista"
+      ],
+      "input_documents": 2828,
+      "path": "blog_supplement/foodista.candidates.jsonl.zst",
+      "rights_evidence_urls": [
+        "https://www.foodista.com/terms",
+        "https://www.foodista.com/blog/2009/02/15/flickr-creative-commons",
+        "https://huggingface.co/datasets/common-pile/foodista/tree/f84290688956bdb64c90e44636fda1c02f286849"
+      ],
+      "sha256": "4285a1221163d3c9ffd0f5d8fb66000db88c3244c0eddbcf4e112b5c385bd215",
+      "snapshot": null,
+      "source_group": "foodista"
+    }
+  ],
+  "missing": [],
+  "schema": "interal-en-mixed-stage1-input-v1"
+}

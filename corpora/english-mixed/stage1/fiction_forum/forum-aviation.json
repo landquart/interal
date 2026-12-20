@@ -1,0 +1,23 @@
+{
+  "algorithm": "v2",
+  "site": "aviation.stackexchange.com",
+  "docs": 3882,
+  "words": 670000,
+  "archive": "https://archive.org/download/stackexchange/aviation.stackexchange.com.7z",
+  "archive_sha256": "2db6351b7fbd0ead01113a4bf3290659333caa950df683b6ed294415f3b93473",
+  "artifact_sha256": "99fab25d1699a621ef561b88b578f6726d3fdbadd6e92a290d000916dd69a83a",
+  "artifact_bytes": 1593680,
+  "unique_authors": 1544,
+  "author_word_max": 27940,
+  "exclusions": {
+    "not question or answer": 1953,
+    "empty or code": 960,
+    "closed or negative vote": 4128,
+    "outside date window; pre-ChatGPT": 6675,
+    "explicit machine text or translation marker": 15,
+    "post size or author cap": 147,
+    "parent question not selected": 184,
+    "site word cap": 51
+  },
+  "provenance": "Archive.org Stack Exchange public dump, April 2024; explicit ContentLicense"
+}

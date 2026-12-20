@@ -1,0 +1,24 @@
+{
+  "algorithm": "v2",
+  "site": "law.stackexchange.com",
+  "docs": 3378,
+  "words": 669984,
+  "archive": "https://archive.org/download/stackexchange/law.stackexchange.com.7z",
+  "archive_sha256": "3f0d775128ee8ae064ceac9ee060e8272ca2bb78eafa56aa3d20d94e304f3097",
+  "artifact_sha256": "1e6dc7172c3db0468b72f570f77cc8202534f798cebb0a14812b28da8d52f135",
+  "artifact_bytes": 1542276,
+  "unique_authors": 1618,
+  "author_word_max": 27998,
+  "exclusions": {
+    "not question or answer": 975,
+    "outside date window; pre-ChatGPT": 12042,
+    "closed or negative vote": 4319,
+    "empty or code": 646,
+    "explicit machine text or translation marker": 50,
+    "explicit machine marker in title": 3,
+    "post size or author cap": 561,
+    "parent question not selected": 64,
+    "site word cap": 28
+  },
+  "provenance": "Archive.org Stack Exchange public dump, April 2024; explicit ContentLicense"
+}

@@ -1,0 +1,33 @@
+{
+  "all_eight_targets_exact": true,
+  "bytes": 116496372,
+  "central_admission": {
+    "eligible_documents": 203083,
+    "eligible_words": 71939448,
+    "excluded_duplicate_whitespace_case_unicode_within_source": 6,
+    "excluded_not_confidently_english": 419,
+    "excluded_source_or_license_not_admitted": 93,
+    "excluded_too_short_to_classify": 1,
+    "excluded_unclassifiable_language": 6,
+    "input_documents": 203608,
+    "input_words": 72482677
+  },
+  "distinct_documents_exact": 111117,
+  "documents": 111117,
+  "independent_clean_replay_byte_identical": true,
+  "not_in_scope": [
+    "lemma",
+    "POS",
+    "word frequency list",
+    "IPM",
+    "associative index"
+  ],
+  "post2000_known_year_minimum_words": 33537852,
+  "regression_tests_passed": 7,
+  "sha256_jsonl": "3428598eb49561b9bd53ec5a59518ed127c7f774d76d4431fa17189bd6dce394",
+  "sha256_zst": "c989d1ad9c5689260e18006d422cb602a432804ca36b52d91d54e9d504f2350a",
+  "stage": 1,
+  "status": "complete",
+  "upstream_stats": "source-specific JSON reports; cohorts overlap with intake/selection stages and must not be blindly summed",
+  "words": 50000000
+}

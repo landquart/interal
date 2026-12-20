@@ -23,9 +23,10 @@ def create(base,rules,allow_missing=False):
                 if r.get('per_doc_license_in') and not (d.get('attribution') or d.get('license_url')): raise ValueError("missing record-level information")
                 sources[s]+=1;licenses[l]+=1;genres[g]+=1
             if not sum(sources.values()):raise ValueError("empty source: "+path)
-            m['files'].append(dict(path=path,sha256=build.strong(p),accepted_sources=sorted(sources),accepted_licenses=sorted(licenses),
+            m['files'].append(dict(path=path,sha256=build.strong(p),accepted_sources=sorted(set(sources)-set(r.get('exclude_disputed_sources',[]))),accepted_licenses=sorted(licenses),
               source_group=r['key'],rights_evidence_urls=r['rights_evidence_urls'],snapshot=r.get('snapshot'),input_documents=sum(sources.values())))
     return m
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('--base',type=Path,required=True);a.add_argument('--rules',type=Path,required=True);a.add_argument('--out',type=Path,required=True);a.add_argument('--allow-missing',action='store_true');x=a.parse_args()
     o=create(x.base,json.loads(x.rules.read_text()),x.allow_missing);build.put_json(x.out,o);print(f"Frozen {len(o['files'])} input packages")
+

@@ -1,0 +1,23 @@
+{
+  "algorithm": "v2",
+  "site": "movies.stackexchange.com",
+  "docs": 4136,
+  "words": 670000,
+  "archive": "https://archive.org/download/stackexchange/movies.stackexchange.com.7z",
+  "archive_sha256": "6dc79d53d3dbaa7b08ebfc3e2cc664c5d0ec8248282a9c5913c67f429feecb3f",
+  "artifact_sha256": "9c8df446cf552041f8ee1da926f8a286822b4738a6a33a27a4562d097fa9df04",
+  "artifact_bytes": 1671349,
+  "unique_authors": 1902,
+  "author_word_max": 20949,
+  "exclusions": {
+    "outside date window; pre-ChatGPT": 6847,
+    "not question or answer": 4484,
+    "closed or negative vote": 4393,
+    "empty or code": 434,
+    "explicit machine text or translation marker": 27,
+    "post size or author cap": 107,
+    "parent question not selected": 63,
+    "site word cap": 16
+  },
+  "provenance": "Archive.org Stack Exchange public dump, April 2024; explicit ContentLicense"
+}

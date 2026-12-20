@@ -1,0 +1,23 @@
+{
+  "algorithm": "v2",
+  "site": "history.stackexchange.com",
+  "docs": 2730,
+  "words": 669975,
+  "archive": "https://archive.org/download/stackexchange/history.stackexchange.com.7z",
+  "archive_sha256": "e519d617b205634089587e0ed2029cbebf7616f6ade4c20d6cdfe7a4227b10f6",
+  "artifact_sha256": "b75ad72a51aac169ad7d1223ea5c4cea0d3252dfd2349e665408b13f1f5c4505",
+  "artifact_bytes": 1604779,
+  "unique_authors": 1222,
+  "author_word_max": 27869,
+  "exclusions": {
+    "outside date window; pre-ChatGPT": 5976,
+    "not question or answer": 1147,
+    "closed or negative vote": 3437,
+    "empty or code": 417,
+    "explicit machine text or translation marker": 73,
+    "post size or author cap": 98,
+    "parent question not selected": 55,
+    "site word cap": 7
+  },
+  "provenance": "Archive.org Stack Exchange public dump, April 2024; explicit ContentLicense"
+}

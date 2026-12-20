@@ -1,0 +1,214 @@
+{
+  "groups": [
+    {
+      "key": "enwiki",
+      "glob": "wiki_news/wikipedia.candidates.jsonl.zst",
+      "genre": "encyclopedia",
+      "producer_re": "Wikipedia",
+      "licenses": [
+        "CC-BY-SA-4.0"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://huggingface.co/datasets/wikimedia/wikipedia"
+      ],
+      "snapshot": "20231101.en; see frozen shard digests"
+    },
+    {
+      "key": "wikinews",
+      "glob": "wiki_news/wikinews.candidates.jsonl.zst",
+      "genre": "news",
+      "producer_re": "Wikinews",
+      "licenses": [
+        "CC-BY-2.5",
+        "CC-BY-4.0"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://en.wikinews.org/wiki/Wikinews:Copyright",
+        "https://creativecommons.org/licenses/by/2.5/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "snapshot": "20261201 XML"
+    },
+    {
+      "key": "conversation_primary",
+      "glob": "oanc_hansard/conversation.jsonl.zst",
+      "genre": "conversation",
+      "producer_re": "OANC/(switchboard|charlotte)",
+      "licenses": [
+        "O-ANC End User License, §2b"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://anc.org/OANC/license.txt",
+        "https://anc.org/OANC/"
+      ],
+      "exclude_disputed_sources": [
+        "OANC/charlotte"
+      ]
+    },
+    {
+      "key": "journalism_primary",
+      "glob": "oanc_hansard/journalism.jsonl.zst",
+      "genre": "journalism",
+      "producer_re": "OANC/slate",
+      "licenses": [
+        "O-ANC End User License, §2b"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://anc.org/OANC/license.txt",
+        "https://anc.org/OANC/"
+      ]
+    },
+    {
+      "key": "speech_primary",
+      "glob": "oanc_hansard/speech.jsonl.zst",
+      "genre": "speech",
+      "producer_re": "Hansard/ParlaMint-GB-4\\.0",
+      "licenses": [
+        "OGL-UK-Parliament-3.0; CC-BY-4.0 (ParlaMint edition)"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+        "https://www.clarin.si/repository/xmlui/handle/11356/1859"
+      ]
+    },
+    {
+      "key": "coraal",
+      "glob": "oanc_hansard/conversation-coraal-dcb.jsonl.zst",
+      "genre": "conversation",
+      "producer_re": "CORAAL/DCB-2018\\.10\\.06",
+      "licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://oraal.github.io/coraal",
+        "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      ]
+    },
+    {
+      "key": "360info",
+      "glob": "wiki_news/360info.candidates.jsonl.zst",
+      "genre": "news",
+      "producer_re": "360info",
+      "licenses": [
+        "CC-BY-4.0"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://360info.org/about-us/disclaimer-and-copyright/",
+        "https://huggingface.co/datasets/common-pile/news"
+      ]
+    },
+    {
+      "key": "globalvoices",
+      "glob": "wiki_news/globalvoices.candidates.jsonl.zst",
+      "genre": "news",
+      "producer_re": "Global Voices",
+      "licenses": [
+        "CC-BY-3.0"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "https://huggingface.co/datasets/common-pile/news"
+      ]
+    },
+    {
+      "key": "oxpeckers",
+      "glob": "wiki_news/oxpeckers.candidates.jsonl.zst",
+      "genre": "news",
+      "producer_re": "Oxpeckers",
+      "licenses": [
+        "CC-BY-SA-4.0"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://oxpeckers.org/"
+      ]
+    },
+    {
+      "key": "voa",
+      "glob": "wiki_news/voa.candidates.jsonl.zst",
+      "genre": "news",
+      "producer_re": "Voice of America",
+      "licenses": [
+        "PD-US-GOV"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://www.voanews.com/p/5338.html",
+        "https://aclanthology.org/2022.lrec-1.224/",
+        "https://github.com/bltlab/mot/releases/tag/v1.11"
+      ]
+    },
+    {
+      "key": "se_forum",
+      "glob": "fiction_forum/forum-*.jsonl.zst",
+      "genre": "forum",
+      "producer_re": "Stack Exchange / [a-z0-9.-]+\\.stackexchange\\.com",
+      "licenses": [
+        "CC BY-SA 2.5",
+        "CC BY-SA 3.0",
+        "CC BY-SA 4.0"
+      ],
+      "required_attribution": false,
+      "rights_evidence_urls": [
+        "https://stackoverflow.com/help/licensing",
+        "https://archive.org/details/stackexchange",
+        "https://stackoverflow.blog/2014/01/23/stack-exchange-cc-data-now-hosted-by-the-internet-archive/"
+      ]
+    },
+    {
+      "key": "gutenberg",
+      "glob": "fiction_forum/fiction-verified.jsonl.zst",
+      "genre": "fiction",
+      "producer_re": "Project Gutenberg",
+      "licenses": [
+        "Public domain in the United States (original book text only)"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://www.gutenberg.org/policy/permission.html",
+        "https://www.gutenberg.org/ebooks/offline_catalogs.html"
+      ]
+    },
+    {
+      "key": "blog_pooled",
+      "glob": "blogs/blogs-origin.jsonl.zst",
+      "genre": "blog",
+      "producer_re": "[a-zA-Z0-9][a-zA-Z0-9.-]+",
+      "licenses": [
+        "CC BY 4.0",
+        "OGL-UK-3.0"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://docs.rogue-scholar.org/guidelines",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      ]
+    },
+    {
+      "key": "foodista",
+      "glob": "blog_supplement/foodista.candidates.jsonl.zst",
+      "genre": "blog",
+      "producer_re": "Foodista",
+      "licenses": [
+        "CC-BY-3.0"
+      ],
+      "required_attribution": true,
+      "rights_evidence_urls": [
+        "https://www.foodista.com/terms",
+        "https://www.foodista.com/blog/2009/02/15/flickr-creative-commons",
+        "https://huggingface.co/datasets/common-pile/foodista/tree/f84290688956bdb64c90e44636fda1c02f286849"
+      ]
+    }
+  ]
+}

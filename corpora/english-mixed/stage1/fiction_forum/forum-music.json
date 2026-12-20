@@ -1,0 +1,23 @@
+{
+  "algorithm": "v2",
+  "site": "music.stackexchange.com",
+  "docs": 3955,
+  "words": 670000,
+  "archive": "https://archive.org/download/stackexchange/music.stackexchange.com.7z",
+  "archive_sha256": "3c2ac909c108f5580aad724ce4e8170fc8e5a547e8cfc84850d9c235dc5adcf4",
+  "artifact_sha256": "c61e19f5089f3d58e2433f0da10fad7c3bbe0aada236af08b02d4370fba371d8",
+  "artifact_bytes": 1557526,
+  "unique_authors": 1838,
+  "author_word_max": 27994,
+  "exclusions": {
+    "outside date window; pre-ChatGPT": 13504,
+    "not question or answer": 1087,
+    "empty or code": 5469,
+    "closed or negative vote": 3845,
+    "explicit machine text or translation marker": 15,
+    "post size or author cap": 195,
+    "parent question not selected": 977,
+    "site word cap": 368
+  },
+  "provenance": "Archive.org Stack Exchange public dump, April 2024; explicit ContentLicense"
+}
