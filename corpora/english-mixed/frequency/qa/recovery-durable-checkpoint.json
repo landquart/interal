@@ -1,0 +1,27 @@
+{
+  "type": "interal-en-mixed-frequency-recovery-checkpoint-v1",
+  "status": "provisional",
+  "input_stage1_corpus_sha256": "c989d1ad9c5689260e18006d422cb602a432804ca36b52d91d54e9d504f2350a",
+  "previous_frozen_stage2_manifest_sha256": "e5a21a0c561dfda450068c3ab7ab371979c1b27779c861dc08f602db5e1b57a4",
+  "first_durable_snapshot_manifest_sha256": "8a4736e42fcca1953fa5e6bf0b6e5ac706f41a086cd86df32b88fd014f525b94",
+  "actual_snapshot": {
+    "private_verified_blocks": 4,
+    "preview_words": 531816,
+    "ud_word_and_punct_tokens": 639679,
+    "exact_context_adjustments": 24,
+    "denominator_preview": 537118,
+    "verified_resume_check": {
+      "block": 223,
+      "reused_stage4_annotation": true,
+      "reused_stage5_patches_and_counts": true,
+      "annotation_sha256": "fd853353088731b6cbf2a3fc99aeefe18e11769472d49c8a091c6a6a13eb51e8",
+      "stage5_count_sha256": "a4822eebfe99d0f6b04642db848f13071434db5421ab11a561e0a99de4ae8cf0",
+      "stage5_patch_sha256": "02fc43df0fa50d343918730f0d1677c93158a55a335e5552f5a7814d426f5fc0"
+    }
+  },
+  "first_stage4_stanza_lock": "unchanged",
+  "scope": "Post-incident private primary-document checkpoint. Not the finished Stage 4, Stage 5, IPM release or linguistic acceptance.",
+  "retention": "Sealed private data re-read and verified on a persistent rather than working volume; hardlinks share file storage and do not protect against loss of the whole persistent volume.",
+  "no_index_or_production_update": true,
+  "public_contents": "Code and non-reconstructive aggregate checksums only; no source text, word positions, source tokens, frequency or label records in this checkpoint."
+}
