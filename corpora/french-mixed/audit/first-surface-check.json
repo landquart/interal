@@ -1,0 +1,22 @@
+{
+  "status": "screened_before_global_deduplication_or_genre_selection",
+  "input_records": 646747,
+  "input_words": 137056005,
+  "surface_records": 602251,
+  "surface_words_by_genre": {
+    "discussion": 23524736,
+    "encyclopedia": 38658073,
+    "fiction": 6299997,
+    "news": 14926894,
+    "science_official": 29165929,
+    "speech": 5172418
+  },
+  "exclusions_to_apply_before_balancing": {
+    "explicit_French_Wikipedia_credit_original_documents": 1256,
+    "explicit_French_Wikipedia_credit_word_fields": 620689,
+    "held_MOSEL_ASR_raw_words": 8903389,
+    "held_SUMM_RE_ASR_raw_words": 1213686,
+    "held_Scientext_uncertain_transformation_rights_raw_words": 1181054
+  },
+  "nonadditivity": "Do not sum counts of different audit passes. The source-rights snapshot describes rows of the recovered input; confirmed Wikipedia markers include some already removed by first screening. 2,549 repeated input IDs are investigated separately before allocation."
+}
