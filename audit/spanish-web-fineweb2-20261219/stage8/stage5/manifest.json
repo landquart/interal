@@ -1,0 +1,487 @@
+{
+  "stage": 5,
+  "based_on_stage4_commit": "1f31ec9c5185e7df35abdc82e189e3f551680f68",
+  "stage4_release_sha256": "6b735bc6ef68c70476e38b07c244b9d504380f263a8bcd67842e4cb655f4f316",
+  "blocks": 12216,
+  "documents": 518404,
+  "annotated_words": 298728812,
+  "lexical_screening": {
+    "context-verb-confirmed": 642233,
+    "exact": 214420704,
+    "lemma-conflict": 11620069,
+    "pos-conflict": 5408322,
+    "same-pos-ambiguous": 817692,
+    "special-NUM": 4871400,
+    "special-PROPN": 22550142,
+    "special-PUNCT": 32555307,
+    "special-SYM": 252594,
+    "special-X": 114843,
+    "unlisted-form": 5173399,
+    "verb-correction": 302107
+  },
+  "context_screening": {
+    "candidate:ir-to-place": 116,
+    "candidate:llama-after-nonclitic-det": 26,
+    "candidate:llama-after-pron": 45,
+    "candidate:ser-passive-with-agent": 13,
+    "candidate:vino-after-subject": 5,
+    "no-decisive-context": 427355,
+    "observed:ir-to-place": 140,
+    "observed:llama-after-nonclitic-det": 230,
+    "observed:llama-after-pron": 8544,
+    "observed:ser-passive-with-agent": 3574,
+    "observed:ser-predicative-noun": 1444,
+    "observed:vino-after-det": 6506,
+    "observed:vino-after-subject": 90,
+    "target-occurrences": 447883
+  },
+  "validated_patch_counts": {
+    "accepted:astra-dle-noun-accent": 5708,
+    "accepted:ir-to-place": 97,
+    "accepted:llama-after-nonclitic-det": 26,
+    "accepted:llama-after-pron": 45,
+    "accepted:same-pos-verb-exact-morph+unimorph": 269930,
+    "accepted:ser-passive-with-agent": 13,
+    "context-held": 5,
+    "lex-held": 32177,
+    "movement-cleft-held": 19
+  },
+  "patch_files": [
+    {
+      "first": 0,
+      "last": 1499,
+      "archive_sha256": "b740cd0d9c38b9902de694b90e624a9e49ba51df05ace117f12e44f0fd1c75f3",
+      "patch_sha256": "f460ead282a742548c13b7375121893f679b74d9e3bd5d21977995710db5cc01",
+      "path": "patches/00000-01499.patch.jsonl.zst"
+    },
+    {
+      "first": 1500,
+      "last": 2030,
+      "archive_sha256": "7e8dd4291462ac9850929d263bfebf4c6e204054157c7ff0a08618fd8661f84c",
+      "patch_sha256": "751029ccf75470b6bb2ea57d250c4e9f4feba2df1e196709a534003c7a8c069c",
+      "path": "patches/01500-02030.patch.jsonl.zst"
+    },
+    {
+      "first": 2031,
+      "last": 2574,
+      "archive_sha256": "db810a5be22a91362de8b3cabb1ea1cd3940f645debc6a39a0d2d1bd1f8dd3e4",
+      "patch_sha256": "1f28e6926c52f8f14b142b1dc538c6c57ff40bf537f9164fb87751d1bbf2d269",
+      "path": "patches/02031-02574.patch.jsonl.zst"
+    },
+    {
+      "first": 2575,
+      "last": 3054,
+      "archive_sha256": "7f81ba84e042807a0577d96e321547469d3918ae5d66404f97ef8c4276b57d99",
+      "patch_sha256": "73373b44f6f9d263596538036e21991f28a259d62d6610789a6c6bb9f5531a8a",
+      "path": "patches/02575-03054.patch.jsonl.zst"
+    },
+    {
+      "first": 3055,
+      "last": 3572,
+      "archive_sha256": "06cbcd464be31f2f42ad10c1c249840180711816042ac0ee9e6bddbe68dd9981",
+      "patch_sha256": "291b2bc1d2c72f46e02beb7c926f2eeb82c3480819a5bf33c97b0c45cf27f3f2",
+      "path": "patches/03055-03572.patch.jsonl.zst"
+    },
+    {
+      "first": 3573,
+      "last": 3941,
+      "archive_sha256": "96616ad7ac7e31165aff92ec9b0b356950402536f01f39425a77fb8d2615bcac",
+      "patch_sha256": "9835fc39820c6a559e8db4f07f0d2a37ef6a868fbb8d44741d05974921831d88",
+      "path": "patches/03573-03941.patch.jsonl.zst"
+    },
+    {
+      "first": 3942,
+      "last": 4461,
+      "archive_sha256": "4beccbb82c8d50d2c0c31ea8ce1a97e386ff68dfe7ef8742792e81c76779946a",
+      "patch_sha256": "4041c5d185085861f83eb1a523cfcd0d4516e59ede6951fa6ef0fc6091765255",
+      "path": "patches/03942-04461.patch.jsonl.zst"
+    },
+    {
+      "first": 4462,
+      "last": 4961,
+      "archive_sha256": "bf964bce1ad9571063fc8d370fe202d8939aab4d8acf3dfb53c6be1ccc4751da",
+      "patch_sha256": "7b57feac3d847fac10d1b7eb8772a643d4a97f4a4c8f65b04427706b091cdab6",
+      "path": "patches/04462-04961.patch.jsonl.zst"
+    },
+    {
+      "first": 4962,
+      "last": 5561,
+      "archive_sha256": "160f986896167f1c0724ad9871fe06039ef93f3616627dbbde5e4eb073722241",
+      "patch_sha256": "73edb8ef774583aa49daa92a863a9876891325e5fbd2a450e13024c00692fac0",
+      "path": "patches/04962-05561.patch.jsonl.zst"
+    },
+    {
+      "first": 5562,
+      "last": 5980,
+      "archive_sha256": "c7bd727a3b5f8a0fe817c4a03a229d6ff6a43d724919858e69e1483bd325ecc0",
+      "patch_sha256": "a3c06964bdda31131c0274df9c6f2abc35764c087d3bc8e42543ada35376bef4",
+      "path": "patches/05562-05980.patch.jsonl.zst"
+    },
+    {
+      "first": 5981,
+      "last": 6385,
+      "archive_sha256": "fdca1ad4869efdf5811e51618acd2c7c2a1c186036292ea74fba48a79e6727e9",
+      "patch_sha256": "9d1d80c5027070af0f3197366c35d00c667a79d71c8dd0b585b48329418eb413",
+      "path": "patches/05981-06385.patch.jsonl.zst"
+    },
+    {
+      "first": 6386,
+      "last": 6799,
+      "archive_sha256": "88d1367fea78a8cac73da471cfb91a9c98f1d96caef844c20f01a1e5404e8816",
+      "patch_sha256": "b1372132cf2f5d46723c37cbc68452a262d4f8383eeda8ebc3ed1a5a9bba8e0f",
+      "path": "patches/06386-06799.patch.jsonl.zst"
+    },
+    {
+      "first": 6800,
+      "last": 7228,
+      "archive_sha256": "c88e38d9c8a0019126c60bb1018ed4d02e4e41e1cd8b7c66b2b99840a8f3ad8a",
+      "patch_sha256": "6631d00472723361871db571928c787e51dde52f3dd5d06a20764c48171a8e44",
+      "path": "patches/06800-07228.patch.jsonl.zst"
+    },
+    {
+      "first": 7229,
+      "last": 7690,
+      "archive_sha256": "1b73063062be463d5250683c30599e2a17738a1e3253a45bfd8e52b7bd104a79",
+      "patch_sha256": "bc82fe95683972261948bbd06814eca534cf425365479c7fadc06eb1c96f2bc1",
+      "path": "patches/07229-07690.patch.jsonl.zst"
+    },
+    {
+      "first": 7691,
+      "last": 8108,
+      "archive_sha256": "759c1154c9fcbdc2d02b2b99c0b7b43bb424c61f8b6e9bb664fbec914f7402e8",
+      "patch_sha256": "db0c4c3dac5b629e09db39b42fca29354bd9361d86550a9fafe560142d315a6e",
+      "path": "patches/07691-08108.patch.jsonl.zst"
+    },
+    {
+      "first": 8109,
+      "last": 8309,
+      "archive_sha256": "aa07da5e11058b25cec8077e334480002b55320d6850606909cfca27efa1e44a",
+      "patch_sha256": "f56fc2a4885444a0bb83f16084296e494ce617a762a31e226b04cdf595d30c22",
+      "path": "patches/08109-08309.patch.jsonl.zst"
+    },
+    {
+      "first": 8310,
+      "last": 8499,
+      "archive_sha256": "3e476dcb8f98914aaeee331dbed78889e3b94c2df719283025abf357f1287d5e",
+      "patch_sha256": "6dcffb5d44fc41e77c15c5145cca45fcca7fe1c0600a1e91681852f032526e55",
+      "path": "patches/08310-08499.patch.jsonl.zst"
+    },
+    {
+      "first": 8500,
+      "last": 8500,
+      "archive_sha256": "52d842f9dbca847f3c4f166c015b8d1cfa6d21d63b062fbacb170c7be54288d9",
+      "patch_sha256": "92c84f98b72c305ed770121998f6097145ee6691e77f2b931ca95243c80b3769",
+      "path": "patches/08500-08500.patch.jsonl.zst"
+    },
+    {
+      "first": 8501,
+      "last": 8600,
+      "archive_sha256": "15b8ae97a3fec39097216e2cb6077567bb6ac45653c62f8eb0f4c3c698783359",
+      "patch_sha256": "10b0dec45ec4b504eeb4ba448e1a0b9f1c3cb552475937da4888f2acd857d196",
+      "path": "patches/08501-08600.patch.jsonl.zst"
+    },
+    {
+      "first": 8601,
+      "last": 8700,
+      "archive_sha256": "379aa17e1c61f2c8004e2b10cd9f62f227261c11795ed13c9673d592efa16a31",
+      "patch_sha256": "7a057a87d30a719d05b99292ea9978d10b00c38f700383af1a37a11577a8d3a0",
+      "path": "patches/08601-08700.patch.jsonl.zst"
+    },
+    {
+      "first": 8701,
+      "last": 8800,
+      "archive_sha256": "57bf1af842edf8379883f389570a55c26be3b1fe239f38fd06dee2bcb18c2123",
+      "patch_sha256": "0287ff332bae5c4cf4eccf2b2b6c1e0dd746b505ea4e73922fb669fea136f4f1",
+      "path": "patches/08701-08800.patch.jsonl.zst"
+    },
+    {
+      "first": 8801,
+      "last": 8900,
+      "archive_sha256": "3caa88f33b3dc350262048355f8da5d9a09b6881de5cd6500b4b489adf4095f5",
+      "patch_sha256": "488abe68c2acea963d3e61036ca07c447481436a8d811987c8a35024bee03cdf",
+      "path": "patches/08801-08900.patch.jsonl.zst"
+    },
+    {
+      "first": 8901,
+      "last": 9000,
+      "archive_sha256": "591d5d26ced475b63804cd1c7603ceac51f6d24f47014f6a8edc4530f2bdb657",
+      "patch_sha256": "b2570bd7054e84cda0f2702b5beb738de9c70df218a969db7d63679a57ef16ee",
+      "path": "patches/08901-09000.patch.jsonl.zst"
+    },
+    {
+      "first": 9001,
+      "last": 9100,
+      "archive_sha256": "b5001da0930b3e93049dced50979d2fc9c79f53955a585be15385f91cf002c85",
+      "patch_sha256": "79a476c2257a31c8ce05fca9ad503413bdebbeb4d3cfed417640ab7514a7902a",
+      "path": "patches/09001-09100.patch.jsonl.zst"
+    },
+    {
+      "first": 9101,
+      "last": 9200,
+      "archive_sha256": "d684bb0f7db6b4b45c5fde247b5e4f9d589599575f179c5f62a379318d868ad1",
+      "patch_sha256": "a67b2b06ef44be8f34ab541009656e6513fb4cfa3c29a4fa92f01cd920877225",
+      "path": "patches/09101-09200.patch.jsonl.zst"
+    },
+    {
+      "first": 9201,
+      "last": 9300,
+      "archive_sha256": "2158bd5d2348540f4252dfd2f5bbcd4ae26da2b848844f373084c29731399c1a",
+      "patch_sha256": "75b38a9099b06f2fac23bdaecd03a13b9cdcb131d978c90e2fb360dde24e1b05",
+      "path": "patches/09201-09300.patch.jsonl.zst"
+    },
+    {
+      "first": 9301,
+      "last": 9400,
+      "archive_sha256": "fe41f23d26f6d11134c582005619104fd458b48ba2d65557e9a90a3f0ad6efb9",
+      "patch_sha256": "50ccdf031785a181290d3d429003cf021799a971e969d3608a61405de44fcf35",
+      "path": "patches/09301-09400.patch.jsonl.zst"
+    },
+    {
+      "first": 9401,
+      "last": 9500,
+      "archive_sha256": "2e156a00de305f441ce1ca749f36c5a4e532d44e7a11371b3accd266c4b49517",
+      "patch_sha256": "1d11f2093bca098d947a5e6e6be1db30a9e3aeeb0a592c90d381a9a94b270534",
+      "path": "patches/09401-09500.patch.jsonl.zst"
+    },
+    {
+      "first": 9501,
+      "last": 9600,
+      "archive_sha256": "58cda92b5ed38fbd5e10c13bcfc20bf20f4c5d087bb729c70f5ba40064dd79f0",
+      "patch_sha256": "43a130eb407ed83412becead8f73884d34ca335449ff60ff6af4230324183c5f",
+      "path": "patches/09501-09600.patch.jsonl.zst"
+    },
+    {
+      "first": 9601,
+      "last": 9700,
+      "archive_sha256": "60033aca6780541ce7b1f5e4d3da27cdd9c6baf486c6639c85426748721cfe39",
+      "patch_sha256": "143471269a149b3f8c96cb3be87f688c038ae860dbe74f448609672d8b524dc5",
+      "path": "patches/09601-09700.patch.jsonl.zst"
+    },
+    {
+      "first": 9701,
+      "last": 9800,
+      "archive_sha256": "77ead861934aaf092b384fde182e772d6645ab52917f2f615a35cf173a121831",
+      "patch_sha256": "9d6c54a05f793e322ab0cc6c28a9136280f515427feb3986a65b42a365dd6c9f",
+      "path": "patches/09701-09800.patch.jsonl.zst"
+    },
+    {
+      "first": 9801,
+      "last": 9900,
+      "archive_sha256": "623dc8f965f4fe3e1c52c2c46adae8595014a04610f1b40f5aaa39db3faf150a",
+      "patch_sha256": "632c3320da7b0ed96d053da2c3d188e0a32df263a476df21903972e127345cd7",
+      "path": "patches/09801-09900.patch.jsonl.zst"
+    },
+    {
+      "first": 9901,
+      "last": 10000,
+      "archive_sha256": "800fe211b2fed04badf278a1f504861de0ec0c33e5ec86257b5942a12d3b2400",
+      "patch_sha256": "de2e6995a89cf24495cdb23ac557b1fbd7c9664c5a63fc6f63ffede9677d3c4c",
+      "path": "patches/09901-10000.patch.jsonl.zst"
+    },
+    {
+      "first": 10001,
+      "last": 10100,
+      "archive_sha256": "0b3fea9cc10625055a2b3de814324c5263a36f5636a6064f664b7be508c4fade",
+      "patch_sha256": "c278113cec248d8607e3dd512781b7cc83195cb3745c0ad70d722756637a26d7",
+      "path": "patches/10001-10100.patch.jsonl.zst"
+    },
+    {
+      "first": 10101,
+      "last": 10200,
+      "archive_sha256": "4ef791fae86d2b94a5ee7a4111ddf5719fdef02a698411d1da89b13bf3658af0",
+      "patch_sha256": "6b555ebdd2b63b95625d93eebc7bf4525e8ae009a18c5aeda7f76dfc0276efd7",
+      "path": "patches/10101-10200.patch.jsonl.zst"
+    },
+    {
+      "first": 10201,
+      "last": 10300,
+      "archive_sha256": "f24097a78ec8f64525c9d4c5943f6f2062a7b3ab15acb098545432a17bdc0c9d",
+      "patch_sha256": "74d0bf605193c00452b4c78786cf5cfec7212d744dedcb4a4d4e6a582021bbb5",
+      "path": "patches/10201-10300.patch.jsonl.zst"
+    },
+    {
+      "first": 10301,
+      "last": 10400,
+      "archive_sha256": "3a8b2021f0e28cbe37ec6fa2fd74f5c5fc5ef3adad3a6984833ba83fefedc5a1",
+      "patch_sha256": "7f86083c78e370a6af65913e4d19fb313ba3b489814d29056c1d07f0702a4cc2",
+      "path": "patches/10301-10400.patch.jsonl.zst"
+    },
+    {
+      "first": 10401,
+      "last": 10500,
+      "archive_sha256": "ca5059d69537998b47298d33bf2ed8ebbe1722d70cf982ae9da9c84526023a39",
+      "patch_sha256": "26214ec84adbf523dfb5a071a2a6d85d3dd42d0a85b0c18d1456195a68d346e7",
+      "path": "patches/10401-10500.patch.jsonl.zst"
+    },
+    {
+      "first": 10501,
+      "last": 10600,
+      "archive_sha256": "d5d27f3e066d03740b1a8f9fc10eac13eb6fa001f34dc74641888d22e6d8de28",
+      "patch_sha256": "adffada4cef8ed6cb4bf5932eb6be57481494e9cfda54a4384cc8843dfdf8159",
+      "path": "patches/10501-10600.patch.jsonl.zst"
+    },
+    {
+      "first": 10601,
+      "last": 10700,
+      "archive_sha256": "3f3a2245951233c93e1aac9db3455e999f5f9826b5a827b3d6176d8ff21bc947",
+      "patch_sha256": "c5fa8283bcf769077d456d2d67ae5482693e3b9f6dce2dc4939098ec2d1b0237",
+      "path": "patches/10601-10700.patch.jsonl.zst"
+    },
+    {
+      "first": 10701,
+      "last": 10800,
+      "archive_sha256": "8f3451419f0e5191f8dba0c0f500da7b70a2c85cb45108cf53e6f0118e9de98e",
+      "patch_sha256": "9d8ad5c1f0b7a16cb8b4a7baeb93becf9b8def52689f1381944303165a835eb3",
+      "path": "patches/10701-10800.patch.jsonl.zst"
+    },
+    {
+      "first": 10801,
+      "last": 10900,
+      "archive_sha256": "d070a909e831d7bac94066b73ba591bb05eff899076fa30ae0783a31c7fc5c5d",
+      "patch_sha256": "3ee2f1356f010fee9f570bff246973de9892e714e9a8e7f5fe07e84b94d1a09b",
+      "path": "patches/10801-10900.patch.jsonl.zst"
+    },
+    {
+      "first": 10901,
+      "last": 11000,
+      "archive_sha256": "1cca04a86fd1624a2213b627b9315abd8ff11bd27bc9a571cc7cb9de200b9787",
+      "patch_sha256": "953ebae8da7e0738c6b8005111d18dee6216e08d57eac5271cb8b3d6a440f0b6",
+      "path": "patches/10901-11000.patch.jsonl.zst"
+    },
+    {
+      "first": 11001,
+      "last": 11100,
+      "archive_sha256": "e77c6e2305e7d25d1225717c9530f6a10686d023719ae2fea50e8c0a44c9da57",
+      "patch_sha256": "cef6c025116b00add941be9004ff12a861d8cf2630290f7da5ba8e398aebd55c",
+      "path": "patches/11001-11100.patch.jsonl.zst"
+    },
+    {
+      "first": 11101,
+      "last": 11200,
+      "archive_sha256": "884c5dfa2f9593d70b1cc0d8970a3588c1d43378a49f5febc153e63067184b13",
+      "patch_sha256": "c7b2764f998cea8a7c5b8de20eab23830139254b1188abbb174ed4de777f0a61",
+      "path": "patches/11101-11200.patch.jsonl.zst"
+    },
+    {
+      "first": 11201,
+      "last": 11300,
+      "archive_sha256": "ac80d69b3b616576b0188f30fb9588a235eb7eee4cf43313254b9c93b63043ff",
+      "patch_sha256": "7a63148353ec56dd9914c04cd8104a1e2a88bdb9c12c08a373f1541e9cff7b88",
+      "path": "patches/11201-11300.patch.jsonl.zst"
+    },
+    {
+      "first": 11301,
+      "last": 11400,
+      "archive_sha256": "306513d11251efdd258ca4d6867a141e6d9283c7c5ca30fba81c0ad48713cd33",
+      "patch_sha256": "70df3ecc812491b67f5e7a9f22f651eda4652f3f6eed03db296ffd0603758efc",
+      "path": "patches/11301-11400.patch.jsonl.zst"
+    },
+    {
+      "first": 11401,
+      "last": 11500,
+      "archive_sha256": "16d1394d0b03782c715335bb81b8ecfe8bc55da4d5e912380446a3ecf1c8c441",
+      "patch_sha256": "ee937bc14c3b210b2d4d26de07d5386c2c4b75ba3496b177a9e57814e160abbd",
+      "path": "patches/11401-11500.patch.jsonl.zst"
+    },
+    {
+      "first": 11501,
+      "last": 11600,
+      "archive_sha256": "7bade26ae7112211eb8f3e6d6c4145879146d208d1158047c0be9fc4fa06ad5b",
+      "patch_sha256": "621767c4dc0c04b59e3413575ac98b7a208b0cf49dcd5167d697311c75a1cafd",
+      "path": "patches/11501-11600.patch.jsonl.zst"
+    },
+    {
+      "first": 11601,
+      "last": 11699,
+      "archive_sha256": "e1c7a1e42dacb6b8af117b33a9ba299f572a258794f29492fe42a9c17c0dd5cb",
+      "patch_sha256": "be89fd547027e52124df8677ecf5f5a11dc757239ae23dea50f1df41c618d980",
+      "path": "patches/11601-11699.patch.jsonl.zst"
+    },
+    {
+      "first": 11700,
+      "last": 12099,
+      "archive_sha256": "bd4ba291d3cca3c444c5650eb686ccc430b1f999472af84e52d886d0e64dc848",
+      "patch_sha256": "d29343b5f2f3322fc8cfdcdd825d9428970e5e608059b74a0cea62d5eac061d4",
+      "path": "patches/11700-12099.patch.jsonl.zst"
+    },
+    {
+      "first": 12100,
+      "last": 12215,
+      "archive_sha256": "b3dc3a15595734813adf078bf923becf23c4e9661229156154e69059906757e9",
+      "patch_sha256": "bebd5217b7660111c402a3fb361e8dcd90ef73618222be3580dee39e6331908b",
+      "path": "patches/12100-12215.patch.jsonl.zst"
+    }
+  ],
+  "controls": {
+    "matches": 23200,
+    "eligible": 23200,
+    "base_lemma_eq": 21745,
+    "base_pos_eq": 21606,
+    "gold_unaligned": 83,
+    "model_unaligned": 75,
+    "rule_triggered": 24,
+    "fix_right": 24,
+    "harm": 0,
+    "still_wrong": 0,
+    "vino-after-det:observed": 1,
+    "llama-after-pron:observed": 1
+  },
+  "freeLing_source": {
+    "source": "FreeLing Spanish",
+    "revision": "0bae6b7f6d1b405e67658895de54b59bfb3b6338",
+    "files": [
+      {
+        "name": "MM.adj",
+        "url": "https://raw.githubusercontent.com/TALP-UPC/FreeLing/0bae6b7f6d1b405e67658895de54b59bfb3b6338/data/es/dictionary/entries/MM.adj",
+        "sha256": "0bfdce1ec95f3a5128e961b018118da1c5f34b3a3a8b5610642020e526c8f616",
+        "bytes": 1908746
+      },
+      {
+        "name": "MM.adv",
+        "url": "https://raw.githubusercontent.com/TALP-UPC/FreeLing/0bae6b7f6d1b405e67658895de54b59bfb3b6338/data/es/dictionary/entries/MM.adv",
+        "sha256": "38acce505fe58f2a30597d8b949bb57606fbe93d9951a9722784188b6ba99b36",
+        "bytes": 3601
+      },
+      {
+        "name": "MM.int",
+        "url": "https://raw.githubusercontent.com/TALP-UPC/FreeLing/0bae6b7f6d1b405e67658895de54b59bfb3b6338/data/es/dictionary/entries/MM.int",
+        "sha256": "bdd6cd33cde58eb0ca4d232515eb7e103a3e7028125eeb8fa274df93703ea5e3",
+        "bytes": 2920
+      },
+      {
+        "name": "MM.nom",
+        "url": "https://raw.githubusercontent.com/TALP-UPC/FreeLing/0bae6b7f6d1b405e67658895de54b59bfb3b6338/data/es/dictionary/entries/MM.nom",
+        "sha256": "574828e19d023444ca4073e324261be8df872e3f03cbaf052b4891446c7b451f",
+        "bytes": 3151447
+      },
+      {
+        "name": "MM.tanc",
+        "url": "https://raw.githubusercontent.com/TALP-UPC/FreeLing/0bae6b7f6d1b405e67658895de54b59bfb3b6338/data/es/dictionary/entries/MM.tanc",
+        "sha256": "d7abd54ea3d8f4cdafaadffcbb5a1e63b94a2b12b1f2db525ee8b63a5a1952cb",
+        "bytes": 7725
+      },
+      {
+        "name": "MM.vaux",
+        "url": "https://raw.githubusercontent.com/TALP-UPC/FreeLing/0bae6b7f6d1b405e67658895de54b59bfb3b6338/data/es/dictionary/entries/MM.vaux",
+        "sha256": "7067a5474d942ea3ae32171d0a483b7cb2fe4add8ba298eb22b230c5c797b133",
+        "bytes": 5132
+      },
+      {
+        "name": "MM.verb",
+        "url": "https://raw.githubusercontent.com/TALP-UPC/FreeLing/0bae6b7f6d1b405e67658895de54b59bfb3b6338/data/es/dictionary/entries/MM.verb",
+        "sha256": "72a0dafe3df20e2d23a6f5b823240aaeb01f4715b9cf373970991da086e18033",
+        "bytes": 14406354
+      }
+    ]
+  },
+  "uniMorph_source": {
+    "commit": "b9655efb0e5ce0f99809badaa7f4e93017ab8430",
+    "compressed_sha256": "159223205a15a515f84dfad5e398f6f6a1a7795618259ef2d6182804022decf5"
+  },
+  "non_scopes": [
+    "IPM",
+    "absolute frequency list",
+    "independent acceptance of corpus-wide accuracy",
+    "semantic disambiguation of homonyms sharing lemma and UPOS"
+  ]
+}

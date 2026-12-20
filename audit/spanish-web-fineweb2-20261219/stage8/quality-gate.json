@@ -1,0 +1,222 @@
+{
+  "stage": 7,
+  "status": "accepted",
+  "release_scope": "experimental research dataset, not production",
+  "validated_tsv_sha256": "3cf5a3a3b86fc3bf6271479d9928f94f5ec55c70cf14d01dbb88da4c718b3e9e",
+  "blocks": 12216,
+  "mechanical_sha256": "755981db65bf8f81802d3477630ba23df01dbb7e508c3585e2a1023f81656b5d",
+  "blind_score_sha256": "e3475894043ad58b1c2230afa3715420fb68622dd8297ec3e93bdb6057c54f28",
+  "stage5_manifest_sha256": "3d9d692b86a0913ff12698280cfb6902f1815d30e8a25f93eef54aa452c4065f",
+  "reports": {
+    "mechanical": {
+      "stage": 7,
+      "lemma_pos_pairs_verified": 77760,
+      "mechanical_state": "pass",
+      "linguistic_acceptance": "not-assessed-by-this-program",
+      "blocks": 12216,
+      "distinct_blocks": 12216,
+      "headwords": 48660,
+      "absolute_count_agreement": true,
+      "ipm_decimal_agreement": true,
+      "fold_coverage": [
+        132818670,
+        133102241
+      ],
+      "fold_stability": [
+        {
+          "top_requested": 100,
+          "overlap": 99,
+          "union": 101,
+          "jaccard": 0.9801980198019802,
+          "spearman_among_intersection": 0.9995052566481137
+        },
+        {
+          "top_requested": 1000,
+          "overlap": 991,
+          "union": 1009,
+          "jaccard": 0.9821605550049554,
+          "spearman_among_intersection": 0.9986209092980519
+        },
+        {
+          "top_requested": 5000,
+          "overlap": 4917,
+          "union": 5083,
+          "jaccard": 0.9673421207948062,
+          "spearman_among_intersection": 0.9974724170079668
+        }
+      ],
+      "validated_tsv_sha256": "3cf5a3a3b86fc3bf6271479d9928f94f5ec55c70cf14d01dbb88da4c718b3e9e"
+    },
+    "blind": {
+      "nominal_target": 600,
+      "drawn_positions_captured": 600,
+      "eligible_captured": 547,
+      "eligible_labeled": 541,
+      "reviewer_abstentions": 6,
+      "convention_alternatives": 62,
+      "ambiguous_alternatives": 5,
+      "scope": "complete predetermined eligible sample; independent Astra model, not human annotation",
+      "scores": {
+        "base": {
+          "lemma": {
+            "correct": 520,
+            "n": 541,
+            "pct": 96.118,
+            "wilson95": [
+              94.139,
+              97.447
+            ]
+          },
+          "upos": {
+            "correct": 504,
+            "n": 541,
+            "pct": 93.161,
+            "wilson95": [
+              90.715,
+              94.998
+            ]
+          },
+          "joint": {
+            "correct": 493,
+            "n": 541,
+            "pct": 91.128,
+            "wilson95": [
+              88.432,
+              93.243
+            ]
+          },
+          "lemma_tol": {
+            "correct": 529,
+            "n": 541,
+            "pct": 97.782,
+            "wilson95": [
+              96.163,
+              98.727
+            ]
+          },
+          "upos_tol": {
+            "correct": 523,
+            "n": 541,
+            "pct": 96.673,
+            "wilson95": [
+              94.802,
+              97.885
+            ]
+          },
+          "joint_tol": {
+            "correct": 512,
+            "n": 541,
+            "pct": 94.64,
+            "wilson95": [
+              92.408,
+              96.242
+            ]
+          }
+        },
+        "after": {
+          "lemma": {
+            "correct": 520,
+            "n": 541,
+            "pct": 96.118,
+            "wilson95": [
+              94.139,
+              97.447
+            ]
+          },
+          "upos": {
+            "correct": 504,
+            "n": 541,
+            "pct": 93.161,
+            "wilson95": [
+              90.715,
+              94.998
+            ]
+          },
+          "joint": {
+            "correct": 493,
+            "n": 541,
+            "pct": 91.128,
+            "wilson95": [
+              88.432,
+              93.243
+            ]
+          },
+          "lemma_tol": {
+            "correct": 529,
+            "n": 541,
+            "pct": 97.782,
+            "wilson95": [
+              96.163,
+              98.727
+            ]
+          },
+          "upos_tol": {
+            "correct": 523,
+            "n": 541,
+            "pct": 96.673,
+            "wilson95": [
+              94.802,
+              97.885
+            ]
+          },
+          "joint_tol": {
+            "correct": 512,
+            "n": 541,
+            "pct": 94.64,
+            "wilson95": [
+              92.408,
+              96.242
+            ]
+          }
+        }
+      },
+      "paired": {
+        "lemma": {
+          "improved": 0,
+          "regressed": 0
+        },
+        "upos": {
+          "improved": 0,
+          "regressed": 0
+        },
+        "joint": {
+          "improved": 0,
+          "regressed": 0
+        },
+        "lemma_tol": {
+          "improved": 0,
+          "regressed": 0
+        },
+        "upos_tol": {
+          "improved": 0,
+          "regressed": 0
+        },
+        "joint_tol": {
+          "improved": 0,
+          "regressed": 0
+        }
+      }
+    },
+    "external_controls": {
+      "matches": 23200,
+      "eligible": 23200,
+      "base_lemma_eq": 21745,
+      "base_pos_eq": 21606,
+      "gold_unaligned": 83,
+      "model_unaligned": 75,
+      "rule_triggered": 24,
+      "fix_right": 24,
+      "harm": 0,
+      "still_wrong": 0,
+      "vino-after-det:observed": 1,
+      "llama-after-pron:observed": 1
+    }
+  },
+  "limitations": [
+    "Independent blind labels are Astra-assisted, not a human gold set.",
+    "Accuracy is reported as measured, not as passing any unstated numeric SLA.",
+    "The blind sample does not estimate precision of rare edits; the targeted edit audit is separate.",
+    "Lexical ambiguity was resolved only where evidence supported an annotation. Same-lemma, same-POS senses are not separately tagged.",
+    "The ranked export admits confirmed dictionary headwords and retains singletons; uncertain headwords remain separately accounted in the denominator."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "stage": 7,
+  "lemma_pos_pairs_verified": 77760,
+  "mechanical_state": "pass",
+  "linguistic_acceptance": "not-assessed-by-this-program",
+  "blocks": 12216,
+  "distinct_blocks": 12216,
+  "headwords": 48660,
+  "absolute_count_agreement": true,
+  "ipm_decimal_agreement": true,
+  "fold_coverage": [
+    132818670,
+    133102241
+  ],
+  "fold_stability": [
+    {
+      "top_requested": 100,
+      "overlap": 99,
+      "union": 101,
+      "jaccard": 0.9801980198019802,
+      "spearman_among_intersection": 0.9995052566481137
+    },
+    {
+      "top_requested": 1000,
+      "overlap": 991,
+      "union": 1009,
+      "jaccard": 0.9821605550049554,
+      "spearman_among_intersection": 0.9986209092980519
+    },
+    {
+      "top_requested": 5000,
+      "overlap": 4917,
+      "union": 5083,
+      "jaccard": 0.9673421207948062,
+      "spearman_among_intersection": 0.9974724170079668
+    }
+  ],
+  "validated_tsv_sha256": "3cf5a3a3b86fc3bf6271479d9928f94f5ec55c70cf14d01dbb88da4c718b3e9e"
+}
