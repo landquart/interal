@@ -1,0 +1,35 @@
+{
+  "ambiguity_review_used_for_acceptance": false,
+  "candidate_private_plan_sha256": "3173115cb8cbaec4754908f1e8c0259ab78edb86222a4a02faea28d60325ece6",
+  "corpus_write_applied": false,
+  "nonword_denominator_class_preserved": true,
+  "repeat_blind_model_judgment": {
+    "counts": {
+      "both_judged": 48,
+      "comparable": 48,
+      "same_UPOS": 46,
+      "same_joint": 46,
+      "same_lemma": 48
+    },
+    "not_inter_annotator_human_agreement": true,
+    "primary_labels_not_modified": true,
+    "repeat_packet_sha256_by_file": [
+      [
+        "cross-audit-1.json",
+        24,
+        "938e3cf0498e3ba64b13764f7f1709f8d3c598f082473f0d5eef7cbc56ab87be"
+      ],
+      [
+        "cross-audit-2.json",
+        24,
+        "e4695e22e1fc059bd7fc33f97231a61a2bd903bf60889b6a89461e38ad929385"
+      ]
+    ]
+  },
+  "unique_frozen_dev_document_addresses": 270,
+  "verifier_full_dev_patterns": {
+    "exact_reversible_patches": 6,
+    "unchanged_controls": 90,
+    "unchanged_risk": 174
+  }
+}

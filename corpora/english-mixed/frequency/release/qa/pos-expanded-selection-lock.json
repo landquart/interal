@@ -1,0 +1,165 @@
+{
+  "bound_private_locator_sha256": "cc319a8ffce9156338a7e0cad9a15e7c5c4ebeddfb53f00c6c60865a848875e5",
+  "corpus_sha256": "e5a21a0c561dfda450068c3ab7ab371979c1b27779c861dc08f602db5e1b57a4",
+  "criteria_fixed_before_model_inference": true,
+  "generic_pilot_and_prior_supplement_document_exclusion": true,
+  "independent_source_documents": 270,
+  "packets": [
+    [
+      "expanded-pos-1.json",
+      "7e5b935e36bbc62d9231abcc4605b93075facc646334f54b4df1d74510be76ce",
+      68
+    ],
+    [
+      "expanded-pos-2.json",
+      "d0c7a9a1ba28004c47f4f699994e6c5dc9bdd56a1f1e16e09e4ba0630c770faa",
+      68
+    ],
+    [
+      "expanded-pos-3.json",
+      "1cda052370c7ca7640b80f1cb74c9a3ce22a5a74b647a46fe56d3a76bc17fe13",
+      67
+    ],
+    [
+      "expanded-pos-4.json",
+      "75fd0f3a2a1bcf99ee5b514b9806fdc7a0cfbf2fa84f16023f980adb712f28b9",
+      67
+    ]
+  ],
+  "plan_sha256": "ed4c15787fd2085deb05ef0f5fa781811df41b8a96e68a2c23c0e66b850ba16c",
+  "reviews_blind_of_predictions": true,
+  "scanned_eligible_documents_by_genre": {
+    "blog": 366,
+    "conversation": 213,
+    "encyclopedia": 425,
+    "fiction": 25,
+    "forum": 1612,
+    "journalism": 320,
+    "news": 501,
+    "speech": 1471
+  },
+  "selected_blocks": 123,
+  "selected_by_genre_and_stratum": [
+    [
+      "blog",
+      "controls",
+      12
+    ],
+    [
+      "blog",
+      "homograph",
+      12
+    ],
+    [
+      "blog",
+      "medial_caps",
+      12
+    ],
+    [
+      "conversation",
+      "controls",
+      12
+    ],
+    [
+      "conversation",
+      "homograph",
+      12
+    ],
+    [
+      "conversation",
+      "medial_caps",
+      12
+    ],
+    [
+      "encyclopedia",
+      "controls",
+      12
+    ],
+    [
+      "encyclopedia",
+      "homograph",
+      12
+    ],
+    [
+      "encyclopedia",
+      "medial_caps",
+      12
+    ],
+    [
+      "fiction",
+      "controls",
+      6
+    ],
+    [
+      "fiction",
+      "homograph",
+      6
+    ],
+    [
+      "fiction",
+      "medial_caps",
+      6
+    ],
+    [
+      "forum",
+      "controls",
+      12
+    ],
+    [
+      "forum",
+      "homograph",
+      12
+    ],
+    [
+      "forum",
+      "medial_caps",
+      12
+    ],
+    [
+      "journalism",
+      "controls",
+      12
+    ],
+    [
+      "journalism",
+      "homograph",
+      12
+    ],
+    [
+      "journalism",
+      "medial_caps",
+      12
+    ],
+    [
+      "news",
+      "controls",
+      12
+    ],
+    [
+      "news",
+      "homograph",
+      12
+    ],
+    [
+      "news",
+      "medial_caps",
+      12
+    ],
+    [
+      "speech",
+      "controls",
+      12
+    ],
+    [
+      "speech",
+      "homograph",
+      12
+    ],
+    [
+      "speech",
+      "medial_caps",
+      12
+    ]
+  ],
+  "selects_no_stage7_or_prior_targeted_development_folds": true
+}

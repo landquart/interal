@@ -1,0 +1,28 @@
+{
+  "seed": "interal-en-2026-12-20-electra-targeted-dev-v1",
+  "quota_per_genre_each": 12,
+  "genres": 8,
+  "independent_documents": 270,
+  "strata": [
+    "medial_caps",
+    "homograph",
+    "controls"
+  ],
+  "reference": "Four model graders see exact marked occurrence and natural text only, not prior labels, predictive tags or each other's labels; no human acceptance claimed.",
+  "source": "Fixed accepted 50m clean corpus; sample from hash folds 3,4 only; exclude generic pilot documents by original SHA and frequency-supplement documents by ID. One target per document. Existing Stage7 holdout fold 1 and prior special dev fold 2 excluded entirely.",
+  "sampling": "Seeded rank of matching 8 available blocks per non-fiction genre and all fiction blocks; in each category select uniformly hash-ranked documents, then individually hash-ranked eligible target within doc. Uppercase medially, then spelled lowercase with at least two supported NOUN/ADJ/VERB POS, then lowercase nouns/adjectives/verbs with exactly one such support. Fixed original sentence, unaltered target spans. 12 per non-fiction genre and 6 per fiction per layer, no population prevalence claim.",
+  "gating": "Only apply ELECTRA to the target in a risk stratum if tags differ and both are eligible: medial case NOUN/ADJ/PROPN or grounded lowercase homograph with both predicted POS supported among NOUN/ADJ/VERB. Replay Stanza Fast's original lemmatizer on unchanged sentence forms with the target POS changed and all other POS fixed; use that target lemma only. For lexical output demand existing confirmed head/inflection classification; for PROPN require exact case-insensitive unchanged surface identity. Exclude PUNCT/SYM and all controls; keep all original spans, source documents and denominator unchanged.",
+  "criterion": {
+    "minimum_exact_upos_net_gain_risks": 8,
+    "max_exact_upos_regressions_risks": 2,
+    "max_exact_p_two_sided": 0.05,
+    "minimum_exact_lemma_net_gain_all": 0,
+    "max_lemma_regressions": 1,
+    "maximum_changed_controls": 0,
+    "minimum_comparable_total": 250,
+    "minimum_comparable_risk": 160
+  },
+  "interpretation": "Screen for feasibility of an exact patch, not stage 7 acceptance. Do not select or refit rules using original 800 or this locked set; no full corpus rerun or changes to released ZIP. Stop if criterion fails.",
+  "fiction_quota_per_stratum": 6,
+  "feasibility_fix_before_selection_or_any_predictions": "Fiction has just 80 total documents; the first input scan could not supply 36 fiction documents in the two fully disjoint folds. Lock reduced fiction quota only and widen source block coverage, before choosing or grading any case."
+}

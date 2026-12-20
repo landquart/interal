@@ -8,7 +8,7 @@ import stage1_build as base
 OFFICIAL_STANZA_TAGGER_MD5='cfd9661c9a7cd8be55a6a8cf0e1d8066'
 BASE_TRANSFORMER='google/electra-large-discriminator'
 
-def electra(sentences,x):
+def electra(sentences,x,full_tags=False):
  import torch
  from stanza.models.pos.trainer import Trainer
  from stanza.models.pos.data import Dataset
@@ -33,7 +33,7 @@ def electra(sentences,x):
  with torch.inference_mode():
     for batch in loader:
         idx.extend(batch[-1]);results.extend(trainer.predict(batch))
- res=[[w[0] for w in sent] for sent in unsort(results,idx)]
+ res=unsort(results,idx) if full_tags else [[w[0] for w in sent] for sent in unsort(results,idx)]
  assert [len(y) for y in res]==[len(y) for y in sentences]
  assert [[t[0] for t in s] for s in sentences]==[[w.text for w in s.words] for s in document.sentences]
  return res,{'candidate':'Official Stanford combined_electra-large POS, Stanza resource v1.10.0 and fixed Stanza Fast Word sequence','weights_file_sha256':base.strong(x.electra_tagger),
