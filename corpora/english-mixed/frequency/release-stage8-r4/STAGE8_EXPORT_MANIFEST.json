@@ -1,0 +1,75 @@
+{
+  "associative_index_modified": false,
+  "basis": "Full recorded English corpus build with exact context fixes and complete counter replay.",
+  "corpus_origin": {
+    "clean_manifest_sha256": "e5a21a0c561dfda450068c3ab7ab371979c1b27779c861dc08f602db5e1b57a4",
+    "completed_counter_blocks": 544,
+    "documents": 111578,
+    "exact_genre_preliminary_word_quotas": {
+      "blog": 10000000,
+      "conversation": 3000000,
+      "encyclopedia": 5000000,
+      "fiction": 5000000,
+      "forum": 10000000,
+      "journalism": 4000000,
+      "news": 10000000,
+      "speech": 3000000
+    },
+    "genre_subcorpora": 8,
+    "normalized_preliminary_words": 50000000,
+    "older_stage6_reference_receipt_sha256": "6f5039659fc4fadb3aa5be47925c307206dea067c3fba50c14710738b2f09190",
+    "older_standalone_unchanged_sha256": "a1d3dfb5ab38d84aa90b3563c164f8928f3072ab260ce1ebcce498284409b91e",
+    "origin_code_and_licenses_commit": "e5feb90e6f6a1e15d421aac66f93e50cb0f8478a",
+    "original_zstd_stage1_corpus_sha256": "c989d1ad9c5689260e18006d422cb602a432804ca36b52d91d54e9d504f2350a",
+    "previous_R3_frequency_artifacts_unchanged": true,
+    "previous_remote_experimental_R3_sha": "a82f6172ed5a991d8b9433a5c3071e2f3056d756",
+    "source_subcorpora": 201
+  },
+  "format_ready_standalone_filename": "english_mixed.lemma.cleaned_ipm6.json",
+  "mechanical_verification": {
+    "direct_reduction_from_prior_counter_rows": 9724994,
+    "independent_replay_verified_source_profiles_and_actual_files": true,
+    "no_count_difference": true,
+    "second_independent_reference_plus_sparse_delta_check_sha256": "624c2bf042803f42a006ad026d447a6f85e86fa22bb08e2c0e1151e65051dd5d",
+    "standalone_ranked_schema_verified": true,
+    "word_artifacts": {
+      "accepted-headwords.tsv": {
+        "bytes": 2295779,
+        "sha256": "50d38d7ba1ccc3d5dbf95779ee75da3c7f1b37777d54fce51e72aa67a9bbffc0"
+      },
+      "accepted-lemma-pos.tsv": {
+        "bytes": 1711360,
+        "sha256": "ff7b8bdeaaf0b1a33551030863fb64552600a25614a508fcf76a5e768fcb0b46"
+      },
+      "english_mixed.lemma.cleaned_ipm6.json": {
+        "bytes": 2150709,
+        "sha256": "4e9a43ef098d76983ede6dbe79c0707cd32b00be51099bd3c7c91b3190a20773"
+      },
+      "profiles-by-genre-source.tsv.zst": {
+        "bytes": 6829581,
+        "sha256": "45314674eddc8a3b5f60d91fc8e6a2c316d5c87c5ce3c55177c5efb891e54052"
+      },
+      "subcorpus-statistics.json": {
+        "bytes": 90094,
+        "sha256": "a26a4bb7cb5b92d4364cc8208e226008db64987e4c7b8a6779a39fbce74a7d8b"
+      }
+    }
+  },
+  "opportunities_and_list": {
+    "IPM_denominator_excluding_PUNCT_and_SYM": 50335501,
+    "IPM_formula": "count*1000000 / corpus denominator, six digits with half-even; standalone selection is dominant POS count per lemma, full TSV keeps all approved POS counts",
+    "accepted_lemmas": 60255,
+    "dictionary_confirmed_numerator": 43939399,
+    "lemma_POS_pairs": 65525,
+    "profiles_by_each_scope": {
+      "genre": 233525,
+      "source": 958869
+    },
+    "verified_exact_individual_context_edits_in_R4": 709,
+    "word_and_punctuation_total": 58046673
+  },
+  "publication_scope": "experimental GitHub branch audit/english-mixed-frequency-20261220",
+  "release_material": "Aggregate lexical counts, frequencies, and statistical provenance. Does not contain source documents, surrounding contexts, or annotation coordinates.",
+  "stage": 8,
+  "version": "R4_EXACT_709"
+}
