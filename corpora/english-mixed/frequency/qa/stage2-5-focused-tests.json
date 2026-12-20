@@ -1,0 +1,30 @@
+{
+  "passed_suites": 4,
+  "scope": "Support tests for source restoration, tokenizer offsets, morphology-safe evidence and exact contextual patches; no full corpus or model accuracy claimed.",
+  "suites": [
+    {
+      "passed": true,
+      "suite": "recovery_stage2_and_stage4_units",
+      "unit_case_count": 6,
+      "verification_log_sha256": "65378dcad145da2497120819bebfc3c46534dce9714ce064b3d809a56654aca2"
+    },
+    {
+      "passed": true,
+      "suite": "exact_english_context_patches",
+      "unit_case_count": 6,
+      "verification_log_sha256": "dcd2147edfda2291b456dfb6d9f3021f0fed07760d5a1c8869fc5446f30e28fe"
+    },
+    {
+      "passed": true,
+      "suite": "wiktextract_evidence_classification",
+      "unit_case_count": 4,
+      "verification_log_sha256": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6"
+    },
+    {
+      "passed": true,
+      "suite": "wiktextract_freezes_older_inflection_evidence",
+      "unit_case_count": null,
+      "verification_log_sha256": "7499002f1ae1c0483c1e96b94437eba4e7dca3e90870f2c8d7416c531a5b906b"
+    }
+  ]
+}

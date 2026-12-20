@@ -27,13 +27,14 @@ def stage_status(p,b):
     check=load(e/'stage2-independent-recovery-check.json'); proof=load(e/'stage2-recovery-verification.json')
     blind=load(e/'stage7-blind-recovery-receipt.json'); dev=load(e/'charlm-in-domain-dev.json')
     early,_=totals(p/'annotations/primary-cached','annotation')
-    primary_sealed=load(p/'sealed/primary/LATEST.json')
+    primary_sealed=load(p/'sealed/primary-annotation-only/LATEST.json') or load(p/'sealed/primary/LATEST.json')
+    can_sealed=load(p/'sealed/canonical-audit/LATEST.json')
     gold=load(b/'stage4/fast/engine-lock.json')
     can,by=totals(b/'stage4/fast','annotation');st5,tag=totals(f/'stage5','evidence')
     st5['matching_preliminary_words']=sum(by.get(i,0) for i in tag)
     mem=next((x for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')),'').split()
     out={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),'stage2':check or {'recovering':not proof.get('exact_stage2_manifest_bytes',False)},
-         'primary_work':dict(early),'sealed_primary_blocks':primary_sealed.get('fully_verified_blocks',0),'sealed_primary_totals':primary_sealed.get('totals',{}),
+         'primary_work':dict(early),'sealed_primary_blocks':primary_sealed.get('verified_blocks',primary_sealed.get('fully_verified_blocks',0)),'sealed_primary_totals':primary_sealed.get('totals',{}),'sealed_canonical_audit_blocks':can_sealed.get('verified_blocks',0),
          'stage4_canonical':dict(can),'stage4_canonical_target_blocks':check.get('blocks',544),'stage4_canonical_target_words':check.get('clean_words',50_000_000),
          'stage4_reuse_binding':{k:gold[k] for k in ('cacheable_primary_documents','new_inference_documents','source_stage2_words') if k in gold},
          'stage5_canonical':dict(st5),'stage6_ready':(f/'stage6/stage6-receipt.json').is_file(),
