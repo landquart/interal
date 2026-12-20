@@ -36,13 +36,13 @@ def folded(i):return int(hashlib.sha256(('en-mixed-2026-fold\0'+i).encode()).hex
 class Evidence:
     def __init__(self,path,extra=None):
         d=sqlite3.connect('file:'+str(path.resolve())+'?mode=ro&immutable=1',uri=True);d.execute('pragma temp_store=memory')
-        heads=collections.defaultdict(set);form=collections.defaultdict(set); good=collections.defaultdict(set)
+        heads=collections.defaultdict(set);supplement=collections.defaultdict(set);form=collections.defaultdict(set); good=collections.defaultdict(set)
         for l,p,src,lay,cl in d.execute('select lemma,upos,source,layer,evidence_class from headwords'):
             k=key(l)
             if p not in LEX or not lexical_form(k) or cl not in ALLOW_DIRECT:continue
             if lay not in ('lexical','function') and k!='i':continue
             if src=='ewt218' and p in OPEN and len(k)==1 and k not in ('a','i'):continue
-            heads[(k,p)].add(src)
+            (supplement if src.startswith('wiktextract-en-') else heads)[(k,p)].add(src)
         for f,l,p,src,lay,cl in d.execute('select surface,lemma,upos,source,layer,evidence_class from inflections'):
             a,k=key(f),key(l)
             if p not in LEX or not lexical_form(a) or not lexical_form(k) or (k,p) not in heads or lay not in ('lexical','function'):continue
@@ -55,6 +55,8 @@ class Evidence:
                     if not ln.strip() or ln.startswith('#') or ln.startswith('lemma\t'):continue
                     l,p,u,r=ln.rstrip('\n').split('\t');k=key(l)
                     if p in LEX and lexical_form(k) and 'en.wiktionary.org/' in u and r.isdigit():heads[(k,p)].add('wiktionary')
+        self.primary_heads=frozenset(heads)
+        for q,sr in supplement.items():heads[q].update(sr)
         self.heads=heads;self.forms=form;self.attested=good
 
 def classification(t,ev):
@@ -70,17 +72,21 @@ def classification(t,ev):
     have=ev.heads.get((k,p),())
     if not have:return k,p,'unconfirmed_head_or_pos'
     f0=key(f);al=ev.forms.get((f0,p),())
-    if f0!=k and al and k not in al:return k,p,'unresolved_inflection_conflict'
+    if f0!=k and al and k not in al:
+        # Supplemental headword evidence cannot override or broaden the already frozen morphology.
+        if all(src.startswith('wiktextract-en-') for src in have):return k,p,'unconfirmed_head_or_pos'
+        return k,p,'unresolved_inflection_conflict'
     return k,p,'observed_dictionary_head'
 def noun_nns_witness(t,ev):
     f,l,p,x,m,sp,a,z=t
     if p!='NOUN' or x!='NNS' or 'Foreign=Yes' in m or len(f)<3 or not f.islower() or not f.isalpha():return None
     fk,lk=key(f),key(l)
-    if (lk,p) in ev.heads or (fk,p) in ev.heads:return None
+    morphology_heads=getattr(ev,'primary_heads',ev.heads)
+    if (lk,p) in morphology_heads or (fk,p) in morphology_heads:return None
     aa=ev.forms.get((fk,'NOUN'),())
     if len(aa)!=1:return None
     target=next(iter(aa))
-    return target if target!=lk and target in ev.attested.get((fk,p),()) and (target,p) in ev.heads else None
+    return target if target!=lk and target in ev.attested.get((fk,p),()) and (target,p) in morphology_heads else None
 
 def patches(sent,i,j,ev,enable):
     before=sent;after=list(before); applied=[]

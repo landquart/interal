@@ -1,0 +1,23 @@
+{
+  "all_original_blind_review_labels_sha_replayed": true,
+  "double_coded_comparable_tokens": 81,
+  "exact_boundary_agreement": 80,
+  "holdout_contexts": 800,
+  "independently_double_coded_contexts": 80,
+  "joint_pair_agreement_tokens": 80,
+  "judgment_files_sha256": {
+    "holdout-1-gold.json": "e9e028d3a8a4830569848d64a5c0dbe562d4025f3907453cf7e7cd633d988022",
+    "holdout-2-gold.json": "cb86f047b80c9a4126058d2d05ec6dd353c37e52d746eb08c8c192c2634c50a6",
+    "holdout-3-gold.json": "0f373b1b4924b1c6cbd2a62ed531a3ecd12948831568ad062a6c7f8289826fe6",
+    "holdout-4-gold.json": "f64c1b113ce3de3a407c1573f7abc55a45af1c5277576d3a63b11f2d7fc246bd",
+    "rereview-1-gold.json": "907028ccafac950310475370183de103f5e871dec445b3446d8349dd47ce8b01",
+    "rereview-2-gold.json": "484e5bdc488eab77c9fa37cc9d68e65a655c33f3dc1f6ef06416d2b7b35e51ee",
+    "rereview-3-gold.json": "3c1c96915a5829c32b618fa3dce4dcb5e6f730d25960a75e08c6a2c2d5baf05d",
+    "rereview-4-gold.json": "ad93f9a0ad8ff2c2e29368c56641060c31617fa60402c3422d0ad4f783c505da"
+  },
+  "lemma_agreement_tokens": 80,
+  "no_tuning_on_held_out_contexts": true,
+  "reviewers": "independent model-assisted annotation, not a human gold standard",
+  "selection_lock_sha256": "e95c5925d1acb1756101ff4164169ddcc4ee38cb6fcd88ca24590367ec8d6662",
+  "upos_agreement_tokens": 81
+}

@@ -4,11 +4,18 @@ import argparse,hashlib,json,shutil,zipfile
 from pathlib import Path
 import stage1_build as base
 LISTS=('english_mixed.lemma.cleaned_ipm6.json','accepted-headwords.tsv','accepted-lemma-pos.tsv','profiles-by-genre-source.tsv.zst','subcorpus-statistics.json','stage6-receipt.json')
+EXTRA_QA={
+ 'source_recovery':'stage2-recovery-verification.json','evidence_audit':'lexical-evidence.json','evidence_regression':'lexical-evidence-regression.json',
+ 'rereview_agreement':'stage7-blind-agreement.json','genre_sensitivity':'genre-sensitivity.json',
+ 'second_build':'stage6-reproducibility.json','frequency_review':'frequency-strata-review.json'
+}
 SAFE_QA=('qa/stage2-clean-manifest.json','qa/quality-gate.json','qa/production-coverage-summary.json','qa/D415-coverage-summary.json','qa/stage5-manifest.json','qa/stage3-engine-comparison.json')
 def main():
     a=argparse.ArgumentParser()
     for name in ('stage2','stage3','stage5','stage6','stage7','out'):a.add_argument('--'+name,required=True,type=Path)
-    a.add_argument('--index-production-summary',required=True,type=Path);a.add_argument('--index-development-summary',required=True,type=Path);a.add_argument('--experiments',type=Path);q=a.parse_args()
+    a.add_argument('--index-production-summary',required=True,type=Path);a.add_argument('--index-development-summary',required=True,type=Path);a.add_argument('--experiments',type=Path)
+    for k in EXTRA_QA:a.add_argument('--'+k.replace('_','-'),type=Path)
+    q=a.parse_args()
     corpus=json.loads((q.stage2/'clean-manifest.json').read_text())
     stage5=json.loads((q.stage5/'stage5-manifest.json').read_text())
     stage6=json.loads((q.stage6/'stage6-receipt.json').read_text())
@@ -37,8 +44,22 @@ def main():
         shutil.copyfile(f,qa/n)
     base.put_json(qa/'quality-gate.json',dict(stage7,release_status=verdict))
     if q.experiments:shutil.copyfile(q.experiments,qa/'stage3-engine-comparison.json')
+    def safe(d):
+        if isinstance(d,dict):
+            return all(k.lower() not in {'text','surface','lemma','filename_private','doc_id','rows','examples','private-locator'} and safe(v) for k,v in d.items())
+        if isinstance(d,list):return all(map(safe,d))
+        return isinstance(d,(str,int,bool,float)) or d is None
+    extras=[]
+    for arg,name in EXTRA_QA.items():
+        p=getattr(q,arg)
+        if p is None:continue
+        model=json.loads(p.read_bytes())
+        if p.stat().st_size>100_000 or not safe(model):raise ValueError('Supplementary QA must be privacy-safe aggregate JSON: '+arg)
+        if arg=='second_build' and (not model.get('second_fresh_reduction_database') or model.get('mismatches')!=0 or not model.get('identical_complete_release_sha256_by_file')):
+            raise ValueError('Confirmed exact reproduction required for this report')
+        shutil.copyfile(p,qa/name);extras.append('qa/'+name)
     hashes={}
-    for f in sorted([*(out/n for n in LISTS),*(out/n for n in SAFE_QA if (out/n).exists())]):
+    for f in sorted([*(out/n for n in LISTS),*(out/n for n in (*SAFE_QA,*extras) if (out/n).exists())]):
         hashes[str(f.relative_to(out))]=base.strong(f)
     r={'stage':8,'release_scope':'experimental English mixed category, not production and not integrated into the associative index',
        'linguistic_gate':verdict,'stage3_version_lock_sha256':base.strong(q.stage3/'models-lock.json'),'input_source_corpus_sha256':'c989d1ad9c5689260e18006d422cb602a432804ca36b52d91d54e9d504f2350a',
@@ -58,3 +79,4 @@ def main():
     base.put_json(out/'release-zip-check.json',{'name':arc.name,'sha256':base.strong(arc),'bytes':arc.stat().st_size})
     print(base.dump({k:v for k,v in r.items() if k not in ('files_sha256','exact_genre_quotas')}),flush=True)
 if __name__=='__main__':main()
+

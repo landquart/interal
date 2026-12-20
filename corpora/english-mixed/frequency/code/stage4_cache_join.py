@@ -17,6 +17,7 @@ REUSE=None
 MODEL=None
 EXPECT=None
 CACHE=None
+ALLOW_INFER=False
 
 def using_rows(batch):
     left=[]; found={}; dec=zstd.ZstdDecompressor()
@@ -32,12 +33,14 @@ def using_rows(batch):
             if d['id'] in EXPECT:raise ValueError('required durable cached content missing '+d['id'])
             left.append(d)
     if left:
+        if not ALLOW_INFER:raise ValueError('copy-only replay encountered uncached new input')
         if a.NLP is None:a.init('stanza-fast',MODEL)
         for z in GEN_ORIG(left):found[z['id']]=z
     for d in batch:yield found[d['id']]
 
-def init(dbpath,model,by_doc):
-    global CACHE,MODEL,EXPECT
+def init(dbpath,model,by_doc,infer):
+    global CACHE,MODEL,EXPECT,ALLOW_INFER
+    ALLOW_INFER=infer
     CACHE=sqlite3.connect('file:'+str(dbpath.resolve())+'?mode=ro',uri=True)
     MODEL=model; EXPECT=by_doc
     a.generated=using_rows
@@ -82,8 +85,9 @@ def run(fin,primary,ann,out,dbp,models,weights,workers,*,expected_total=50_000_0
     for i,h in db.execute('select id,h from docs'):
         if expected.get(i)!=h:raise ValueError('stale cache entry')
         counts[by_doc[i][1]]-=1
+    inference_blocks={b for i,(_,b) in by_doc.items() if i not in expected}
     done={}; busy={}; errors=[]; total_updates=0;z=zstd.ZstdCompressor(level=7);start=time.monotonic()
-    with concurrent.futures.ProcessPoolExecutor(workers,initializer=init,initargs=(dbp,models,expected),mp_context=mp.get_context('fork')) as workers0:
+    with concurrent.futures.ProcessPoolExecutor(workers,initializer=init,initargs=(dbp,models,expected,False),mp_context=mp.get_context('fork')) as workers0, concurrent.futures.ProcessPoolExecutor(1,initializer=init,initargs=(dbp,models,expected,True),mp_context=mp.get_context('fork')) as infer:
         while len(done)<len(blocks):
             for f,blk in list(busy.items()):
                 if not f.done():continue
@@ -112,7 +116,12 @@ def run(fin,primary,ann,out,dbp,models,weights,workers,*,expected_total=50_000_0
                     db.execute('insert into input values(?,?)',(n,r['annotation_sha256']))
                 committed[n]=r['annotation_sha256']
             wanted=[b for b in blocks if counts[b]==0 and b not in done and b not in busy.values()]
-            for n in wanted[:max(0,workers-len(busy))]:busy[workers0.submit(a.run_one,fin,out,blocks[n],status)]=n
+            inf_ready=[n for n in wanted if n in inference_blocks]
+            if inf_ready and not any(b in inference_blocks for b in busy.values()):
+                n=inf_ready[0];busy[infer.submit(a.run_one,fin,out,blocks[n],status)]=n
+            fast_ready=[n for n in wanted if n not in inference_blocks]
+            n_copy_busy=sum(b not in inference_blocks for b in busy.values())
+            for n in fast_ready[:max(0,workers-n_copy_busy)]:busy[workers0.submit(a.run_one,fin,out,blocks[n],status)]=n
             if not busy and not wanted and len(committed)==len(reads) and len(done)!=len(blocks):raise ValueError('final document dependency not satisfied')
             if len(done)<len(blocks):time.sleep(2)
     s.put_json(out/'canonical-stage4-manifest.json',dict(replay=wire,blocks=len(done),verified_documents=len(by_doc),checkpoint_annotations=done,
