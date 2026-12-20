@@ -1,0 +1,13 @@
+{
+  "scope": "External diagnostics only; no Interal corpus text, model rerun beyond UDPipe and spaCy, or main worker changes.",
+  "bench_script": {"reference": "https://github.com/landquart/interal/blob/2980b5d986d032e3f1cb6b2f39a7b86ab730f299/corpora/english-mixed/frequency/code/benchmark_ud.py", "sha256": "55db83cd7cd79a884035c43a607aed1326534fede1f1a2922a6b871fdace6af8"},
+  "test_sets": {
+    "EWT": {"tag": "r2.19", "commit": "6b021622f3ab7902730f313fa5955a8b8cdd52b8", "path": "en_ewt-ud-test.conllu", "repo": "https://github.com/UniversalDependencies/UD_English-EWT", "sha256": "5b5df91ca23677345b941dc58d81617753e0d2d8bee12094e2a25cead3c18973", "gold_words": 25094, "sentences": 2077, "documents": 316},
+    "GUM": {"tag": "r2.19", "commit": "e92f501b037ebd38387d7479b99aa2a0c45b779e", "path": "en_gum-ud-test.conllu", "repo": "https://github.com/UniversalDependencies/UD_English-GUM", "sha256": "40854b004a1475412c8cdd0ba9536d77e4876467238d8e035718dd33bd29c1e3", "gold_words": 28397, "sentences": 1464, "documents": 30}
+  },
+  "models": {
+    "udpipe": {"engine": "ufal.udpipe 1.3.1.1", "model": "English EWT UD 2.5/191206", "model_download_url": "https://raw.githubusercontent.com/jwijffels/udpipe.models.ud.2.5/master/inst/udpipe-ud-2.5-191206/english-ewt-ud-2.5-191206.udpipe", "model_archive_sha256": "784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957", "version_reference": "https://ufal.mff.cuni.cz/udpipe/1/models"},
+    "spacy": {"engine": "spaCy 3.8.11", "model": "en_core_web_lg 3.8.0", "numpy": "2.5.5", "model_download_url": "https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl", "model_archive_sha256": "293e9547a655b25499198ab15a525b05b9407a75f10255e405e8c3854329ab63"}
+  },
+  "comparison_limits": ["UD releases and overlapping source families can limit independence. These diagnostics are not an in-domain acceptance score.", "Gold uses integer syntactic words supplied to both tools; raw mode uses a single gold sentence as text and aligns per-word exact spans independently; strict end-to-end divides by all gold syntactic words, including unaligned spans and positions with missing gold labels.", "Resource figures are observed in this replay with thread environment capped at 1; wall and RSS are not historical measurements."]
+}
