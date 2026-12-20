@@ -1,0 +1,301 @@
+{
+  "count_only_mass_diagnostics": {
+    "base_and_corrected_values_differ": 0,
+    "strict_joint_miss_accepted_by_review_convention": 11
+  },
+  "development_only": {
+    "additional_existing_no_tuning": [
+      "existential_there",
+      "leaves_as_foliage",
+      "lets_hortative",
+      "saw_as_tool",
+      "saw_witness_object"
+    ],
+    "candidate_proposal_counts": {},
+    "fast_and_rule_variants": {
+      "fast+all_already_proposed:ALL": {
+        "matching_joint": 146,
+        "matching_lemma": 156,
+        "matching_upos": 146,
+        "positions": 158
+      },
+      "fast+approved:ALL": {
+        "matching_joint": 146,
+        "matching_lemma": 156,
+        "matching_upos": 146,
+        "positions": 158
+      },
+      "fast:ALL": {
+        "matching_joint": 146,
+        "matching_lemma": 156,
+        "matching_upos": 146,
+        "positions": 158
+      }
+    },
+    "fast_charlm_in_domain_joint": {
+      "different": 8,
+      "different_neither_correct": 1,
+      "gain": 4,
+      "n": 158,
+      "regression": 3
+    },
+    "fast_charlm_independent_stress_lemma": [
+      156,
+      155
+    ],
+    "targeted_homograph_signal_not_generalized": {
+      "different": 2,
+      "different_neither_correct": 0,
+      "gain": 2,
+      "n": 38,
+      "regression": 0
+    }
+  },
+  "genre_summary": {
+    "blog": {
+      "exact_boundary_misses": 2,
+      "lemma_misses": 7,
+      "scored": 161,
+      "upos_misses": 17
+    },
+    "conversation": {
+      "lemma_misses": 1,
+      "scored": 51,
+      "upos_misses": 1
+    },
+    "encyclopedia": {
+      "exact_boundary_misses": 1,
+      "lemma_misses": 3,
+      "scored": 81,
+      "upos_misses": 9
+    },
+    "fiction": {
+      "lemma_misses": 0,
+      "scored": 80,
+      "upos_misses": 2
+    },
+    "forum": {
+      "exact_boundary_misses": 1,
+      "lemma_misses": 3,
+      "scored": 163,
+      "upos_misses": 8
+    },
+    "journalism": {
+      "lemma_misses": 2,
+      "scored": 65,
+      "upos_misses": 2
+    },
+    "news": {
+      "exact_boundary_misses": 2,
+      "lemma_misses": 7,
+      "scored": 161,
+      "upos_misses": 8
+    },
+    "speech": {
+      "lemma_misses": 1,
+      "scored": 48,
+      "upos_misses": 2
+    }
+  },
+  "no_new_rules_selected_from_old_holdout": true,
+  "planning_new_human_sample": {
+    "further_double_coding_minimum_positions": 800,
+    "lower_confidence_bound": "Wilson two-sided 95% evaluated separately, conditional on approximately independent gold occurrences; distinct documents or dependency-aware equivalent required.",
+    "per_metric_scenarios": {
+      "1500": {
+        "max_lemma_errors_allowed": 7,
+        "max_upos_errors_allowed": 19,
+        "per_metric_pass_probability_if_true_995_and_988": [
+          0.5245,
+          0.6515
+        ]
+      },
+      "2500": {
+        "max_lemma_errors_allowed": 15,
+        "max_upos_errors_allowed": 36,
+        "per_metric_pass_probability_if_true_995_and_988": [
+          0.8065,
+          0.8817
+        ]
+      },
+      "3000": {
+        "max_lemma_errors_allowed": 19,
+        "max_upos_errors_allowed": 44,
+        "per_metric_pass_probability_if_true_995_and_988": [
+          0.8758,
+          0.9194
+        ]
+      },
+      "4000": {
+        "max_lemma_errors_allowed": 27,
+        "max_upos_errors_allowed": 62,
+        "per_metric_pass_probability_if_true_995_and_988": [
+          0.948,
+          0.9791
+        ]
+      },
+      "5000": {
+        "max_lemma_errors_allowed": 36,
+        "max_upos_errors_allowed": 80,
+        "per_metric_pass_probability_if_true_995_and_988": [
+          0.9857,
+          0.9946
+        ]
+      }
+    },
+    "purpose": "Power examples if real accuracy is already 99.5% and 98.8%; larger validation cannot repair a low-scoring model. New human labels and independent heldout selection; earlier 800 and 88 not reused.",
+    "recommended_approximately_independent_positions": 4000
+  },
+  "public_aggregates_only": true,
+  "raw_pos_confusions_not_causal_claims": [
+    [
+      "NOUN",
+      "PROPN",
+      6
+    ],
+    [
+      "ADJ",
+      "NOUN",
+      6
+    ],
+    [
+      "ADV",
+      "ADJ",
+      3
+    ],
+    [
+      "ADP",
+      "SCONJ",
+      3
+    ],
+    [
+      "PROPN",
+      "ADJ",
+      3
+    ],
+    [
+      "ADV",
+      "ADP",
+      2
+    ],
+    [
+      "X",
+      "PROPN",
+      2
+    ],
+    [
+      "NOUN",
+      "ADJ",
+      2
+    ],
+    [
+      "PRON",
+      "DET",
+      1
+    ],
+    [
+      "ADJ",
+      "NUM",
+      1
+    ],
+    [
+      "ADV",
+      "PROPN",
+      1
+    ],
+    [
+      "CCONJ",
+      "ADV",
+      1
+    ],
+    [
+      "ADJ",
+      "VERB",
+      1
+    ],
+    [
+      "DET",
+      "NOUN",
+      1
+    ],
+    [
+      "VERB",
+      "NOUN",
+      1
+    ],
+    [
+      "X",
+      "VERB",
+      1
+    ],
+    [
+      "PROPN",
+      "PRON",
+      1
+    ],
+    [
+      "ADJ",
+      "PROPN",
+      1
+    ],
+    [
+      "PRON",
+      "NUM",
+      1
+    ],
+    [
+      "X",
+      "NOUN",
+      1
+    ],
+    [
+      "X",
+      "NUM",
+      1
+    ],
+    [
+      "AUX",
+      "VERB",
+      1
+    ],
+    [
+      "PRON",
+      "NOUN",
+      1
+    ],
+    [
+      "SYM",
+      "PROPN",
+      1
+    ]
+  ],
+  "same_size_numeric_gap": {
+    "lemma": {
+      "confidence_agreement_gap_not_target_for_retuning": 22,
+      "exact_agreements_needed_for_lower_bound_on_same_size": 808,
+      "exact_agreements_needed_for_point_target_on_same_size": 802,
+      "observed_agreements": 786,
+      "point_agreement_gap_not_target_for_retuning": 16,
+      "point_estimate_percent": 97.037,
+      "scored_positions": 810,
+      "target_lower_95_wilson_proportion": 0.99
+    },
+    "upos": {
+      "confidence_agreement_gap_not_target_for_retuning": 41,
+      "exact_agreements_needed_for_lower_bound_on_same_size": 802,
+      "exact_agreements_needed_for_point_target_on_same_size": 794,
+      "observed_agreements": 761,
+      "point_agreement_gap_not_target_for_retuning": 33,
+      "point_estimate_percent": 93.9506,
+      "scored_positions": 810,
+      "target_lower_95_wilson_proportion": 0.98
+    }
+  },
+  "strict_error_axes": {
+    "alignment_miss_both_metrics": 6,
+    "both_lemma_and_pos": 5,
+    "lemma_only": 13,
+    "no_strict_disagreement": 748,
+    "upos_only": 38
+  }
+}

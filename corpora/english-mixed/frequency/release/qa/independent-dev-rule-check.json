@@ -1,0 +1,96 @@
+{
+  "additional_rules_checked": [
+    "existential_there",
+    "leaves_as_foliage",
+    "lets_hortative",
+    "saw_as_tool",
+    "saw_witness_object"
+  ],
+  "conditional_metrics": {
+    "fast+all_already_proposed:ALL": {
+      "matching_joint": 146,
+      "matching_lemma": 156,
+      "matching_upos": 146,
+      "positions": 158
+    },
+    "fast+all_already_proposed:contraction": {
+      "matching_joint": 79,
+      "matching_lemma": 80,
+      "matching_upos": 79,
+      "positions": 80
+    },
+    "fast+all_already_proposed:homograph": {
+      "matching_joint": 33,
+      "matching_lemma": 36,
+      "matching_upos": 33,
+      "positions": 38
+    },
+    "fast+all_already_proposed:medial_caps": {
+      "matching_joint": 34,
+      "matching_lemma": 40,
+      "matching_upos": 34,
+      "positions": 40
+    },
+    "fast+approved:ALL": {
+      "matching_joint": 146,
+      "matching_lemma": 156,
+      "matching_upos": 146,
+      "positions": 158
+    },
+    "fast+approved:contraction": {
+      "matching_joint": 79,
+      "matching_lemma": 80,
+      "matching_upos": 79,
+      "positions": 80
+    },
+    "fast+approved:homograph": {
+      "matching_joint": 33,
+      "matching_lemma": 36,
+      "matching_upos": 33,
+      "positions": 38
+    },
+    "fast+approved:medial_caps": {
+      "matching_joint": 34,
+      "matching_lemma": 40,
+      "matching_upos": 34,
+      "positions": 40
+    },
+    "fast:ALL": {
+      "matching_joint": 146,
+      "matching_lemma": 156,
+      "matching_upos": 146,
+      "positions": 158
+    },
+    "fast:contraction": {
+      "matching_joint": 79,
+      "matching_lemma": 80,
+      "matching_upos": 79,
+      "positions": 80
+    },
+    "fast:homograph": {
+      "matching_joint": 33,
+      "matching_lemma": 36,
+      "matching_upos": 33,
+      "positions": 38
+    },
+    "fast:medial_caps": {
+      "matching_joint": 34,
+      "matching_lemma": 40,
+      "matching_upos": 34,
+      "positions": 40
+    }
+  },
+  "contexts": 120,
+  "holdout_800_read_for_this_test": false,
+  "independent_development_not_acceptance": true,
+  "locked_packet_file_sha256": {
+    "dev-1-gold.json": "5dd8b3c059a9b6f73dcc33c0ab4677a113971a7a603f1ff97cb8648dd3dd1832",
+    "dev-1.json": "6727a0dd664776f130fd257f714225a88321a782673b3282a7efa168556eb1b8",
+    "dev-2-gold.json": "8602fa8d6f7e5c9c4c6026f7d8957c90e61f398d19922b240fdf1a6d207c54eb",
+    "dev-2.json": "08cf87046500fd5a71336cd000871a68ae71c23632383dc5cc308b77b35eb07a",
+    "dev-3-gold.json": "be24c98b84f12b8c63d80658c4f1a680855057a7792aa10d742caa147d17ac5c",
+    "dev-3.json": "12686c801602eb9df4f304eb0714849a958b7b0ae4f12c045c2445ca2d829072"
+  },
+  "triggers_diagnostic_only": {},
+  "warning": "Stress slices are intentionally oversampled and model-reviewed; do not generalize to corpus or adjust thresholds."
+}
