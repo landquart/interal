@@ -1,0 +1,42 @@
+{
+  "approved": [],
+  "engine": "stanza-fast",
+  "judged_sentences": 552,
+  "limits": "development of precision rules; measured on public human treebank conventions; English corpus blind holdout withheld; no assertion of causal accuracy from selected successes",
+  "rules": {
+    "by_all_no_means": {
+      "joint_expected_target": 2,
+      "triggered": 2,
+      "would_change": 0
+    },
+    "contract_modal_stem": {
+      "joint_expected_target": 16,
+      "triggered": 16,
+      "would_change": 0
+    },
+    "contract_negation": {
+      "joint_expected_target": 170,
+      "triggered": 170,
+      "would_change": 0
+    },
+    "fixed_aux_clitic": {
+      "joint_expected_target": 184,
+      "triggered": 184,
+      "would_change": 0
+    },
+    "possessive_clitic": {
+      "joint_expected_target": 144,
+      "triggered": 155,
+      "unmapped_changed": 0,
+      "would_change": 0
+    },
+    "s_been": {
+      "changed_still_incorrect": 0,
+      "fixed": 1,
+      "joint_expected_target": 1,
+      "regressed": 0,
+      "triggered": 1,
+      "would_change": 1
+    }
+  }
+}

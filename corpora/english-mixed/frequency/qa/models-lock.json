@@ -1,0 +1,72 @@
+{
+  "spacy-lg": {
+    "compression": "0.25.0",
+    "engine": "3.8.11",
+    "files": {
+      "wheels/en_core_web_lg-3.8.0-py3-none-any.whl": "293e9547a655b25499198ab15a525b05b9407a75f10255e405e8c3854329ab63"
+    },
+    "model": "3.8.0",
+    "model_page": "https://spacy.io/models/en#en_core_web_lg",
+    "numpy": "2.5.5"
+  },
+  "stanza-char": {
+    "compression": "0.25.0",
+    "engine": "1.10.1",
+    "files": {
+      "models/stanza/en/backward_charlm/1billion.pt": "5d8cb2306650e4fc2b4f7517cc0fb33b38269e05bbf8d05e712e481471052225",
+      "models/stanza/en/forward_charlm/1billion.pt": "8a32ac2226dda8ea5d30f2a15fe3f835639977f299cfda315ce1b8a656596fd2",
+      "models/stanza/en/lemma/combined_charlm.pt": "12e09dd27be31ac4f6cba6736061a0f357c08d13effc53089c0ce813dfa2b42c",
+      "models/stanza/en/mwt/combined.pt": "5f7579111def1f6212c98fa8154ff964bf0eafb9218845ecfa3a1d5a931be237",
+      "models/stanza/en/pos/combined_charlm.pt": "e9952f2e2943a583cb7af7150140ec66197bbe046b671fe020324b0f877190eb",
+      "models/stanza/en/pretrain/conll17.pt": "edde4c195f91ba45aab3f3a6254202011f284559da8a5ead5e62ce522f819c5e",
+      "models/stanza/en/tokenize/combined.pt": "6280da0f82125c267e22f5fb912c4e090cb02804232d17a2df9a174df7c8fef1",
+      "models/stanza/resources.json": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+    },
+    "numpy": "2.5.5",
+    "package": "charlm",
+    "resource_url": "https://huggingface.co/stanfordnlp/stanza-en/tree/v1.10.0",
+    "torch": "2.7.1+cpu"
+  },
+  "stanza-fast": {
+    "compression": "0.25.0",
+    "engine": "1.10.1",
+    "files": {
+      "models/stanza/en/lemma/combined_nocharlm.pt": "e3cb21e3c97a514d102fcc95e78fbc2ab838bc7b306a48029022f35caba1aa2c",
+      "models/stanza/en/mwt/combined.pt": "5f7579111def1f6212c98fa8154ff964bf0eafb9218845ecfa3a1d5a931be237",
+      "models/stanza/en/pos/combined_nocharlm.pt": "de777e494a74b387b3f64682a216b3497dbdbf76f7e69efca0ea1e16915fbf2d",
+      "models/stanza/en/pretrain/conll17.pt": "edde4c195f91ba45aab3f3a6254202011f284559da8a5ead5e62ce522f819c5e",
+      "models/stanza/en/tokenize/combined.pt": "6280da0f82125c267e22f5fb912c4e090cb02804232d17a2df9a174df7c8fef1",
+      "models/stanza/resources.json": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+    },
+    "numpy": "2.5.5",
+    "package": "nocharlm",
+    "resource_url": "https://huggingface.co/stanfordnlp/stanza-en/tree/v1.10.0",
+    "torch": "2.7.1+cpu"
+  },
+  "stanza-mixed": {
+    "compression": "0.25.0",
+    "engine": "1.10.1",
+    "files": {
+      "models/stanza/en/backward_charlm/1billion.pt": "5d8cb2306650e4fc2b4f7517cc0fb33b38269e05bbf8d05e712e481471052225",
+      "models/stanza/en/forward_charlm/1billion.pt": "8a32ac2226dda8ea5d30f2a15fe3f835639977f299cfda315ce1b8a656596fd2",
+      "models/stanza/en/lemma/combined_nocharlm.pt": "e3cb21e3c97a514d102fcc95e78fbc2ab838bc7b306a48029022f35caba1aa2c",
+      "models/stanza/en/mwt/combined.pt": "5f7579111def1f6212c98fa8154ff964bf0eafb9218845ecfa3a1d5a931be237",
+      "models/stanza/en/pos/combined_charlm.pt": "e9952f2e2943a583cb7af7150140ec66197bbe046b671fe020324b0f877190eb",
+      "models/stanza/en/pretrain/conll17.pt": "edde4c195f91ba45aab3f3a6254202011f284559da8a5ead5e62ce522f819c5e",
+      "models/stanza/en/tokenize/combined.pt": "6280da0f82125c267e22f5fb912c4e090cb02804232d17a2df9a174df7c8fef1",
+      "models/stanza/resources.json": "3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0"
+    },
+    "numpy": "2.5.5",
+    "package": "combined English: POS CharLM, lemma no-CharLM, official default package family",
+    "resource_url": "https://huggingface.co/stanfordnlp/stanza-en/tree/v1.10.0",
+    "torch": "2.7.1+cpu"
+  },
+  "udpipe": {
+    "compression": "0.25.0",
+    "engine": "1.3.1.1",
+    "files": {
+      "models/english-ewt-ud-2.5-191206.udpipe": "784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957"
+    },
+    "model_page": "https://ufal.mff.cuni.cz/udpipe/1/models"
+  }
+}

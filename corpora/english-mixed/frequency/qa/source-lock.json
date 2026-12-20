@@ -1,0 +1,92 @@
+{
+  "repository": "landquart/interal",
+  "commit": "3470c066dd3809b85f80832c31416afded5532f0",
+  "branch": "main",
+  "production_url": "https://interal.vercel.app/associativvordes/",
+  "production_file_verification": "Live bytes verified against Git blob from the pinned SHA. This does not identify a deployment if aliases serve identical bytes at multiple SHAs.",
+  "search_index": {
+    "path": "associativvordes/search-index/manifest.json",
+    "sha256": "d8556bba0f36550f0224dde75c0e5a6539885ba612892d576587fb771a15a688",
+    "format": "static-affix-anchored-ngram-v1",
+    "version": "4",
+    "en_entries": 1131099
+  },
+  "family_index": {
+    "path": "associativvordes/family-index-v5/manifest.json",
+    "sha256": "d259400f98939bfa518e688b3bf5c8218404aaffa3091c6ecb0fa96ed1bf9c5c",
+    "version": "5"
+  },
+  "exact_document_overlap": "Stage1 source manifest excludes BNC/SUBTLEX/OpenSubtitles. Overlap via reuse or excerpts is not measured. Source IDs/hashes were not available in the active four frequency JSONs. Current web and mixed text overlap cannot be ruled out. Exact document testing requires comparable original text IDs/hashes or same normalization across original corpora; lemma overlap is not a doc-level test.",
+  "mixed_active": [],
+  "active_sources": [
+    {
+      "id": "subtitles/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "file": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "category": "subtitles",
+      "origin": "FrequencyWords using OpenSubtitles 2016, cleaned spaCy lookup adaptation in Interal",
+      "ref": "https://github.com/hermitdave/FrequencyWords#opensubtitle-tokenized-source",
+      "optional_runtime": true,
+      "path": "associativvordes/frequency lists/en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "url": "https://interal.vercel.app/associativvordes/frequency%20lists/en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "bytes": 38074976,
+      "sha256": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d",
+      "git_blob": "f1366bde7f7849e794009c2c60eeefbc5852f185",
+      "entry_rows": 868446,
+      "unique_normalized_lemmas": 868446,
+      "pos": "not supplied",
+      "sense_id": "not supplied"
+    },
+    {
+      "id": "subtitles/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "file": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "category": "subtitles",
+      "origin": "FrequencyWords using OpenSubtitles 2018, cleaned spaCy lookup adaptation in Interal",
+      "ref": "https://github.com/hermitdave/FrequencyWords#opensubtitle-tokenized-source",
+      "optional_runtime": false,
+      "path": "associativvordes/frequency lists/en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "url": "https://interal.vercel.app/associativvordes/frequency%20lists/en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "bytes": 43477295,
+      "sha256": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50",
+      "git_blob": "e6663458590925c9cd8eb493b7ab504133b361a4",
+      "entry_rows": 990949,
+      "unique_normalized_lemmas": 990949,
+      "pos": "not supplied",
+      "sense_id": "not supplied"
+    },
+    {
+      "id": "normative/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "file": "bnc-clean2.lemmatized_spacy_ipm6.json",
+      "category": "normative",
+      "origin": "British National Corpus (BNC), release not specified by active config; exact text inventory not found",
+      "ref": "https://www.natcorp.ox.ac.uk/",
+      "optional_runtime": false,
+      "path": "associativvordes/frequency lists/en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "url": "https://interal.vercel.app/associativvordes/frequency%20lists/en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "bytes": 3376821,
+      "sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+      "git_blob": "44e1e3172034a60e1bf352f92d5a820fe29121dd",
+      "entry_rows": 79804,
+      "unique_normalized_lemmas": 79804,
+      "pos": "not supplied",
+      "sense_id": "not supplied"
+    },
+    {
+      "id": "web/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "file": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "category": "web",
+      "origin": "Existing web list sorted.uk; .uk label suggests domain subset, exact provider, crawl version and document inventory unverified",
+      "ref": null,
+      "optional_runtime": false,
+      "path": "associativvordes/frequency lists/en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "url": "https://interal.vercel.app/associativvordes/frequency%20lists/en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "bytes": 5709724,
+      "sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "git_blob": "3b76e04227ed1ea94eef047058b905cc43b8a2d0",
+      "entry_rows": 133124,
+      "unique_normalized_lemmas": 133124,
+      "pos": "not supplied",
+      "sense_id": "not supplied"
+    }
+  ],
+  "config_sha256": "7f38aba95babb6dcae370df314d5f25517caa655bff8f34692b81eb33aa719dd"
+}
