@@ -1,0 +1,422 @@
+{
+  "admitted_to_production": false,
+  "audit_sha256": "80523ef24ac649b840c974a5e4e4868f5fefe9c112cb58d144de7d19b5d7b969",
+  "both_licence_counts_different_aggregation_levels": true,
+  "collections": [
+    {
+      "collection": "Dortmund Chat Corpus",
+      "documents": 254,
+      "genre": "discussion",
+      "preliminary_words": 300000,
+      "public_dataset_or_catalogue": "https://www.uni-due.de/germanistik/beisswenger/chatkorpus.shtml",
+      "recorded_licence_labels": {
+        "CC-BY": 300000
+      },
+      "registered_subtypes": {
+        "webchat": 300000
+      },
+      "snapshot_labels": [
+        "cached release zip"
+      ]
+    },
+    {
+      "collection": "NottDeuYTSch",
+      "documents": 335900,
+      "genre": "discussion",
+      "preliminary_words": 5300000,
+      "public_dataset_or_catalogue": "https://hdl.handle.net/11372/LRT-4806",
+      "recorded_licence_labels": {
+        "CC-BY-NC-4.0": 5300000
+      },
+      "registered_subtypes": {
+        "youtube_comment": 5300000
+      },
+      "snapshot_labels": [
+        "2022 LRT-4806"
+      ]
+    },
+    {
+      "collection": "OFAI One Million Posts Corpus",
+      "documents": 128443,
+      "genre": "discussion",
+      "preliminary_words": 4400000,
+      "public_dataset_or_catalogue": "https://github.com/OFAI/million-post-corpus",
+      "recorded_licence_labels": {
+        "CC-BY-NC-SA-4.0": 4400000
+      },
+      "registered_subtypes": {
+        "newspaper_comment": 4400000
+      },
+      "snapshot_labels": [
+        "v1.0.0"
+      ]
+    },
+    {
+      "collection": "German Wikipedia",
+      "documents": 11925,
+      "genre": "encyclopedia",
+      "preliminary_words": 5000000,
+      "public_dataset_or_catalogue": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "recorded_licence_labels": {
+        "CC-BY-SA-4.0": 5000000
+      },
+      "registered_subtypes": {
+        "encyclopedia_article": 5000000
+      },
+      "snapshot_labels": [
+        "20231101.de; revision b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+      ]
+    },
+    {
+      "collection": "Fiction sources containing local-only material (grouped)",
+      "documents": 119,
+      "genre": "fiction",
+      "preliminary_words": 503091,
+      "public_dataset_or_catalogue": null,
+      "recorded_licence_labels": {
+        "CC BY-NC-ND 2.0 DE": 223389,
+        "CC BY-NC-ND 4.0": 60000,
+        "CC-BY-NC-3.0 archive metadata; CC-BY-SA-3.0 printed grant; private noncommercial only pending reconciliation": 12987,
+        "CC-BY-SA-3.0-AT": 850,
+        "CC-BY-SA-4.0": 470,
+        "http://creativecommons.org/licenses/by-nc-nd/3.0/": 24275,
+        "https://creativecommons.org/licenses/by-nc-nd/4.0/": 181120
+      },
+      "registered_subtypes": {},
+      "snapshot_labels": []
+    },
+    {
+      "collection": "German Fandom archived texts, reconciled against corrected successor catalogue",
+      "documents": 1871,
+      "genre": "fiction",
+      "preliminary_words": 2500000,
+      "public_dataset_or_catalogue": "https://archive.org/details/wiki-creepypastafandomcom_de",
+      "recorded_licence_labels": {
+        "CC-BY-SA-3.0": 2500000
+      },
+      "registered_subtypes": {
+        "German_original_horror_story_candidate": 2479320,
+        "original_language_horror_story_candidate": 20680
+      },
+      "snapshot_labels": []
+    },
+    {
+      "collection": "Gunnar Zötl and Frank Effenberger",
+      "documents": 21,
+      "genre": "fiction",
+      "preliminary_words": 92692,
+      "public_dataset_or_catalogue": "https://tset.de/",
+      "recorded_licence_labels": {
+        "CC-BY-4.0": 33535,
+        "CC-BY-NC-SA-4.0": 59157
+      },
+      "registered_subtypes": {
+        "original_short_story": 92692
+      },
+      "snapshot_labels": [
+        "individual cached originals"
+      ]
+    },
+    {
+      "collection": "Internet Archive, independently licensed items",
+      "documents": 58,
+      "genre": "fiction",
+      "preliminary_words": 222496,
+      "public_dataset_or_catalogue": "https://archive.org/",
+      "recorded_licence_labels": {
+        "CC-BY-NC-4.0": 35565,
+        "CC-BY-NC-SA-4.0": 15016,
+        "CC-BY-SA-3.0": 141090,
+        "CC-BY-SA-4.0": 30825
+      },
+      "registered_subtypes": {
+        "humorous_speculative_novel": 24980,
+        "literary_fragment": 35565,
+        "literary_unfinished_story": 5845,
+        "novel": 28635,
+        "satirical_novel": 15016,
+        "science_fiction_short_story": 59773,
+        "speculative_novel": 52682
+      },
+      "snapshot_labels": [
+        "per-item metadata & source SHA"
+      ]
+    },
+    {
+      "collection": "Other individually licensed fiction and identified human translations (grouped)",
+      "documents": 96,
+      "genre": "fiction",
+      "preliminary_words": 242779,
+      "public_dataset_or_catalogue": null,
+      "recorded_licence_labels": {
+        "CC BY 4.0": 7905,
+        "CC BY-SA 3.0 AT": 5797,
+        "CC BY-SA 4.0": 17582,
+        "CC-BY-4.0": 9795,
+        "CC-BY-NC-SA-3.0": 46712,
+        "CC-BY-NC-SA-3.0-DE": 100422,
+        "CC-BY-SA-4.0": 35020,
+        "CC0-1.0": 19546
+      },
+      "registered_subtypes": {},
+      "snapshot_labels": []
+    },
+    {
+      "collection": "SCP German Wiki German original stories",
+      "documents": 204,
+      "genre": "fiction",
+      "preliminary_words": 557140,
+      "public_dataset_or_catalogue": "https://scp-wiki-de.wikidot.com/",
+      "recorded_licence_labels": {
+        "CC-BY-SA-3.0": 557140
+      },
+      "registered_subtypes": {
+        "collaborative_speculative_fiction": 557140
+      },
+      "snapshot_labels": [
+        "cached pages and page hashes"
+      ]
+    },
+    {
+      "collection": "German Wikinews",
+      "documents": 13939,
+      "genre": "news",
+      "preliminary_words": 3204357,
+      "public_dataset_or_catalogue": "https://dumps.wikimedia.org/dewikinews/latest/",
+      "recorded_licence_labels": {
+        "CC-BY-2.5": 3204357
+      },
+      "registered_subtypes": {
+        "citizen_news_article": 3204357
+      },
+      "snapshot_labels": [
+        "download snapshot with hash"
+      ]
+    },
+    {
+      "collection": "OFAI One Million Posts Corpus, DER STANDARD",
+      "documents": 11555,
+      "genre": "news",
+      "preliminary_words": 4500000,
+      "public_dataset_or_catalogue": "https://github.com/OFAI/million-post-corpus",
+      "recorded_licence_labels": {
+        "CC-BY-NC-SA-4.0": 4500000
+      },
+      "registered_subtypes": {
+        "newspaper_article": 4500000
+      },
+      "snapshot_labels": [
+        "v1.0.0"
+      ]
+    },
+    {
+      "collection": "netzpolitik.org",
+      "documents": 4008,
+      "genre": "news",
+      "preliminary_words": 2295643,
+      "public_dataset_or_catalogue": "https://netzpolitik.org/",
+      "recorded_licence_labels": {
+        "CC-BY-NC-SA-4.0": 2295643
+      },
+      "registered_subtypes": {
+        "digital_policy_journalism": 2295643
+      },
+      "snapshot_labels": [
+        "cached WP REST pages"
+      ]
+    },
+    {
+      "collection": "OpenAlex, German Commons scholarly subset",
+      "documents": 607,
+      "genre": "science_official",
+      "preliminary_words": 2500000,
+      "public_dataset_or_catalogue": "https://huggingface.co/datasets/coral-nlp/german-commons",
+      "recorded_licence_labels": {
+        "CC-BY-4.0": 2179185,
+        "CC-BY-SA-4.0": 320815
+      },
+      "registered_subtypes": {
+        "scholarly_paper": 2500000
+      },
+      "snapshot_labels": [
+        "v1.1 / 8debb79c07b3d4ee60c9e964860d32c4ecf6a3d2"
+      ]
+    },
+    {
+      "collection": "Swiss Judgment Prediction / MTEB Swiss cases",
+      "documents": 7000,
+      "genre": "science_official",
+      "preliminary_words": 2500000,
+      "public_dataset_or_catalogue": "https://huggingface.co/datasets/rcds/swiss_judgment_prediction",
+      "recorded_licence_labels": {
+        "CC-BY-SA-4.0": 2500000
+      },
+      "registered_subtypes": {
+        "official_court_case_facts": 2500000
+      },
+      "snapshot_labels": [
+        "96959aa6d500c6dfdfd6672acc32afaa63dc09c1 cached subset"
+      ]
+    },
+    {
+      "collection": "German Political Speeches Corpus",
+      "documents": 1132,
+      "genre": "speech",
+      "preliminary_words": 1829326,
+      "public_dataset_or_catalogue": "https://zenodo.org/records/3611246",
+      "recorded_licence_labels": {
+        "CC-BY-SA-4.0": 1829326
+      },
+      "registered_subtypes": {
+        "prepared_official_speech": 1829326
+      },
+      "snapshot_labels": [
+        "German Commons v1.1 subset"
+      ]
+    },
+    {
+      "collection": "MOSEL / YouTube Commons",
+      "documents": 14215,
+      "genre": "speech",
+      "preliminary_words": 7104365,
+      "public_dataset_or_catalogue": "https://huggingface.co/datasets/FBK-MT/mosel",
+      "recorded_licence_labels": {
+        "CC-BY-4.0": 7104365
+      },
+      "registered_subtypes": {
+        "dialogue_or_discussion_title_screened": 270317,
+        "interview_or_conversation_asr_metadata_screened": 1693249,
+        "other_original_spoken_transcript_register_unresolved": 1917565,
+        "prepared_or_instructional_video_asr": 1619765,
+        "reported_or_monologue_video_asr": 1160619,
+        "roleplay_or_gaming_commentary": 442850
+      },
+      "snapshot_labels": [
+        "40d224f5d6d61246ab80c369c21405c24952bbf1"
+      ]
+    },
+    {
+      "collection": "VoxPopuli German original ASR data",
+      "documents": 8747,
+      "genre": "speech",
+      "preliminary_words": 1066309,
+      "public_dataset_or_catalogue": "https://github.com/facebookresearch/voxpopuli",
+      "recorded_licence_labels": {
+        "CC0-1.0": 1066309
+      },
+      "registered_subtypes": {
+        "european_parliament_original_transcript": 1066309
+      },
+      "snapshot_labels": [
+        "German original_text TSV cached hash"
+      ]
+    }
+  ],
+  "corpus_frozen_preliminary_words": 44118198,
+  "date_source_qualifiers_words": {
+    "1990_to_2000_reported": 235122,
+    "2001_to_2026_reported": 34167222,
+    "catalogue_year_only": 8340,
+    "date_unresolved": 9707514
+  },
+  "documented_region_words": {
+    "AT": 9041628,
+    "CH": 3177942,
+    "DE": 5315422,
+    "Unknown": 26583206
+  },
+  "documents": 540094,
+  "edition": "R7",
+  "exact_local_only_preliminary_words": 501771,
+  "exact_local_only_word_count_formula": "44,118,198 working-local less 43,616,427 original portable snapshot = 501,771; grouped source cohorts also contain 1,320 transport-eligible words.",
+  "frozen_scope_sha256": "258d4a140e5e2b9cb85e97ee5cf8784c2cd136dc6763bd5c311c97a427fada49",
+  "genre_preliminary_word_percentages": {
+    "discussion": "22.666384",
+    "encyclopedia": "11.333192",
+    "fiction": "9.334466",
+    "news": "22.666384",
+    "science_official": "11.333192",
+    "speech": "22.666384"
+  },
+  "genre_words": {
+    "discussion": 10000000,
+    "encyclopedia": 5000000,
+    "fiction": 4118198,
+    "news": 10000000,
+    "science_official": 5000000,
+    "speech": 10000000
+  },
+  "location_rules": "Catalogue/whole dataset links only; no unit identifiers or exact literary titles from protected sources. The broader portable snapshot is not the licence for a public whole-corpus copy.",
+  "method": "source and rights labels preserved separately; no blanket corpus license claimed",
+  "model_input_shards": 478,
+  "original_fiction_target_shortfall_words": 5881802,
+  "per_genre_document_counts": {
+    "discussion": 464597,
+    "encyclopedia": 11925,
+    "fiction": 2369,
+    "news": 29502,
+    "science_official": 7607,
+    "speech": 24094
+  },
+  "prior_stage1_volume_target_waived": true,
+  "public_corpus_source_texts": false,
+  "published_bytes_include_original_or_masked_text": false,
+  "restricted_corpus_zstd_sha256": "4f959e88b0952347322d633a40093241864460e2f9970401eb0db85d072b31cb",
+  "selection_and_mask": {
+    "all_original_input_documents_retained": 540094,
+    "effective_preliminary_words": 44079014,
+    "effective_preliminary_words_by_genre": {
+      "discussion": 10000000,
+      "encyclopedia": 4999749,
+      "fiction": 4118198,
+      "news": 9994015,
+      "science_official": 4967166,
+      "speech": 9999886
+    },
+    "masked_documents": 42,
+    "masked_intervals": 172,
+    "masked_preliminary_source_words_by_genre_and_reason": {
+      "encyclopedia": {
+        "approved_non_target_language": 247,
+        "technical_markup": 4
+      },
+      "news": {
+        "approved_non_target_language": 5983,
+        "technical_markup": 2
+      },
+      "science_official": {
+        "approved_non_target_language": 32834
+      },
+      "speech": {
+        "approved_non_target_language": 114
+      }
+    },
+    "masked_preliminary_words_by_reason": {
+      "approved_non_target_language": 39178,
+      "technical_markup": 6
+    },
+    "normalized_document_keys_duplicate_after_mask": 0,
+    "not_an_annotation_or_an_IPM_denominator": true,
+    "original_word_positions_preserved": true,
+    "raw_corpus_compressed_sha256": "4f959e88b0952347322d633a40093241864460e2f9970401eb0db85d072b31cb",
+    "raw_corpus_decoded_sha256": "81ed429042b593a6e9bda436092283cae93a13eae66263943703e2f16984655f",
+    "uncompressed_virtual_view_sha256": "07f402d35ced2a4130836440d052494ed97cc1746f283dba6df04502bd5525c7"
+  },
+  "source_cohorts_containing_any_local_only_preliminary_words": 503091,
+  "source_country_not_assumed_speaker_or_writer_nationality": true,
+  "source_recorded_licence_not_public_clearance": {
+    "archived_fiction": "Catalogue and source rights may differ. Local-only or ambiguous originals stay private. Exact licence attached to individual content is required to redistribute text.",
+    "german_commons": "The maintainers assigned an OpenAlex-preferred-copy licence after extraction; the exact copy and sometimes precise version are not established. Source labels are not exact licence proofs.",
+    "mosel_and_nott": "Dataset-level licence labels do not imply permission to re-host third-party video, subtitles, or comments.",
+    "swiss_cases": "Source documents and dataset documentation differ in licensing labels; no permission to transfer or republish raw cases inferred."
+  },
+  "weaknesses": {
+    "ASR_reproduces_natural_speech_but_can_add_transcription_errors": true,
+    "R7_alignment_and_order_verified_on_all_inputs": true,
+    "automatic_dedup_does_not_prove_all_rephrasings_or_external_corpus_intersections_absent": true,
+    "not_normative_balanced_reference": true,
+    "preliminary_words_not_UD_IPM_denominator": true,
+    "source_country_or_author_unknowns_retained": true,
+    "unconfirmed_generation_and_translation_not_certified_document_by_document": true
+  }
+}

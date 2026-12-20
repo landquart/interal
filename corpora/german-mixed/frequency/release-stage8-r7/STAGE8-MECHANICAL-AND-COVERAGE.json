@@ -1,0 +1,229 @@
+{
+  "R8_lineage": {
+    "D415_exact_unchanged_scope": {
+      "exact_form_POS": 838,
+      "other_POS_only": 17,
+      "unmapped_requested_POS": 4,
+      "unobserved_not_zero": 78
+    },
+    "N_delta": 0,
+    "applied_exact_context_operations": 20,
+    "changed_documents": 19,
+    "consumed_supplemental_panel_exact": 1,
+    "exact_signed_delta_independently_replayed": true,
+    "no_reestimation_or_case_folding": true,
+    "old_stage4_not_claimed_equal_to_corrected_counts": true,
+    "original_fixed_panel": 12,
+    "separate_development_exact": 7,
+    "unmodified_source_bytes": true,
+    "unmodified_stage4_base_bytes": true,
+    "valid_alternatives_untouched": 6,
+    "verification_sha256": "357c0daf73692bb1f15b55874201fda20b2dfe88148b2545e71e857ca8bdd453"
+  },
+  "baseline_R7_private_aggregate_SHA256": "02fb5ac7cb7155ae7a8f43aadccf491211683b7fa6f26aecdf3fc1e15964d49c",
+  "bytes": 733617,
+  "candidate_positive_occurrences": 38749399,
+  "conditional_model_diagnostics_R7_before_complementary_repair": {
+    "columns": [
+      "assigned",
+      "consensus",
+      "lemma_correct",
+      "UPOS_correct",
+      "joint_correct"
+    ],
+    "complementary_panel_is_previously_viewed_diagnostic_now": true,
+    "fiction_and_discussion_before_the_single_separately_adjudicated_repair": {
+      "discussion": [
+        8,
+        3,
+        3,
+        2,
+        2
+      ],
+      "fiction": [
+        16,
+        15,
+        13,
+        14,
+        13
+      ]
+    },
+    "news_and_encyclopedia_same_for_R8": {
+      "encyclopedia": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "news": [
+        24,
+        21,
+        21,
+        21,
+        21
+      ]
+    },
+    "no_statistical_pool_or_external_gold_or_whole_corpus_claim": true,
+    "old_fixed_disagreements_original": {
+      "UPOS": 7,
+      "lemma": 12,
+      "union": 16
+    },
+    "old_fixed_sample_pre_repair": {
+      "UPOS": 171,
+      "dual_consensus": 178,
+      "joint": 162,
+      "lemma": 166,
+      "retained_anchors": 192
+    },
+    "original_voxpopuli_CC0_speech_separate_conditional": {
+      "assigned": 12,
+      "consensus_denominator": 8,
+      "distinct_sessions": 3,
+      "joint_correct": 7,
+      "lemma_correct": 8,
+      "upos_correct": 7
+    },
+    "science_no_exact_copy_permission_to_export_context": true
+  },
+  "corrected_private_aggregate_SHA256": "91fb0f9becc0e9ab9be4ee9cf2602d959b6ddf998e59e6c4dfa5c4d28a90cee6",
+  "corrected_private_aggregate_uncompressed_SHA256": "2a48d1643144b4be8ccab4ceb3840541d9cc087c54ab954226dfc2cb9ab8d1d2",
+  "denominator_input_unchanged": 46159444,
+  "exact_count_not_reestimated": true,
+  "experimental_public_candidate_sha256": "3285e1bfcf84512d53da34d6d07838ee9feef6b154d35c90c492de9e9ba68ab7",
+  "independent_Windows_R8_aggregate_verification": {
+    "N": 46159444,
+    "Windows_actual_receipt_sha256": "28b7f9d895429d016957e99b265498985501a395043b6601d638771f322f6424",
+    "baseline_unchanged": true,
+    "blocks": 478,
+    "case_sensitive_IPM6_exact": true,
+    "distinct_opaque_pairs": 1254918,
+    "genre_baseline_unchanged": true,
+    "global_distribution_identical": true,
+    "global_distribution_sha256": "9ae0d50a254cc9f32c4bda598a16178af7ddcec1035e6a30023aa266c0821927",
+    "same_all_six_genre_distribution_digests": true
+  },
+  "independent_exact_case_global_lookup_reader_passed": true,
+  "no_casefold_or_eszett_merger": true,
+  "no_minimum_corpus_frequency": true,
+  "private_vs_projection_checksum_and_D415_no_index_change": {
+    "all_public_counts_IPM_equal_authoritative_private_rows": true,
+    "exact_D415_all_records_cross_table": {
+      "private=exact_form_POS / projected=exact_form_POS": 796,
+      "private=exact_form_POS / projected=unobserved_not_zero": 42,
+      "private=other_POS_only / projected=other_POS_only": 1,
+      "private=other_POS_only / projected=unobserved_not_zero": 16,
+      "private=unmapped_requested_POS / projected=unmapped_requested_POS": 4,
+      "private=unobserved_not_zero / projected=unobserved_not_zero": 78
+    },
+    "no_D415_lexemes_appear_in_this_receipt": true,
+    "no_index_ingestion_or_changes": true,
+    "preserved_denominator": 46159444,
+    "private_authoritative_sha256": "91fb0f9becc0e9ab9be4ee9cf2602d959b6ddf998e59e6c4dfa5c4d28a90cee6",
+    "private_global_hapax": 775601,
+    "private_global_pairs": 1254918,
+    "private_only_occurrences": 7410045,
+    "private_only_pairs": 1142250,
+    "public_experimental_sha256": "3285e1bfcf84512d53da34d6d07838ee9feef6b154d35c90c492de9e9ba68ab7",
+    "public_global_hapax": 21909,
+    "public_global_pairs": 112668,
+    "public_occurrences_preserved": 38749399,
+    "unique_D415_ids_checked": 937
+  },
+  "public_candidate_distinct_lemmas": 111546,
+  "public_candidate_pair_rows": 112668,
+  "public_lexical_identity_checks_not_contextual_model_accuracy": true,
+  "references_exact_distinct_pairs": 252139,
+  "relative_frequency_file": "german_mixed.experimental.lemma_pos_ipm6.jsonl.zst",
+  "release": "German mixed experimental frequency table, exact corrections R8",
+  "retained_closed_class_rows": 534,
+  "retained_mass_per_UPOS": {
+    "ADJ": 3015734,
+    "ADP": 4551309,
+    "ADV": 4162859,
+    "AUX": 2488336,
+    "CCONJ": 1501275,
+    "DET": 6464778,
+    "INTJ": 15804,
+    "NOUN": 7153570,
+    "NUM": 118252,
+    "PART": 644236,
+    "PRON": 3628080,
+    "SCONJ": 680199,
+    "VERB": 4324967
+  },
+  "retained_one_occurrence_pairs": 21909,
+  "route_occurrences": {
+    "held_alphanumeric_without_converging_ordinary_attestation": 31824,
+    "held_no_independently_reviewable_ordinary_lemma_POS": 2056768,
+    "held_public_proper_homography_without_corroborated_common_use": 299551,
+    "identifier_or_invalid_scalar": 7209,
+    "outside_protected_or_unresolved_POS": 3888922,
+    "outside_single_lexical_form": 466280,
+    "raw_numeral_or_nonword": 659491,
+    "retain_UD_closed_class_exact_repeat": 159643,
+    "retain_UD_closed_class_exact_repeat_despite_external_proper_homograph": 2013092,
+    "retain_multiple_UD_ordinary_exact": 1217648,
+    "retain_other_public_lexicon_exact": 217815,
+    "retain_wiktionary_ordinary_exact": 35141201
+  },
+  "route_pair_counts": {
+    "held_alphanumeric_without_converging_ordinary_attestation": 9555,
+    "held_no_independently_reviewable_ordinary_lemma_POS": 532803,
+    "held_public_proper_homography_without_corroborated_common_use": 6087,
+    "identifier_or_invalid_scalar": 3704,
+    "outside_protected_or_unresolved_POS": 464151,
+    "outside_single_lexical_form": 115072,
+    "raw_numeral_or_nonword": 10878,
+    "retain_UD_closed_class_exact_repeat": 11,
+    "retain_UD_closed_class_exact_repeat_despite_external_proper_homograph": 5,
+    "retain_multiple_UD_ordinary_exact": 180,
+    "retain_other_public_lexicon_exact": 11011,
+    "retain_wiktionary_ordinary_exact": 101461
+  },
+  "route_singletons": {
+    "held_alphanumeric_without_converging_ordinary_attestation": 6936,
+    "held_no_independently_reviewable_ordinary_lemma_POS": 363750,
+    "held_public_proper_homography_without_corroborated_common_use": 2302,
+    "identifier_or_invalid_scalar": 3092,
+    "outside_protected_or_unresolved_POS": 280608,
+    "outside_single_lexical_form": 89499,
+    "raw_numeral_or_nonword": 7505,
+    "retain_UD_closed_class_exact_repeat": 3,
+    "retain_UD_closed_class_exact_repeat_despite_external_proper_homograph": 0,
+    "retain_multiple_UD_ordinary_exact": 7,
+    "retain_other_public_lexicon_exact": 3632,
+    "retain_wiktionary_ordinary_exact": 18267
+  },
+  "scope": {
+    "all_input_documents": 540094,
+    "all_verified_unique_input_blocks": 478,
+    "artifact": "Interal German mixed R7",
+    "experimental_no_production_registration": true,
+    "raw_corpus_word_count": 44118198,
+    "trusted_cleaned_preliminary_word_count": 44079014
+  },
+  "scope_blocks": 478,
+  "source_replay": {
+    "PUNCT_SYM_excluded": 7750682,
+    "UD_including_punctuation_and_symbols": 53950374,
+    "additional_technical_excluded": 5,
+    "after_language_mask_before_technical_preparation_words": 44079020,
+    "after_mask_preparation_words": 44079014,
+    "all_genres_effective_N": {
+      "discussion": 10253864,
+      "encyclopedia": 5519806,
+      "fiction": 4174375,
+      "news": 10556414,
+      "science_official": 5425767,
+      "speech": 10229218
+    },
+    "effective_combined_N": 46159444,
+    "full_private_global_pairs": 1254918,
+    "preparation_words": 44118198,
+    "verified_foreign_lexical_units_excluded": 40243
+  },
+  "two_rebuilds_byte_identical": true,
+  "withheld_is_not_zero": true
+}
