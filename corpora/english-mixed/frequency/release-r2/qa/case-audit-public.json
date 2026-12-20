@@ -1,0 +1,1233 @@
+{
+  "adjudication_inputs_locked_sha256": "d6364c180e5c8c413b67f915dbb6c6c1a82f4636b6c06fe8f06392332d1b3876",
+  "adjudicator": "Astra diagnostic model reviewer; no human certification",
+  "cases_per_opaque_number_without_source_address": [
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "alternative",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D001",
+      "reason_ru": "Информационный смысл допускает массовую лемму, однако тематический атрибут не даёт согласования, а исходная независимая оценка прямо допустила традиционную латинскую лемматизацию.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "DATA",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "ADJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "PROPN",
+      "opaque_audit_id": "D002",
+      "reason_ru": "Начальное прозрачное прилагательное входит в географическое название. Закреплённые английские наборы используют и ADJ, и PROPN даже для аналогичных топонимов, поэтому написания недостаточно для правки.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "X",
+      "opaque_audit_id": "D003",
+      "reason_ru": "В табличном выводе это уникальный идентификатор семейства, а не обычное описательное существительное. Осмысленная метка именованного объекта и трактовка непрозрачного идентификатора дают допустимые PROPN/X; частота лексемы не затронута.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "SYMBOL",
+        "OPAQUE"
+      ]
+    },
+    {
+      "base_UPOS": "VERB",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "X",
+      "opaque_audit_id": "D004",
+      "reason_ru": "Выделена функция в исполняемом выражении с программной передачей аргументов. Совпадающий с английским глаголом идентификатор не выполняет функции английского сказуемого.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "X",
+      "scope": "target_exact_span",
+      "sources": [
+        "OPAQUE",
+        "R_DPLYR"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "both",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D005",
+      "reason_ru": "Один общий технический предметный заголовок имеет два описательных модификатора и множественное число. Верхний регистр раскрывает буквенную аббревиатуру и не делает этот общий заголовок именем собственным.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "NOUN",
+      "scope": "target_exact_span",
+      "sources": [
+        "PROPER",
+        "PLUR"
+      ]
+    },
+    {
+      "base_UPOS": "NUM",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "PRON",
+      "opaque_audit_id": "D006",
+      "reason_ru": "Не указание на количество: безлично-обобщённый человек является подлежащим вопроса. Английское правило UD выделяет такое употребление как личное местоимение.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "PRON",
+      "scope": "target_exact_span",
+      "sources": [
+        "PRON"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D007",
+      "reason_ru": "В обозначении профессии слово называет информацию как область работы; единственное число уже записано. Массовую информационную лемму подтверждают словарь и оба закреплённых тестовых набора.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "NOUN",
+      "scope": "target_exact_span",
+      "sources": [
+        "DATA",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "ADJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "PROPN",
+      "opaque_audit_id": "D008",
+      "reason_ru": "Прозрачное относительное прилагательное внутри официального названия учреждения. В GUM есть непосредственно сопоставимые официальные названия с ADJ; альтернативный именной протокол не делает исходную метку ошибочной.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "X",
+      "opaque_audit_id": "D009",
+      "reason_ru": "Позиция в программном вызове конструктора числового массива. В этой строке слово является встроенным именем функции, а не английским нарицательным.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "X",
+      "scope": "target_exact_span",
+      "sources": [
+        "OPAQUE",
+        "R_NUM"
+      ]
+    },
+    {
+      "base_UPOS": "ADJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADV",
+      "opaque_audit_id": "D010",
+      "reason_ru": "Сравнительная степень уточняет меру целого сказуемого и не описывает существительное. Два закреплённых английских набора сохраняют отдельную лемму сравнительного наречия.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADV",
+      "scope": "target_exact_span",
+      "sources": [
+        "DEGREE",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D011",
+      "reason_ru": "Контекст о нескольких визуальных знаках в экране, а не о числе как кванторе. Отделение регулярного множественного показателя даёт форму единичного цифрового символа; числовая запись всё равно вне лексического числителя.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "NOUN",
+      "scope": "target_exact_span",
+      "sources": [
+        "SYMBOL",
+        "PLUR"
+      ]
+    },
+    {
+      "base_UPOS": "ADJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D012",
+      "reason_ru": "Тот же технический термин зафиксирован как предметное существительное и как относительное прилагательное. Для этого предыменного компонента оба композиционных анализа имеют опору; написание не различает их.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "QUANTUM",
+        "COMPOUND"
+      ]
+    },
+    {
+      "base_UPOS": "PRON",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "PRON",
+      "opaque_audit_id": "D013",
+      "reason_ru": "Зависимое притяжательное первого лица по английскому UD сохраняет собственную форму как лемму. Перенос к именительному относится к объектной, а не к притяжательной парадигме.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PRON",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D014",
+      "reason_ru": "Нумерованная внутритекстовая отсылка может быть редакционной меткой. В закреплённом GUM аналогичные нумерованные отсылки последовательно PROPN; обычный предметный NOUN возможен при иной редакционной конвенции.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "NUM",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "X",
+      "opaque_audit_id": "D015",
+      "reason_ru": "Угловые скобки и строка таблицы обозначают печатную метку типа данных. Это не число и не английское словоупотребление; код отображения подтверждён документацией библиотеки.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "X",
+      "scope": "target_exact_span",
+      "sources": [
+        "OPAQUE",
+        "R_PILLAR"
+      ]
+    },
+    {
+      "base_UPOS": "VERB",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "AUX",
+      "opaque_audit_id": "D016",
+      "reason_ru": "После экзистенциального элемента глагол означает существование, а перфект уже выражен отдельным вспомогательным. Правило английского UD предусматривает здесь VERB.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "EXISTENTIAL"
+      ]
+    },
+    {
+      "base_UPOS": null,
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "boundary",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D017",
+      "reason_ru": "Лексикографически единое дефисное определение. Английская сегментация UD допускает разложение такого образования на содержательные компоненты и знаки; отсутствие единого точного токена не доказывает ошибки.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "SEG",
+        "HEART"
+      ]
+    },
+    {
+      "base_UPOS": "PRON",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "PROPN",
+      "opaque_audit_id": "D018",
+      "reason_ru": "Компонент устойчивого имени персонажа или телевизионного проекта; в данной именной группе нет ни относительного придаточного, ни вопросительной функции.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "PROPN",
+      "scope": "target_exact_span",
+      "sources": [
+        "PROPER",
+        "PRON"
+      ]
+    },
+    {
+      "base_UPOS": "DET",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "PRON",
+      "opaque_audit_id": "D019",
+      "reason_ru": "Номинальный квантор получает DET и в сопоставимых псевдорасщеплённых предложениях EWT/GUM. Дополнительная Penn-метка отличается от типичного DT, но это не меняет ни UPOS, ни IPM.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "DET",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D020",
+      "reason_ru": "Обозначение конкретного тома допускает родовое счётное существительное или элемент издательского названия. Авторская ссылка с притяжательным не устраняет второго прочтения; исходный рецензент его также допустил.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": null,
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "boundary",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D021",
+      "reason_ru": "В предложении имеется множественное счётное обозначение организаций. Это не обязывает считать всю дефисную цепочку одним токеном в английском UD; для ревизии без смены границ разложение сохраняется.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "SEG"
+      ]
+    },
+    {
+      "base_UPOS": "VERB",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "both",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D022",
+      "reason_ru": "Профессиональная квалификация выражает статус и допускает закрепившееся прилагательное. Пассивное причастие с подразумеваемым выдающим квалификацию органом также мотивировано; эталон допускает оба решения.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PARTICIPLE"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D023",
+      "reason_ru": "Компонент стандартного названия вида кислоты является относительным прилагательным; не обозначает самостоятельную субстанцию или предмет.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADJ",
+      "scope": "target_exact_span",
+      "sources": [
+        "PARTICIPLE",
+        "ACID"
+      ]
+    },
+    {
+      "base_UPOS": null,
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "alternative",
+      "difference_kind": "boundary",
+      "model_reference_UPOS": "NUM",
+      "opaque_audit_id": "D024",
+      "reason_ru": "В датированной записи слеш соединяет два года в компактный интервал. Модельный ответ выделил конечную часть, а корпус распознал весь числовой интервал. Обе записи от источника прослеживаются, менять границы здесь оснований нет.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "SEG",
+        "NUMBER"
+      ]
+    },
+    {
+      "base_UPOS": "NUM",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D025",
+      "reason_ru": "В предыдущем предложении полное обозначение подразделения уже приведено с ординальным окончанием. Здесь сокращённую ординальную форму употребили без названия подразделения, но это не кардинальное количество.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADJ",
+      "scope": "target_exact_span",
+      "sources": [
+        "NUMBER",
+        "ORD"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D026",
+      "reason_ru": "Внутри названия песни обычное существительное сохраняет описательную роль; конвенция оформлять именное ядро названия как PROPN тоже допустима и прямо разрешена рецензентом.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "both",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D027",
+      "reason_ru": "Прилагательное характеризует официальный акт начального учреждения государства. Словарь фиксирует параллельный тип с учредительными документами; лемматизация базовым глаголом при метке NOUN не образует здесь мотивированного разбора.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADJ",
+      "scope": "target_exact_span",
+      "sources": [
+        "FOUNDING",
+        "PARTICIPLE"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "PRON",
+      "opaque_audit_id": "D028",
+      "reason_ru": "Анафорический заменитель исчисляемого предмета допускает множественное число и определение, в том числе с указательным определителем. Это особое NOUN по английскому правилу one, а не личное обобщённое PRON.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PRON",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D029",
+      "reason_ru": "Плюральное нарицательное внутри продуктивной предложной группы заглавия книги семантически обозначает авторов. Отдельная именная разметка для слов заглавия существует и допускается независимой оценкой; оба анализа задокументированы.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "COMPOUND"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "both",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D030",
+      "reason_ru": "Обычная лексикализованная характеристика «не умершие» в рубрике лиц, а не деятельность или абстрактное существительное. Словарь подтверждает адъективное значение «живой».",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADJ",
+      "scope": "target_exact_span",
+      "sources": [
+        "LIVING",
+        "PARTICIPLE"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "unresolved",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADV",
+      "opaque_audit_id": "D031",
+      "reason_ru": "Стык официального заглавия и сценического уточнения повреждён оформлением: естественны наречное чтение исполнения, определение записи и целостное чтение как компонента названия. Не доказано, что одно можно безопасно заменить другим.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "SCONJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADP",
+      "opaque_audit_id": "D032",
+      "reason_ru": "Элемент вводит глагольную герундиальную клаузу с непосредственным объектом, а не именную группу. Все проверенные сопоставимые случаи в обоих закреплённых тестовых срезах размечены SCONJ.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "MARK",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "ADP",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADV",
+      "opaque_audit_id": "D033",
+      "reason_ru": "При значении завершения естественны предикативное наречие и прилагательное; у исходного рецензента допустима также трактовка предложного предикатива. Подмена спорной метки не даёт доказанного исправления.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "ADVERB",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "ADJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D034",
+      "reason_ru": "Повторная ссылка в документе описывает физическую клавишу и измеряемое усилие её нажатия. Смысл «ключевой, главный» не связан с величиной и с объяснением механизма.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "NOUN",
+      "scope": "target_exact_span",
+      "sources": [
+        "COMPOUND"
+      ]
+    },
+    {
+      "base_UPOS": "ADP",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADV",
+      "opaque_audit_id": "D035",
+      "reason_ru": "В мотоспортивном описании указано направление поворота. Наречная трактовка и употребление английской глагольной частицы с меткой ADP допустимы; последующая отдельная предложная группа не является дополнением этой частицы.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PARTICLE",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "unresolved",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "SYM",
+      "opaque_audit_id": "D036",
+      "reason_ru": "Буква задаёт номер подпункта, а не личное имя или лексическое слово. Для этой издательской формы нет закреплённого решения между обозначением, пунктуацией и непрозрачной меткой; перенос в класс неслов менял бы неизменяемый знаменатель.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "SYMBOL",
+        "SEG"
+      ]
+    },
+    {
+      "base_UPOS": "ADV",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "CCONJ",
+      "opaque_audit_id": "D037",
+      "reason_ru": "Результативная связка стоит между самостоятельными предикациями. В двух закреплённых английских наборах сопоставимые контексты размечены ADV как дискурсивная связь, даже если в другой школьной грамматике употребляется термин «союз».",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "DISCOURSE",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": null,
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "boundary",
+      "model_reference_UPOS": "ADP",
+      "opaque_audit_id": "D038",
+      "reason_ru": "Отдельно размеченный компонент сокращения выражает противопоставление, а не предметное существительное. Меняем только POS существующего слова; точка и исходные границы сохраняются, поэтому расхождение полного спана не считается устранённым.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADP",
+      "scope": "contained_lexical_token_corrected_full_gold_span_still_differs",
+      "sources": [
+        "SEG",
+        "SYMBOL",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D039",
+      "reason_ru": "Люди как отдельные лица могут лемматизироваться нерегулярным единственным числом или лексически самостоятельной общеупотребительной формой. EWT и GUM расходятся в принятой конвенции; данное употребление не обозначает отдельный этнос.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PEOPLE",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D040",
+      "reason_ru": "Обычное качественное определение устройства. Авторская вставка между ним и существительным не делает определение именной вершиной.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADJ",
+      "scope": "target_exact_span",
+      "sources": [
+        "PARTICIPLE",
+        "AMBIDEX"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "unresolved",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D041",
+      "reason_ru": "Электрический счётчик обслуживает общие помещения, но словосочетание допускает технический ярлык коллективной зоны или множественную форму обычной основы. Соседний текст не даёт независимого подтверждения того, какую лемму имел в виду автор.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "COMMONS",
+        "COMPOUND"
+      ]
+    },
+    {
+      "base_UPOS": "ADJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADV",
+      "opaque_audit_id": "D042",
+      "reason_ru": "Слово упорядочивает действие после названного прямого объекта. Оно не определяет этот предмет и выступает наречием очередности.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADV",
+      "scope": "target_exact_span",
+      "sources": [
+        "ADVERB",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "SCONJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADP",
+      "opaque_audit_id": "D043",
+      "reason_ru": "Элемент вводит герундиальную клаузу средства с управляемой предложной группой и следующим однородным глаголом. Сопоставимые конструкции в закреплённых EWT/GUM размечены SCONJ.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "MARK",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "both",
+      "model_reference_UPOS": "DET",
+      "opaque_audit_id": "D044",
+      "reason_ru": "Точный выделенный спан обозначает материал как именное определение к одежде. Предложенная лемма артикля на этой позиции не соответствует ни фактическим символам, ни синтаксису.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "COMPOUND"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "VERB",
+      "opaque_audit_id": "D045",
+      "reason_ru": "Вторая финитная предикация согласована с тем же подлежащим, что и первое сказуемое. Сумма служит аргументом глагола, не зависимым от плюрального существительного.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "VERB",
+      "scope": "target_exact_span",
+      "sources": [
+        "FINITE",
+        "EW19"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "PROPN",
+      "opaque_audit_id": "D046",
+      "reason_ru": "Исследуется токен в полном заглавии журнала; фиксированное имя нельзя привести к базовой форме обычного глагола. Собственный компонент и его написание сохранены.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "PROPN",
+      "scope": "target_exact_span",
+      "sources": [
+        "PROPER"
+      ]
+    },
+    {
+      "base_UPOS": "ADJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADV",
+      "opaque_audit_id": "D047",
+      "reason_ru": "Объектно-результативное прилагательное и наречная характеристика приближения возможны в этой конструкции. Исходная оценка прямо допускает ADJ.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "ADVERB",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PRON",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "PRON",
+      "opaque_audit_id": "D048",
+      "reason_ru": "Составная самостная форма усиливает подлежащее, а не является его объектным падежом. Английская таблица UD не сводит такие формы к личному местоимению именительного падежа.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PRON",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": null,
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "boundary",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D049",
+      "reason_ru": "Словарь подтверждает цельное существительное, но англоязычный протокол UD обычно разделяет дефисную запись. Это расхождение уровней словарной и токенизационной разметки, а не ошибочная лемма одного точного токена.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "SEG",
+        "WELLBEING"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D050",
+      "reason_ru": "Обычное географическое относительное определение региона. Величина регистра части основы и связь с топонимом не превращают само прилагательное в имя.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADJ",
+      "scope": "target_exact_span",
+      "sources": [
+        "SUBSAHARA",
+        "PROPER"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D051",
+      "reason_ru": "После переходного изменения состояния слова обозначает свойство распространяющегося сообщения. Это предикативное прилагательное, а не предметный аргумент.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "ADJ",
+      "scope": "target_exact_span",
+      "sources": [
+        "VIRAL",
+        "PARTICIPLE"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "X",
+      "opaque_audit_id": "D052",
+      "reason_ru": "Позиция находится в непрерывной иноязычной реплике, а форма не называет человека или организацию. Для английского слоя используем X; межъязыковой разбор как междометия при этом не отрицается.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "X",
+      "scope": "target_exact_span",
+      "sources": [
+        "OPAQUE"
+      ]
+    },
+    {
+      "base_UPOS": "PRON",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "PRON",
+      "opaque_audit_id": "D053",
+      "reason_ru": "Форма перед названной страницей является зависимым притяжательным женского рода. По английскому UD роль леммы различает притяжательный и объектный контексты.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PRON",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "SCONJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADP",
+      "opaque_audit_id": "D054",
+      "reason_ru": "Элемент стоит перед параллельным герундиальным предикатом с прямым объектом. ADP в сходных поверхностных формах требует именной вершины; здесь подтверждается SCONJ как маркер клаузы.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "MARK",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": null,
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "boundary",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D055",
+      "reason_ru": "Отглагольное дефисное определение может быть цельной лексикографической единицей. Английские правила токенизации не требуют склеивать его компоненты в данном корпусе.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "SEG",
+        "PARTICIPLE"
+      ]
+    },
+    {
+      "base_UPOS": "ADJ",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "PROPN",
+      "opaque_audit_id": "D056",
+      "reason_ru": "В названии партии слово имеет обычную адъективную роль. В GUM прямо засвидетельствовано сходное партийное сочетание с ADJ, и рецензент допускает это чтение.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PRON",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "PRON",
+      "opaque_audit_id": "D057",
+      "reason_ru": "Здесь объектная форма первого лица, а не отдельная лемма. Английское правило UD и два закреплённых тестовых набора дают супплетивный переход к именительной лемме.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PRON",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PRON",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "PRON",
+      "opaque_audit_id": "D058",
+      "reason_ru": "Перед существительным годового события стоит зависимое притяжательное среднего рода. UD не сводит его к лемме обычной субъектной формы.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PRON",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "PROPN",
+      "opaque_audit_id": "D059",
+      "reason_ru": "Названа одна конкретная организация. Финальная согласная с виду похожа на показатель числа, но входит в фиксированное название и не удаляется.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "PROPN",
+      "scope": "target_exact_span",
+      "sources": [
+        "PROPER"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "medium",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "D060",
+      "reason_ru": "Название должности без фамилии может быть обычным роль-существительным или употребляться как оформленный титул. Парламентский регистр и притяжательный определитель не делают единственное чтение обязательным.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PRON",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "reference_error",
+      "difference_kind": "lemma",
+      "model_reference_UPOS": "PRON",
+      "opaque_audit_id": "D061",
+      "reason_ru": "Указан принадлежащий говорящему коллектив. Это притяжательное первого лица, а не именная или объектная форма того же лица.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PRON",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "original_800_diagnostic_now",
+      "confidence": "high",
+      "decision": "alternative",
+      "difference_kind": "upos",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "D062",
+      "reason_ru": "Метафорическая оценка допускает лексикализованное определение и метафорически перенесённое существительное в функции модификатора. Эталон также разрешает исходный NOUN.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "KAMIKAZE",
+        "COMPOUND"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "expanded_270_diagnostic",
+      "confidence": "high",
+      "decision": "experimental_regression",
+      "difference_kind": "extended_variant",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "X001",
+      "reason_ru": "Внутри описательного заглавия целевой элемент является обычной смысловой вершиной именной группы, а не собственным именем. Перевод в PROPN без аргумента, кроме прописной, удалил бы нормальное нарицательное употребление.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "COMPOUND"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "expanded_270_diagnostic",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "extended_variant",
+      "model_reference_UPOS": "PROPN",
+      "opaque_audit_id": "X002",
+      "reason_ru": "При перечислении источников печатных новостей назван конкретный журнал; временной промежуток не является членом этого списка. Исправление ограничено данным адресом.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "PROPN",
+      "scope": "target_exact_span",
+      "sources": [
+        "PROPER"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "expanded_270_diagnostic",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "extended_variant",
+      "model_reference_UPOS": "PROPN",
+      "opaque_audit_id": "X003",
+      "reason_ru": "Перед деталями велосипеда стоит название их изготовителя, а не английское видовое существительное. Объектная марка остаётся собственным именем при употреблении в качестве атрибута.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "PROPN",
+      "scope": "target_exact_span",
+      "sources": [
+        "PROPER"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "expanded_270_diagnostic",
+      "confidence": "high",
+      "decision": "real_error",
+      "difference_kind": "extended_variant",
+      "model_reference_UPOS": "VERB",
+      "opaque_audit_id": "X004",
+      "reason_ru": "У герундия есть прямой объект, и конструкция называет действие, за которое назначено наказание. По английской разметке это нефинитный глагол, а не именное обозначение напитка или привычки.",
+      "released_candidate_changed": true,
+      "revised_UPOS": "VERB",
+      "scope": "target_exact_span",
+      "sources": [
+        "MARK",
+        "EW19",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "expanded_270_diagnostic",
+      "confidence": "medium",
+      "decision": "alternative",
+      "difference_kind": "extended_variant",
+      "model_reference_UPOS": "PROPN",
+      "opaque_audit_id": "X005",
+      "reason_ru": "Название болезни в атрибутивном обозначении общественной обстановки допускает и терминологическое нарицательное, и собственное наименование. GUM подтверждает употребление PROPN, но отсутствие единой конвенции не оправдывает новый точечный фильтр.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "NOUN",
+      "cohort": "expanded_270_diagnostic",
+      "confidence": "high",
+      "decision": "experimental_regression",
+      "difference_kind": "extended_variant",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "X006",
+      "reason_ru": "Отсылка к человеку через парламентскую должность с определённым артиклем; капитализация отражает протокол. Предложение переводить такой обычный именующий роль NOUN в PROPN без других оснований отклонено.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "PROPN",
+      "cohort": "expanded_270_diagnostic",
+      "confidence": "medium",
+      "decision": "unresolved",
+      "difference_kind": "extended_variant",
+      "model_reference_UPOS": "NOUN",
+      "opaque_audit_id": "X007",
+      "reason_ru": "В формуле прямого обращения можно сохранить собственную титулатуру, адъективный компонент заместительства или обычное родовое определение. Теггер не закрепил свой вариант защитным правилом; доказанного приоритета нет.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "PROPER",
+        "GU19"
+      ]
+    },
+    {
+      "base_UPOS": "ADJ",
+      "cohort": "expanded_270_diagnostic",
+      "confidence": "high",
+      "decision": "experimental_regression",
+      "difference_kind": "extended_variant",
+      "model_reference_UPOS": "ADJ",
+      "opaque_audit_id": "X008",
+      "reason_ru": "В ранжировании стран слово выражает порядковое указание в именной группе. Проверенные англоязычные правила используют тэг ADJ для порядковых форм; предложенный ADV был правильно заблокирован.",
+      "released_candidate_changed": false,
+      "revised_UPOS": null,
+      "scope": null,
+      "sources": [
+        "ORD",
+        "NUMBER"
+      ]
+    }
+  ],
+  "category_explanations": {
+    "D": "62 previously unsighted then opened, now diagnostic only",
+    "X": "8 expanded probe disagreements, diagnostic only"
+  },
+  "exact_occurrence_patches_planned": 26,
+  "original_disagreement_axes": {
+    "both": 5,
+    "boundary": 6,
+    "lemma": 13,
+    "upos": 38
+  },
+  "outcomes_by_cohort": {
+    "D": {
+      "alternative": 22,
+      "real_error": 23,
+      "reference_error": 14,
+      "unresolved": 3
+    },
+    "X": {
+      "alternative": 1,
+      "experimental_regression": 3,
+      "real_error": 3,
+      "unresolved": 1
+    }
+  },
+  "owner_document_addresses_not_released": true,
+  "private_case_detail_sha256": "ad6e429cd885229e636aa333218a2e048b1bed12a42b34b3222c9f1b3ed50f4e",
+  "private_manual_decisions_sha256": "2b0284f026e5f921eb7956f88d4e7060f40c1464131b5e99be54e9b5cd924ac2",
+  "private_patch_plan_locked_sha256": "79cfa61e9e84b67aaf3443800e8e3abcb392022060f20ec51ee97fb3c481f876",
+  "scheme": "interal-en-mixed-R2-addressed-only-v1"
+}

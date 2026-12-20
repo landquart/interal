@@ -1,0 +1,45 @@
+{
+  "IPM_invariant_D": 50335500,
+  "baseline": {
+    "accepted_lemmas": 60247,
+    "confirmed_occurrences": 43939053,
+    "lemma_pos_pairs": 65513,
+    "sha256_primary_rank_json": "43d3daabc3d53ae8d25e25d0e2553961132ba11e108b55258c5f5d4ef795564f"
+  },
+  "complete_all_profile_rows_independently_reconciled_against_expected_only_exact_deltas": true,
+  "complete_input_reduction_receipt_sha256": "fd66b0abb1c3cc29618dca35900b890e0c543ed059eab151a6a0966376516a12",
+  "complete_official_revised_JSON_and_lemma_POS_tsv_checked": true,
+  "delta": {
+    "added_lemma_keys": 1,
+    "confirmed_occurrences": 5,
+    "genre_profile_rows_changed": 21,
+    "global_lemma_pos_counts_changed": 21,
+    "rank_changed": 6961,
+    "removed_lemma_keys": 0,
+    "selected_max_count_changed": 14,
+    "source_profile_rows_changed": 21,
+    "word_dispositions": {
+      "not_lexical_key": 1,
+      "observed_dictionary_head": 5,
+      "outside_NUM": -3,
+      "outside_X": 4,
+      "unconfirmed_head_or_pos": -5,
+      "unresolved_inflection_conflict": -2
+    }
+  },
+  "global_rounding_method": "independent Decimal half-even 6 places",
+  "independent_readback_exact": true,
+  "independently_stream_checked_profile_rows": {
+    "baseline": 1192310,
+    "revised": 1192314
+  },
+  "mechanical_and_statistical_checks_distinct": true,
+  "original_800_NOT_reused_to_claim_acceptance": true,
+  "revised": {
+    "accepted_lemmas": 60248,
+    "confirmed_occurrences": 43939058,
+    "lemma_pos_pairs": 65515,
+    "sha256_primary_rank_json": "6cb014a957550cf3e2a5b48f85cc16b9730fda338707955104e7823fe418b8e8"
+  },
+  "revised_reduction_receipt_sha256": "e9159a2b3895ea9e7fc68d654fc85bffc7b6b67c63551932718ff30d6945d2e7"
+}
