@@ -1,0 +1,76 @@
+{
+  "R2_counts": {
+    "accepted_headwords": 60248,
+    "confirmed_numerator": 43939058,
+    "confirmed_singletons": 14152,
+    "denominator": 50335500,
+    "documents": 111578,
+    "lemma_pos_pairs": 65515,
+    "tokens": 58046671
+  },
+  "R2_rank_sha256": "6cb014a957550cf3e2a5b48f85cc16b9730fda338707955104e7823fe418b8e8",
+  "R3_counts": {
+    "accepted_headwords": 60251,
+    "confirmed_numerator": 43939195,
+    "confirmed_singletons": 14154,
+    "denominator": 50335498,
+    "documents": 111578,
+    "lemma_pos_pairs": 65518,
+    "tokens": 58046667
+  },
+  "R3_rank_sha256": "a1d3dfb5ab38d84aa90b3563c164f8928f3072ab260ce1ebcce498284409b91e",
+  "acceptance_not_inferred": true,
+  "deltas": {
+    "genre_denominator_changes": [
+      [
+        "blog",
+        -1
+      ],
+      [
+        "encyclopedia",
+        -1
+      ]
+    ],
+    "global_lemma_pos_count_rows": 82,
+    "lemma_keys_added": 3,
+    "lemma_keys_removed": 0,
+    "numerator_status_counts": {
+      "nonword_PUNCT": -2,
+      "not_lexical_key": -1,
+      "observed_dictionary_head": 137,
+      "outside_NUM": -2,
+      "outside_PROPN": -3,
+      "outside_X": 3,
+      "unconfirmed_head_or_pos": -134,
+      "unresolved_inflection_conflict": -2
+    },
+    "rank_positions_changed": 27206
+  },
+  "index_D415_comparison": {
+    "comparison": {
+      "R2_exact_lemma": 1619,
+      "R2_exact_lemma_and_POS": 1578,
+      "R3_exact_lemma": 1619,
+      "R3_exact_lemma_and_POS": 1578,
+      "compatible_POS_availability_changed": 0,
+      "compatible_count_changed": 3,
+      "lemma_availability_changed": 0,
+      "no_working_family": 153
+    },
+    "families": 112,
+    "index_never_written": true,
+    "records": 1748,
+    "snapshot_sha256": "4b70e9861db1fef2e47fafd83a36828abd5c51df9a4cd2071e06040b51c4397d"
+  },
+  "mechanical_independent_before_after_IPM": true,
+  "published_profiles_independently_recomputed_line_by_line": {
+    "R2": 1192314,
+    "R3": 1192340,
+    "rounded_ipm_differences": 38661
+  },
+  "receipts": {
+    "baseline_R2": "e9159a2b3895ea9e7fc68d654fc85bffc7b6b67c63551932718ff30d6945d2e7",
+    "revised_R3": "6f5039659fc4fadb3aa5be47925c307206dea067c3fba50c14710738b2f09190"
+  },
+  "reconciled_count_block_deltas": 145
+}

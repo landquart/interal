@@ -1,0 +1,188 @@
+{
+  "current_thresholds": {
+    "lemma": 0.99,
+    "upos": 0.98
+  },
+  "documents": 1678,
+  "fixed_source_overlap_checks": {
+    "confirmed_R3_addresses_not_in_fresh_selection": 183,
+    "prohibited_clean_hash_overlaps": 0,
+    "prohibited_document_id_overlaps": 0,
+    "prohibited_original_hash_overlaps": 0
+  },
+  "fresh_review_scores": null,
+  "full_corpus_acceptance_available_under_frozen_design": false,
+  "genre_sizes": [
+    {
+      "draw": 480,
+      "eligible_docs": 2226,
+      "eligible_words": 1732411,
+      "genre": "blog",
+      "max_sample_by_doc": 4,
+      "provider_or_stratum": "_",
+      "unique_docs": 394,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 25,
+      "eligible_docs": 11,
+      "eligible_words": 105315,
+      "genre": "conversation",
+      "max_sample_by_doc": 5,
+      "provider_or_stratum": "CORAAL/DCB-2018.10.06",
+      "unique_docs": 9,
+      "unique_participant_keys": 9,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 119,
+      "eligible_docs": 6,
+      "eligible_words": 7018,
+      "genre": "conversation",
+      "max_sample_by_doc": 36,
+      "provider_or_stratum": "OANC/switchboard",
+      "unique_docs": 6,
+      "unique_participant_keys": 11,
+      "unique_sessions": 6
+    },
+    {
+      "draw": 240,
+      "eligible_docs": 1282,
+      "eligible_words": 839087,
+      "genre": "encyclopedia",
+      "max_sample_by_doc": 5,
+      "provider_or_stratum": "_",
+      "unique_docs": 200,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 30,
+      "eligible_docs": 1,
+      "eligible_words": 11384,
+      "genre": "fiction",
+      "max_sample_by_doc": 30,
+      "provider_or_stratum": "protected fiction document 1",
+      "unique_docs": 1,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 30,
+      "eligible_docs": 1,
+      "eligible_words": 8767,
+      "genre": "fiction",
+      "max_sample_by_doc": 30,
+      "provider_or_stratum": "protected fiction document 2",
+      "unique_docs": 1,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 30,
+      "eligible_docs": 1,
+      "eligible_words": 88418,
+      "genre": "fiction",
+      "max_sample_by_doc": 30,
+      "provider_or_stratum": "protected fiction document 3",
+      "unique_docs": 1,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 30,
+      "eligible_docs": 1,
+      "eligible_words": 69296,
+      "genre": "fiction",
+      "max_sample_by_doc": 30,
+      "provider_or_stratum": "protected fiction document 4",
+      "unique_docs": 1,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 30,
+      "eligible_docs": 1,
+      "eligible_words": 39150,
+      "genre": "fiction",
+      "max_sample_by_doc": 30,
+      "provider_or_stratum": "protected fiction document 5",
+      "unique_docs": 1,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 30,
+      "eligible_docs": 1,
+      "eligible_words": 29129,
+      "genre": "fiction",
+      "max_sample_by_doc": 30,
+      "provider_or_stratum": "protected fiction document 6",
+      "unique_docs": 1,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 30,
+      "eligible_docs": 1,
+      "eligible_words": 49752,
+      "genre": "fiction",
+      "max_sample_by_doc": 30,
+      "provider_or_stratum": "protected fiction document 7",
+      "unique_docs": 1,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 30,
+      "eligible_docs": 1,
+      "eligible_words": 6009,
+      "genre": "fiction",
+      "max_sample_by_doc": 30,
+      "provider_or_stratum": "protected fiction document 8",
+      "unique_docs": 1,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 480,
+      "eligible_docs": 10840,
+      "eligible_words": 1940613,
+      "genre": "forum",
+      "max_sample_by_doc": 3,
+      "provider_or_stratum": "_",
+      "unique_docs": 465,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 192,
+      "eligible_docs": 790,
+      "eligible_words": 739088,
+      "genre": "journalism",
+      "max_sample_by_doc": 3,
+      "provider_or_stratum": "_",
+      "unique_docs": 168,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    },
+    {
+      "draw": 480,
+      "eligible_docs": 3137,
+      "eligible_words": 1940915,
+      "genre": "news",
+      "max_sample_by_doc": 4,
+      "provider_or_stratum": "_",
+      "unique_docs": 428,
+      "unique_participant_keys": 0,
+      "unique_sessions": 0
+    }
+  ],
+  "preliminary_opportunities": 2256,
+  "private_selection_and_predictions_not_joined": true,
+  "scope": "Descriptive covered cohort only if subsequently reviewed. No human/model ratings have been collected for this candidate on this frame. No reroll and no production acceptance.",
+  "sealed_selection_sha256": "793d284606e26026cdaf10e397316c498655ad44d9c9a47eb38391a36f994163",
+  "speech_missing_planned_positions": 144,
+  "structural_limits": "Speech has no fresh opportunities after talker and sitting/session separation in this frozen design; the eight fiction books are not representative of the 5M fiction words; Switchboard cluster support is thin; acceptance therefore not inferred."
+}

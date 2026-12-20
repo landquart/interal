@@ -1,0 +1,242 @@
+{
+  "alternative_engine_consensus": {
+    "Stanza_fast_lemma_correct": 8863,
+    "UPOS_before_after_correct": [
+      8722,
+      8722
+    ],
+    "admitted": false,
+    "comparison": "Official external UD EWT fit; disjoint GUM external development 8961 fixed tokens, not corpus acceptance",
+    "guarded_stanza_plus_spacy_udpipe_lemma_correct": 8842,
+    "lemma_gains": 1,
+    "lemma_regressions": 22,
+    "report_sha256": "56a2dfdd0b8cfcd183b1fd57b7bf6123357957a55be9fb7c77e7e26b029b7ae8"
+  },
+  "contextual_UPOS": {
+    "blind_selection_sha256": "08e6b38a2d5a8b19c71fcce27f5ce6d59bbacbcbe98c7e245683b8b6a76fc5f4",
+    "broad_rule_admitted": false,
+    "generalization": {
+      "for": "39/42 independently supported, below 95% guard and three abstentions; 32 exact two-reviewer supports only",
+      "or_else": "11/11 supported but fewer than 24; 11 exact only"
+    },
+    "independent": {
+      "for_oblique_to_inf": {
+        "counts": {
+          "gain": 39,
+          "unresolved": 3
+        },
+        "genres": [
+          "blog",
+          "conversation",
+          "encyclopedia",
+          "forum",
+          "journalism",
+          "news",
+          "speech"
+        ],
+        "guard_pass": false,
+        "minimum_support": 0.9285714285714286,
+        "n": 42,
+        "resolved": 39
+      },
+      "or_else_finite_clause": {
+        "counts": {
+          "gain": 11
+        },
+        "genres": [
+          "blog",
+          "conversation",
+          "forum",
+          "journalism",
+          "news"
+        ],
+        "guard_pass": false,
+        "minimum_support": 1.0,
+        "n": 11,
+        "resolved": 11
+      }
+    },
+    "intersection": {
+      "for_oblique_to_inf": {
+        "counts": {
+          "gain": 32,
+          "unresolved": 10
+        },
+        "genres": [
+          "blog",
+          "conversation",
+          "encyclopedia",
+          "forum",
+          "journalism",
+          "news",
+          "speech"
+        ],
+        "guard_pass": false,
+        "minimum_support": 0.7619047619047619,
+        "n": 42,
+        "resolved": 32
+      },
+      "or_else_finite_clause": {
+        "counts": {
+          "gain": 11
+        },
+        "genres": [
+          "blog",
+          "conversation",
+          "forum",
+          "journalism",
+          "news"
+        ],
+        "guard_pass": false,
+        "minimum_support": 1.0,
+        "n": 11,
+        "resolved": 11
+      }
+    }
+  },
+  "dictionary_witness": {
+    "broad_rule_admitted": false,
+    "candidate_occurrences": 14291,
+    "distinct_candidate_types": 704,
+    "dual_reviewed_development_contexts": 130,
+    "eligible_reference_proportion_ceiling_pp": 0.028391493081423646,
+    "exact_lemma_plus_pos_repairs_confirmed": 3,
+    "exact_lemma_repairs_confirmed": 113,
+    "guard_results_aggregate": [
+      [
+        [
+          "UNIMORPH+UD",
+          "ADJ"
+        ],
+        {
+          "baseline_joint": 0,
+          "baseline_lemma": 0,
+          "candidate_joint": 1,
+          "candidate_lemma": 1,
+          "decisive": 1,
+          "error_or_ambiguity": 0,
+          "n": 1,
+          "win": 1
+        }
+      ],
+      [
+        [
+          "UNIMORPH+UD",
+          "NOUN"
+        ],
+        {
+          "baseline_joint": 0,
+          "baseline_lemma": 0,
+          "candidate_joint": 19,
+          "candidate_lemma": 20,
+          "decisive": 20,
+          "error_or_ambiguity": 1,
+          "n": 20,
+          "neither": 1,
+          "win": 19
+        }
+      ],
+      [
+        [
+          "UNIMORPH+UD",
+          "VERB"
+        ],
+        {
+          "ambiguous_or_disagreement": 6,
+          "baseline_joint": 0,
+          "baseline_lemma": 0,
+          "candidate_joint": 14,
+          "candidate_lemma": 14,
+          "decisive": 14,
+          "error_or_ambiguity": 6,
+          "n": 20,
+          "win": 14
+        }
+      ],
+      [
+        [
+          "UNIMORPH+WN31",
+          "ADJ"
+        ],
+        {
+          "baseline_joint": 0,
+          "baseline_lemma": 0,
+          "candidate_joint": 20,
+          "candidate_lemma": 20,
+          "decisive": 20,
+          "error_or_ambiguity": 0,
+          "n": 20,
+          "win": 20
+        }
+      ],
+      [
+        [
+          "UNIMORPH+WN31",
+          "NOUN"
+        ],
+        {
+          "baseline_joint": 0,
+          "baseline_lemma": 0,
+          "candidate_joint": 20,
+          "candidate_lemma": 20,
+          "decisive": 20,
+          "error_or_ambiguity": 0,
+          "n": 20,
+          "win": 20
+        }
+      ],
+      [
+        [
+          "UNIMORPH+WN31",
+          "VERB"
+        ],
+        {
+          "ambiguous_or_disagreement": 7,
+          "baseline_joint": 0,
+          "baseline_lemma": 0,
+          "candidate_joint": 13,
+          "candidate_lemma": 13,
+          "decisive": 13,
+          "error_or_ambiguity": 7,
+          "n": 20,
+          "win": 13
+        }
+      ],
+      [
+        [
+          "UNIMORPH+WN31+UD",
+          "VERB"
+        ],
+        {
+          "ambiguous_or_disagreement": 1,
+          "baseline_joint": 0,
+          "baseline_lemma": 0,
+          "candidate_joint": 19,
+          "candidate_lemma": 19,
+          "decisive": 19,
+          "error_or_ambiguity": 1,
+          "n": 20,
+          "win": 19
+        }
+      ],
+      [
+        [
+          "WN31+UD",
+          "NOUN"
+        ],
+        {
+          "baseline_joint": 0,
+          "baseline_lemma": 0,
+          "candidate_joint": 7,
+          "candidate_lemma": 9,
+          "decisive": 9,
+          "error_or_ambiguity": 2,
+          "n": 9,
+          "neither": 2,
+          "win": 7
+        }
+      ]
+    ],
+    "review_receipt_sha256": "953d74250eb6ac616549054d96045d2088a25d4c3435738cd541d49f54a47ca9"
+  }
+}

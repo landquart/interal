@@ -1,0 +1,42 @@
+{
+  "all_R3_exact_occurrence_operations": 183,
+  "before_after_exact_replay_counts_reconciled": true,
+  "blocks_replayed_from_canonical_annotation": 145,
+  "blocks_unchanged": 399,
+  "boundary_merges_applied": 2,
+  "broad_rule_expansion_performed": false,
+  "corpus_manifest_sha256": "e5a21a0c561dfda450068c3ab7ab371979c1b27779c861dc08f602db5e1b57a4",
+  "decisions_by_outcome": {
+    "alternative": 13,
+    "boundary_error": 2,
+    "real_error": 22,
+    "reference_error": 8,
+    "unresolved": 1
+  },
+  "documents": 111578,
+  "double_blind_dev_exact_lemma_replacements": 113,
+  "dual_review_dev_exact_lemma_and_pos_replacements": 3,
+  "dual_review_dev_exact_pos_replacements": 43,
+  "exact_lexical_dev_plan_sha256": "69ed88d6dcffd304f394e7a6792a4368810560e52789fb83b97df53f8cfd101d",
+  "initial_axes": {
+    "both": 9,
+    "boundary": 5,
+    "lemma_only": 11,
+    "upos_only": 21
+  },
+  "new_acceptance_data_accessed": false,
+  "opened_control_only_for_diagnosis": true,
+  "previous_denominator": 50335500,
+  "previous_inclusive_token_count": 58046671,
+  "r2_manifest_sha256": "83b2901ffda9ae2296de1d25eac939e34b17ed0c1bf7431e42ddad50a971584a",
+  "r2_patch_plan_sha256": "79cfa61e9e84b67aaf3443800e8e3abcb392022060f20ec51ee97fb3c481f876",
+  "r3_private_rollback_plan_sha256": "d3f9315f38bea5382e7947b9d0cfc3ed86cda4e02cad6ef2a00b7ab2be2fada2",
+  "r3_stage5_manifest_sha256": "7485cb20bbac273fec5edd8be9ccf7307db96ca07e58754a4509c80843d44738",
+  "raw_corpus_and_document_ids_preserved": true,
+  "real_occurrence_label_repairs": 22,
+  "reviewed_contextual_pos_plan_sha256": "74fb77dd4847ab9cc64a4df836c58d9995822cd1ac10dfa7044a85ca3b98e88f",
+  "reviewed_poslex_plan_sha256": "4d46314c95e742f952ae53a3c398d9c55ee559965421048546a0b254be122bf3",
+  "revised_denominator": 50335498,
+  "revised_inclusive_token_count": 58046667,
+  "scheme": "interal-en-mixed-R3-context-adjudication-and-dual-reviewed-exact-development-v3"
+}
