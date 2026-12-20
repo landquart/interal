@@ -5,7 +5,7 @@ import argparse,collections,csv,hashlib,io,json,math,os,sqlite3
 from pathlib import Path
 import zstandard as zstd
 import stage1_build as b
-from audit_stage5 import LEX, NONREAL, CONVENTIONS
+from audit_stage5_final import LEX, NONREAL
 
 ACCEPT='observed_dictionary_head'
 RANK_OUTPUT='english_mixed.lemma.cleaned_ipm6.json'
@@ -39,8 +39,8 @@ def receipt_file(db):
     for x in db.execute('select genre,source,fold,lemma,upos,disposition,count from aggregate order by 1,2,3,4,5,6'):
         h.update(b.dump(x).encode()+b'\n')
     return h.hexdigest()
-def sqlite_result(out,counts_dir,stage5,clean,dbpath):
-    g=Path(clean);m=json.loads(g.read_text());a=json.loads((stage5/'stage5-manifest.json').read_text())
+def sqlite_result(out,counts_dir,stage5,clean,dbpath,*,expected_words=50_000_000):
+    manifest_path=Path(clean);m=json.loads(manifest_path.read_text());a=json.loads((stage5/'stage5-manifest.json').read_text())
     out.mkdir(exist_ok=True,parents=True)
     if dbpath.exists():raise ValueError('use a new reduction database')
     if a['blocks']!=len(m['blocks']) or sorted(map(int,a['blocks_sha256'].keys()))!=list(range(1,a['blocks']+1)):raise ValueError('missing stage5 blocks')
@@ -73,7 +73,7 @@ def sqlite_result(out,counts_dir,stage5,clean,dbpath):
             db.execute('insert into query_log values(?,?,?,?)',(i,mm['counts']['sha256'],sum(cnt.values()),n))
         denominators.update(per);classes.update(cnt);seen.append([i,mm['counts']['sha256'],mm['stage4_sha256']])
         if i%50==0:print(b.dump({'stage':6,'reduced_block':i,'total_blocks':len(m['blocks'])}),flush=True)
-    if words!=50_000_000 or doc!=a['totals']['documents'] or sum(denominators.values())!=a['totals']['denominator']:raise ValueError('under/overcoverage')
+    if words!=expected_words or doc!=a['totals']['documents'] or sum(denominators.values())!=a['totals']['denominator']:raise ValueError('under/overcoverage')
     n0=sum(denominators.values());size={'corpus':{'all':n0},'genre':collections.Counter(),'source':collections.Counter(),'fold':collections.Counter()}
     for (s,g,f),n in denominators.items():size['source'][s]+=n;size['genre'][g]+=n;size['fold'][f]+=n
     summary=collections.Counter();pairs=collections.Counter();l0=collections.Counter();r0=collections.Counter()
@@ -112,9 +112,9 @@ def sqlite_result(out,counts_dir,stage5,clean,dbpath):
         for l,p,n in db.execute("select lemma,upos,sum(count) as n from aggregate where disposition='unconfirmed_head_or_pos' group by lemma,upos order by n desc,lemma,upos"):
             w.write(f'{l}\t{p}\t{n}\n')
     low={'confirmed_singletons':sum(n==1 for n in summary.values())}
-    meta={'stage':6,'input_stage5_manifest_sha256':b.strong(stage5/'stage5-manifest.json'),'stage2_manifest_sha256':b.strong(g),
+    meta={'stage':6,'input_stage5_manifest_sha256':b.strong(stage5/'stage5-manifest.json'),'stage2_manifest_sha256':b.strong(manifest_path),
           'sources':len(size['source']),'genres':len(size['genre']),'blocks':a['blocks'],'documents':doc,'clean_preliminary_words':words,'tokens':sum(classes.values()),'denominator':n0,
-          'confirmed_numerator':sum(summary.values()),'accepted_headwords':len(ranks),'lemma_pos_pairs':len(pairs),'word_dispositions':dict(classes),'policies':CONVENTIONS,
+          'confirmed_numerator':sum(summary.values()),'accepted_headwords':len(ranks),'lemma_pos_pairs':len(pairs),'word_dispositions':dict(classes),'policies':a['inputs']['policies'],
           'fold_denominators':size['fold'],'fold_stability':stability(l0,r0),'absolute_vs_confirmed_non_normalized':True,'rank_uses_dominant_pos':True, 'all_pos_counts_preserved_in_tsv':True,'ipm_integer_rounding':'decimal half-even',
           'all_model_lemma_pos_fold_counts_sha256':receipt_file(db),'counts_by_source_genre_fold_denominators':[[*kk,v] for kk,v in sorted(denominators.items())],
           'inputs':seen,'artifact_sha256':{u.name:b.strong(u) for u in (head,lp,rank,parts,out/'subcorpus-statistics.json')},'first_pass_pending_terms_excluded_from_release':True,**low}
@@ -125,3 +125,4 @@ def main():
     a=argparse.ArgumentParser();a.add_argument('--counts',type=Path,required=True);a.add_argument('--stage5',type=Path,required=True);a.add_argument('--stage2-manifest',type=Path,required=True);a.add_argument('--out',type=Path,required=True);a.add_argument('--db',type=Path,required=True);x=a.parse_args()
     sqlite_result(x.out,x.counts,x.stage5,x.stage2_manifest,x.db)
 if __name__=='__main__':main()
+

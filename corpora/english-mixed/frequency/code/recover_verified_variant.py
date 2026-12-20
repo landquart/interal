@@ -100,7 +100,7 @@ def main():
     import sys
     sys.modules['build']=loader
     freeze=loadrun(x.package/'pipeline/freeze.py','original_stage1_freeze')
-    intake=x.work/'stage1-pool.sqlite'
+    intake=x.recovery/'stage1.sqlite'
     if not (x.work/'support-full'/'replay-receipt.json').exists():
         with sqlite3.connect(intake) as d:loader.ingest(actual_base,orig,d)
         freeze.freeze(actual_base,intake,x.recovery/'release',x.work/'support-full')
@@ -143,3 +143,4 @@ def main():
     s.put_json(x.report,verification);print(s.dump(verification),flush=True)
 
 if __name__=='__main__':main()
+

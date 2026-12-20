@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 import zstandard as zstd
 import stage1_build as base
-import audit_stage5 as audit
+import audit_stage5_final as audit
 import english_context_patches as en
 
 LEX=None
@@ -26,13 +26,13 @@ def independent(x):
     if base.strong(full_stage2/blk['filename'])!=blk['sha256']:raise ValueError('clean block hash changed')
     rules=parser(q);needed=collections.defaultdict(list)
     for cp,l in positions.items():needed[l['doc_id']].append((cp,l))
-    upstream=patch['stage4_sha256'];C=collections.Counter();Uc=collections.Counter();N=collections.Counter();PN=collections.Counter()
+    upstream=patch['stage4_sha256'];C=collections.Counter();Uc=collections.Counter();N=collections.Counter();PN=collections.Counter();PZ=collections.Counter();FD=collections.Counter()
     ids=[]; dr={}; np=0
     hid=hashlib.sha256()
     for d,clean in zip(base.zlines(p),base.zlines(full_stage2/blk['filename']),strict=True):
         k=d['id'];ids.append(k);hid.update(k.encode()+b'\n')
         if any(d[t]!=clean[t] for t in ('id','source','genre','sha256','license')):raise ValueError('different document in annotations')
-        C['documents']+=1;genre,source=d['genre'],d['source']
+        C['documents']+=1;genre,source=d['genre'],d['source']; fold=int(hashlib.sha256(('en-mixed-2026-fold\0'+k).encode()).hexdigest()[:16],16)%2
         for c,r in needed.get(k,[]):
             if r['raw_text_sha256']!=d['sha256']:raise ValueError('holdout context changed')
             dr[c]=[]
@@ -41,12 +41,12 @@ def independent(x):
             C['patched']+=len(rr)
             for before,t in zip(sent,upd,strict=True):
                 C['tokens']+=1
-                if before[0]!=t[0] or before[6:8]!=t[6:8]:raise ValueError('patch not offset-preserving')
+                if before[0]!=t[0] or tuple(before[6:8])!=tuple(t[6:8]):raise ValueError('patch not offset-preserving')
                 n=int(t[2] not in ('PUNCT','SYM'))
-                C['denominator']+=n;N[('genre',genre)]+=n;N[('source',source)]+=n
+                C['denominator']+=n;N[('genre',genre)]+=n;N[('source',source)]+=n;FD[(source,genre,fold)]+=n
                 l,pos,st=audit.classification(t,LEX);Uc[st]+=1
                 if st=='observed_dictionary_head':
-                    PN[(l,pos)]+=1
+                    PN[(l,pos)]+=1;PZ[('genre',genre,l,pos)]+=1;PZ[('source',source,l,pos)]+=1
                 for c,z in needed.get(k,[]):
                     lo,hi=z['absolute_preliminary_word']
                     if t[6]<hi+12 and t[7]>lo-12:dr[c].append({'a':t[6],'b':t[7],'base':[before[1],before[2]],'corrected':[t[1],t[2]],'disposition':st})
@@ -54,7 +54,7 @@ def independent(x):
     if len(set(ids))!=len(ids) or hid.hexdigest()!=patch['id_sequence_sha256'] or len(ids)!=blk['documents'] or dict(C).get('denominator',0)!=patch['post_totals']['denominator']:
         raise ValueError('block ID/count replay')
     if C['tokens']!=patch['post_totals']['tokens'] or C['patched']!=patch['total_applied_reversible_changes']:raise ValueError('block patch totals')
-    return C,Uc,N,PN,ids,dr
+    return C,Uc,N,PN,PZ,FD,ids,dr
 
 def todec(n,d):return (Decimal(n)*Decimal(1000000)/Decimal(d)).quantize(Decimal('0.000001'))
 def readpairs(path,d):
@@ -114,7 +114,7 @@ def run(m,stage2,st4,st5,st6,blind,lex,extra,out,workers):
     clean_m=stage2/'clean-manifest.json';s2=json.loads(clean_m.read_text());s5=json.loads((st5/'stage5-manifest.json').read_text());s6=json.loads((st6/'stage6-receipt.json').read_text());pos=json.loads((blind/'positions-private.json').read_text())
     lock=json.loads((blind/'selection-lock.json').read_text())
     if base.strong(clean_m)!=lock['source_manifest_sha256'] or base.strong(blind/'positions-private.json')!=lock['positions_signature']:raise ValueError('held-out sample drift')
-    seen=set();C=collections.Counter();U=collections.Counter();den=collections.Counter();pair=collections.Counter();obs={}
+    seen=set();C=collections.Counter();U=collections.Counter();den=collections.Counter();pair=collections.Counter();prof=collections.Counter();fold=collections.Counter();obs={}
     a=[]
     for b in s2['blocks']:
         n=b['block'];mm=json.loads((st5/f'st5-{n:04d}.json').read_text())
@@ -122,13 +122,26 @@ def run(m,stage2,st4,st5,st6,blind,lex,extra,out,workers):
     t=0
     with concurrent.futures.ProcessPoolExecutor(workers,initializer=init,initargs=(lex,extra),mp_context=mp.get_context('fork')) as pr:
         for q in pr.map(independent,a,chunksize=1):
-            cs,u,n,p,ids,marks=q;t+=1
+            cs,u,n,p,p2,df,ids,marks=q;t+=1
             if len(set(ids))!=len(ids) or seen.intersection(ids):raise ValueError('duplicate ID independent replay')
-            seen.update(ids); C.update(cs);U.update(u);den.update(n);pair.update(p);obs.update(marks)
+            seen.update(ids); C.update(cs);U.update(u);den.update(n);pair.update(p);prof.update(p2);fold.update(df);obs.update(marks)
             if t%32==0:print(base.dump({'stage':7,'independent_replayed_blocks':t,'total_blocks':len(a)}),flush=True)
     if C['documents']!=s6['documents'] or C['denominator']!=s6['denominator'] or C['tokens']!=s6['tokens'] or C['patched']!=sum(s5['context_patch_counts'].values()) or U!=s6['word_dispositions']:
         raise ValueError('stage6 totals differ')
     if obs.keys()!=pos.keys():raise ValueError('blind positions lost')
+    if dict(fold)!={(src,g,fl):n for src,g,fl,n in s6['counts_by_source_genre_fold_denominators']}:
+        raise ValueError('independent source × genre × fold denominators differ')
+    sub=json.loads((st6/'subcorpus-statistics.json').read_text())
+    if dict(den)!={(scope,name):n for scope in ('source','genre') for name,n in sub['denominators'][scope].items()}:
+        raise ValueError('independent subcorpus denominator differs')
+    profile_rows=collections.Counter();row_count=0
+    with zstd.open(st6/'profiles-by-genre-source.tsv.zst','rt',encoding='utf-8') as fp:
+        for r in csv.DictReader(fp,delimiter='\t'):
+            scope,name,l,p=r['scope'],r['subcorpus'],r['lemma'],r['upos'];d=den[(scope,name)]; n=int(r['count'])
+            if int(r['D'])!=d or n<=0 or prof.pop((scope,name,l,p),None)!=n or Decimal(r['ipm'])!=todec(n,d) or len(r['ipm'].split('.')[-1])!=6:
+                raise ValueError('incorrect or duplicate subcorpus IPM row')
+            profile_rows[scope]+=1;row_count+=1
+    if prof or dict(profile_rows)!=sub['profile_rows']:raise ValueError('lost source/genre profile rows')
     confirmed=readpairs(st6/'accepted-lemma-pos.tsv',C['denominator'])
     if confirmed!=dict(pair):raise ValueError('counts/IPM pair mismatch')
     t0=collections.Counter()
@@ -155,8 +168,8 @@ def run(m,stage2,st4,st5,st6,blind,lex,extra,out,workers):
     out.mkdir(exist_ok=True,parents=True)
     base.put_json(out/'blind-predictions-private.json',obs)
     rpt={'stage':7,'independent_mechanical_replay':'passed','blocks_checked':t,'documents':C['documents'],'valid_ids':len(seen),'denominator':C['denominator'],
-          'lemma_pos_pairs':len(pair),'headwords':len(t0),'sha256_of_stage6':base.strong(st6/'stage6-receipt.json'),'recomputed_patches':C['patched'],'dispositions':U,
-          'ipm_math':'Decimal independent check all global TSV entries and rank JSON','agreement_of_full_absolute_counts':True,'unexplained_arithmetic_differences':0,'missing_records':0,
+          'lemma_pos_pairs':len(pair),'headwords':len(t0),'sha256_of_stage6':base.strong(st6/'stage6-receipt.json'),'recomputed_patches':C['patched'],'dispositions':U,'counts_and_IPM_by_subcorpus_checked':row_count,'profile_rows_checked':dict(profile_rows),
+          'ipm_math':'Decimal independent check of global TSVs, rank JSON, and every source/genre TSV row','agreement_of_full_absolute_counts':True,'unexplained_arithmetic_differences':0,'missing_records':0,
           'linguistic_holdout':linguistic(blind,pos,obs)}
     base.put_json(out/'mechanical-and-blind.json',rpt);print(base.dump({k:v for k,v in rpt.items() if k not in ('linguistic_holdout','dispositions')}),flush=True)
 if __name__=='__main__':
@@ -164,3 +177,4 @@ if __name__=='__main__':
     for name in ('stage2','stage4','stage5','stage6','blind','lexicon','out'):a.add_argument('--'+name,required=True,type=Path)
     a.add_argument('--extra-heads',type=Path);a.add_argument('--workers',type=int,default=5);x=a.parse_args()
     run(None,x.stage2,x.stage4,x.stage5,x.stage6,x.blind,x.lexicon,x.extra_heads,x.out,x.workers)
+

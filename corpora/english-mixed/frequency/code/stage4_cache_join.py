@@ -60,7 +60,7 @@ def run(fin,primary,ann,out,dbp,models,weights,workers,*,expected_total=50_000_0
     pp=(primary/'clean-manifest.json');ff=(fin/'clean-manifest.json')
     engine=json.loads((ann/'engine-lock.json').read_text())
     marks=json.loads(weights.read_bytes())['stanza-fast']
-    if engine.get('engine')!='stanza-fast' or engine['clean_manifest_sha256']!=s.strong(pp) or engine['model_lock']!=marks or engine['schema']!=a.T or engine['program_sha256']!=s.strong(Path(a.__file__)) or engine['unformatted_batch_chars']!=a.BATCH_CHARS:raise ValueError('Incompatible original annotation pipeline')
+    if engine.get('engine')!='stanza-fast' or engine['clean_manifest_sha256']!=s.strong(pp) or engine['model_lock']!=marks or tuple(engine['schema'])!=a.T or engine['program_sha256']!=s.strong(Path(a.__file__)) or engine['unformatted_batch_chars']!=a.BATCH_CHARS:raise ValueError('Incompatible original annotation pipeline')
     if sig({k:v for k,v in engine.items() if k!='content_signature'})!=engine['content_signature']:raise ValueError('invalid primary signature')
     m=json.loads(ff.read_bytes());p0=json.loads(pp.read_bytes());reads={b['block']:b for b in p0['blocks']};blocks={b['block']:b for b in m['blocks']}
     if sum(z['preliminary_words'] for z in blocks.values())!=expected_total:raise ValueError('final frozen quota')
@@ -122,3 +122,4 @@ if __name__=='__main__':
     for n in ('final','primary','annotations','out','db','models','weights'):p.add_argument('--'+n,type=Path,required=True)
     p.add_argument('--workers',type=int,default=3);x=p.parse_args()
     run(x.final,x.primary,x.annotations,x.out,x.db,x.models,x.weights,x.workers)
+
