@@ -1,0 +1,84 @@
+{
+  "status": "checkpoint-not-final",
+  "blocks_checked_and_replayed": 3573,
+  "blocks_expected": 12216,
+  "accepted_corrections": 83408,
+  "stage4_verified_commit": "1f31ec9c5185e7df35abdc82e189e3f551680f68",
+  "batches": [
+    {
+      "first": 0,
+      "last": 1499,
+      "patch_sha256": "f460ead282a742548c13b7375121893f679b74d9e3bd5d21977995710db5cc01",
+      "archive_sha256": "b740cd0d9c38b9902de694b90e624a9e49ba51df05ace117f12e44f0fd1c75f3",
+      "result": {
+        "lex-held": 4229,
+        "accepted:same-pos-verb-exact-morph+unimorph": 34451,
+        "accepted:astra-dle-noun-accent": 670,
+        "accepted:ir-to-place": 15,
+        "accepted:llama-after-pron": 3,
+        "accepted:llama-after-nonclitic-det": 3,
+        "accepted:ser-passive-with-agent": 1,
+        "movement-cleft-held": 3
+      }
+    },
+    {
+      "first": 1500,
+      "last": 2030,
+      "patch_sha256": "751029ccf75470b6bb2ea57d250c4e9f4feba2df1e196709a534003c7a8c069c",
+      "archive_sha256": "7e8dd4291462ac9850929d263bfebf4c6e204054157c7ff0a08618fd8661f84c",
+      "result": {
+        "lex-held": 1375,
+        "accepted:same-pos-verb-exact-morph+unimorph": 11926,
+        "accepted:astra-dle-noun-accent": 248,
+        "accepted:llama-after-pron": 2,
+        "accepted:ir-to-place": 2
+      }
+    },
+    {
+      "first": 2031,
+      "last": 2574,
+      "patch_sha256": "1f28e6926c52f8f14b142b1dc538c6c57ff40bf537f9164fb87751d1bbf2d269",
+      "archive_sha256": "db810a5be22a91362de8b3cabb1ea1cd3940f645debc6a39a0d2d1bd1f8dd3e4",
+      "result": {
+        "accepted:same-pos-verb-exact-morph+unimorph": 13094,
+        "lex-held": 1626,
+        "accepted:astra-dle-noun-accent": 274,
+        "movement-cleft-held": 2,
+        "accepted:ir-to-place": 6,
+        "accepted:llama-after-nonclitic-det": 1,
+        "accepted:llama-after-pron": 7
+      }
+    },
+    {
+      "first": 2575,
+      "last": 3054,
+      "patch_sha256": "73373b44f6f9d263596538036e21991f28a259d62d6610789a6c6bb9f5531a8a",
+      "archive_sha256": "7f81ba84e042807a0577d96e321547469d3918ae5d66404f97ef8c4276b57d99",
+      "result": {
+        "accepted:same-pos-verb-exact-morph+unimorph": 10926,
+        "accepted:astra-dle-noun-accent": 188,
+        "lex-held": 1303,
+        "accepted:ir-to-place": 5,
+        "movement-cleft-held": 1,
+        "accepted:ser-passive-with-agent": 1
+      }
+    },
+    {
+      "first": 3055,
+      "last": 3572,
+      "patch_sha256": "291b2bc1d2c72f46e02beb7c926f2eeb82c3480819a5bf33c97b0c45cf27f3f2",
+      "archive_sha256": "06cbcd464be31f2f42ad10c1c249840180711816042ac0ee9e6bddbe68dd9981",
+      "result": {
+        "lex-held": 1420,
+        "accepted:same-pos-verb-exact-morph+unimorph": 11352,
+        "accepted:ser-passive-with-agent": 2,
+        "accepted:astra-dle-noun-accent": 223,
+        "accepted:llama-after-nonclitic-det": 1,
+        "accepted:llama-after-pron": 3,
+        "accepted:ir-to-place": 4,
+        "movement-cleft-held": 2
+      }
+    }
+  ],
+  "archive_sha256": "24d9c734f8179c6d4adf71c4b3cd286f362d6505ded4c7e13a91c9470b87f676"
+}
