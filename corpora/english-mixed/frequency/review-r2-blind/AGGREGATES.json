@@ -1,0 +1,3305 @@
+{
+  "by_genre_unweighted": {
+    "blog": {
+      "exclusive_strict_reference_word_error_counts": {
+        "R1": {
+          "both": 4,
+          "boundary": 2,
+          "lemma_only": 2,
+          "upos_only": 9
+        },
+        "R2": {
+          "both": 4,
+          "boundary": 2,
+          "lemma_only": 2,
+          "upos_only": 9
+        }
+      },
+      "metrics": {
+        "all_UPOS_at_opportunity": {
+          "R1_correct": 105,
+          "R1_percent": 87.5,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            87.5,
+            87.5
+          ],
+          "R2_correct": 105,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 87.5,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            87.5,
+            87.5
+          ],
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 105,
+            "both_wrong": 15
+          }
+        },
+        "all_joint_at_opportunity": {
+          "R1_correct": 103,
+          "R1_percent": 85.833333,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            85.833333,
+            85.833333
+          ],
+          "R2_correct": 103,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 85.833333,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            85.833333,
+            85.833333
+          ],
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 103,
+            "both_wrong": 17
+          }
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_correct": 112,
+          "R1_percent": 93.333333,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            93.333333,
+            93.333333
+          ],
+          "R2_correct": 112,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 93.333333,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            93.333333,
+            93.333333
+          ],
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 112,
+            "both_wrong": 8
+          }
+        },
+        "exact_opportunity_segmentation": {
+          "R1_correct": 118,
+          "R1_percent": 98.333333,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            98.333333,
+            98.333333
+          ],
+          "R2_correct": 118,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 98.333333,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            98.333333,
+            98.333333
+          ],
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 118,
+            "both_wrong": 2
+          }
+        },
+        "exact_word_span": {
+          "R1_correct": 121,
+          "R1_percent": 98.373984,
+          "R2_correct": 121,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 98.373984,
+          "base": 123,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 121,
+            "both_wrong": 2
+          }
+        },
+        "joint": {
+          "R1_correct": 106,
+          "R1_percent": 86.178862,
+          "R2_correct": 106,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 86.178862,
+          "base": 123,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 106,
+            "both_wrong": 17
+          }
+        },
+        "lemma": {
+          "R1_correct": 115,
+          "R1_percent": 93.495935,
+          "R2_correct": 115,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 93.495935,
+          "base": 123,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 115,
+            "both_wrong": 8
+          }
+        },
+        "upos": {
+          "R1_correct": 108,
+          "R1_percent": 87.804878,
+          "R2_correct": 108,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 87.804878,
+          "base": 123,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 108,
+            "both_wrong": 15
+          }
+        }
+      },
+      "opportunities_drawn": 120,
+      "opportunities_resolved": 120,
+      "opportunities_unresolved": 0,
+      "reference_words": 123
+    },
+    "conversation": {
+      "exclusive_strict_reference_word_error_counts": {
+        "R1": {
+          "both": 1,
+          "boundary": 1,
+          "lemma_only": 1,
+          "upos_only": 1
+        },
+        "R2": {
+          "both": 1,
+          "boundary": 1,
+          "lemma_only": 1,
+          "upos_only": 1
+        }
+      },
+      "metrics": {
+        "all_UPOS_at_opportunity": {
+          "R1_correct": 33,
+          "R1_percent": 91.666667,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            91.666667,
+            91.666667
+          ],
+          "R2_correct": 33,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 91.666667,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            91.666667,
+            91.666667
+          ],
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 33,
+            "both_wrong": 3
+          }
+        },
+        "all_joint_at_opportunity": {
+          "R1_correct": 32,
+          "R1_percent": 88.888889,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            88.888889,
+            88.888889
+          ],
+          "R2_correct": 32,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 88.888889,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            88.888889,
+            88.888889
+          ],
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 32,
+            "both_wrong": 4
+          }
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_correct": 33,
+          "R1_percent": 91.666667,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            91.666667,
+            91.666667
+          ],
+          "R2_correct": 33,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 91.666667,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            91.666667,
+            91.666667
+          ],
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 33,
+            "both_wrong": 3
+          }
+        },
+        "exact_opportunity_segmentation": {
+          "R1_correct": 35,
+          "R1_percent": 97.222222,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            97.222222,
+            97.222222
+          ],
+          "R2_correct": 35,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 97.222222,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            97.222222,
+            97.222222
+          ],
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 35,
+            "both_wrong": 1
+          }
+        },
+        "exact_word_span": {
+          "R1_correct": 37,
+          "R1_percent": 97.368421,
+          "R2_correct": 37,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 97.368421,
+          "base": 38,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 37,
+            "both_wrong": 1
+          }
+        },
+        "joint": {
+          "R1_correct": 34,
+          "R1_percent": 89.473684,
+          "R2_correct": 34,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 89.473684,
+          "base": 38,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 34,
+            "both_wrong": 4
+          }
+        },
+        "lemma": {
+          "R1_correct": 35,
+          "R1_percent": 92.105263,
+          "R2_correct": 35,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 92.105263,
+          "base": 38,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 35,
+            "both_wrong": 3
+          }
+        },
+        "upos": {
+          "R1_correct": 35,
+          "R1_percent": 92.105263,
+          "R2_correct": 35,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 92.105263,
+          "base": 38,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 35,
+            "both_wrong": 3
+          }
+        }
+      },
+      "opportunities_drawn": 36,
+      "opportunities_resolved": 36,
+      "opportunities_unresolved": 0,
+      "reference_words": 38
+    },
+    "encyclopedia": {
+      "exclusive_strict_reference_word_error_counts": {
+        "R1": {
+          "both": 1,
+          "boundary": 1,
+          "lemma_only": 2,
+          "upos_only": 3
+        },
+        "R2": {
+          "both": 1,
+          "boundary": 1,
+          "lemma_only": 2,
+          "upos_only": 3
+        }
+      },
+      "metrics": {
+        "all_UPOS_at_opportunity": {
+          "R1_correct": 54,
+          "R1_percent": 91.525424,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            90.0,
+            91.666667
+          ],
+          "R2_correct": 54,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 91.525424,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            90.0,
+            91.666667
+          ],
+          "base": 59,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 54,
+            "both_wrong": 5
+          }
+        },
+        "all_joint_at_opportunity": {
+          "R1_correct": 52,
+          "R1_percent": 88.135593,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            86.666667,
+            88.333333
+          ],
+          "R2_correct": 52,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 88.135593,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            86.666667,
+            88.333333
+          ],
+          "base": 59,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 52,
+            "both_wrong": 7
+          }
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_correct": 55,
+          "R1_percent": 93.220339,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            91.666667,
+            93.333333
+          ],
+          "R2_correct": 55,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 93.220339,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            91.666667,
+            93.333333
+          ],
+          "base": 59,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 55,
+            "both_wrong": 4
+          }
+        },
+        "exact_opportunity_segmentation": {
+          "R1_correct": 58,
+          "R1_percent": 98.305085,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            96.666667,
+            98.333333
+          ],
+          "R2_correct": 58,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 98.305085,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            96.666667,
+            98.333333
+          ],
+          "base": 59,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 58,
+            "both_wrong": 1
+          }
+        },
+        "exact_word_span": {
+          "R1_correct": 58,
+          "R1_percent": 98.305085,
+          "R2_correct": 58,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 98.305085,
+          "base": 59,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 58,
+            "both_wrong": 1
+          }
+        },
+        "joint": {
+          "R1_correct": 52,
+          "R1_percent": 88.135593,
+          "R2_correct": 52,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 88.135593,
+          "base": 59,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 52,
+            "both_wrong": 7
+          }
+        },
+        "lemma": {
+          "R1_correct": 55,
+          "R1_percent": 93.220339,
+          "R2_correct": 55,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 93.220339,
+          "base": 59,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 55,
+            "both_wrong": 4
+          }
+        },
+        "upos": {
+          "R1_correct": 54,
+          "R1_percent": 91.525424,
+          "R2_correct": 54,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 91.525424,
+          "base": 59,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 54,
+            "both_wrong": 5
+          }
+        }
+      },
+      "opportunities_drawn": 60,
+      "opportunities_resolved": 59,
+      "opportunities_unresolved": 1,
+      "reference_words": 59
+    },
+    "fiction": {
+      "exclusive_strict_reference_word_error_counts": {
+        "R1": {
+          "both": 0,
+          "boundary": 0,
+          "lemma_only": 0,
+          "upos_only": 0
+        },
+        "R2": {
+          "both": 0,
+          "boundary": 0,
+          "lemma_only": 0,
+          "upos_only": 0
+        }
+      },
+      "metrics": {
+        "all_UPOS_at_opportunity": {
+          "R1_correct": 30,
+          "R1_percent": 100.0,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "R2_correct": 30,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "base": 30,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 30,
+            "both_wrong": 0
+          }
+        },
+        "all_joint_at_opportunity": {
+          "R1_correct": 30,
+          "R1_percent": 100.0,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "R2_correct": 30,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "base": 30,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 30,
+            "both_wrong": 0
+          }
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_correct": 30,
+          "R1_percent": 100.0,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "R2_correct": 30,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "base": 30,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 30,
+            "both_wrong": 0
+          }
+        },
+        "exact_opportunity_segmentation": {
+          "R1_correct": 30,
+          "R1_percent": 100.0,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "R2_correct": 30,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "base": 30,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 30,
+            "both_wrong": 0
+          }
+        },
+        "exact_word_span": {
+          "R1_correct": 30,
+          "R1_percent": 100.0,
+          "R2_correct": 30,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "base": 30,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 30,
+            "both_wrong": 0
+          }
+        },
+        "joint": {
+          "R1_correct": 30,
+          "R1_percent": 100.0,
+          "R2_correct": 30,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "base": 30,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 30,
+            "both_wrong": 0
+          }
+        },
+        "lemma": {
+          "R1_correct": 30,
+          "R1_percent": 100.0,
+          "R2_correct": 30,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "base": 30,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 30,
+            "both_wrong": 0
+          }
+        },
+        "upos": {
+          "R1_correct": 30,
+          "R1_percent": 100.0,
+          "R2_correct": 30,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "base": 30,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 30,
+            "both_wrong": 0
+          }
+        }
+      },
+      "opportunities_drawn": 30,
+      "opportunities_resolved": 30,
+      "opportunities_unresolved": 0,
+      "reference_words": 30
+    },
+    "forum": {
+      "exclusive_strict_reference_word_error_counts": {
+        "R1": {
+          "both": 1,
+          "boundary": 0,
+          "lemma_only": 0,
+          "upos_only": 2
+        },
+        "R2": {
+          "both": 1,
+          "boundary": 0,
+          "lemma_only": 0,
+          "upos_only": 2
+        }
+      },
+      "metrics": {
+        "all_UPOS_at_opportunity": {
+          "R1_correct": 116,
+          "R1_percent": 97.478992,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            96.666667,
+            97.5
+          ],
+          "R2_correct": 116,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 97.478992,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            96.666667,
+            97.5
+          ],
+          "base": 119,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 116,
+            "both_wrong": 3
+          }
+        },
+        "all_joint_at_opportunity": {
+          "R1_correct": 116,
+          "R1_percent": 97.478992,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            96.666667,
+            97.5
+          ],
+          "R2_correct": 116,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 97.478992,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            96.666667,
+            97.5
+          ],
+          "base": 119,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 116,
+            "both_wrong": 3
+          }
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_correct": 118,
+          "R1_percent": 99.159664,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            98.333333,
+            99.166667
+          ],
+          "R2_correct": 118,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 99.159664,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            98.333333,
+            99.166667
+          ],
+          "base": 119,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 118,
+            "both_wrong": 1
+          }
+        },
+        "exact_opportunity_segmentation": {
+          "R1_correct": 119,
+          "R1_percent": 100.0,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            99.166667,
+            100.0
+          ],
+          "R2_correct": 119,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            99.166667,
+            100.0
+          ],
+          "base": 119,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 119,
+            "both_wrong": 0
+          }
+        },
+        "exact_word_span": {
+          "R1_correct": 120,
+          "R1_percent": 100.0,
+          "R2_correct": 120,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 120,
+            "both_wrong": 0
+          }
+        },
+        "joint": {
+          "R1_correct": 117,
+          "R1_percent": 97.5,
+          "R2_correct": 117,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 97.5,
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 117,
+            "both_wrong": 3
+          }
+        },
+        "lemma": {
+          "R1_correct": 119,
+          "R1_percent": 99.166667,
+          "R2_correct": 119,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 99.166667,
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 119,
+            "both_wrong": 1
+          }
+        },
+        "upos": {
+          "R1_correct": 117,
+          "R1_percent": 97.5,
+          "R2_correct": 117,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 97.5,
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 117,
+            "both_wrong": 3
+          }
+        }
+      },
+      "opportunities_drawn": 120,
+      "opportunities_resolved": 119,
+      "opportunities_unresolved": 1,
+      "reference_words": 120
+    },
+    "journalism": {
+      "exclusive_strict_reference_word_error_counts": {
+        "R1": {
+          "both": 0,
+          "boundary": 0,
+          "lemma_only": 2,
+          "upos_only": 2
+        },
+        "R2": {
+          "both": 0,
+          "boundary": 0,
+          "lemma_only": 2,
+          "upos_only": 2
+        }
+      },
+      "metrics": {
+        "all_UPOS_at_opportunity": {
+          "R1_correct": 46,
+          "R1_percent": 95.833333,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            95.833333,
+            95.833333
+          ],
+          "R2_correct": 46,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 95.833333,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            95.833333,
+            95.833333
+          ],
+          "base": 48,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 46,
+            "both_wrong": 2
+          }
+        },
+        "all_joint_at_opportunity": {
+          "R1_correct": 44,
+          "R1_percent": 91.666667,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            91.666667,
+            91.666667
+          ],
+          "R2_correct": 44,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 91.666667,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            91.666667,
+            91.666667
+          ],
+          "base": 48,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 44,
+            "both_wrong": 4
+          }
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_correct": 46,
+          "R1_percent": 95.833333,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            95.833333,
+            95.833333
+          ],
+          "R2_correct": 46,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 95.833333,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            95.833333,
+            95.833333
+          ],
+          "base": 48,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 46,
+            "both_wrong": 2
+          }
+        },
+        "exact_opportunity_segmentation": {
+          "R1_correct": 48,
+          "R1_percent": 100.0,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "R2_correct": 48,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "base": 48,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 48,
+            "both_wrong": 0
+          }
+        },
+        "exact_word_span": {
+          "R1_correct": 48,
+          "R1_percent": 100.0,
+          "R2_correct": 48,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "base": 48,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 48,
+            "both_wrong": 0
+          }
+        },
+        "joint": {
+          "R1_correct": 44,
+          "R1_percent": 91.666667,
+          "R2_correct": 44,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 91.666667,
+          "base": 48,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 44,
+            "both_wrong": 4
+          }
+        },
+        "lemma": {
+          "R1_correct": 46,
+          "R1_percent": 95.833333,
+          "R2_correct": 46,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 95.833333,
+          "base": 48,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 46,
+            "both_wrong": 2
+          }
+        },
+        "upos": {
+          "R1_correct": 46,
+          "R1_percent": 95.833333,
+          "R2_correct": 46,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 95.833333,
+          "base": 48,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 46,
+            "both_wrong": 2
+          }
+        }
+      },
+      "opportunities_drawn": 48,
+      "opportunities_resolved": 48,
+      "opportunities_unresolved": 0,
+      "reference_words": 48
+    },
+    "news": {
+      "exclusive_strict_reference_word_error_counts": {
+        "R1": {
+          "both": 1,
+          "boundary": 1,
+          "lemma_only": 4,
+          "upos_only": 3
+        },
+        "R2": {
+          "both": 1,
+          "boundary": 1,
+          "lemma_only": 4,
+          "upos_only": 3
+        }
+      },
+      "metrics": {
+        "all_UPOS_at_opportunity": {
+          "R1_correct": 115,
+          "R1_percent": 95.833333,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            95.833333,
+            95.833333
+          ],
+          "R2_correct": 115,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 95.833333,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            95.833333,
+            95.833333
+          ],
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 115,
+            "both_wrong": 5
+          }
+        },
+        "all_joint_at_opportunity": {
+          "R1_correct": 111,
+          "R1_percent": 92.5,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            92.5,
+            92.5
+          ],
+          "R2_correct": 111,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 92.5,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            92.5,
+            92.5
+          ],
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 111,
+            "both_wrong": 9
+          }
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_correct": 114,
+          "R1_percent": 95.0,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            95.0,
+            95.0
+          ],
+          "R2_correct": 114,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 95.0,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            95.0,
+            95.0
+          ],
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 114,
+            "both_wrong": 6
+          }
+        },
+        "exact_opportunity_segmentation": {
+          "R1_correct": 119,
+          "R1_percent": 99.166667,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            99.166667,
+            99.166667
+          ],
+          "R2_correct": 119,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 99.166667,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            99.166667,
+            99.166667
+          ],
+          "base": 120,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 119,
+            "both_wrong": 1
+          }
+        },
+        "exact_word_span": {
+          "R1_correct": 120,
+          "R1_percent": 99.173554,
+          "R2_correct": 120,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 99.173554,
+          "base": 121,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 120,
+            "both_wrong": 1
+          }
+        },
+        "joint": {
+          "R1_correct": 112,
+          "R1_percent": 92.561983,
+          "R2_correct": 112,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 92.561983,
+          "base": 121,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 112,
+            "both_wrong": 9
+          }
+        },
+        "lemma": {
+          "R1_correct": 115,
+          "R1_percent": 95.041322,
+          "R2_correct": 115,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 95.041322,
+          "base": 121,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 115,
+            "both_wrong": 6
+          }
+        },
+        "upos": {
+          "R1_correct": 116,
+          "R1_percent": 95.867769,
+          "R2_correct": 116,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 95.867769,
+          "base": 121,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 116,
+            "both_wrong": 5
+          }
+        }
+      },
+      "opportunities_drawn": 120,
+      "opportunities_resolved": 120,
+      "opportunities_unresolved": 0,
+      "reference_words": 121
+    },
+    "speech": {
+      "exclusive_strict_reference_word_error_counts": {
+        "R1": {
+          "both": 1,
+          "boundary": 0,
+          "lemma_only": 0,
+          "upos_only": 1
+        },
+        "R2": {
+          "both": 1,
+          "boundary": 0,
+          "lemma_only": 0,
+          "upos_only": 1
+        }
+      },
+      "metrics": {
+        "all_UPOS_at_opportunity": {
+          "R1_correct": 34,
+          "R1_percent": 94.444444,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            94.444444,
+            94.444444
+          ],
+          "R2_correct": 34,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 94.444444,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            94.444444,
+            94.444444
+          ],
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 34,
+            "both_wrong": 2
+          }
+        },
+        "all_joint_at_opportunity": {
+          "R1_correct": 34,
+          "R1_percent": 94.444444,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            94.444444,
+            94.444444
+          ],
+          "R2_correct": 34,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 94.444444,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            94.444444,
+            94.444444
+          ],
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 34,
+            "both_wrong": 2
+          }
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_correct": 35,
+          "R1_percent": 97.222222,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            97.222222,
+            97.222222
+          ],
+          "R2_correct": 35,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 97.222222,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            97.222222,
+            97.222222
+          ],
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 35,
+            "both_wrong": 1
+          }
+        },
+        "exact_opportunity_segmentation": {
+          "R1_correct": 36,
+          "R1_percent": 100.0,
+          "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "R2_correct": 36,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+            100.0,
+            100.0
+          ],
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 36,
+            "both_wrong": 0
+          }
+        },
+        "exact_word_span": {
+          "R1_correct": 36,
+          "R1_percent": 100.0,
+          "R2_correct": 36,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 100.0,
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 36,
+            "both_wrong": 0
+          }
+        },
+        "joint": {
+          "R1_correct": 34,
+          "R1_percent": 94.444444,
+          "R2_correct": 34,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 94.444444,
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 34,
+            "both_wrong": 2
+          }
+        },
+        "lemma": {
+          "R1_correct": 35,
+          "R1_percent": 97.222222,
+          "R2_correct": 35,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 97.222222,
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 35,
+            "both_wrong": 1
+          }
+        },
+        "upos": {
+          "R1_correct": 34,
+          "R1_percent": 94.444444,
+          "R2_correct": 34,
+          "R2_minus_R1_percentage_points": 0.0,
+          "R2_percent": 94.444444,
+          "base": 36,
+          "paired_counts": {
+            "R1_only": 0,
+            "R2_only": 0,
+            "both_correct": 34,
+            "both_wrong": 2
+          }
+        }
+      },
+      "opportunities_drawn": 36,
+      "opportunities_resolved": 36,
+      "opportunities_unresolved": 0,
+      "reference_words": 36
+    }
+  },
+  "checked_annotation_blocks": 325,
+  "fiction_reweighted_by_locked_book_sizes": {
+    "exclusive_strict_reference_word_error_counts": {
+      "R1": {
+        "both": 0.0,
+        "boundary": 0.0,
+        "lemma_only": 0.0,
+        "upos_only": 0.0
+      },
+      "R2": {
+        "both": 0.0,
+        "boundary": 0.0,
+        "lemma_only": 0.0,
+        "upos_only": 0.0
+      }
+    },
+    "metrics": {
+      "all_UPOS_at_opportunity": {
+        "R1_correct": 400.0,
+        "R1_percent": 100.0,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          100.0,
+          100.0
+        ],
+        "R2_correct": 400.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 100.0,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          100.0,
+          100.0
+        ],
+        "base": 400.0,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 400.0,
+          "both_wrong": 0
+        }
+      },
+      "all_joint_at_opportunity": {
+        "R1_correct": 400.0,
+        "R1_percent": 100.0,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          100.0,
+          100.0
+        ],
+        "R2_correct": 400.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 100.0,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          100.0,
+          100.0
+        ],
+        "base": 400.0,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 400.0,
+          "both_wrong": 0
+        }
+      },
+      "all_lemmas_at_opportunity": {
+        "R1_correct": 400.0,
+        "R1_percent": 100.0,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          100.0,
+          100.0
+        ],
+        "R2_correct": 400.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 100.0,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          100.0,
+          100.0
+        ],
+        "base": 400.0,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 400.0,
+          "both_wrong": 0
+        }
+      },
+      "exact_opportunity_segmentation": {
+        "R1_correct": 400.0,
+        "R1_percent": 100.0,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          100.0,
+          100.0
+        ],
+        "R2_correct": 400.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 100.0,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          100.0,
+          100.0
+        ],
+        "base": 400.0,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 400.0,
+          "both_wrong": 0
+        }
+      },
+      "exact_word_span": {
+        "R1_correct": 400.0,
+        "R1_percent": 100.0,
+        "R2_correct": 400.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 100.0,
+        "base": 400.0,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 400.0,
+          "both_wrong": 0
+        }
+      },
+      "joint": {
+        "R1_correct": 400.0,
+        "R1_percent": 100.0,
+        "R2_correct": 400.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 100.0,
+        "base": 400.0,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 400.0,
+          "both_wrong": 0
+        }
+      },
+      "lemma": {
+        "R1_correct": 400.0,
+        "R1_percent": 100.0,
+        "R2_correct": 400.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 100.0,
+        "base": 400.0,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 400.0,
+          "both_wrong": 0
+        }
+      },
+      "upos": {
+        "R1_correct": 400.0,
+        "R1_percent": 100.0,
+        "R2_correct": 400.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 100.0,
+        "base": 400.0,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 400.0,
+          "both_wrong": 0
+        }
+      }
+    },
+    "opportunities_drawn": 400.0,
+    "opportunities_resolved": 400.0,
+    "opportunities_unresolved": 0.0,
+    "reference_words": 400.0
+  },
+  "frozen_reference_sha256": "e517c59056e9b3260115e692cd7699368da747152c0b7da25a14f57874ace2ce",
+  "intervals": {
+    "by_nonfiction_genre": {
+      "blog": {
+        "all_UPOS_at_opportunity": {
+          "R1_95_range": [
+            81.355932,
+            93.220339
+          ],
+          "R2_95_range": [
+            81.355932,
+            93.220339
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_joint_at_opportunity": {
+          "R1_95_range": [
+            79.166667,
+            91.596639
+          ],
+          "R2_95_range": [
+            79.166667,
+            91.596639
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_95_range": [
+            88.429752,
+            97.478992
+          ],
+          "R2_95_range": [
+            88.429752,
+            97.478992
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_opportunity_segmentation": {
+          "R1_95_range": [
+            95.798319,
+            100.0
+          ],
+          "R2_95_range": [
+            95.798319,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_word_span": {
+          "R1_95_range": [
+            95.867769,
+            100.0
+          ],
+          "R2_95_range": [
+            95.867769,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "R1_95_range": [
+            79.83854,
+            91.803279
+          ],
+          "R2_95_range": [
+            79.83854,
+            91.803279
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "lemma": {
+          "R1_95_range": [
+            88.709677,
+            97.540984
+          ],
+          "R2_95_range": [
+            88.709677,
+            97.540984
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "upos": {
+          "R1_95_range": [
+            81.746032,
+            93.333333
+          ],
+          "R2_95_range": [
+            81.746032,
+            93.333333
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "conversation": {
+        "all_UPOS_at_opportunity": {
+          "R1_95_range": [
+            82.051282,
+            100.0
+          ],
+          "R2_95_range": [
+            82.051282,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_joint_at_opportunity": {
+          "R1_95_range": [
+            78.947368,
+            97.222222
+          ],
+          "R2_95_range": [
+            78.947368,
+            97.222222
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_95_range": [
+            82.352941,
+            100.0
+          ],
+          "R2_95_range": [
+            82.352941,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_opportunity_segmentation": {
+          "R1_95_range": [
+            91.176471,
+            100.0
+          ],
+          "R2_95_range": [
+            91.176471,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_word_span": {
+          "R1_95_range": [
+            91.428571,
+            100.0
+          ],
+          "R2_95_range": [
+            91.428571,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "R1_95_range": [
+            80.434783,
+            97.368421
+          ],
+          "R2_95_range": [
+            80.434783,
+            97.368421
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "lemma": {
+          "R1_95_range": [
+            83.333333,
+            100.0
+          ],
+          "R2_95_range": [
+            83.333333,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "upos": {
+          "R1_95_range": [
+            82.857143,
+            100.0
+          ],
+          "R2_95_range": [
+            82.857143,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "encyclopedia": {
+        "all_UPOS_at_opportunity": {
+          "R1_95_range": [
+            84.210526,
+            98.245614
+          ],
+          "R2_95_range": [
+            84.210526,
+            98.245614
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_joint_at_opportunity": {
+          "R1_95_range": [
+            79.310345,
+            95.081967
+          ],
+          "R2_95_range": [
+            79.310345,
+            95.081967
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_95_range": [
+            86.206897,
+            98.360656
+          ],
+          "R2_95_range": [
+            86.206897,
+            98.360656
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_opportunity_segmentation": {
+          "R1_95_range": [
+            94.736842,
+            100.0
+          ],
+          "R2_95_range": [
+            94.736842,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_word_span": {
+          "R1_95_range": [
+            94.736842,
+            100.0
+          ],
+          "R2_95_range": [
+            94.736842,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "R1_95_range": [
+            79.310345,
+            95.081967
+          ],
+          "R2_95_range": [
+            79.310345,
+            95.081967
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "lemma": {
+          "R1_95_range": [
+            86.206897,
+            98.360656
+          ],
+          "R2_95_range": [
+            86.206897,
+            98.360656
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "upos": {
+          "R1_95_range": [
+            84.210526,
+            98.245614
+          ],
+          "R2_95_range": [
+            84.210526,
+            98.245614
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "forum": {
+        "all_UPOS_at_opportunity": {
+          "R1_95_range": [
+            94.166667,
+            100.0
+          ],
+          "R2_95_range": [
+            94.166667,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_joint_at_opportunity": {
+          "R1_95_range": [
+            94.166667,
+            100.0
+          ],
+          "R2_95_range": [
+            94.166667,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_95_range": [
+            97.435897,
+            100.0
+          ],
+          "R2_95_range": [
+            97.435897,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_opportunity_segmentation": {
+          "R1_95_range": [
+            100.0,
+            100.0
+          ],
+          "R2_95_range": [
+            100.0,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_word_span": {
+          "R1_95_range": [
+            100.0,
+            100.0
+          ],
+          "R2_95_range": [
+            100.0,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "R1_95_range": [
+            94.214876,
+            100.0
+          ],
+          "R2_95_range": [
+            94.214876,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "lemma": {
+          "R1_95_range": [
+            97.435897,
+            100.0
+          ],
+          "R2_95_range": [
+            97.435897,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "upos": {
+          "R1_95_range": [
+            94.214876,
+            100.0
+          ],
+          "R2_95_range": [
+            94.214876,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "journalism": {
+        "all_UPOS_at_opportunity": {
+          "R1_95_range": [
+            89.361702,
+            100.0
+          ],
+          "R2_95_range": [
+            89.361702,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_joint_at_opportunity": {
+          "R1_95_range": [
+            82.978723,
+            98.0
+          ],
+          "R2_95_range": [
+            82.978723,
+            98.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_95_range": [
+            89.361702,
+            100.0
+          ],
+          "R2_95_range": [
+            89.361702,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_opportunity_segmentation": {
+          "R1_95_range": [
+            100.0,
+            100.0
+          ],
+          "R2_95_range": [
+            100.0,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_word_span": {
+          "R1_95_range": [
+            100.0,
+            100.0
+          ],
+          "R2_95_range": [
+            100.0,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "R1_95_range": [
+            82.978723,
+            98.0
+          ],
+          "R2_95_range": [
+            82.978723,
+            98.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "lemma": {
+          "R1_95_range": [
+            89.361702,
+            100.0
+          ],
+          "R2_95_range": [
+            89.361702,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "upos": {
+          "R1_95_range": [
+            89.361702,
+            100.0
+          ],
+          "R2_95_range": [
+            89.361702,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "news": {
+        "all_UPOS_at_opportunity": {
+          "R1_95_range": [
+            91.935484,
+            99.159664
+          ],
+          "R2_95_range": [
+            91.935484,
+            99.159664
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_joint_at_opportunity": {
+          "R1_95_range": [
+            87.394958,
+            96.694215
+          ],
+          "R2_95_range": [
+            87.394958,
+            96.694215
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_95_range": [
+            90.677966,
+            98.360656
+          ],
+          "R2_95_range": [
+            90.677966,
+            98.360656
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_opportunity_segmentation": {
+          "R1_95_range": [
+            97.435897,
+            100.0
+          ],
+          "R2_95_range": [
+            97.435897,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_word_span": {
+          "R1_95_range": [
+            97.457627,
+            100.0
+          ],
+          "R2_95_range": [
+            97.457627,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "R1_95_range": [
+            87.5,
+            96.721311
+          ],
+          "R2_95_range": [
+            87.5,
+            96.721311
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "lemma": {
+          "R1_95_range": [
+            90.756303,
+            98.387097
+          ],
+          "R2_95_range": [
+            90.756303,
+            98.387097
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "upos": {
+          "R1_95_range": [
+            91.935484,
+            99.159839
+          ],
+          "R2_95_range": [
+            91.935484,
+            99.159839
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "speech": {
+        "all_UPOS_at_opportunity": {
+          "R1_95_range": [
+            86.111111,
+            100.0
+          ],
+          "R2_95_range": [
+            86.111111,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_joint_at_opportunity": {
+          "R1_95_range": [
+            86.111111,
+            100.0
+          ],
+          "R2_95_range": [
+            86.111111,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_lemmas_at_opportunity": {
+          "R1_95_range": [
+            91.666667,
+            100.0
+          ],
+          "R2_95_range": [
+            91.666667,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_opportunity_segmentation": {
+          "R1_95_range": [
+            100.0,
+            100.0
+          ],
+          "R2_95_range": [
+            100.0,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "exact_word_span": {
+          "R1_95_range": [
+            100.0,
+            100.0
+          ],
+          "R2_95_range": [
+            100.0,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "R1_95_range": [
+            86.111111,
+            100.0
+          ],
+          "R2_95_range": [
+            86.111111,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "lemma": {
+          "R1_95_range": [
+            91.666667,
+            100.0
+          ],
+          "R2_95_range": [
+            91.666667,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        },
+        "upos": {
+          "R1_95_range": [
+            86.111111,
+            100.0
+          ],
+          "R2_95_range": [
+            86.111111,
+            100.0
+          ],
+          "paired_delta_95_range_conditional_on_observed_patches": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "combined_conditional_on_six_fiction_documents": {
+      "all_UPOS_at_opportunity": {
+        "R1_95_range": [
+          92.211409,
+          95.863271
+        ],
+        "R2_95_range": [
+          92.211409,
+          95.863271
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "all_joint_at_opportunity": {
+        "R1_95_range": [
+          90.200462,
+          94.2801
+        ],
+        "R2_95_range": [
+          90.200462,
+          94.2801
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "all_lemmas_at_opportunity": {
+        "R1_95_range": [
+          94.14551,
+          97.324833
+        ],
+        "R2_95_range": [
+          94.14551,
+          97.324833
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_opportunity_segmentation": {
+        "R1_95_range": [
+          98.337394,
+          99.831933
+        ],
+        "R2_95_range": [
+          98.337394,
+          99.831933
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_word_span": {
+        "R1_95_range": [
+          98.355033,
+          99.833896
+        ],
+        "R2_95_range": [
+          98.355033,
+          99.833896
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "joint": {
+        "R1_95_range": [
+          90.309673,
+          94.346426
+        ],
+        "R2_95_range": [
+          90.309673,
+          94.346426
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "lemma": {
+        "R1_95_range": [
+          94.225289,
+          97.356098
+        ],
+        "R2_95_range": [
+          94.225289,
+          97.356098
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "upos": {
+        "R1_95_range": [
+          92.283046,
+          95.908463
+        ],
+        "R2_95_range": [
+          92.283046,
+          95.908463
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "leave_one_fiction_document_fixed_cluster_sensitivity_ranges": {
+      "combined": {
+        "exact_word_span": {
+          "R1_min_max": [
+            99.173554,
+            99.173554
+          ],
+          "R2_min_max": [
+            99.173554,
+            99.173554
+          ]
+        },
+        "joint": {
+          "R1_min_max": [
+            92.396694,
+            92.396694
+          ],
+          "R2_min_max": [
+            92.396694,
+            92.396694
+          ]
+        },
+        "lemma": {
+          "R1_min_max": [
+            95.867769,
+            95.867769
+          ],
+          "R2_min_max": [
+            95.867769,
+            95.867769
+          ]
+        },
+        "upos": {
+          "R1_min_max": [
+            94.214876,
+            94.214876
+          ],
+          "R2_min_max": [
+            94.214876,
+            94.214876
+          ]
+        }
+      },
+      "fiction": {
+        "exact_word_span": {
+          "R1_min_max": [
+            100.0,
+            100.0
+          ],
+          "R2_min_max": [
+            100.0,
+            100.0
+          ]
+        },
+        "joint": {
+          "R1_min_max": [
+            100.0,
+            100.0
+          ],
+          "R2_min_max": [
+            100.0,
+            100.0
+          ]
+        },
+        "lemma": {
+          "R1_min_max": [
+            100.0,
+            100.0
+          ],
+          "R2_min_max": [
+            100.0,
+            100.0
+          ]
+        },
+        "upos": {
+          "R1_min_max": [
+            100.0,
+            100.0
+          ],
+          "R2_min_max": [
+            100.0,
+            100.0
+          ]
+        }
+      }
+    },
+    "nonfiction_combined": {
+      "all_UPOS_at_opportunity": {
+        "R1_95_range": [
+          91.342953,
+          95.401353
+        ],
+        "R2_95_range": [
+          91.342953,
+          95.401353
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "all_joint_at_opportunity": {
+        "R1_95_range": [
+          89.107795,
+          93.643363
+        ],
+        "R2_95_range": [
+          89.107795,
+          93.643363
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "all_lemmas_at_opportunity": {
+        "R1_95_range": [
+          93.492447,
+          97.027041
+        ],
+        "R2_95_range": [
+          93.492447,
+          97.027041
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_opportunity_segmentation": {
+        "R1_95_range": [
+          98.151657,
+          99.813122
+        ],
+        "R2_95_range": [
+          98.151657,
+          99.813122
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact_word_span": {
+        "R1_95_range": [
+          98.173561,
+          99.815679
+        ],
+        "R2_95_range": [
+          98.173561,
+          99.815679
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "joint": {
+        "R1_95_range": [
+          89.247311,
+          93.726551
+        ],
+        "R2_95_range": [
+          89.247311,
+          93.726551
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "lemma": {
+        "R1_95_range": [
+          93.58778,
+          97.065167
+        ],
+        "R2_95_range": [
+          93.58778,
+          97.065167
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      },
+      "upos": {
+        "R1_95_range": [
+          91.432117,
+          95.460647
+        ],
+        "R2_95_range": [
+          91.432117,
+          95.460647
+        ],
+        "paired_delta_95_range_conditional_on_observed_patches": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "replications": 6000,
+    "resampling": "Each non-fiction genre resamples its observed whole documents with replacement; in each replicate weights recalibrated to original frame genre quotas; fiction fixed. Descriptive 95% resampling ranges, not human or population certainties. No fiction inference from six books alone.",
+    "seed": 286115127
+  },
+  "join_failures": 0,
+  "limitations": [
+    "A new model comparison cannot certify 99%/98% against independent human annotations.",
+    "Consensus over whole cases avoids silently choosing one reader where models differ. It can select easy cases; unresolved opportunity-level bounds should be read alongside the resolved-word scores.",
+    "Agent models share their model family, learned tendencies and UD prompt. They have separate contexts and votes, not independent human gold.",
+    "No corpus-wide effect or equivalence claim from zero applicable patches. R2 modifies only exact known addresses; the new documents were excluded by construction.",
+    "Six fiction documents, sampled equally then reweighted within the fixed frame, cannot characterize the whole fiction register.",
+    "One selected preliminary opportunity can contain multiple syntactic word units; use counts and denominators explicit for each metric."
+  ],
+  "paired_address_checks": {
+    "R1_R2_boundary_changes_on_sample": 0,
+    "documents_still_model_unseen_in_frame": 2438,
+    "exact_patch_plan_count": 26,
+    "exact_patches_verified_and_applied_in_sampled_documents_replay": 0,
+    "fiction_documents_in_frame_not_seen_in_this_diagnostic": 0,
+    "generic_pilot_distinct_original_text_hashes_checked": 96,
+    "generic_pilot_text_hash_overlap": 0,
+    "new_control_fold": 0,
+    "number_of_R2_patched_documents_in_model_sample": 0,
+    "number_of_prior_review_documents_in_sample": {
+      "independent_expanded_development": {
+        "document_overlap": 0,
+        "excluded_documents_available_for_check": 270
+      },
+      "original_800_diagnostic": {
+        "document_overlap": 0,
+        "excluded_documents_available_for_check": 704
+      },
+      "prior_frequency_strata_review": {
+        "document_overlap": 0,
+        "excluded_documents_available_for_check": 87
+      }
+    },
+    "patches_with_exact_or_overlapping_addresses_on_sample": 0,
+    "positions_with_changed_predictions_on_intersecting_spans": 0,
+    "preliminary_positions_still_model_unseen_in_frame_excluding_reviewed_documents": 2860,
+    "small_model_development_selected_fold": 2
+  },
+  "parent_frame_sha256": "33907c5c26f3c89f575869703643920e31205f9e210cd616a279de18ab9ee915",
+  "protocol": "Frozen paired R1/R2 occurrence diagnostic with two-plus-tiebreak model readers; not a human benchmark",
+  "raw_context_or_position_exposed_in_release": false,
+  "raw_nonfiction": {
+    "exclusive_strict_reference_word_error_counts": {
+      "R1": {
+        "both": 9,
+        "boundary": 5,
+        "lemma_only": 11,
+        "upos_only": 21
+      },
+      "R2": {
+        "both": 9,
+        "boundary": 5,
+        "lemma_only": 11,
+        "upos_only": 21
+      }
+    },
+    "metrics": {
+      "all_UPOS_at_opportunity": {
+        "R1_correct": 503,
+        "R1_percent": 93.494424,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          93.148148,
+          93.518519
+        ],
+        "R2_correct": 503,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 93.494424,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          93.148148,
+          93.518519
+        ],
+        "base": 538,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 503,
+          "both_wrong": 35
+        }
+      },
+      "all_joint_at_opportunity": {
+        "R1_correct": 492,
+        "R1_percent": 91.449814,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          91.111111,
+          91.481481
+        ],
+        "R2_correct": 492,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 91.449814,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          91.111111,
+          91.481481
+        ],
+        "base": 538,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 492,
+          "both_wrong": 46
+        }
+      },
+      "all_lemmas_at_opportunity": {
+        "R1_correct": 513,
+        "R1_percent": 95.35316,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          95.0,
+          95.37037
+        ],
+        "R2_correct": 513,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 95.35316,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          95.0,
+          95.37037
+        ],
+        "base": 538,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 513,
+          "both_wrong": 25
+        }
+      },
+      "exact_opportunity_segmentation": {
+        "R1_correct": 533,
+        "R1_percent": 99.070632,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          98.703704,
+          99.074074
+        ],
+        "R2_correct": 533,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 99.070632,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          98.703704,
+          99.074074
+        ],
+        "base": 538,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 533,
+          "both_wrong": 5
+        }
+      },
+      "exact_word_span": {
+        "R1_correct": 540,
+        "R1_percent": 99.082569,
+        "R2_correct": 540,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 99.082569,
+        "base": 545,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 540,
+          "both_wrong": 5
+        }
+      },
+      "joint": {
+        "R1_correct": 499,
+        "R1_percent": 91.559633,
+        "R2_correct": 499,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 91.559633,
+        "base": 545,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 499,
+          "both_wrong": 46
+        }
+      },
+      "lemma": {
+        "R1_correct": 520,
+        "R1_percent": 95.412844,
+        "R2_correct": 520,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 95.412844,
+        "base": 545,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 520,
+          "both_wrong": 25
+        }
+      },
+      "upos": {
+        "R1_correct": 510,
+        "R1_percent": 93.577982,
+        "R2_correct": 510,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 93.577982,
+        "base": 545,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 510,
+          "both_wrong": 35
+        }
+      }
+    },
+    "opportunities_drawn": 540,
+    "opportunities_resolved": 538,
+    "opportunities_unresolved": 2,
+    "reference_words": 545
+  },
+  "raw_unweighted_overall": {
+    "exclusive_strict_reference_word_error_counts": {
+      "R1": {
+        "both": 9,
+        "boundary": 5,
+        "lemma_only": 11,
+        "upos_only": 21
+      },
+      "R2": {
+        "both": 9,
+        "boundary": 5,
+        "lemma_only": 11,
+        "upos_only": 21
+      }
+    },
+    "metrics": {
+      "all_UPOS_at_opportunity": {
+        "R1_correct": 533,
+        "R1_percent": 93.838028,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          93.508772,
+          93.859649
+        ],
+        "R2_correct": 533,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 93.838028,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          93.508772,
+          93.859649
+        ],
+        "base": 568,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 533,
+          "both_wrong": 35
+        }
+      },
+      "all_joint_at_opportunity": {
+        "R1_correct": 522,
+        "R1_percent": 91.901408,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          91.578947,
+          91.929825
+        ],
+        "R2_correct": 522,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 91.901408,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          91.578947,
+          91.929825
+        ],
+        "base": 568,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 522,
+          "both_wrong": 46
+        }
+      },
+      "all_lemmas_at_opportunity": {
+        "R1_correct": 543,
+        "R1_percent": 95.598592,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          95.263158,
+          95.614035
+        ],
+        "R2_correct": 543,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 95.598592,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          95.263158,
+          95.614035
+        ],
+        "base": 568,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 543,
+          "both_wrong": 25
+        }
+      },
+      "exact_opportunity_segmentation": {
+        "R1_correct": 563,
+        "R1_percent": 99.119718,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          98.77193,
+          99.122807
+        ],
+        "R2_correct": 563,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 99.119718,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          98.77193,
+          99.122807
+        ],
+        "base": 568,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 563,
+          "both_wrong": 5
+        }
+      },
+      "exact_word_span": {
+        "R1_correct": 570,
+        "R1_percent": 99.130435,
+        "R2_correct": 570,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 99.130435,
+        "base": 575,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 570,
+          "both_wrong": 5
+        }
+      },
+      "joint": {
+        "R1_correct": 529,
+        "R1_percent": 92.0,
+        "R2_correct": 529,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 92.0,
+        "base": 575,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 529,
+          "both_wrong": 46
+        }
+      },
+      "lemma": {
+        "R1_correct": 550,
+        "R1_percent": 95.652174,
+        "R2_correct": 550,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 95.652174,
+        "base": 575,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 550,
+          "both_wrong": 25
+        }
+      },
+      "upos": {
+        "R1_correct": 540,
+        "R1_percent": 93.913043,
+        "R2_correct": 540,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 93.913043,
+        "base": 575,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 540,
+          "both_wrong": 35
+        }
+      }
+    },
+    "opportunities_drawn": 570,
+    "opportunities_resolved": 568,
+    "opportunities_unresolved": 2,
+    "reference_words": 575
+  },
+  "references_lock_sha256": "9161469d0e1297b87d44d9c8f11a3897caa8a8b06181ec1db98d9576546d79d3",
+  "registered_design_sha256": "c55f91294c739dccef62b345ff788cd4efb0664948150ab7853c2edaf805f58a",
+  "same_family_model_agreement": {
+    "all_rows_double_read": true,
+    "by_genre": {
+      "blog": {
+        "first_two_agree_full_labels": 118,
+        "first_two_agree_spans": 119,
+        "first_two_agree_spans_and_UPOS": 118,
+        "first_two_agree_spans_and_lemma": 119,
+        "initial_nonabstaining_pairs": 119,
+        "initial_reviewer_abstention_votes": 1,
+        "majority_gold_syntactic_words": 123,
+        "positions_unresolved": 0,
+        "positions_with_majority_reference": 120,
+        "preliminary_opportunities": 120,
+        "resolved_after_blind_third": 2,
+        "third_abstentions": 0,
+        "third_blind_votes": 2
+      },
+      "conversation": {
+        "first_two_agree_full_labels": 33,
+        "first_two_agree_spans": 35,
+        "first_two_agree_spans_and_UPOS": 34,
+        "first_two_agree_spans_and_lemma": 33,
+        "initial_nonabstaining_pairs": 36,
+        "initial_reviewer_abstention_votes": 0,
+        "majority_gold_syntactic_words": 38,
+        "positions_unresolved": 0,
+        "positions_with_majority_reference": 36,
+        "preliminary_opportunities": 36,
+        "resolved_after_blind_third": 3,
+        "third_abstentions": 0,
+        "third_blind_votes": 3
+      },
+      "encyclopedia": {
+        "first_two_agree_full_labels": 54,
+        "first_two_agree_spans": 59,
+        "first_two_agree_spans_and_UPOS": 54,
+        "first_two_agree_spans_and_lemma": 58,
+        "initial_nonabstaining_pairs": 59,
+        "initial_reviewer_abstention_votes": 1,
+        "majority_gold_syntactic_words": 59,
+        "positions_unresolved": 1,
+        "positions_with_majority_reference": 59,
+        "preliminary_opportunities": 60,
+        "resolved_after_blind_third": 5,
+        "third_abstentions": 0,
+        "third_blind_votes": 6
+      },
+      "fiction": {
+        "first_two_agree_full_labels": 30,
+        "first_two_agree_spans": 30,
+        "first_two_agree_spans_and_UPOS": 30,
+        "first_two_agree_spans_and_lemma": 30,
+        "initial_nonabstaining_pairs": 30,
+        "initial_reviewer_abstention_votes": 0,
+        "majority_gold_syntactic_words": 30,
+        "positions_unresolved": 0,
+        "positions_with_majority_reference": 30,
+        "preliminary_opportunities": 30,
+        "resolved_after_blind_third": 0
+      },
+      "forum": {
+        "first_two_agree_full_labels": 116,
+        "first_two_agree_spans": 119,
+        "first_two_agree_spans_and_UPOS": 117,
+        "first_two_agree_spans_and_lemma": 117,
+        "initial_nonabstaining_pairs": 119,
+        "initial_reviewer_abstention_votes": 1,
+        "majority_gold_syntactic_words": 120,
+        "positions_unresolved": 1,
+        "positions_with_majority_reference": 119,
+        "preliminary_opportunities": 120,
+        "resolved_after_blind_third": 3,
+        "third_abstentions": 0,
+        "third_blind_votes": 4
+      },
+      "journalism": {
+        "first_two_agree_full_labels": 47,
+        "first_two_agree_spans": 48,
+        "first_two_agree_spans_and_UPOS": 48,
+        "first_two_agree_spans_and_lemma": 47,
+        "initial_nonabstaining_pairs": 48,
+        "initial_reviewer_abstention_votes": 0,
+        "majority_gold_syntactic_words": 48,
+        "positions_unresolved": 0,
+        "positions_with_majority_reference": 48,
+        "preliminary_opportunities": 48,
+        "resolved_after_blind_third": 1,
+        "third_abstentions": 0,
+        "third_blind_votes": 1
+      },
+      "news": {
+        "first_two_agree_full_labels": 117,
+        "first_two_agree_spans": 120,
+        "first_two_agree_spans_and_UPOS": 117,
+        "first_two_agree_spans_and_lemma": 119,
+        "initial_nonabstaining_pairs": 120,
+        "initial_reviewer_abstention_votes": 0,
+        "majority_gold_syntactic_words": 121,
+        "positions_unresolved": 0,
+        "positions_with_majority_reference": 120,
+        "preliminary_opportunities": 120,
+        "resolved_after_blind_third": 3,
+        "third_abstentions": 0,
+        "third_blind_votes": 3
+      },
+      "speech": {
+        "first_two_agree_full_labels": 36,
+        "first_two_agree_spans": 36,
+        "first_two_agree_spans_and_UPOS": 36,
+        "first_two_agree_spans_and_lemma": 36,
+        "initial_nonabstaining_pairs": 36,
+        "initial_reviewer_abstention_votes": 0,
+        "majority_gold_syntactic_words": 36,
+        "positions_unresolved": 0,
+        "positions_with_majority_reference": 36,
+        "preliminary_opportunities": 36,
+        "resolved_after_blind_third": 0
+      }
+    },
+    "distinct_reviewer_count": 5,
+    "frozen_reference_sha256": "e517c59056e9b3260115e692cd7699368da747152c0b7da25a14f57874ace2ce",
+    "human_judgments_received": false,
+    "preprediction_third_lock_sha256": "2a777b9d929d69ac0efa6138fcb11dfea4e066751128c56340c62c5b105d2588",
+    "raw_reviewer_votes": {
+      "first_two_agree_full_labels": 551,
+      "first_two_agree_spans": 566,
+      "first_two_agree_spans_and_UPOS": 554,
+      "first_two_agree_spans_and_lemma": 559,
+      "initial_nonabstaining_pairs": 567,
+      "initial_reviewer_abstention_votes": 3,
+      "majority_gold_syntactic_words": 575,
+      "positions_unresolved": 2,
+      "positions_with_majority_reference": 568,
+      "preliminary_opportunities": 570,
+      "resolved_after_blind_third": 17,
+      "third_abstentions": 0,
+      "third_blind_votes": 19,
+      "total_votes": 1159
+    },
+    "same_model_family_reviewers": true,
+    "strict_2_of_3_entire_span_lemma_UPOS_sequence": true
+  },
+  "sample_size": 570,
+  "source_document_clusters": 524,
+  "weighted_to_preliminary_frame_by_sampling_design": {
+    "exclusive_strict_reference_word_error_counts": {
+      "R1": {
+        "both": 60.0,
+        "boundary": 33.333333,
+        "lemma_only": 73.333333,
+        "upos_only": 140.0
+      },
+      "R2": {
+        "both": 60.0,
+        "boundary": 33.333333,
+        "lemma_only": 73.333333,
+        "upos_only": 140.0
+      }
+    },
+    "metrics": {
+      "all_UPOS_at_opportunity": {
+        "R1_correct": 3753.333333,
+        "R1_percent": 94.147157,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          93.833333,
+          94.166667
+        ],
+        "R2_correct": 3753.333333,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 94.147157,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          93.833333,
+          94.166667
+        ],
+        "base": 3986.666667,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 3753.333333,
+          "both_wrong": 233.333333
+        }
+      },
+      "all_joint_at_opportunity": {
+        "R1_correct": 3680.0,
+        "R1_percent": 92.307692,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          92.0,
+          92.333333
+        ],
+        "R2_correct": 3680.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 92.307692,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          92.0,
+          92.333333
+        ],
+        "base": 3986.666667,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 3680.0,
+          "both_wrong": 306.666667
+        }
+      },
+      "all_lemmas_at_opportunity": {
+        "R1_correct": 3820.0,
+        "R1_percent": 95.819398,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          95.5,
+          95.833333
+        ],
+        "R2_correct": 3820.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 95.819398,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          95.5,
+          95.833333
+        ],
+        "base": 3986.666667,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 3820.0,
+          "both_wrong": 166.666667
+        }
+      },
+      "exact_opportunity_segmentation": {
+        "R1_correct": 3953.333333,
+        "R1_percent": 99.16388,
+        "R1_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          98.833333,
+          99.166667
+        ],
+        "R2_correct": 3953.333333,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 99.16388,
+        "R2_unresolved_adverse_and_favorable_percent_over_all_drawn": [
+          98.833333,
+          99.166667
+        ],
+        "base": 3986.666667,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 3953.333333,
+          "both_wrong": 33.333333
+        }
+      },
+      "exact_word_span": {
+        "R1_correct": 4000.0,
+        "R1_percent": 99.173554,
+        "R2_correct": 4000.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 99.173554,
+        "base": 4033.333333,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 4000.0,
+          "both_wrong": 33.333333
+        }
+      },
+      "joint": {
+        "R1_correct": 3726.666667,
+        "R1_percent": 92.396694,
+        "R2_correct": 3726.666667,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 92.396694,
+        "base": 4033.333333,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 3726.666667,
+          "both_wrong": 306.666667
+        }
+      },
+      "lemma": {
+        "R1_correct": 3866.666667,
+        "R1_percent": 95.867769,
+        "R2_correct": 3866.666667,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 95.867769,
+        "base": 4033.333333,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 3866.666667,
+          "both_wrong": 166.666667
+        }
+      },
+      "upos": {
+        "R1_correct": 3800.0,
+        "R1_percent": 94.214876,
+        "R2_correct": 3800.0,
+        "R2_minus_R1_percentage_points": 0.0,
+        "R2_percent": 94.214876,
+        "base": 4033.333333,
+        "paired_counts": {
+          "R1_only": 0,
+          "R2_only": 0,
+          "both_correct": 3800.0,
+          "both_wrong": 233.333333
+        }
+      }
+    },
+    "opportunities_drawn": 4000.0,
+    "opportunities_resolved": 3986.666667,
+    "opportunities_unresolved": 13.333333,
+    "reference_words": 4033.333333
+  }
+}
