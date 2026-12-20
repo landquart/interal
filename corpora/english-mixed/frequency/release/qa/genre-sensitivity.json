@@ -1,0 +1,282 @@
+{
+  "all_eight_genres_checked": true,
+  "document_fold_stability": [
+    {
+      "common": 100,
+      "jaccard": 1.0,
+      "k": 100,
+      "left_size": 100,
+      "right_size": 100,
+      "spearman_intersection": 0.9992679267926793
+    },
+    {
+      "common": 981,
+      "jaccard": 0.962709,
+      "k": 1000,
+      "left_size": 1000,
+      "right_size": 1000,
+      "spearman_intersection": 0.9964099722738177
+    },
+    {
+      "common": 4821,
+      "jaccard": 0.930875,
+      "k": 5000,
+      "left_size": 5000,
+      "right_size": 5000,
+      "spearman_intersection": 0.9906532776989222
+    }
+  ],
+  "removed_one_genre_results": {
+    "blog": {
+      "remaining_eligible_headwords": 54799,
+      "removed_denominator": 9921711,
+      "retained_denominator": 40413789,
+      "top_k": [
+        {
+          "common": 98,
+          "dominant_POS_tie_set_changed_on_baseline_top": 0,
+          "jaccard": 0.960784,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 191.33377,
+          "top": 100
+        },
+        {
+          "common": 930,
+          "dominant_POS_tie_set_changed_on_baseline_top": 5,
+          "jaccard": 0.869159,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 44.481914,
+          "top": 1000
+        },
+        {
+          "common": 4708,
+          "dominant_POS_tie_set_changed_on_baseline_top": 27,
+          "jaccard": 0.889645,
+          "lost_headwords_on_baseline_top": 1,
+          "mean_abs_IPM_shift_on_baseline_top": 12.764488,
+          "top": 5000
+        }
+      ]
+    },
+    "conversation": {
+      "remaining_eligible_headwords": 59987,
+      "removed_denominator": 3148078,
+      "retained_denominator": 47187422,
+      "top_k": [
+        {
+          "common": 97,
+          "dominant_POS_tie_set_changed_on_baseline_top": 1,
+          "jaccard": 0.941748,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 220.437899,
+          "top": 100
+        },
+        {
+          "common": 983,
+          "dominant_POS_tie_set_changed_on_baseline_top": 3,
+          "jaccard": 0.966568,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 33.739666,
+          "top": 1000
+        },
+        {
+          "common": 4958,
+          "dominant_POS_tie_set_changed_on_baseline_top": 7,
+          "jaccard": 0.98334,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 7.944255,
+          "top": 5000
+        }
+      ]
+    },
+    "encyclopedia": {
+      "remaining_eligible_headwords": 56703,
+      "removed_denominator": 4988983,
+      "retained_denominator": 45346517,
+      "top_k": [
+        {
+          "common": 97,
+          "dominant_POS_tie_set_changed_on_baseline_top": 0,
+          "jaccard": 0.941748,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 198.418901,
+          "top": 100
+        },
+        {
+          "common": 976,
+          "dominant_POS_tie_set_changed_on_baseline_top": 1,
+          "jaccard": 0.953125,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 31.73031,
+          "top": 1000
+        },
+        {
+          "common": 4897,
+          "dominant_POS_tie_set_changed_on_baseline_top": 11,
+          "jaccard": 0.959632,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 7.839336,
+          "top": 5000
+        }
+      ]
+    },
+    "fiction": {
+      "remaining_eligible_headwords": 56935,
+      "removed_denominator": 5073256,
+      "retained_denominator": 45262244,
+      "top_k": [
+        {
+          "common": 97,
+          "dominant_POS_tie_set_changed_on_baseline_top": 0,
+          "jaccard": 0.941748,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 158.509273,
+          "top": 100
+        },
+        {
+          "common": 967,
+          "dominant_POS_tie_set_changed_on_baseline_top": 2,
+          "jaccard": 0.936108,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 32.158949,
+          "top": 1000
+        },
+        {
+          "common": 4799,
+          "dominant_POS_tie_set_changed_on_baseline_top": 25,
+          "jaccard": 0.922707,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 8.76082,
+          "top": 5000
+        }
+      ]
+    },
+    "forum": {
+      "remaining_eligible_headwords": 55177,
+      "removed_denominator": 10122556,
+      "retained_denominator": 40212944,
+      "top_k": [
+        {
+          "common": 97,
+          "dominant_POS_tie_set_changed_on_baseline_top": 0,
+          "jaccard": 0.941748,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 296.026685,
+          "top": 100
+        },
+        {
+          "common": 943,
+          "dominant_POS_tie_set_changed_on_baseline_top": 3,
+          "jaccard": 0.892148,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 50.664023,
+          "top": 1000
+        },
+        {
+          "common": 4732,
+          "dominant_POS_tie_set_changed_on_baseline_top": 38,
+          "jaccard": 0.898254,
+          "lost_headwords_on_baseline_top": 1,
+          "mean_abs_IPM_shift_on_baseline_top": 13.521723,
+          "top": 5000
+        }
+      ]
+    },
+    "journalism": {
+      "remaining_eligible_headwords": 57600,
+      "removed_denominator": 4068200,
+      "retained_denominator": 46267300,
+      "top_k": [
+        {
+          "common": 99,
+          "dominant_POS_tie_set_changed_on_baseline_top": 0,
+          "jaccard": 0.980198,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 60.407397,
+          "top": 100
+        },
+        {
+          "common": 984,
+          "dominant_POS_tie_set_changed_on_baseline_top": 0,
+          "jaccard": 0.968504,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 12.26695,
+          "top": 1000
+        },
+        {
+          "common": 4907,
+          "dominant_POS_tie_set_changed_on_baseline_top": 8,
+          "jaccard": 0.963479,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 3.541099,
+          "top": 5000
+        }
+      ]
+    },
+    "news": {
+      "remaining_eligible_headwords": 58562,
+      "removed_denominator": 10003760,
+      "retained_denominator": 40331740,
+      "top_k": [
+        {
+          "common": 97,
+          "dominant_POS_tie_set_changed_on_baseline_top": 0,
+          "jaccard": 0.941748,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 276.249915,
+          "top": 100
+        },
+        {
+          "common": 936,
+          "dominant_POS_tie_set_changed_on_baseline_top": 4,
+          "jaccard": 0.879699,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 51.244981,
+          "top": 1000
+        },
+        {
+          "common": 4748,
+          "dominant_POS_tie_set_changed_on_baseline_top": 34,
+          "jaccard": 0.904037,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 13.65182,
+          "top": 5000
+        }
+      ]
+    },
+    "speech": {
+      "remaining_eligible_headwords": 59908,
+      "removed_denominator": 3008956,
+      "retained_denominator": 47326544,
+      "top_k": [
+        {
+          "common": 98,
+          "dominant_POS_tie_set_changed_on_baseline_top": 0,
+          "jaccard": 0.960784,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 73.549608,
+          "top": 100
+        },
+        {
+          "common": 976,
+          "dominant_POS_tie_set_changed_on_baseline_top": 0,
+          "jaccard": 0.953125,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 15.009696,
+          "top": 1000
+        },
+        {
+          "common": 4931,
+          "dominant_POS_tie_set_changed_on_baseline_top": 2,
+          "jaccard": 0.972776,
+          "lost_headwords_on_baseline_top": 0,
+          "mean_abs_IPM_shift_on_baseline_top": 4.152565,
+          "top": 5000
+        }
+      ]
+    }
+  },
+  "sensitivity_method": "Remove exactly one original genre; re-evaluate dominant observed UPOS and IPM with the corresponding retained denominator. No change to release counts or approved weights.",
+  "source_corpus_denominator": 50335500,
+  "source_stage6_receipt_sha256": "fd66b0abb1c3cc29618dca35900b890e0c543ed059eab151a6a0966376516a12"
+}

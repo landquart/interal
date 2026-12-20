@@ -1,0 +1,63 @@
+{
+  "criteria": "One positively counted observed occurrence per sampled key, no Stage7 locked 800 case, category ranges prefixed and independent reviewer packet SHA fixed before judgment.",
+  "model_judgment_files": [
+    {
+      "contexts": 30,
+      "packet": 1,
+      "review_sha256": "d1030d954b50fd7fc8d95c0fe22bb2d4683d519b0ee2220b73fc758fda94f6b1"
+    },
+    {
+      "contexts": 29,
+      "packet": 2,
+      "review_sha256": "d451994fa6ee2cc2c34ce5611a9bef3b82ae164e141dd50a3bc72b6de5964458"
+    },
+    {
+      "contexts": 29,
+      "packet": 3,
+      "review_sha256": "e2e6dc778eb43ce58cf4cec76ff572f838830b86585cba50ae0ae35cfb6f775f"
+    }
+  ],
+  "model_reviewers_not_humans": true,
+  "requested": 96,
+  "results_by_frequency_stratum": {
+    "high": {
+      "comparable": 24,
+      "contexts": 24,
+      "joint_including_accepted_analyses": 24,
+      "strict_UPOS_agreement": 24,
+      "strict_joint_agreement": 24,
+      "strict_lemma_agreement": 24
+    },
+    "medium": {
+      "comparable": 24,
+      "contexts": 24,
+      "joint_including_accepted_analyses": 23,
+      "strict_UPOS_agreement": 23,
+      "strict_joint_agreement": 22,
+      "strict_lemma_agreement": 23
+    },
+    "rare_few": {
+      "comparable": 22,
+      "contexts": 22,
+      "joint_including_accepted_analyses": 21,
+      "strict_UPOS_agreement": 21,
+      "strict_joint_agreement": 21,
+      "strict_lemma_agreement": 22
+    },
+    "rare_single": {
+      "comparable": 17,
+      "contexts": 18,
+      "insufficient_context": 1,
+      "joint_including_accepted_analyses": 16,
+      "strict_UPOS_agreement": 17,
+      "strict_joint_agreement": 16,
+      "strict_lemma_agreement": 16
+    }
+  },
+  "reviewed_contexts": 88,
+  "scorable_contexts": 87,
+  "selection_receipt_sha256": "6cdb09631ad3bfcea212e83f706841df8cfadc28c28081a6f2141b9db2574236",
+  "supplementary_frequency_strata_audit": true,
+  "unavailable_reserved_or_outside_confirmed_POS": 8,
+  "unbiased_population_accuracy_claimed": false
+}

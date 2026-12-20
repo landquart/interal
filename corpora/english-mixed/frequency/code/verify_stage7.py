@@ -130,7 +130,7 @@ def linguistic(blind,pos,marks):
                     h=pair_str(out[r0]);lm=h[0]==expected[0];ps=h[1]==expected[1];jn=h==expected
                 else:
                     lm=ps=jn=False;h=None
-                    spanissue[g]+=1
+                    if r0=='corrected':spanissue[g]+=1
                 for dim in labels0:
                     c=q[(r0,dim)];c['n']+=1;c['exact_span']+=valid;c['lemma']+=lm;c['upos']+=ps;c['joint']+=jn;c['joint_with_permitted_conventions']+=valid and (jn or h in alt)
     ag=q['corrected','corpus'];sc=counts_msg(ag);passed=bool(sc and sc['lemma']['wilson95'][0]>=99 and sc['upos']['wilson95'][0]>=98)

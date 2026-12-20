@@ -1,0 +1,37 @@
+{
+  "changes_confined_to_fiction_blocks": [],
+  "cleaned_documents": 111578,
+  "compact_stage2_cold_replay": {
+    "full_source_refetch_not_required_with_intact_persistent_inputs": true,
+    "private_extra_bytes": 6406274,
+    "proof_sha256": "442cd9654a183a24080aa79c9f4f4ffdfe5bae51f013f3dfcece75367090c49b",
+    "total_recreated_blocks": 544
+  },
+  "corpus_word_count": 50000000,
+  "exact_admitted_pool_identity_sha256": "a2c5cb8f43000dbf829f8b067b27f6391ac6f5bc20427dc8fdbc2ceff70c3755",
+  "exact_stage1_release_sha256": "c989d1ad9c5689260e18006d422cb602a432804ca36b52d91d54e9d504f2350a",
+  "exact_stage2_manifest_bytes": true,
+  "historical_stage2_manifest_sha256": "e5a21a0c561dfda450068c3ab7ab371979c1b27779c861dc08f602db5e1b57a4",
+  "independent_blind_packets_comparison_pending": false,
+  "independent_rater_recovery_receipt_sha256": "eeaaca5767ab7534c53021ac9e3abd904cdfc4035302326c588ed7bf96f1b4cd",
+  "independent_stage2_full_scope_readback": true,
+  "independent_stage2_receipt_sha256": "200a6c62b30476f3b9bb337489f700ce29c075831e7a6cff87bbba7bc3306c88",
+  "initial_ingestion_receipt_sha256": "cb3a597588538b1695a7e92f0e4d8632b3412bc6a3ed0b01ae93d9c6595a1595",
+  "observed_reserve_compressed_sha256": "a7b3aaaf18a08599cbd9fd699013222bfe6e228357e80dd7655da04b0a354e03",
+  "observed_stage2_manifest_sha256": "e5a21a0c561dfda450068c3ab7ab371979c1b27779c861dc08f602db5e1b57a4",
+  "old_reserve_compressed_sha256": "5345a93a818705df3e3f25116cefd74745417edea2455b9686ac41843d5df2ac",
+  "original_blind_packet_review_recovered": true,
+  "recovered_text_and_selection_identity_rows": 203083,
+  "source_package_variants": [
+    {
+      "frozen_sha256": "f6fe8ccec5922c6493dd361f6c61d9530ce7438a38ea796220f792823060398b",
+      "historical_selected_block_252_mirror_verified_sha256": "c0a4419ff74ed6cababfa94d2cdb6e6ecba7b3761daf3469bf5227a66b731aac",
+      "observed_sha256": "8a8a466ad63d565dd0c237a8e407d2ae65dbc8bd363f6bc1f6e31fe1b40c079d",
+      "path": "fiction_forum/fiction-verified.jsonl.zst",
+      "reason": "Mirror provenance differs for some Gutenberg books; verify frozen per-document hashes and ranks before using."
+    }
+  ],
+  "stage2_cleaned_selection_counts_order_and_quotas_identical": true,
+  "stage2_manifest_metadata_only_variant": false,
+  "verified_reserve_rows_against_each_prior_text_hash": 91966
+}
