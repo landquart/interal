@@ -13,7 +13,7 @@ def family(s):
  if s.startswith('comere_getalp/'):return 'CoMeRe-GETALP'
  if s.startswith('claire/'):return s
  if s.startswith('cefc/'):return s
- if s in ['eslo2','eslo2_supplement']:return 'ESLO'
+ if s.lower() in ('eslo2','eslo2_supplement','eslo2_txm','claire/eslo','cefc/eslo'):return 'ESLO'
  if s.startswith('openedition'):return s
  return s
 def epoch(y):
@@ -67,20 +67,33 @@ def flags(loc):
  return f
 def candidate_identity(d):
  return d.get('original_id') or d.get('source_id') or d['id']
-def allocate(out, near, streams, flagpaths,reserve):
+def allocate(out, near, streams, flagpaths,reserve,fred_dates=None,science_paths=()):
+ from fr_evidence_overlay import date_ok,load_dates,load_science,omega_flags,digest_file,attach_date
+ dated=load_dates(fred_dates); scientifically_current=load_science(science_paths)
+ if not scientifically_current:raise ValueError('require a source-version-locked scientific snapshot')
  out=Path(out);out.mkdir(parents=True,exist_ok=True)
  wb=sqlite3.connect(out/'plan.sqlite');wb.executescript('PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;PRAGMA temp_store=FILE;PRAGMA cache_size=-16000;DROP TABLE IF EXISTS c;DROP TABLE IF EXISTS pick;CREATE TABLE c(n INTEGER PRIMARY KEY, ds TEXT, seq INT, id TEXT, src TEXT, grp TEXT, g TEXT, w INT, orig TEXT, au TEXT, ys TEXT, reg TEXT, sg TEXT, topic TEXT, st TEXT,r TEXT,pr INT);CREATE TABLE pick(n INT PRIMARY KEY);')
- excluded=flags(flagpaths); wiki={'wikibooks','wikiversity','wikivoyage','vikidia'}
+ excluded=omega_flags(flagpaths); wiki={'wikibooks','wikiversity','wikivoyage','vikidia'}
  ids={j['id'] for row in open(reserve) if row.strip() for j in [json.loads(row)]} if reserve else None
  skip=C.Counter(); src_stat=C.Counter()
  for i,(tag,folder) in enumerate(streams):
   folder=Path(folder); db=sqlite3.connect('file:'+str(folder/'catalog.sqlite')+'?mode=ro',uri=True);db.execute('ATTACH DATABASE ? AS ledger',(str(Path(near)/'near.sqlite'),))
-  qq='SELECT u.n,d.seq,d.id,d.source,d.genre,d.words,d.orig,d.author,d.year,d.reg,d.subg,d.topic,d.rand,d.priority FROM ledger.us u JOIN d ON u.seq=d.seq WHERE u.dataset=?'
+  qq='SELECT u.n,d.seq,d.id,d.source,d.genre,d.words,d.orig,d.author,d.year,d.reg,d.subg,d.topic,d.rand,d.priority,d.hash FROM ledger.us u JOIN d ON u.seq=d.seq WHERE u.dataset=?'
   denyfile=folder/'candidate-holds.jsonl'
   if not denyfile.exists():raise RuntimeError('missing source/era/privacy gate: '+str(denyfile))
-  dhold={j['id']:j['reasons'][0] for line in open(denyfile) if line.strip() for j in [json.loads(line)]}
-  for n,seq,id_,s,g,w,orig,auth,y,reg,sg,topic,order,priority in db.execute(qq,(tag,)):
-   if id_ in dhold:skip[dhold[id_]]+=w;continue
+  dhold={j['id']:set(j['reasons']) for line in open(denyfile) if line.strip() for j in [json.loads(line)]}
+  lidfile=folder/'lid-review-holds.jsonl';lc=folder/'language-audit.json'
+  if not lidfile.is_file() or not lc.is_file():raise RuntimeError(('missing-language-audit',tag))
+  for line in open(lidfile):
+   if line.strip():
+    j=json.loads(line);dhold.setdefault(j['id'],set()).update(j['reasons'])
+  for n,seq,id_,s,g,w,orig,auth,y,reg,sg,topic,order,priority,hash_ in db.execute(qq,(tag,)):
+   v=date_ok(dated,id_,s,orig,w)
+   rs=dhold.get(id_,set())
+   if v:
+    y=v['date_metadata']['date'][:4];rs=rs-{'undated_1974_plus_interview_set'}
+   if rs:skip[sorted(rs)[0]]+=w;continue
+   if tag!='base' and g=='science_official' and (s,str(orig),hash_) not in scientifically_current:skip['science_article_version_or_rights_superseded']+=w;continue
    if (s,str(orig)) in excluded:skip['WP_external']+=w;continue
    if s in wiki and ids is not None and id_ not in ids:skip['not_frozen_wiki_reserve']+=w;continue
    if not lex_public_date(y,g,s):skip['wiki_news_date_unknown']+=w;continue
@@ -97,7 +110,9 @@ def allocate(out, near, streams, flagpaths,reserve):
    if groups[g,gr]+w>cap(g,gr):return False
    if g=='fiction' and au and author[g,au]+w>450000:return False
    if g=='fiction' and works[g,src,orig]+w>160000:return False
-  picked.add(n);gc[g]+=w;groups[g,gr]+=w;author[g,au]+=w;works[g,src,orig]+=w;rows[g]+=1;return True
+  picked.add(n);gc[g]+=w;groups[g,gr]+=w;rows[g]+=1
+  if g=='fiction':author[g,au]+=w;works[g,src,orig]+=w
+  return True
  # Work genre-by-genre. Always keep admissible CEFC before comparable additions.
  for g,goal in QUOTAS.items():
   for rec in wb.execute('SELECT n,g,grp,w,orig,au,src FROM c WHERE g=? AND pr=0 ORDER BY r,n',(g,)):take(rec,goal)
@@ -125,7 +140,8 @@ def allocate(out, near, streams, flagpaths,reserve):
     for w,old in keep.items():
      other=avail.get(w+delta)
      if not other or groups[g,gr]+delta>cap(g,gr):continue
-     n,_,_,nw,ori,au,src=old;picked.remove(n);gc[g]-=nw;groups[g,gr]-=nw;author[g,au]-=nw;works[g,src,ori]-=nw;rows[g]-=1
+     n,_,_,nw,ori,au,src=old;picked.remove(n);gc[g]-=nw;groups[g,gr]-=nw;rows[g]-=1
+     if g=='fiction':author[g,au]-=nw;works[g,src,ori]-=nw
      if take(other,goal):break
      assert take(old,goal)
  wb.executemany('INSERT INTO pick VALUES(?)',[(n,) for n in picked]);wb.commit()
@@ -137,13 +153,15 @@ def allocate(out, near, streams, flagpaths,reserve):
    with open(Path(folder)/'clean.zst','rb') as fi,z.ZstdDecompressor().stream_reader(fi) as rr:
     for seq,line in enumerate(io.TextIOWrapper(rr,encoding='utf8')):
      if seq not in target:continue
-     d=json.loads(line);fixed_license(d)
+     d=json.loads(line);fixed_license(d);attach_date(d,date_ok(dated,d['id'],d['source'],d.get('original_id'),d['words']))
      # Preserve source URLs with documented publication/citation metadata, not URLs implying new access or consent.
      d['source_id']=d['original_id'];d['country_basis']='original_source_record' if d.get('country') else None
      outb=(json.dumps(d,ensure_ascii=False,separators=(',',':'))+'\n').encode();wr.write(outb);sel_digest.update((d['id']+'\n').encode());write_total+=d['words'];by_source[d['source']]+=d['words'];distrib[d['genre']]+=d['words'];year_share[epoch(d.get('year'))]+=d['words'];region[d.get('country') or 'not_documented']+=d['words']
  if dict(distrib)!=dict(gc):raise RuntimeError('output accounting disagreement')
  tmp.replace(dst); sha=hashlib.file_digest(open(dst,'rb'),'sha256').hexdigest()
- stats=dict(status='working_checkpoint_not_accepted',sum_words=write_total,documents_or_fragments=len(picked),target=50000000,selected_words=dict(gc),remaining_by_genre={g:QUOTAS[g]-gc[g] for g in QUOTAS},records_by_genre=dict(rows),sha256=sha,compressed_bytes=dst.stat().st_size,selected_id_chain=sel_digest.hexdigest(),eligible_words_by_source_family={g+'|'+s:v for (g,s),v in sorted(src_stat.items())},source_words=dict(by_source),region_field_words=dict(region),five_year_band_words=dict(year_share),screened_out_after_dedup=dict(skip),notes=['No intergenre transfer; insufficient genre content remains open.','Internal selected fragments are not necessarily standalone works; compare original_id.','Counts alone do not certify legal or linguistic acceptance.'])
+ locks={str(f):digest_file(f) for f in [*(flagpaths or []),*(science_paths or []),*([fred_dates] if fred_dates else []),*([reserve] if reserve else [])]}
+ stats=dict(evidence_sha256=locks,current_science_fragment_hashes=len(scientifically_current),dated_FREDSum_rows_in_lock=len(dated),status='working_checkpoint_not_accepted',sum_words=write_total,documents_or_fragments=len(picked),target=50000000,selected_words=dict(gc),remaining_by_genre={g:QUOTAS[g]-gc[g] for g in QUOTAS},records_by_genre=dict(rows),sha256=sha,compressed_bytes=dst.stat().st_size,selected_id_chain=sel_digest.hexdigest(),eligible_words_by_source_family={g+'|'+s:v for (g,s),v in sorted(src_stat.items())},source_words=dict(by_source),region_field_words=dict(region),five_year_band_words=dict(year_share),screened_out_after_dedup=dict(skip),notes=['No intergenre transfer; insufficient genre content remains open.','Internal selected fragments are not necessarily standalone works; compare original_id.','Counts alone do not certify legal or linguistic acceptance.'])
  (out/'selection-statistics.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2));print({k:stats[k] for k in ['status','sum_words','documents_or_fragments','selected_words','remaining_by_genre','sha256','compressed_bytes']},flush=True);wb.close()
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('out');p.add_argument('near');p.add_argument('--input',nargs=2,action='append',required=True);p.add_argument('--flags',action='append',default=[]);p.add_argument('--wiki-reserve');a=p.parse_args();allocate(a.out,a.near,a.input,a.flags,a.wiki_reserve)
+ p=argparse.ArgumentParser();p.add_argument('out');p.add_argument('near');p.add_argument('--input',nargs=2,action='append',required=True);p.add_argument('--flags',action='append',default=[]);p.add_argument('--wiki-reserve');p.add_argument('--fred-dates');p.add_argument('--science-snapshot',action='append',default=[],required=True);a=p.parse_args();allocate(a.out,a.near,a.input,a.flags,a.wiki_reserve,a.fred_dates,a.science_snapshot)
+
