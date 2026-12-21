@@ -1,0 +1,27 @@
+{
+  "blocked_surfaces": {
+    "R2-ADP-BARE-NOMINAL": [
+      "de",
+      "d'"
+    ],
+    "R2-NOUN-DIRECT-AGREEMENT": [
+      "ligue",
+      "envers",
+      "défunt",
+      "juste"
+    ]
+  },
+  "enabled": [
+    "R2-NOUN-DIRECT-AGREEMENT",
+    "R2-ADP-BARE-NOMINAL",
+    "R2-PRON-CLITIC-FINITE"
+  ],
+  "inputs": {
+    "candidate_r2.py": "d23b087012b7ade1922112c4a2fc60243e5d1eecd9d0f3869b80ae89f930c345",
+    "closed-r1.json": "3ecec1e8d218f67014aebd7df3222ab43ce1e9d79afbc54f26d05c8b7a89d886",
+    "closed_fr.py": "e3df9cce6aed8f6e7aa03636880930a852b3ee6f9c690304609d10750c6fcd27",
+    "nominal-r2.tsv.gz": "1a8fb38715ff5457714cc06ef1040a31cfe8c64f83655003ede1235845166a7a"
+  },
+  "policy": "same label confirmation only; no overrides/denominator change; require independent Stage7",
+  "version": "FR-context-r2.1"
+}

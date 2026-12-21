@@ -1,0 +1,32 @@
+{
+  "version": "FR-V4-context-R4-candidate",
+  "status": "development_measured_not_integrated",
+  "parts": [
+    {
+      "code": "additional_guard.py",
+      "code_sha256": "c1c82b7787dc5c89c0e7d43bb7cf6e51b1e8cd56c40a36583b3cad6c8686a964",
+      "audit": "public-audit.json",
+      "audit_sha256": "e6ee0e992c80fdd4ad8b32882d198a90bd121a041ea98c7f3ed091a19f1fafa9",
+      "enabled": [
+        "et-liaison",
+        "à-argument"
+      ]
+    },
+    {
+      "code": "second_guard.py",
+      "code_sha256": "61e4e067d8b61e82c74b67e5df36d00abf7a0bcfcac4dcf0368477c1cf482f04",
+      "audit": "second-public-audit.json",
+      "audit_sha256": "fc22028de45ac90c2159d41c47e86028eb0f0e13cb75aa0989b44030c3996c26",
+      "enabled": [
+        "avoir-composé",
+        "definite-nominal",
+        "et-extended",
+        "mais-extended",
+        "subject-elle",
+        "subject-il",
+        "subject-j'",
+        "subject-je"
+      ]
+    }
+  ]
+}
