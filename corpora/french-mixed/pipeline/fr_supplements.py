@@ -21,6 +21,24 @@ def pieces(text,maxwords=1400):
   a=text[beg:end].strip()
   if a:yield a,stop-i,beg,end
   i=stop;beg=end
+def adapt(d):
+ d=dict(d); s=d.get('source');true_genres=('news','fiction','speech','discussion','encyclopedia','science_official')
+ if d.get('genre') not in true_genres:
+  if d.get('category') not in true_genres:raise ValueError(('unregistered-source-genre',s,d.get('genre'),d.get('category')))
+  if not d.get('subgenre'):d['subgenre']=d.get('genre')
+  d['genre']=d['category']
+ d['original_id']=str(d.get('original_id') or d.get('recording_id') or d.get('source_id') or d['id'])
+ if not d.get('id') or not s or not d.get('text') or not d.get('license'):raise ValueError(('insufficient-source-record',s,d.get('id')))
+ if 'date' not in d:d['date']=None
+ y=d.get('year') or (str(d['date'])[:4] if d['date'] else '')
+ if len(str(y))==4 and str(y).isdigit():d['year']=int(y)
+ if d.get('genre')=='speech' and d.get('asr') not in (0,False,None) and d.get('manual_verified') is not True:raise ValueError(('unverified-ASR',s))
+ if d.get('genre')=='speech' and d.get('asr_pipeline') and not d.get('manual_verified'):raise ValueError(('unverified-ASR',s))
+ if s=='summ_re_gold' and not d.get('year'):
+  d['recording_period']=[2020,2021];d['recording_period_basis']='https://aclanthology.org/2024.jeptalnrecital-taln.35.pdf#page=4'
+ if not d.get('license_evidence'):d['license_evidence']=d.get('rights_url') or d.get('license_url') or d.get('url')
+ if not d.get('rights_url') and d.get('license_url'):d['rights_url']=d['license_url']
+ return d
 def build(files,out,model,binary):
  out=Path(out);out.mkdir(parents=True,exist_ok=True)
  cmd=[str(binary),'predict-prob',str(model),'-','3']
@@ -45,7 +63,7 @@ def build(files,out,model,binary):
    f=Path(f);locks.append({'filename':f.name,'bytes':f.stat().st_size,'sha256':hashlib.file_digest(open(f,'rb'),'sha256').hexdigest()})
    with f.open('rb') as fi,z.ZstdDecompressor().stream_reader(fi) as rr:
     for ln in io.TextIOWrapper(rr,encoding='utf8'):
-     d=json.loads(ln);s=d['source'];original=d['text'];qc[s]['input_records']+=1;qc[s]['input_declared_words']+=d['words']
+     d=adapt(json.loads(ln));s=d['source'];original=d['text'];qc[s]['input_records']+=1;qc[s]['input_declared_words']+=d['words']
      windows=list(pieces(original));recount=sum(k for t,k,_,__ in windows);qc[s]['recount_delta']+=recount-d['words']
      for i,(piece,n,b,e) in enumerate(windows):
       if n<=0:continue
