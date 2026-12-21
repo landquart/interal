@@ -1,0 +1,825 @@
+{
+  "archive_entries": 7685,
+  "by_source": {
+    "annodis": {
+      "annotation_rows": 518021,
+      "documents": 57,
+      "metadata_reported_words": 446616,
+      "prepared_records": 321,
+      "prepared_words": 408099,
+      "sentences": 21825,
+      "sentences_with_text": 21825,
+      "surface_header_mismatches": 8,
+      "surface_words": 412557
+    },
+    "cfpb": {
+      "annotation_rows": 58688,
+      "documents": 5,
+      "metadata_reported_words": 58688,
+      "prepared_records": 42,
+      "prepared_words": 55537,
+      "sentences": 8085,
+      "sentences_with_text": 8085,
+      "surface_header_mismatches": 0,
+      "surface_words": 55537
+    },
+    "cfpp": {
+      "annotation_rows": 494737,
+      "documents": 34,
+      "metadata_reported_words": 494737,
+      "prepared_records": 354,
+      "prepared_words": 469042,
+      "sentences": 65030,
+      "sentences_with_text": 65030,
+      "surface_header_mismatches": 0,
+      "surface_words": 469124
+    },
+    "chambers-rostand": {
+      "annotation_rows": 1210924,
+      "documents": 1722,
+      "metadata_reported_words": 1054393,
+      "prepared_records": 1745,
+      "prepared_words": 973236,
+      "sentences": 51815,
+      "sentences_with_text": 51815,
+      "surface_header_mismatches": 130,
+      "surface_words": 973199
+    },
+    "clapi": {
+      "annotation_rows": 155455,
+      "documents": 17,
+      "metadata_reported_words": 155455,
+      "prepared_records": 115,
+      "prepared_words": 147779,
+      "sentences": 25752,
+      "sentences_with_text": 25752,
+      "surface_header_mismatches": 636,
+      "surface_words": 148432
+    },
+    "comere": {
+      "annotation_rows": 1458298,
+      "documents": 19,
+      "excluded_words": 459694,
+      "metadata_reported_words": 1199924,
+      "prepared_records": 457,
+      "prepared_words": 632010,
+      "sentences": 128582,
+      "sentences_with_text": 128582,
+      "surface_header_mismatches": 19696,
+      "surface_words": 1094893
+    },
+    "coralrom": {
+      "annotation_rows": 363576,
+      "documents": 231,
+      "excluded_words": 3583,
+      "metadata_reported_words": 363576,
+      "prepared_records": 360,
+      "prepared_words": 340967,
+      "sentences": 39762,
+      "sentences_with_text": 39762,
+      "surface_header_mismatches": 175,
+      "surface_words": 345869
+    },
+    "crfp": {
+      "annotation_rows": 398667,
+      "documents": 124,
+      "metadata_reported_words": 398667,
+      "prepared_records": 335,
+      "prepared_words": 379412,
+      "sentences": 41533,
+      "sentences_with_text": 41533,
+      "surface_header_mismatches": 0,
+      "surface_words": 379916
+    },
+    "decoda": {
+      "annotation_rows": 469278,
+      "documents": 1986,
+      "excluded_words": 443128,
+      "missing_metadata": 1986,
+      "prepared_records": 0,
+      "prepared_words": 0,
+      "sentences": 71404,
+      "sentences_with_text": 71404,
+      "surface_header_mismatches": 0,
+      "surface_words": 443128
+    },
+    "est-republicain": {
+      "annotation_rows": 797791,
+      "documents": 3,
+      "metadata_reported_words": 668545,
+      "prepared_records": 430,
+      "prepared_words": 597317,
+      "sentences": 62175,
+      "sentences_with_text": 62175,
+      "surface_header_mismatches": 379,
+      "surface_words": 596921
+    },
+    "fleuron": {
+      "annotation_rows": 32571,
+      "documents": 51,
+      "metadata_reported_words": 32571,
+      "prepared_records": 54,
+      "prepared_words": 30607,
+      "sentences": 4725,
+      "sentences_with_text": 4725,
+      "surface_header_mismatches": 0,
+      "surface_words": 30759
+    },
+    "frantext": {
+      "annotation_rows": 2202952,
+      "documents": 34,
+      "excluded_words": 1745927,
+      "metadata_reported_words": 1862992,
+      "prepared_records": 0,
+      "prepared_words": 0,
+      "sentences": 114933,
+      "sentences_with_text": 0,
+      "surface_header_mismatches": 0,
+      "surface_words": 1745927
+    },
+    "frenchoralnarrative": {
+      "annotation_rows": 145395,
+      "documents": 86,
+      "metadata_reported_words": 145395,
+      "prepared_records": 140,
+      "prepared_words": 138875,
+      "sentences": 15565,
+      "sentences_with_text": 15565,
+      "surface_header_mismatches": 0,
+      "surface_words": 138875
+    },
+    "ofrom": {
+      "annotation_rows": 282687,
+      "documents": 120,
+      "excluded_words": 3192,
+      "metadata_reported_words": 282687,
+      "prepared_records": 258,
+      "prepared_words": 266387,
+      "sentences": 29162,
+      "sentences_with_text": 29128,
+      "surface_header_mismatches": 1177,
+      "surface_words": 269579
+    },
+    "reunions-de-travail": {
+      "annotation_rows": 210991,
+      "documents": 29,
+      "metadata_reported_words": 210991,
+      "prepared_records": 154,
+      "prepared_words": 196870,
+      "sentences": 27646,
+      "sentences_with_text": 27646,
+      "surface_header_mismatches": 0,
+      "surface_words": 200435
+    },
+    "scientext": {
+      "annotation_rows": 1676451,
+      "documents": 34,
+      "metadata_reported_words": 1421452,
+      "prepared_records": 863,
+      "prepared_words": 1181054,
+      "sentences": 96537,
+      "sentences_with_text": 96533,
+      "surface_header_mismatches": 2685,
+      "surface_words": 1289101
+    },
+    "tcof": {
+      "annotation_rows": 374276,
+      "documents": 148,
+      "excluded_words": 24572,
+      "metadata_reported_words": 377534,
+      "prepared_records": 301,
+      "prepared_words": 332766,
+      "sentences": 47721,
+      "sentences_with_text": 47721,
+      "surface_header_mismatches": 2803,
+      "surface_words": 359086
+    },
+    "tufs": {
+      "annotation_rows": 720158,
+      "documents": 63,
+      "metadata_reported_words": 720158,
+      "prepared_records": 520,
+      "prepared_words": 679157,
+      "sentences": 98259,
+      "sentences_with_text": 98259,
+      "surface_header_mismatches": 0,
+      "surface_words": 681286
+    },
+    "valibel": {
+      "annotation_rows": 461442,
+      "documents": 72,
+      "excluded_words": 113288,
+      "metadata_reported_words": 461565,
+      "prepared_records": 265,
+      "prepared_words": 325029,
+      "sentences": 55626,
+      "sentences_with_text": 55626,
+      "surface_header_mismatches": 195,
+      "surface_words": 438608
+    }
+  },
+  "cleaning": {
+    "prepared_records": 6714,
+    "prepared_words": 7154144,
+    "raw_documents": 2784,
+    "raw_words": 7279848,
+    "rejected_language_words": 117007
+  },
+  "component_digests_and_rights_policy": {
+    "annodis": {
+      "counts": {
+        "annotation_rows": 518021,
+        "documents": 57,
+        "metadata_reported_words": 446616,
+        "prepared_records": 321,
+        "prepared_words": 408099,
+        "sentences": 21825,
+        "sentences_with_text": 21825,
+        "surface_header_mismatches": 8,
+        "surface_words": 412557
+      },
+      "license_word_counts": {
+        "exploitable et diffusable pour la communauté scientifique. ne peut être utilisé à des fins commerciales": 408099
+      },
+      "policy": [
+        "restricted",
+        "Scientific-community noncommercial diffusion; CEFC subset contains geop_/ling_ only",
+        "https://orfeo.ortolang.fr/annis-sample/annodis/ling_mangenot.html?tree=4529"
+      ],
+      "year_word_counts": {
+        "1998": 15662,
+        "2000": 4364,
+        "2001": 29431,
+        "2002": 41491,
+        "2003": 141399,
+        "2007": 12660,
+        "2008": 152800,
+        "2015": 10292
+      }
+    },
+    "cfpb": {
+      "counts": {
+        "annotation_rows": 58688,
+        "documents": 5,
+        "metadata_reported_words": 58688,
+        "prepared_records": 42,
+        "prepared_words": 55537,
+        "sentences": 8085,
+        "sentences_with_text": 8085,
+        "surface_header_mismatches": 0,
+        "surface_words": 55537
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 55537
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "2014": 11905,
+        "2015": 34108,
+        "None": 9524
+      }
+    },
+    "cfpp": {
+      "counts": {
+        "annotation_rows": 494737,
+        "documents": 34,
+        "metadata_reported_words": 494737,
+        "prepared_records": 354,
+        "prepared_words": 469042,
+        "sentences": 65030,
+        "sentences_with_text": 65030,
+        "surface_header_mismatches": 0,
+        "surface_words": 469124
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 469042
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "2007": 52632,
+        "2008": 251244,
+        "2009": 69366,
+        "2010": 39416,
+        "None": 56384
+      }
+    },
+    "chambers-rostand": {
+      "counts": {
+        "annotation_rows": 1210924,
+        "documents": 1722,
+        "metadata_reported_words": 1054393,
+        "prepared_records": 1745,
+        "prepared_words": 973236,
+        "sentences": 51815,
+        "sentences_with_text": 51815,
+        "surface_header_mismatches": 130,
+        "surface_words": 973199
+      },
+      "license_word_counts": {
+        "CC-by-NC": 973236
+      },
+      "policy": [
+        "conditional",
+        "Oxford original CC BY-NC-SA 3.0; check identity and frWaC",
+        "https://ota.bodleian.ox.ac.uk/repository/xmlui/handle/20.500.12024/2491"
+      ],
+      "year_word_counts": {
+        "2002": 454523,
+        "2003": 514763,
+        "2004": 2810,
+        "2006": 1140
+      }
+    },
+    "clapi": {
+      "counts": {
+        "annotation_rows": 155455,
+        "documents": 17,
+        "metadata_reported_words": 155455,
+        "prepared_records": 115,
+        "prepared_words": 147779,
+        "sentences": 25752,
+        "sentences_with_text": 25752,
+        "surface_header_mismatches": 636,
+        "surface_words": 148432
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 116651,
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 31128
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "2002": 15715,
+        "2006": 13364,
+        "2007": 6933,
+        "2008": 17658,
+        "2009": 36498,
+        "2011": 35385,
+        "2013": 6077,
+        "2014": 16149
+      }
+    },
+    "comere": {
+      "counts": {
+        "annotation_rows": 1458298,
+        "documents": 19,
+        "excluded_words": 459694,
+        "metadata_reported_words": 1199924,
+        "prepared_records": 457,
+        "prepared_words": 632010,
+        "sentences": 128582,
+        "sentences_with_text": 128582,
+        "surface_header_mismatches": 19696,
+        "surface_words": 1094893
+      },
+      "license_word_counts": {
+        "CC-by-NC": 632010
+      },
+      "policy": [
+        "conditional",
+        "Original CC BY 4.0, CEFC layer separate; quarantine Wiki and early favi",
+        "https://huggingface.co/datasets/datasets-CNRS/CoMeRe"
+      ],
+      "year_word_counts": {
+        "2006": 72068,
+        "2011": 22979,
+        "2013": 536963
+      }
+    },
+    "coralrom": {
+      "counts": {
+        "annotation_rows": 363576,
+        "documents": 231,
+        "excluded_words": 3583,
+        "metadata_reported_words": 363576,
+        "prepared_records": 360,
+        "prepared_words": 340967,
+        "sentences": 39762,
+        "sentences_with_text": 39762,
+        "surface_header_mismatches": 175,
+        "surface_words": 345869
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 333235,
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 7732
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "1994": 63654,
+        "1998": 2775,
+        "1999": 30590,
+        "2000": 46780,
+        "2001": 105617,
+        "2002": 78139,
+        "2003": 10603,
+        "2005": 2809
+      }
+    },
+    "crfp": {
+      "counts": {
+        "annotation_rows": 398667,
+        "documents": 124,
+        "metadata_reported_words": 398667,
+        "prepared_records": 335,
+        "prepared_words": 379412,
+        "sentences": 41533,
+        "sentences_with_text": 41533,
+        "surface_header_mismatches": 0,
+        "surface_words": 379916
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 379412
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "1998": 3564,
+        "1999": 56342,
+        "2000": 297138,
+        "2001": 19677,
+        "2002": 2691
+      }
+    },
+    "decoda": {
+      "counts": {
+        "annotation_rows": 469278,
+        "documents": 1986,
+        "excluded_words": 443128,
+        "missing_metadata": 1986,
+        "prepared_records": 0,
+        "prepared_words": 0,
+        "sentences": 71404,
+        "sentences_with_text": 71404,
+        "surface_header_mismatches": 0,
+        "surface_words": 443128
+      },
+      "license_word_counts": {
+        "CEFC collection CC BY-NC-SA 4.0; DECODA component rights unconfirmed": 0
+      },
+      "policy": [
+        "exclude",
+        "No independently established component licence"
+      ],
+      "year_word_counts": {}
+    },
+    "est-republicain": {
+      "counts": {
+        "annotation_rows": 797791,
+        "documents": 3,
+        "metadata_reported_words": 668545,
+        "prepared_records": 430,
+        "prepared_words": 597317,
+        "sentences": 62175,
+        "sentences_with_text": 62175,
+        "surface_header_mismatches": 379,
+        "surface_words": 596921
+      },
+      "license_word_counts": {
+        "Libre dans un cadre de recherche ou d'enseignement à l'exclusion de toute utilisiation commerciale et sous réserve de citation de la source : Est Républicain/CNRTL": 597317
+      },
+      "policy": [
+        "restricted",
+        "Research/teaching only, noncommercial, credit Est Républicain/CNRTL"
+      ],
+      "year_word_counts": {
+        "2002": 597317
+      }
+    },
+    "fleuron": {
+      "counts": {
+        "annotation_rows": 32571,
+        "documents": 51,
+        "metadata_reported_words": 32571,
+        "prepared_records": 54,
+        "prepared_words": 30607,
+        "sentences": 4725,
+        "sentences_with_text": 4725,
+        "surface_header_mismatches": 0,
+        "surface_words": 30759
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 30607
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "2009": 22135,
+        "2010": 207,
+        "2011": 4565,
+        "2012": 3700
+      }
+    },
+    "frantext": {
+      "counts": {
+        "annotation_rows": 2202952,
+        "documents": 34,
+        "excluded_words": 1745927,
+        "metadata_reported_words": 1862992,
+        "prepared_records": 0,
+        "prepared_words": 0,
+        "sentences": 114933,
+        "sentences_with_text": 0,
+        "surface_header_mismatches": 0,
+        "surface_words": 1745927
+      },
+      "license_word_counts": {
+        "Libre dans un cadre de recherche ou d'enseignement": 0
+      },
+      "policy": [
+        "exclude",
+        "Same family as existing Lexique livres plus limited TEI terms",
+        "https://openlexicon.fr/datasets-info/Lexique383/Manuel_Lexique.3.pdf#page=8"
+      ],
+      "year_word_counts": {}
+    },
+    "frenchoralnarrative": {
+      "counts": {
+        "annotation_rows": 145395,
+        "documents": 86,
+        "metadata_reported_words": 145395,
+        "prepared_records": 140,
+        "prepared_words": 138875,
+        "sentences": 15565,
+        "sentences_with_text": 15565,
+        "surface_header_mismatches": 0,
+        "surface_words": 138875
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 138875
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "1991": 856,
+        "1998": 24885,
+        "1999": 40169,
+        "2000": 19269,
+        "2001": 1713,
+        "2002": 25161,
+        "2003": 3824,
+        "2004": 9795,
+        "2005": 13203
+      }
+    },
+    "ofrom": {
+      "counts": {
+        "annotation_rows": 282687,
+        "documents": 120,
+        "excluded_words": 3192,
+        "metadata_reported_words": 282687,
+        "prepared_records": 258,
+        "prepared_words": 266387,
+        "sentences": 29162,
+        "sentences_with_text": 29128,
+        "surface_header_mismatches": 1177,
+        "surface_words": 269579
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 266387
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "2007": 545,
+        "2008": 97748,
+        "2009": 6582,
+        "2011": 116601,
+        "2012": 44543,
+        "None": 368
+      }
+    },
+    "reunions-de-travail": {
+      "counts": {
+        "annotation_rows": 210991,
+        "documents": 29,
+        "metadata_reported_words": 210991,
+        "prepared_records": 154,
+        "prepared_words": 196870,
+        "sentences": 27646,
+        "sentences_with_text": 27646,
+        "surface_header_mismatches": 0,
+        "surface_words": 200435
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 196870
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "2007": 69870,
+        "2008": 127000
+      }
+    },
+    "scientext": {
+      "counts": {
+        "annotation_rows": 1676451,
+        "documents": 34,
+        "metadata_reported_words": 1421452,
+        "prepared_records": 863,
+        "prepared_words": 1181054,
+        "sentences": 96537,
+        "sentences_with_text": 96533,
+        "surface_header_mismatches": 2685,
+        "surface_words": 1289101
+      },
+      "license_word_counts": {
+        "CC-by-NC": 1181054
+      },
+      "policy": [
+        "quarantine",
+        "French document-specific contracts may disallow adaptation",
+        "https://aclanthology.org/2011.tal-3.5.pdf#page=14"
+      ],
+      "year_word_counts": {
+        "1998": 49569,
+        "1999": 53590,
+        "2000": 80550,
+        "2001": 3724,
+        "2003": 82295,
+        "2004": 125266,
+        "2005": 116195,
+        "2006": 148898,
+        "2007": 400484,
+        "2008": 120483
+      }
+    },
+    "tcof": {
+      "counts": {
+        "annotation_rows": 374276,
+        "documents": 148,
+        "excluded_words": 24572,
+        "metadata_reported_words": 377534,
+        "prepared_records": 301,
+        "prepared_words": 332766,
+        "sentences": 47721,
+        "sentences_with_text": 47721,
+        "surface_header_mismatches": 2803,
+        "surface_words": 359086
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 238772,
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 93994
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "2000": 3971,
+        "2002": 1139,
+        "2004": 5589,
+        "2005": 5044,
+        "2006": 70484,
+        "2007": 49572,
+        "2008": 101920,
+        "2009": 12830,
+        "2013": 11740,
+        "None": 70477
+      }
+    },
+    "tufs": {
+      "counts": {
+        "annotation_rows": 720158,
+        "documents": 63,
+        "metadata_reported_words": 720158,
+        "prepared_records": 520,
+        "prepared_words": 679157,
+        "sentences": 98259,
+        "sentences_with_text": 98259,
+        "surface_header_mismatches": 0,
+        "surface_words": 681286
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 679157
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "2005": 67488,
+        "2006": 56703,
+        "2007": 2232,
+        "2008": 12009,
+        "2010": 282811,
+        "2011": 257914
+      }
+    },
+    "valibel": {
+      "counts": {
+        "annotation_rows": 461442,
+        "documents": 72,
+        "excluded_words": 113288,
+        "metadata_reported_words": 461565,
+        "prepared_records": 265,
+        "prepared_words": 325029,
+        "sentences": 55626,
+        "sentences_with_text": 55626,
+        "surface_header_mismatches": 195,
+        "surface_words": 438608
+      },
+      "license_word_counts": {
+        "https://creativecommons.org/licenses/by-nc-sa/3.0": 313649,
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 11380
+      },
+      "policy": [
+        "conditional",
+        "Retain exact TEI NC-SA version and attribution, assess privacy",
+        "https://hdl.handle.net/11403/cefc-orfeo/v1.5"
+      ],
+      "year_word_counts": {
+        "1990": 58110,
+        "1991": 91153,
+        "1992": 39223,
+        "1993": 31725,
+        "1994": 23772,
+        "1995": 19092,
+        "1999": 6756,
+        "2003": 7884,
+        "2006": 1933,
+        "2007": 6333,
+        "2008": 39048
+      }
+    }
+  },
+  "distinct_retained_originals": 2497,
+  "exclusion_words": {
+    "historical_and_Frantext_overlap_risk": 1745927,
+    "missing_component_license": 443128,
+    "pre_1990": 144635,
+    "wiki-derived discussion provenance/overlap risk": 459694
+  },
+  "orfeo_entries": 4835,
+  "retained_by_component": {
+    "cfpb": 46013,
+    "cfpp": 412658,
+    "chambers-rostand": 972670,
+    "clapi": 147779,
+    "comere": 95047,
+    "coralrom": 228323,
+    "crfp": 376647,
+    "fleuron": 30607,
+    "ofrom": 266019,
+    "reunions-de-travail": 196870,
+    "tcof": 262289,
+    "tufs": 679157,
+    "valibel": 323630
+  },
+  "retained_canonical_words_by_genre": {
+    "discussion": 95047,
+    "news": 972670,
+    "speech": 2969992
+  },
+  "retained_words": 4037709,
+  "source": "CEFC ORFEO v1.5 official text-only archive",
+  "supplement_words": 42086458,
+  "unpaired_xml": [
+    "tcof/alise.xml"
+  ],
+  "verified_original_archive": {
+    "base_words": 10073232,
+    "finished": false,
+    "global_deduplication": false,
+    "local_only_words": 1005416,
+    "prepared_words_local": 7154144,
+    "saved_words": 6148728,
+    "source_bytes": 138474022,
+    "source_sha256": "8667e3f5e0f5fc279f043b8f073bd0ae498baa313df9eb5884d8791feb10f792",
+    "source_url": "https://repository.ortolang.fr/api/content/cefc-orfeo/v1.5/cefc-no-audio.zip",
+    "stage": "CEFC audited",
+    "target": 50000000
+  },
+  "xml_entries": 2850
+}
