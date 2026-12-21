@@ -1,0 +1,78 @@
+{
+  "artifact": "experimental French mixed lower-bound frequency list",
+  "confirmed_distinct_lemmas": 31145,
+  "confirmed_lemma_UPOS_pairs": 31359,
+  "confirmed_lemma_and_POS_occurrences": 22970558,
+  "confirmed_lexical_coverage_percent": "46.2623",
+  "evaluation": "Independent Stage7 results are reported separately. Reproducible counts, alone, do not certify lemma or POS accuracy.",
+  "evidence_version": "R4 including all checked written au/aux MWT admissions",
+  "genres": {
+    "discussion": {
+      "N": 10504750,
+      "confirmed_occurrences": 4328617,
+      "docs": 167492,
+      "source_words": 10000000,
+      "unconfirmed": 6176133
+    },
+    "encyclopedia": {
+      "N": 5362697,
+      "confirmed_occurrences": 2516396,
+      "docs": 11288,
+      "source_words": 4999396,
+      "unconfirmed": 2846301
+    },
+    "fiction": {
+      "N": 8327089,
+      "confirmed_occurrences": 4134873,
+      "docs": 6439,
+      "source_words": 7685029,
+      "unconfirmed": 4192216
+    },
+    "news": {
+      "N": 10852795,
+      "confirmed_occurrences": 5118050,
+      "docs": 34989,
+      "source_words": 10000000,
+      "unconfirmed": 5734745
+    },
+    "science_official": {
+      "N": 5458455,
+      "confirmed_occurrences": 2829502,
+      "docs": 4672,
+      "source_words": 5000000,
+      "unconfirmed": 2628953
+    },
+    "speech": {
+      "N": 9147120,
+      "confirmed_occurrences": 4043120,
+      "docs": 8583,
+      "source_words": 8439742,
+      "unconfirmed": 5104000
+    }
+  },
+  "hashes": {
+    "frozen_final_evidence_sha256": "865ac426dc029adb550ac7f1e7e881395a1102bcbe0d5f07a99455575c58ba39",
+    "independent_raw_recount_sha256": "73c553391cc458dd3a605d58c6ce2bd173c24189ca6a5e67b58bc56b7da4ade7",
+    "repeated_export_checksum_manifest_sha256": "edab673326126ff51cb98f1e02709ba891a1911283118248e900178960e3f474",
+    "selection_C03_sha256": "a3eb010a995809512662c7afc0c47b8c30f28638d29dc864a913a5acc8acbbb4",
+    "single_rank_dictionary_Git_blob_SHA": "dcfc60f0b40c0de86abaa96826898798800d934b",
+    "single_rank_dictionary_sha256": "8866a90ca384db6ab30f5649542205fd5f1c8a01e8fea88d45a4b24e5603c50f"
+  },
+  "language": "fr",
+  "lemmas_withheld_for_uncertain_main_UPOS": 8240,
+  "lexical_denominator": 49652906,
+  "model": "Stanza Fast French combined, CPU, V4",
+  "numerical_notes": [
+    "Each IPM is a six-decimal lower bound, based on supported occurrences in the denominator of all eligible lexical words. Unknown counts are not set to zero.",
+    "One primary POS per published lemma; count excludes other POS. The primary POS is only stable conditional on preserving candidate-lemma assignment; withheld lemmas and unresolved analyses may affect rank.",
+    "Original word count and lexical denominator differ: apostrophes, contractions (MWT), tags, punctuation and nonlexical contexts are handled separately."
+  ],
+  "ranked_lemmas": 22905,
+  "release_scope": "experimental branch only, no production or Interal index changes",
+  "source_corpus_sha256": "a3eb010a995809512662c7afc0c47b8c30f28638d29dc864a913a5acc8acbbb4",
+  "source_docs": 233463,
+  "source_id_count": 98,
+  "source_words": 46124167,
+  "unconfirmed_occurrences_retained_in_denominator": 26682348,
+  "verified_blocks": 1425
+}

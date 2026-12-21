@@ -1,0 +1,591 @@
+{
+  "D415_read_only_surface_and_POS_no_frequency_imputation": {
+    "checked_memberships": 1364,
+    "checked_unique_surface_POS": 1302,
+    "status_memberships_duplicate_frequencies_must_not_be_added": {
+      "confirmed_frequency_lower_bound": 1098,
+      "no_equal_projected_candidate_observed_not_zero": 23,
+      "other_POS_only": 11,
+      "unconfirmed_candidate_only_at_target_POS": 232
+    },
+    "status_unique_surface_POS": {
+      "confirmed_frequency_lower_bound": 1045,
+      "no_equal_projected_candidate_observed_not_zero": 22,
+      "other_POS_only": 10,
+      "unconfirmed_candidate_only_at_target_POS": 225
+    }
+  },
+  "confirmed_change_from_same_V4_R3_to_R4": {
+    "additional_contextual_admissions": 971804,
+    "delta": 1416112,
+    "same_lexical_denominator": 49652906,
+    "source_attested_written_au_aux_MWT": 444308,
+    "supported_after": 22970558,
+    "supported_before": 21554446
+  },
+  "coverage_class_note": "Lower frequencies only. Exact numerical reproducibility is not a claim about linguistic correctness or the equivalence of uncertain and zero frequencies. Named-candidate rank bounds do not cover incorrect lemma proposals.",
+  "deployment": "Experimental resource only, no production or index changes.",
+  "development_error_audit": {
+    "addressed_relabels_checked_jointly_in_shadow": 42,
+    "applied_to_frozen_R4": false,
+    "counterfactual_alternative_admissions": 4,
+    "counterfactual_denominator_change": 0,
+    "counterfactual_total_supported_change": 2,
+    "development_positions": 127,
+    "frozen_R4_accepted_observations_known_incorrect": 2,
+    "held_after_case_review": 41,
+    "max_abs_change_in_overall_lemma_UPOS_IPM_rounded_six_places": "0.040280",
+    "native_disagreements_individually_examined": 83,
+    "no_eligible_discrepancy": 44,
+    "reason_for_holds": {
+      "code_switch": 1,
+      "known_error_replacement_convention": 1,
+      "layout_or_nonlexical": 23,
+      "linguistic_ambiguity": 7,
+      "normalization_policy": 2,
+      "tokenization_or_expansion": 7
+    },
+    "scope": "Deliberately difficult development disagreements; not an accuracy estimate or a change to the original blind panel. Lower estimates are evidence-conditioned, not guaranteed true-frequency floors if an admitted analysis is wrong."
+  },
+  "evidence_coverage": {
+    "counts_by_tag_of_candidate": {
+      "ADJ": {
+        "supported": 536693,
+        "unsupported_under_current_tag": 2361103
+      },
+      "ADP": {
+        "supported": 3624870,
+        "unsupported_under_current_tag": 3861836
+      },
+      "ADV": {
+        "supported": 714587,
+        "unsupported_under_current_tag": 2425215
+      },
+      "AUX": {
+        "supported": 509044,
+        "unsupported_under_current_tag": 1359599
+      },
+      "CCONJ": {
+        "supported": 1246882,
+        "unsupported_under_current_tag": 215396
+      },
+      "DET": {
+        "supported": 5977836,
+        "unsupported_under_current_tag": 1500550
+      },
+      "INTJ": {
+        "supported": 34146,
+        "unsupported_under_current_tag": 766199
+      },
+      "NOUN": {
+        "supported": 5960358,
+        "unsupported_under_current_tag": 4747969
+      },
+      "NUM": {
+        "supported": 7395,
+        "unsupported_under_current_tag": 275822
+      },
+      "PRON": {
+        "supported": 1864900,
+        "unsupported_under_current_tag": 2680127
+      },
+      "PROPN": {
+        "supported": 0,
+        "unsupported_under_current_tag": 2053258
+      },
+      "SCONJ": {
+        "supported": 112121,
+        "unsupported_under_current_tag": 654841
+      },
+      "VERB": {
+        "supported": 2381726,
+        "unsupported_under_current_tag": 3182462
+      },
+      "X": {
+        "supported": 0,
+        "unsupported_under_current_tag": 597971
+      }
+    },
+    "interpretation": "A model candidate is not an independently supported frequency. This breakdown measures which current model analyses lack evidence, not actual frequencies of French parts of speech.",
+    "uncertain_occurrences_with_model_candidate_lemma": 26682121,
+    "uncertain_occurrences_without_usable_candidate_lemma": 227
+  },
+  "execution": {
+    "all_spans_ledger_sha256": "569d70a32d245a75b995ef7a49e1f56b049e87f1ef2f466d29ad61039ed48cd3",
+    "counts_double_credited": 0,
+    "external_windows_of_blocks": 7,
+    "fixed_frequency_windows": 23,
+    "independent_linux_Codex_blocks": 145,
+    "local_cloud_blocks": 1056,
+    "native_postreturn_checks_passed": 7,
+    "native_windows_blocks": 224,
+    "underlying_block_metrics_sha256": "7d24a8a5a1834081cf3b0ef1d8493aef2492587c0c5e59992b620b705bfa0f13"
+  },
+  "experiment": "French mixed C03 / V4 R4+MWT",
+  "frozen_before_model_panel_opening": true,
+  "holdout": {
+    "full_4200": {
+      "candidate": {
+        "agreed_reference": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.9866231883290812,
+              "cluster_effective_wilson_lower_95": 0.8436306331579203,
+              "conservative_lower_95": 0.8436306331579203,
+              "estimate": 0.9892085900096587
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.8781080877822364,
+              "cluster_effective_wilson_lower_95": 0.7017402518447389,
+              "conservative_lower_95": 0.7017402518447389,
+              "estimate": 0.8851106078361074
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.9020331737931114,
+              "cluster_effective_wilson_lower_95": 0.7302625260295337,
+              "conservative_lower_95": 0.7302625260295337,
+              "estimate": 0.9081534378133681
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.9475199835887422,
+              "cluster_effective_wilson_lower_95": 0.7893956364583218,
+              "conservative_lower_95": 0.7893956364583218,
+              "estimate": 0.9528229545436377
+            }
+          },
+          "bootstrap_valid": 755,
+          "cluster_effective_n": 16.840977380823357,
+          "clusters": 2354,
+          "positions": 4030
+        },
+        "agreed_reference_and_prediction": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.9956693850977578,
+              "cluster_effective_wilson_lower_95": 0.8546841793074765,
+              "conservative_lower_95": 0.8546841793074765,
+              "estimate": 0.9969848748409617
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.8862475720509009,
+              "cluster_effective_wilson_lower_95": 0.7085837051527296,
+              "conservative_lower_95": 0.7085837051527296,
+              "estimate": 0.8920685662113719
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.9096171346218945,
+              "cluster_effective_wilson_lower_95": 0.7376675368772458,
+              "conservative_lower_95": 0.7376675368772458,
+              "estimate": 0.9152925385796632
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.9558245529210231,
+              "cluster_effective_wilson_lower_95": 0.7982822307515729,
+              "conservative_lower_95": 0.7982822307515729,
+              "estimate": 0.9603132076238932
+            }
+          },
+          "bootstrap_valid": 748,
+          "cluster_effective_n": 16.59430361871614,
+          "clusters": 2328,
+          "positions": 3991
+        },
+        "both_ballots": 4200,
+        "full": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.9476323429981872,
+              "cluster_effective_wilson_lower_95": 0.7917261242080595,
+              "conservative_lower_95": 0.7917261242080595,
+              "estimate": 0.9522896283972955
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.8449106312721468,
+              "cluster_effective_wilson_lower_95": 0.6655217010082172,
+              "conservative_lower_95": 0.6655217010082172,
+              "estimate": 0.8520767615033762
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.8673760667560934,
+              "cluster_effective_wilson_lower_95": 0.691658285622933,
+              "conservative_lower_95": 0.691658285622933,
+              "estimate": 0.8742595935348423
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.9112587754569104,
+              "cluster_effective_wilson_lower_95": 0.7448975893433651,
+              "conservative_lower_95": 0.7448975893433651,
+              "estimate": 0.9172619672681113
+            }
+          },
+          "bootstrap_valid": 742,
+          "cluster_effective_n": 17.304960502490385,
+          "clusters": 2432,
+          "positions": 4200
+        },
+        "prediction_decidable": 4123,
+        "reference_agreed": 4030,
+        "weighted_reference_agreement_ceiling_for_full_score": 0.962678284453633,
+        "weighted_share_with_agreed_reference_and_prediction": 0.9551695842418915
+      },
+      "confirmed": {
+        "agreed_reference": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.45219839424937786,
+              "cluster_effective_wilson_lower_95": 0.2823907933812521,
+              "conservative_lower_95": 0.2823907933812521,
+              "estimate": 0.46282250885440707
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.42031832481790143,
+              "cluster_effective_wilson_lower_95": 0.25581424850709905,
+              "conservative_lower_95": 0.25581424850709905,
+              "estimate": 0.43069686850314665
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.42100171367780476,
+              "cluster_effective_wilson_lower_95": 0.2563043558965907,
+              "conservative_lower_95": 0.2563043558965907,
+              "estimate": 0.43129677018778767
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.4506619288544155,
+              "cluster_effective_wilson_lower_95": 0.281221066123108,
+              "conservative_lower_95": 0.281221066123108,
+              "estimate": 0.4614253893525846
+            }
+          },
+          "bootstrap_valid": 755,
+          "cluster_effective_n": 16.840977380823357,
+          "clusters": 2354,
+          "positions": 4030
+        },
+        "agreed_reference_and_prediction": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.9987184196141556,
+              "cluster_effective_wilson_lower_95": 0.846724429042764,
+              "conservative_lower_95": 0.846724429042764,
+              "estimate": 0.9995759476664493
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.9226827383828937,
+              "cluster_effective_wilson_lower_95": 0.7453436576109806,
+              "conservative_lower_95": 0.7453436576109806,
+              "estimate": 0.9301929406083282
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.9238360572785227,
+              "cluster_effective_wilson_lower_95": 0.7470485069426498,
+              "conservative_lower_95": 0.7470485069426498,
+              "estimate": 0.9314885718351154
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.9944520871120043,
+              "cluster_effective_wilson_lower_95": 0.8416726604225072,
+              "conservative_lower_95": 0.8416726604225072,
+              "estimate": 0.9965585338127149
+            }
+          },
+          "bootstrap_valid": 780,
+          "cluster_effective_n": 15.028998122196784,
+          "clusters": 1199,
+          "positions": 1844
+        },
+        "both_ballots": 4200,
+        "full": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.43487545202038247,
+              "cluster_effective_wilson_lower_95": 0.270004542361767,
+              "conservative_lower_95": 0.270004542361767,
+              "estimate": 0.445549178830487
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.4044933408593262,
+              "cluster_effective_wilson_lower_95": 0.24464684398217962,
+              "conservative_lower_95": 0.24464684398217962,
+              "estimate": 0.41462252249016124
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.4051935744162139,
+              "cluster_effective_wilson_lower_95": 0.2451146224919886,
+              "conservative_lower_95": 0.2451146224919886,
+              "estimate": 0.41520003481477225
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.4335501685018978,
+              "cluster_effective_wilson_lower_95": 0.2688888156850112,
+              "conservative_lower_95": 0.2688888156850112,
+              "estimate": 0.44420420222529583
+            }
+          },
+          "bootstrap_valid": 742,
+          "cluster_effective_n": 17.304960502490385,
+          "clusters": 2432,
+          "positions": 4200
+        },
+        "prediction_decidable": 1857,
+        "reference_agreed": 4030,
+        "weighted_reference_agreement_ceiling_for_full_score": 0.9626782844536331,
+        "weighted_share_with_agreed_reference_and_prediction": 0.44573819515229396
+      },
+      "numeric_gate_met": false,
+      "panel_type": "two independent model judgments, not a human gold standard",
+      "requires_independent_human_acceptance_for_human_claim": true
+    },
+    "preregistered_nonparliament_650_nested_not_additive": {
+      "candidate": {
+        "agreed_reference": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.9797915951152181,
+              "cluster_effective_wilson_lower_95": 0.9730194455188371,
+              "conservative_lower_95": 0.9730194455188371,
+              "estimate": 0.9870170622086966
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.8412054495125135,
+              "cluster_effective_wilson_lower_95": 0.830996692347909,
+              "conservative_lower_95": 0.830996692347909,
+              "estimate": 0.8633720929789238
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.8701077625526538,
+              "cluster_effective_wilson_lower_95": 0.8613472658991971,
+              "conservative_lower_95": 0.8613472658991971,
+              "estimate": 0.8912025535703894
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.9277076233944913,
+              "cluster_effective_wilson_lower_95": 0.919495157333674,
+              "conservative_lower_95": 0.919495157333674,
+              "estimate": 0.9429997986094968
+            }
+          },
+          "bootstrap_valid": 1200,
+          "cluster_effective_n": 362.50893099845183,
+          "clusters": 502,
+          "positions": 616
+        },
+        "agreed_reference_and_prediction": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.9901779097143119,
+              "cluster_effective_wilson_lower_95": 0.984380133917092,
+              "conservative_lower_95": 0.984380133917092,
+              "estimate": 0.9951435396595241
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.8479240161883369,
+              "cluster_effective_wilson_lower_95": 0.8385414755341911,
+              "conservative_lower_95": 0.8385414755341911,
+              "estimate": 0.8704805555515631
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.8768608320237258,
+              "cluster_effective_wilson_lower_95": 0.8692797107473683,
+              "conservative_lower_95": 0.8692797107473683,
+              "estimate": 0.8985401546443801
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.9377487148555008,
+              "cluster_effective_wilson_lower_95": 0.9283815299701118,
+              "conservative_lower_95": 0.9283815299701118,
+              "estimate": 0.9507638656078792
+            }
+          },
+          "bootstrap_valid": 1200,
+          "cluster_effective_n": 359.08332362020263,
+          "clusters": 498,
+          "positions": 611
+        },
+        "both_ballots": 650,
+        "full": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.9199627925347628,
+              "cluster_effective_wilson_lower_95": 0.91100450465724,
+              "conservative_lower_95": 0.91100450465724,
+              "estimate": 0.9353551413210118
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.7954626038917246,
+              "cluster_effective_wilson_lower_95": 0.7829261622214239,
+              "conservative_lower_95": 0.7829261622214239,
+              "estimate": 0.8181819311550739
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.822977104761447,
+              "cluster_effective_wilson_lower_95": 0.811079410027459,
+              "conservative_lower_95": 0.811079410027459,
+              "estimate": 0.8445557046147824
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.8745297762789873,
+              "cluster_effective_wilson_lower_95": 0.8643593020147666,
+              "conservative_lower_95": 0.8643593020147666,
+              "estimate": 0.8936418058673555
+            }
+          },
+          "bootstrap_valid": 1200,
+          "cluster_effective_n": 369.93244377996945,
+          "clusters": 525,
+          "positions": 650
+        },
+        "prediction_decidable": 636,
+        "reference_agreed": 616,
+        "weighted_reference_agreement_ceiling_for_full_score": 0.947658533103695,
+        "weighted_share_with_agreed_reference_and_prediction": 0.9399198246727622
+      },
+      "confirmed": {
+        "agreed_reference": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.4125405688375132,
+              "cluster_effective_wilson_lower_95": 0.40153861854717915,
+              "conservative_lower_95": 0.40153861854717915,
+              "estimate": 0.4438882492086987
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.3655419788345708,
+              "cluster_effective_wilson_lower_95": 0.3553668847246793,
+              "conservative_lower_95": 0.3553668847246793,
+              "estimate": 0.3967156632747049
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.36799163000244617,
+              "cluster_effective_wilson_lower_95": 0.35858371484858276,
+              "conservative_lower_95": 0.35858371484858276,
+              "estimate": 0.4000154549431173
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.4074503262142764,
+              "cluster_effective_wilson_lower_95": 0.3967032208244583,
+              "conservative_lower_95": 0.3967032208244583,
+              "estimate": 0.43896679949031975
+            }
+          },
+          "bootstrap_valid": 1200,
+          "cluster_effective_n": 362.50893099845183,
+          "clusters": 502,
+          "positions": 616
+        },
+        "agreed_reference_and_prediction": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.9896777491870634,
+              "cluster_effective_wilson_lower_95": 0.9810167152029318,
+              "conservative_lower_95": 0.9810167152029318,
+              "estimate": 0.9964138659147549
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.8591792025531132,
+              "cluster_effective_wilson_lower_95": 0.8502654180809532,
+              "conservative_lower_95": 0.8502654180809532,
+              "estimate": 0.8905236586396631
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.8666744326600286,
+              "cluster_effective_wilson_lower_95": 0.8586201326295275,
+              "conservative_lower_95": 0.8586201326295275,
+              "estimate": 0.8979308341593966
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.9722711186765562,
+              "cluster_effective_wilson_lower_95": 0.9644844193016056,
+              "conservative_lower_95": 0.9644844193016056,
+              "estimate": 0.9853664891289605
+            }
+          },
+          "bootstrap_valid": 1200,
+          "cluster_effective_n": 212.53064611709007,
+          "clusters": 244,
+          "positions": 275
+        },
+        "both_ballots": 650,
+        "full": {
+          "accuracy": {
+            "boundary": {
+              "bootstrap_percentile_lower_95": 0.3921907318253722,
+              "cluster_effective_wilson_lower_95": 0.3791621752462389,
+              "conservative_lower_95": 0.3791621752462389,
+              "estimate": 0.4206544871070828
+            },
+            "joint": {
+              "bootstrap_percentile_lower_95": 0.34705661936236604,
+              "cluster_effective_wilson_lower_95": 0.33556951835762955,
+              "conservative_lower_95": 0.33556951835762955,
+              "estimate": 0.3759509835181663
+            },
+            "lemma": {
+              "bootstrap_percentile_lower_95": 0.3510549495362861,
+              "cluster_effective_wilson_lower_95": 0.33860706901413723,
+              "conservative_lower_95": 0.33860706901413723,
+              "estimate": 0.3790780592502017
+            },
+            "upos": {
+              "bootstrap_percentile_lower_95": 0.3867310120924947,
+              "cluster_effective_wilson_lower_95": 0.37459750112197426,
+              "conservative_lower_95": 0.37459750112197426,
+              "estimate": 0.4159906332862202
+            }
+          },
+          "bootstrap_valid": 1200,
+          "cluster_effective_n": 369.93244377996945,
+          "clusters": 525,
+          "positions": 650
+        },
+        "prediction_decidable": 276,
+        "reference_agreed": 616,
+        "weighted_reference_agreement_ceiling_for_full_score": 0.9476585331036951,
+        "weighted_share_with_agreed_reference_and_prediction": 0.42216843973854395
+      },
+      "numeric_gate_met": false,
+      "panel_type": "two independent model judgments, not a human gold standard",
+      "requires_independent_human_acceptance_for_human_claim": true
+    }
+  },
+  "numeric": {
+    "blocks": 1425,
+    "documents": 233463,
+    "frozen_implementation_sha256": "f5be8140f99648b58118bc4e8b3a74829737394e51cf6caa3e3452a9126ff370",
+    "independent_ranked_json_against_both_official_exports_byte_mismatches": 0,
+    "independent_raw_matching_tables": 6,
+    "independent_window_sql_matching_including_metadata": 9,
+    "public_term_preflight_checked": 22905,
+    "public_term_preflight_flagged": 0,
+    "ranked_json_sha256": "8866a90ca384db6ab30f5649542205fd5f1c8a01e8fea88d45a4b24e5603c50f",
+    "source_recount_sha256": "73c553391cc458dd3a605d58c6ce2bd173c24189ca6a5e67b58bc56b7da4ade7",
+    "whole_sources_words": 46124167,
+    "windows": 23
+  },
+  "rank_robustness_conditional_on_fixed_named_candidate_lemmas": {
+    "10": {
+      "and_robust_to_extra_unassigned_occurrences_under_fixed_named_candidates": 4,
+      "published_top_k_members": 10,
+      "whose_conditional_worst_rank_le_k_in_all_named_candidate_lemmas": 4
+    },
+    "100": {
+      "and_robust_to_extra_unassigned_occurrences_under_fixed_named_candidates": 26,
+      "published_top_k_members": 100,
+      "whose_conditional_worst_rank_le_k_in_all_named_candidate_lemmas": 26
+    },
+    "1000": {
+      "and_robust_to_extra_unassigned_occurrences_under_fixed_named_candidates": 337,
+      "published_top_k_members": 1000,
+      "whose_conditional_worst_rank_le_k_in_all_named_candidate_lemmas": 341
+    },
+    "10000": {
+      "and_robust_to_extra_unassigned_occurrences_under_fixed_named_candidates": 3107,
+      "published_top_k_members": 10000,
+      "whose_conditional_worst_rank_le_k_in_all_named_candidate_lemmas": 3892
+    }
+  },
+  "thresholds_one_sided_95_lower": {
+    "lemma": 0.99,
+    "upos": 0.98
+  },
+  "unresolved_boundary_or_disagreement_policy": "Failure in full metric; conditional agreement views are descriptive only. Holdout is stratified, with whole clusters resampled. The nested 650 belong to the same 4200. Never add sample sizes."
+}
