@@ -1,0 +1,156 @@
+{
+  "dedup_by_package": [
+    {
+      "reason": "ambiguous_input_article_revision",
+      "records": 3047,
+      "source_package": "base",
+      "words": 3586905
+    },
+    {
+      "reason": "conflicting_original_ND_rights",
+      "records": 140,
+      "source_package": "base",
+      "words": 138875
+    },
+    {
+      "reason": "external_source_reuse",
+      "records": 1370,
+      "source_package": "base",
+      "words": 617465
+    },
+    {
+      "reason": "identical_text",
+      "records": 10246,
+      "source_package": "base",
+      "words": 758659
+    },
+    {
+      "reason": "missing_speech_recording_year_pending_provenance",
+      "records": 108,
+      "source_package": "base",
+      "words": 136753
+    },
+    {
+      "reason": "near_duplicate",
+      "records": 10465,
+      "source_package": "base",
+      "words": 3800441
+    },
+    {
+      "reason": "normalized_duplicate",
+      "records": 1882,
+      "source_package": "base",
+      "words": 144413
+    },
+    {
+      "reason": "same_id_duplicate",
+      "records": 107,
+      "source_package": "base",
+      "words": 84376
+    },
+    {
+      "reason": "identical_text",
+      "records": 1,
+      "source_package": "corpusC03",
+      "words": 7
+    },
+    {
+      "reason": "near_duplicate",
+      "records": 4,
+      "source_package": "corpusC03",
+      "words": 2096
+    }
+  ],
+  "final_live_crosscheck": {
+    "eligible_titles": 19305,
+    "full_comparisons": 1156,
+    "insufficient": 5,
+    "limit": "Live WikiProject title-and-passage match; historical LeXiK dump is not available from its aggregate. No blanket absence claim.",
+    "no_exact_title_found": 1333,
+    "physical_rows_removed": 2,
+    "titles_new_audit": 2494,
+    "titles_not_checked_against_current_wikipedia": 16811,
+    "verified_matches": 21,
+    "verified_matches_physically_present_in_C03": 2,
+    "words_removed": 604
+  },
+  "metadata_external_reuse_flags": {
+    "initial_clean_fragments_suppressed": 1370,
+    "origin_documents": 1256,
+    "words": 620689
+  },
+  "policy": {
+    "LeXiK": "No Wikipedia input accepted as a source. Current/live and declared-provenance checks; archived vintage of target not fully known.",
+    "Lexique": "All CEFC Frantext withheld; 218 historic Frantext novels linked to Lexique 3 livres. Historical bibliographic and private full-text coverage incomplete.",
+    "OpenSubtitles": "No subtitle corpus selected; external scripts may be quoted elsewhere and full works from historical corpus are unavailable.",
+    "frWaC": "No frWaC source used. Exact URL-and-content list from original crawl unavailable; early independent web sources might intersect.",
+    "reuse": "No source text was reconstructed from a frequency table."
+  },
+  "previous_frequency_lists": [
+    {
+      "bytes": 22631096,
+      "category": "subtitles",
+      "coverage": "unknown",
+      "cutoffIpm": null,
+      "homepage": "https://github.com/hermitdave/FrequencyWords",
+      "id": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "fr",
+      "lemmatization": "spaCy lookup",
+      "origin": "Hermit Dave Frequency Words / OpenSubtitles",
+      "rawDuplicateKeys": 0,
+      "records": 516386,
+      "sha256": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8",
+      "sourceVersion": "2018 / v8"
+    },
+    {
+      "bytes": 1744317,
+      "category": "normative",
+      "coverage": "unknown",
+      "cutoffIpm": null,
+      "homepage": "https://openlexicon.fr/datasets-info/Lexique383/README-Lexique.html",
+      "id": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "language": "fr",
+      "lemmatization": "Lexique lemma field",
+      "origin": "Lexique / livres",
+      "rawDuplicateKeys": 0,
+      "records": 39845,
+      "sha256": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671",
+      "sourceVersion": "3.83"
+    },
+    {
+      "bytes": 5149890,
+      "category": "web",
+      "coverage": "truncated",
+      "cutoffIpm": null,
+      "homepage": "https://wacky.sslmit.unibo.it/",
+      "id": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "language": "fr",
+      "lemmatization": "native lemma unigrams",
+      "origin": "WaCky frWaC",
+      "rawDuplicateKeys": 0,
+      "records": 119708,
+      "sha256": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c",
+      "sourceVersion": null
+    },
+    {
+      "bytes": 6031648,
+      "category": "web",
+      "coverage": "unknown",
+      "cutoffIpm": null,
+      "homepage": "https://hdl.handle.net/11403/lexik/v1.0",
+      "id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "language": "fr",
+      "lemmatization": "LeXiK lemma field",
+      "origin": "LeXiK / Wikipedia",
+      "rawDuplicateKeys": 0,
+      "records": 133902,
+      "sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "sourceVersion": "1.0"
+    }
+  ],
+  "recreated_old_verified_overlap_exclusions": 13,
+  "within_frozen_NFKC_casefold_space_collapsed": {
+    "duplicates": 0,
+    "unique": 233463
+  }
+}
