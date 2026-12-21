@@ -1,0 +1,37 @@
+{
+  "reconstructed_stage": "repeat full stratified selection from the base and corpusC03 prepared source catalogs/streams and immutable dedup ledger, then sealed release pass from its byte-identical result",
+  "selector_git_commit": "23680fd0cc027b4961a98c266da0cd4f10ad3836",
+  "selector_path": "corpora/french-mixed/pipeline/fr_balance.py",
+  "input_packages": [
+    "base",
+    "corpusC03"
+  ],
+  "explicitly_ignored": "abandoned C04 (never selected)",
+  "input_evidence_digests": {
+    "rights/all-local/explicit-flags.jsonl": "10e9763f6d31e3fc18045e9e6f08ffdeed440a8787df70fa5c088491f637475e",
+    "locks-c03/verified-wiki.jsonl": "e116301ebc940e6b7a9220c09f4a2c6cf03ef53f0331a4d05806e3181ed68abb",
+    "locks-c03/verified-or-pending-live-wiki.jsonl": "c221504488bc7c236cbd492c77fde40b6467e8e89135ceb84a529d8f4b685bd0",
+    "locks-c03/earlier-wiki.tsv": "87bfbc59ef0b809eebd829a68b060afa34fb34aac8ec1705cfaa9425d1f9ca78",
+    "science/Interal_FR_science_FINAL_R7.jsonl.zst": "d8be6072706728025d79b8ca7ce15fdca37807dadd0ace87208209ada1c810b7",
+    "locks-c03/fred-dates-v2.jsonl": "c0e5f9115277d6faa7434bb9223a373b4f7aea7fbc15c89d64722583f94de257",
+    "rights/provisional-ids.jsonl": "e681c31b17059a6c2fa104baac56686918822a5655bc86284f6791a3deba8454"
+  },
+  "selected_id_chain_sha256": "755d7c5a3c58e6341e169d5c97f7c1501b08052abaf18a86a00ec701477b41c8",
+  "reselected_parent_sha256": "3d337327b102d4bba3e5b3940faf41052f790ba1c617159adfcffd3d0f1bffe0",
+  "reselected_parent_bytes": 114343513,
+  "reselected_final_sha256": "a3eb010a995809512662c7afc0c47b8c30f28638d29dc864a913a5acc8acbbb4",
+  "reselected_final_bytes": 114341041,
+  "original_private_and_repeat_parent_cmp": true,
+  "original_private_and_repeat_frozen_cmp": true,
+  "independent_final_recount": {
+    "words": 46124167,
+    "rows": 233463,
+    "source_names": 98
+  },
+  "sqlite_plan_is_not_the_release": {
+    "replay_sha": "69be05f3bda7a4b5a9fece5f43b627f17d307cbc77279d90f2aceb301aa92637",
+    "baseline_sha": "69be05f3bda7a4b5a9fece5f43b627f17d307cbc77279d90f2aceb301aa92637",
+    "binary_identity": true
+  },
+  "not_claimed": "Byte identity re-downloading mutable third-party websites is not tested. Input objects, frozen text and release are content-addressed."
+}
