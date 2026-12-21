@@ -1,0 +1,180 @@
+{
+  "revision": "French mixed R5 guarded experimental",
+  "candidate_contract_sha256": "82947fbcdbe3c9c80c3023aaaebcd22d692bf9ee50423f88c04d5e75905b7f63",
+  "corpus_sha256": "a3eb010a995809512662c7afc0c47b8c30f28638d29dc864a913a5acc8acbbb4",
+  "documents": 233463,
+  "original_surface_words": 46124167,
+  "blocks": 1425,
+  "denominator": 49652906,
+  "R4_confirmed": 22970558,
+  "R5_confirmed": 22993216,
+  "R5_unresolved": 26659690,
+  "native_exact_relabels": 90,
+  "speech_euh_same_label_admissions": 22656,
+  "total_confirmed_gain": 22658,
+  "frozen_primary_POS_uncertainty": true,
+  "ranked_lemmas": 22905,
+  "withheld_due_to_POS_uncertainty": 8240,
+  "abbreviation_candidates_not_applied": 53198,
+  "abbreviation_reason": "bulk-list contamination; no bulk admission or relabeling",
+  "dictionary_rekey_diagnostics_applied": false,
+  "experimental": true,
+  "old_global_99_98_certified": false,
+  "ranking_sha256": "364ec62763121d6e0ec15766c6546f4ab23e6bdf77045545a5143ce43445a0e5",
+  "ranking_bytes": 830380,
+  "export_A_audit_sha256": "ae3688d29d6c109f24b64af7e0f5151df92b18f0d810e8f74e0d9cf4b7fa4fdf",
+  "export_B_audit_sha256": "ae3688d29d6c109f24b64af7e0f5151df92b18f0d810e8f74e0d9cf4b7fa4fdf",
+  "export_A_manifest_sha256": "58e57f86867208130637faebe5a9c0537e44e312afbb18d3df3af9f52a98609c",
+  "export_B_manifest_sha256": "58e57f86867208130637faebe5a9c0537e44e312afbb18d3df3af9f52a98609c",
+  "final_corpus_coverage_sha256": "2814764fd386322bacafb5b4b37c972c8fc69bc72c7232984b3ebcc8ec021d14",
+  "same_verified_export": true,
+  "ranking_vs_R4": {
+    "common_lemmas": 22905,
+    "new_lemmas": 0,
+    "removed_lemmas": 0,
+    "changed_IPM": 3,
+    "changed_rank": 2,
+    "max_absolute_delta_IPM": "0.020140",
+    "euh_in_R4_ranked": false,
+    "euh_in_R5_ranked": false
+  },
+  "euh_note": "All 22,656 new euh witnesses affect only lemma×POS evidence, not the primary-POS JSON. Euh is absent from both R4 and R5 rankings.",
+  "scopes": {
+    "B1": {
+      "authenticated_safe_aggregate_sha256": "e182afe05e58a3ef68931d8efdef1aad46ebd317aeae2322a742027e064b6cef",
+      "parent_job_sha256": "1d46e8550b55fd223faddb57d371adae83d6ce84ed7b16ca5d3f2ce9e8a52420",
+      "derived_coordinator_go_sha256": "17939fa25a2ca0f61ce40eddb5018b804a3acbfce2abb09e1f9b3158c05c1210",
+      "R5_recipe_sha256": {
+        "R5_overlay": "4010cba5ea0e6b2d7537714f0fe8f2b564d000a86900b53cd1d76aa713b8d6d0",
+        "R5_counters": "ef068f02ecfd448636c3e9931429b84811732da31ed2dbdac1b745034ed9759c",
+        "R5_replay_proof": "b613c61e6cc92bb538d00ac2af1b94853c40876226d3457369e56d2a8baff45b",
+        "R5_tests": "40c62e0d4a7c13a190b2766a4d104ee275af8d774d513fcc0e078a1630d360fb",
+        "R4_evidence": "865ac426dc029adb550ac7f1e7e881395a1102bcbe0d5f07a99455575c58ba39",
+        "R4_implementation": "f5be8140f99648b58118bc4e8b3a74829737394e51cf6caa3e3452a9126ff370"
+      },
+      "scope": "B1",
+      "sampling": "non-parliamentary blind sample; no parliamentary extrapolation",
+      "reference": "two independent model judgments; not human acceptance",
+      "positions": 4200,
+      "clusters": 1981,
+      "bootstrap_valid": 1200,
+      "reference_agreement": 4006,
+      "candidate_R4_present": 4106,
+      "candidate_R5_present": 4106,
+      "strict_paired": {
+        "lemma": {
+          "R4": 0.8626706846536875,
+          "R5": 0.8626706846536875,
+          "delta_percentage_points": 0.0,
+          "paired_delta_95_interval_percentage_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "upos": {
+          "R4": 0.8949791607979722,
+          "R5": 0.8949791607979722,
+          "delta_percentage_points": 0.0,
+          "paired_delta_95_interval_percentage_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "R4": 0.8352221946095995,
+          "R5": 0.8352221946095995,
+          "delta_percentage_points": 0.0,
+          "paired_delta_95_interval_percentage_points": [
+            0.0,
+            0.0
+          ]
+        },
+        "boundary": {
+          "R4": 0.9391670875150298,
+          "R5": 0.9391670875150298,
+          "delta_percentage_points": 0.0,
+          "paired_delta_95_interval_percentage_points": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "target_95_two_marginals_point_met": false,
+      "strict_joint_point": 0.8352221946095995,
+      "strict_joint_note": "descriptive, not the two-marginal user gate",
+      "marginal_old_99_98_lower_bounds_reached_in_this_scope": false,
+      "strict_R5_conservative_lower_95": {
+        "lemma": 0.8278936056796938,
+        "upos": 0.8633324101886439,
+        "joint": 0.7982492378689582
+      }
+    },
+    "P1": {
+      "authenticated_safe_aggregate_sha256": "e8dd288f7957ef38a6fe41dde888de4c84ebd14c5349e47627d2e7e203a704bf",
+      "parent_job_sha256": "4210dcadebba85732d6321c9a92106579cf750dea46b59a39cbb513ad4e999cb",
+      "derived_coordinator_go_sha256": "81c9996d8f97c542bb3822308b236b601ab7211b8ca21143405fa2782b8ffd64",
+      "R5_recipe_sha256": {
+        "R5_overlay": "4010cba5ea0e6b2d7537714f0fe8f2b564d000a86900b53cd1d76aa713b8d6d0",
+        "R5_counters": "ef068f02ecfd448636c3e9931429b84811732da31ed2dbdac1b745034ed9759c",
+        "R5_replay_proof": "b613c61e6cc92bb538d00ac2af1b94853c40876226d3457369e56d2a8baff45b",
+        "R5_tests": "40c62e0d4a7c13a190b2766a4d104ee275af8d774d513fcc0e078a1630d360fb",
+        "R4_evidence": "865ac426dc029adb550ac7f1e7e881395a1102bcbe0d5f07a99455575c58ba39",
+        "R4_implementation": "f5be8140f99648b58118bc4e8b3a74829737394e51cf6caa3e3452a9126ff370"
+      },
+      "scope": "P1",
+      "sampling": "parliamentary sitting-disjoint sample, not speaker-independent",
+      "reference": "two independent model judgments; not human acceptance",
+      "positions": 420,
+      "clusters": 420,
+      "bootstrap_valid": 0,
+      "reference_agreement": 416,
+      "candidate_R4_present": 419,
+      "candidate_R5_present": 419,
+      "strict_paired": {
+        "lemma": {
+          "R4": 0.8995337088359953,
+          "R5": 0.8995337088359953,
+          "delta_percentage_points": 0.0,
+          "paired_delta_95_interval_percentage_points": [
+            null,
+            null
+          ]
+        },
+        "upos": {
+          "R4": 0.9571859339760117,
+          "R5": 0.9571859339760117,
+          "delta_percentage_points": 0.0,
+          "paired_delta_95_interval_percentage_points": [
+            null,
+            null
+          ]
+        },
+        "joint": {
+          "R4": 0.8766625790327215,
+          "R5": 0.8766625790327215,
+          "delta_percentage_points": 0.0,
+          "paired_delta_95_interval_percentage_points": [
+            null,
+            null
+          ]
+        },
+        "boundary": {
+          "R4": 0.9870372712847345,
+          "R5": 0.9870372712847345,
+          "delta_percentage_points": 0.0,
+          "paired_delta_95_interval_percentage_points": [
+            null,
+            null
+          ]
+        }
+      },
+      "target_95_two_marginals_point_met": false,
+      "strict_joint_point": 0.8766625790327215,
+      "strict_joint_note": "descriptive, not the two-marginal user gate",
+      "marginal_old_99_98_lower_bounds_reached_in_this_scope": null,
+      "strict_R5_conservative_lower_95": null
+    }
+  },
+  "P1_status": "authenticated and reported separately",
+  "interpretation": "Frequency values are lower bounds on attested occurrences with the unchanged full lexical denominator. The experimental release does not certify the old global thresholds or authorize an index change."
+}

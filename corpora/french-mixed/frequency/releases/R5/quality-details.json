@@ -1,0 +1,156 @@
+{
+  "R4_vs_R5": "Same frozen scope, weights, strict labels and scoring. No exact relabel overlapped either protected panel; paired change is zero, not a claim that the release corrections were false.",
+  "score_source": "Two independently sealed model reviews; no human validation. Comparisons in B1 and P1 are scope-specific, never pooled here.",
+  "failure_taxonomy_strict": {
+    "B1": {
+      "aggregate_sha256": "94f2cced8ef25f3cc35c6678d8eb3634ad63ea73f64b50dcb1aa363a5c778029",
+      "cap_when_references_disagree": 0.953441842477472,
+      "R4": {
+        "boundary": {
+          "positions": 21,
+          "weighted_share": 0.005333552806912128
+        },
+        "correct_joint": {
+          "positions": 3525,
+          "weighted_share": 0.8352221946095848
+        },
+        "lemma_and_upos": {
+          "positions": 68,
+          "weighted_share": 0.016739436672969496
+        },
+        "lemma_only": {
+          "positions": 245,
+          "weighted_share": 0.05975696618837252
+        },
+        "no_answer": {
+          "positions": 34,
+          "weighted_share": 0.008941202155552977
+        },
+        "reference_abstain": {
+          "positions": 95,
+          "weighted_share": 0.022629057092287398
+        },
+        "reference_disagree": {
+          "positions": 99,
+          "weighted_share": 0.023929100430219324
+        },
+        "upos_only": {
+          "positions": 113,
+          "weighted_share": 0.027448490044087868
+        }
+      },
+      "R5": {
+        "boundary": {
+          "positions": 21,
+          "weighted_share": 0.005333552806912128
+        },
+        "correct_joint": {
+          "positions": 3525,
+          "weighted_share": 0.8352221946095848
+        },
+        "lemma_and_upos": {
+          "positions": 68,
+          "weighted_share": 0.016739436672969496
+        },
+        "lemma_only": {
+          "positions": 245,
+          "weighted_share": 0.05975696618837252
+        },
+        "no_answer": {
+          "positions": 34,
+          "weighted_share": 0.008941202155552977
+        },
+        "reference_abstain": {
+          "positions": 95,
+          "weighted_share": 0.022629057092287398
+        },
+        "reference_disagree": {
+          "positions": 99,
+          "weighted_share": 0.023929100430219324
+        },
+        "upos_only": {
+          "positions": 113,
+          "weighted_share": 0.027448490044087868
+        }
+      }
+    },
+    "P1": {
+      "aggregate_sha256": "a294021dc42fdb41e6697bd4fcfa09239976471429bc2b888888c3c0866093ab",
+      "cap_when_references_disagree": 0.9897792061820607,
+      "R4": {
+        "boundary": {
+          "positions": 1,
+          "weighted_share": 0.0009283621927382676
+        },
+        "correct_joint": {
+          "positions": 371,
+          "weighted_share": 0.8766625790327206
+        },
+        "lemma_and_upos": {
+          "positions": 3,
+          "weighted_share": 0.006980207505449108
+        },
+        "lemma_only": {
+          "positions": 32,
+          "weighted_share": 0.08052335494329017
+        },
+        "no_answer": {
+          "positions": 1,
+          "weighted_share": 0.0018135727045887873
+        },
+        "reference_disagree": {
+          "positions": 4,
+          "weighted_share": 0.010220793817938766
+        },
+        "upos_only": {
+          "positions": 8,
+          "weighted_share": 0.022871129803273736
+        }
+      },
+      "R5": {
+        "boundary": {
+          "positions": 1,
+          "weighted_share": 0.0009283621927382676
+        },
+        "correct_joint": {
+          "positions": 371,
+          "weighted_share": 0.8766625790327206
+        },
+        "lemma_and_upos": {
+          "positions": 3,
+          "weighted_share": 0.006980207505449108
+        },
+        "lemma_only": {
+          "positions": 32,
+          "weighted_share": 0.08052335494329017
+        },
+        "no_answer": {
+          "positions": 1,
+          "weighted_share": 0.0018135727045887873
+        },
+        "reference_disagree": {
+          "positions": 4,
+          "weighted_share": 0.010220793817938766
+        },
+        "upos_only": {
+          "positions": 8,
+          "weighted_share": 0.022871129803273736
+        }
+      }
+    }
+  },
+  "secondary_P1_independence_observer": {
+    "aggregate_sha256": "9af7e2a1beafb6a42ccb8d44a0781dd433fe0c3b3bcce34a719b8093d4b1e3fe",
+    "positions": 420,
+    "agreed_with_each_original": 414,
+    "agreed_with_both_originals": 412,
+    "role": "Model cross-check only. Its judgments do not enter the original score."
+  },
+  "checkpoints": {
+    "completion_sha256": "6068399de6d6dea502f8a902f34d49c7218454ea9375d0ea5aaf5c3e3c410322",
+    "exact_source_span_replay_sha256": "1bb43fc78e033ae14746d90582b9206494e3a13457288ce2b676ee7bbad31efe",
+    "same_ranked_JSON_independent_writes": 2,
+    "scope_ipm_rows_checked_across_two_builds": 2165236,
+    "jointly_sorted_output_invariants_verified": true
+  }
+}
