@@ -1,0 +1,43 @@
+{
+  "code_sha256": {
+    "fr_freeze_c03.py": "318bf90302ba12da49f7a280bc5c3e5f14d7df4d1bca111be90eb60a950a40a9",
+    "fr_lock_evaluation.py": "3ae0ffd48ebbf100f0d3e5f871d3adb420dceb44b17bd3f4d6c7e9004e73cf9e",
+    "fr_screen.py": "6accb16d04f94d0737ccd34589fa66c9486e7f7cd51bdb886f80c4f7f3992f86",
+    "fr_verify_corpus.py": "72298b7f5b8882750ffef828767d88f8eff6c1cdfff7b90017729b9d555fe451",
+    "fr_work_boundaries.py": "c19908d5c065c0bd4ec33704f62570482af32b193c4a0970bd0e6432d89b21ce"
+  },
+  "corpus": {
+    "bytes": 114341041,
+    "file": "fr_mixed_46124167.jsonl.zst",
+    "records": 233463,
+    "sha256": "a3eb010a995809512662c7afc0c47b8c30f28638d29dc864a913a5acc8acbbb4",
+    "words": 46124167
+  },
+  "field_note": "Independent source, rights and chronology summaries are not a guarantee of blanket clearance or zero undetected overlap.",
+  "format": "Interal French mixed corpus standalone, sealed C03, 1.0",
+  "frequency_work_separate": true,
+  "parent_c03": {
+    "records": 233466,
+    "sha256": "3d337327b102d4bba3e5b3940faf41052f790ba1c617159adfcffd3d0f1bffe0",
+    "words": 46125253
+  },
+  "public_package_member_sha256": {
+    "fr_mixed_build.py": "84aae4bf9ab9b35c558bf15f8f8da7137848fb00dbb64b83663379800fe069ed",
+    "fr_mixed_cefc_audit.json": "be805f580af3efc57f759791f2ba8a5bcfb40c6b2b79c502bd0222d4f29d5cad",
+    "fr_mixed_overlap.json": "7fe4fa0195bca7b4ee61925cef9aed298a3a7249a3ddf9111b92f4f8c01e7dea",
+    "fr_mixed_report.md": "aac754297faf707b87a862ed63a4c1f8f4cc701a328105cdc9b433ffc63ec315",
+    "fr_mixed_sources.json": "296a9f8a6c9d7f3012ccb10f3aa29f9df85066eb70471d9f75033efdfbfd8533",
+    "fr_mixed_statistics.json": "d7d612c0e699384df8ea596a36d0f58d1d6f958e083bd7a5bc534e8cbc0e9de7",
+    "fr_release_audit.py": "54b5a5347cdbcfcc4e9c7ceb83968d8dc689484576a7decc4e226d3e1eb6e707"
+  },
+  "replay": "python fr_mixed_build.py AUTHORIZED_C03_PARENT.zst EMPTY_OUTPUT_DIRECTORY",
+  "reproducibility": "Two separate writes from the preserved C03 parent matched the reported SHA and byte-for-byte cmp. Public sources may have changed; runs from current online pages are not attested identical.",
+  "software": {
+    "libzstd": "1.5.7",
+    "python": "3.12.16",
+    "python_regex": "2026.12.19",
+    "zstandard": "0.25.0"
+  },
+  "surface_stage_complete": true,
+  "target_policy": "Accumulate useful documented material; 50,000,000 explicitly nonmandatory on 2026-12-21. No surrogate words."
+}
