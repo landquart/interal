@@ -1,0 +1,20 @@
+{
+  "good": {
+    "docs": 23,
+    "expected_chunks": 25,
+    "calls": 6,
+    "lexical_fixture_units": 32823
+  },
+  "drop": {
+    "detected": true,
+    "error": "zip() argument 3 is shorter than arguments 1-2"
+  },
+  "empty": {
+    "detected": true,
+    "error": "(9000, 'test-d09', 0, 'no lexical coverage')"
+  },
+  "legacy_failure_reproduced": {
+    "detected": true,
+    "error": "('missing or duplicated source chunks', 8, 25)"
+  }
+}
