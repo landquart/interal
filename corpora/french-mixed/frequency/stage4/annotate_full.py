@@ -25,7 +25,7 @@ def one(job):
   step=0; completed_chunks=0
   while step<len(chunks):
    batch_end=step; size=0
-   while batch_end<len(chunks) and (batch_end==step or (batch_end<step+35 and size+len(chunks[batch_end])<=48000)):
+   while batch_end<len(chunks) and (batch_end==step or (batch_end<step+35 and (4<=b<=19 or size+len(chunks[batch_end])<=48000))):
     size+=len(chunks[batch_end]);batch_end+=1
    predictions=pipe.bulk_process(chunks[step:batch_end])
    completed_chunks+=len(predictions)
