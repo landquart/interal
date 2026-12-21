@@ -1,0 +1,66 @@
+{
+  "among_exact_reviewer_agreement": {
+    "char_only": 50,
+    "fast_only": 17,
+    "neither": 39
+  },
+  "component_agreement": {
+    "char_POS_correct": 55,
+    "char_lemma_correct": 91,
+    "fast_POS_correct": 21,
+    "fast_lemma_correct": 79
+  },
+  "exact_label_status": {
+    "at_least_one_abstention": 14,
+    "different_reviewer_labels": 7,
+    "joint_exact_two_model_labels": 106
+  },
+  "input_sha256": {
+    "address-key-coordinator-only.jsonl": "d88bfd16bf3ffc1f25d86aae622aa79881836714ace6dea8adebe1d652603fc0",
+    "contexts-blind.jsonl": "db601f2bfa8c297aa6504c85cd6999569d95655e8b57012b5c30bb53c25ae12c",
+    "seat-a.jsonl": "d2086b57c2b7a3b7ec681fc700a6a3c75f968eae54d30ad15c7c7ca402241c19",
+    "seat-b.jsonl": "5afe235a2ab700a8dfdc66a94137571453e974b17690590ab6a5e1349aeb1208"
+  },
+  "oriented": "Fast/Char excerpt contexts may differ from full production document; only exact native offsets are eligible for a target-specific case review. Do not select or claim overall model superiority on this disagreement-only diagnostic.",
+  "reviewers": "two separate model sessions, not human annotations",
+  "role": "development-only deliberately enriched for model errors; no representative corpus correctness, no changes to frozen R4, no use of Stage7 holdouts",
+  "seats": {
+    "a_abstentions": 11,
+    "b_abstentions": 11
+  },
+  "seed_N": 4740,
+  "seed_documents": 180,
+  "selected_disagreements": 127,
+  "taxonomy_by_genre": {
+    "discussion": {
+      "char_only": 10,
+      "fast_only": 3,
+      "neither": 7
+    },
+    "encyclopedia": {
+      "char_only": 7,
+      "fast_only": 5,
+      "neither": 19
+    },
+    "fiction": {
+      "char_only": 10,
+      "fast_only": 4,
+      "neither": 4
+    },
+    "news": {
+      "char_only": 4,
+      "fast_only": 2,
+      "neither": 1
+    },
+    "science_official": {
+      "char_only": 7,
+      "fast_only": 1,
+      "neither": 3
+    },
+    "speech": {
+      "char_only": 12,
+      "fast_only": 2,
+      "neither": 5
+    }
+  }
+}
