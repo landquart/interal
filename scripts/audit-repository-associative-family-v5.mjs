@@ -395,7 +395,7 @@ for (let index = 0; index < 256; index += 1) {
         assert(value.lemma_id && !seen.has(value.lemma_id), `${language} duplicate/invalid member ${id}`);
         assert(typeof value.word === 'string' && value.word, `${language} missing member word ${id}`);
         assert(typeof value.search_form === 'string' && value.search_form, `${language} missing search form ${id}`);
-        assert(Number.isFinite(value.frequency_score) && value.frequency_score >= 0 && value.frequency_score <= 100, `${language} invalid frequency ${id}`);
+        assert((Number.isFinite(value.frequency_score) && value.frequency_score >= 0 && value.frequency_score <= 100) || (manifest.frequency_profile?.revision === '30-r1' && value.frequency_score === null && Number.isFinite(value.frequency_interval?.min) && Number.isFinite(value.frequency_interval?.max) && 0 <= value.frequency_interval.min && value.frequency_interval.min <= value.frequency_interval.max && value.frequency_interval.max <= 100.000000001), `${language} invalid frequency ${id}`);
         assert(Array.isArray(value.sources) && value.sources.length, `${language} missing sources ${id}`);
         assert(Array.isArray(value.components) && value.components.length, `${language} missing components ${id}`);
         for (const component of value.components) assert(component.canonical_candidate && component.evidence?.length, `${language} missing component evidence ${id}`);

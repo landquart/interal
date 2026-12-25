@@ -1,0 +1,14 @@
+const REPO=process.env.GITHUB_WORKSPACE||process.env.INTERAL_REPO;if(!REPO)throw Error('Set INTERAL_REPO to the input checkout');
+import fs from 'node:fs';import path from 'node:path';import readline from 'node:readline';
+const l=process.argv[2],base=REPO+'/associativvordes',old=base+'/search-index',dest='staged/search-index';
+const {buildSearchForm}=await import(base+'/js/search-normalizer.js'),{anchoredPostingKeys}=await import(base+'/js/affix-boundary-index.js');
+const {LANGUAGE_SOURCES}=await import(REPO+'/associativvordes/js/config-frequency-sources.js');
+const get=p=>JSON.parse(fs.readFileSync(p)),put=(p,x)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(x)+'\n')};
+const original=get(old+'/manifest.json').languages[l],sources=Object.entries(LANGUAGE_SOURCES[l]).flatMap(([category,items])=>items.map(s=>{const file=s.file||s;return {category,file,id:category+'/'+file,...(s.complete===false?{complete:false}:{})}}));let id=0,buf=[],entry_blocks=[],prior=[],extra=new Map();const bucket=(k,n)=>{let h=2166136261;for(const x of k){h^=x.codePointAt(0);h=Math.imul(h,16777619)}return((h>>>0)%n).toString(16).padStart(2,'0')};
+function flush(){let first=id-buf.length,file=l+'/entries/'+String(entry_blocks.length).padStart(6,'0')+'.json';put(dest+'/'+file,{first_id:first,entries:buf});entry_blocks.push({file,first_id:first,entries:buf.length});buf=[];}
+for await(const line of readline.createInterface({input:fs.createReadStream(l+'.profiles.ndjson')})){const [j,w,a,v,lo,hi]=JSON.parse(line);if(j!==id)throw Error('id');const pairs=a.flatMap((x,i)=>x===null?[]:[[i,x]]);let row;
+if(j<original.entries){if(j%original.block_size===0)prior=get(old+'/'+original.entry_blocks[Math.floor(j/original.block_size)].file).entries;row=prior[j%original.block_size].slice(0,4);}
+else{const sf=buildSearchForm(w);row=[w,null,sf===w?null:sf,null];for(const n of [1,2,3])for(const k of anchoredPostingKeys(sf,l,n)){const dir=n+'/'+bucket(k,original.postings[n].bucket_count);if(!extra.has(dir))extra.set(dir,new Map());let m=extra.get(dir);if(!m.has(k))m.set(k,[]);m.get(k).push(j);}}
+buf.push([...row,v,pairs,[lo,hi]]);id++;if(buf.length===original.block_size)flush();}if(buf.length)flush();
+const postings=structuredClone(original.postings);for(const n of [1,2,3]){const names=new Set([...postings[n].buckets,...[...extra.keys()].filter(x=>x.startsWith(n+'/')).map(x=>x.split('/')[1])]);postings[n].buckets=[...names].sort();for(const b of names){const rel=l+'/postings/'+n+'/'+b+'.json',p=fs.existsSync(old+'/'+rel)?get(old+'/'+rel):{};for(const [k,ids] of extra.get(n+'/'+b)||[]){const prev=p[k]||[];let last=prev.reduce((a,b)=>a+b,0);for(const j of ids){if(j<=last&&prev.length)throw Error('delta order');prev.push(j-last);last=j;}p[k]=prev;}put(dest+'/'+rel,p);}}
+put(dest+'/'+l+'/staging-manifest.json',{entries:id,sources,source_files:sources.map(s=>s.id),entry_blocks,postings,block_size:original.block_size});

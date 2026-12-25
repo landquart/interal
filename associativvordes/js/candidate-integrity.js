@@ -19,6 +19,7 @@ function finiteFrequency(candidate) {
     candidate?.frequencyProfile?.frequency_score
   ];
   for (const value of values) {
+    if (value == null) continue;
     const score = Number(value);
     if (Number.isFinite(score)) return score;
   }
@@ -82,7 +83,7 @@ export function deterministicCandidateRejection(candidate, language, root, evide
   if (knownNonwords?.has(spellingKey(candidate?.word))) return { reason: 'known_nonword' };
 
   const score = finiteFrequency(candidate);
-  if (!Number.isFinite(score)) return { reason: 'frequency_score_missing' };
+  if (!Number.isFinite(score)) return Number.isFinite(candidate?.frequency_interval?.min) && Number.isFinite(candidate?.frequency_interval?.max) ? null : { reason: 'frequency_score_missing' };
 
   const exactSpelling = strongestOtherLanguage(evidence?.spelling?.get(spellingKey(candidate?.word)), language);
   if (

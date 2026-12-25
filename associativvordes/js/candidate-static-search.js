@@ -126,17 +126,30 @@ function categoryBreakdownFromSources(sources) {
   return output;
 }
 
+function staticCategoryProfile(dictionary, pairs) {
+  const observations = new Map(pairs), result = {};
+  for (const category of CATEGORY_ORDER) {
+    const ids = dictionary.map((s,i)=>[s,i]).filter(([s])=>s.category===category);
+    if (!ids.length) continue;
+    const ipm_values = ids.map(([s,i])=>observations.get(i) ?? (s.complete===false || /min\d+|top\d+/i.test(s.file) ? null : 0));
+    const category_ipm=meanNonZero(ipm_values), category_score=ipmToScore(category_ipm);
+    result[category]={ipm_values, category_ipm, category_score};
+  }
+  return result;
+}
 function decodeCompactEntry(record, sourceDictionary, language, index, context) {
-  if (!Array.isArray(record) || record.length !== 6) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} has an invalid shape.`, { language });
+  if (!Array.isArray(record) || ![6, 7].includes(record.length)) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} has an invalid shape.`, { language });
   const [word, normalizedValue, searchFormValue, rank, frequencyScore, sourcePairs] = record;
   const normalized = normalizedValue == null ? String(word || '').trim().toLowerCase().normalize('NFC') : normalizedValue;
   const searchForm = searchFormValue == null ? buildSearchForm(normalized) : searchFormValue;
-  if (typeof word !== 'string' || !word || typeof normalized !== 'string' || !normalized || typeof searchForm !== 'string' || !searchForm || !(rank === null || (Number.isInteger(rank) && rank > 0)) || typeof frequencyScore !== 'number' || !Number.isFinite(frequencyScore) || frequencyScore < 0 || frequencyScore > 100 || !Array.isArray(sourcePairs) || !sourcePairs.length) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} is invalid.`, { language });
+  if (typeof word !== 'string' || !word || typeof normalized !== 'string' || !normalized || typeof searchForm !== 'string' || !searchForm || !(rank === null || (Number.isInteger(rank) && rank > 0)) || !(Number.isFinite(frequencyScore) && frequencyScore >= 0 && frequencyScore <= 100 || record.length === 7 && frequencyScore === null) || !Array.isArray(sourcePairs) || !sourcePairs.length) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} is invalid.`, { language });
+  const interval = record[6];
+  if (record.length === 7 && !(Array.isArray(interval) && interval.length === 2 && interval.every(x => Number.isFinite(x) && x >= 0 && x <= 100.000000001) && interval[0] <= interval[1])) throw context.makeError(context.codes.SHARD_INVALID, 'Invalid F interval', {language});
   const sources = sourcePairs.map(pair => {
     if (!Array.isArray(pair) || pair.length !== 2 || !Number.isInteger(pair[0]) || pair[0] < 0 || pair[0] >= sourceDictionary.length || typeof pair[1] !== 'number' || !Number.isFinite(pair[1]) || pair[1] < 0) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} source is invalid.`, { language });
     return { ...sourceDictionary[pair[0]], ipm: pair[1] };
   });
-  return { word, normalized, search_form: searchForm, rank, frequency_score: frequencyScore, category_breakdown: categoryBreakdownFromSources(sources), sources };
+  return { word, normalized, search_form: searchForm, rank, frequency_score: frequencyScore, ...(interval ? {frequency_interval:{min:interval[0],max:interval[1]}} : {}), category_breakdown: interval ? staticCategoryProfile(sourceDictionary, sourcePairs) : categoryBreakdownFromSources(sources), sources };
 }
 
 function blockForId(info, id) {

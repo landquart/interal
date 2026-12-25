@@ -35,7 +35,7 @@ function validateEntry(entry, language, diagnostics) {
   if (typeof entry.search_form !== 'string' || !entry.search_form.trim()) return reject(diagnostics, 'search_form_empty'), false;
   if (!Array.isArray(entry.sources)) return reject(diagnostics, 'sources_missing'), false;
   if (entry.sources.length === 0) return reject(diagnostics, 'sources_empty'), false;
-  if (typeof entry.frequency_score !== 'number' || !Number.isFinite(entry.frequency_score)) return reject(diagnostics, 'frequency_score_not_finite'), false;
+  if (!Number.isFinite(entry.frequency_score) && !(entry.frequency_score === null && Number.isFinite(entry.frequency_interval?.min) && Number.isFinite(entry.frequency_interval?.max))) return reject(diagnostics, 'frequency_score_not_finite'), false;
   if (entry.frequency_score < 0 || entry.frequency_score > 100) return reject(diagnostics, 'frequency_score_out_of_range'), false;
   const storedLanguage = entryLanguage(entry);
   if (storedLanguage != null && language != null && String(storedLanguage) !== String(language)) return reject(diagnostics, 'language_mismatch'), false;

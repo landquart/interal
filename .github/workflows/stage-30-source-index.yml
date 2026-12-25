@@ -1,0 +1,49 @@
+name: Verify and stage 30-source production index
+on:
+  push:
+    branches: [audit/production-index-30-20261225]
+    paths: ['.github/workflows/stage-30-source-index.yml']
+permissions: {contents: write}
+concurrency: {group: production-index-30-staging, cancel-in-progress: false}
+jobs:
+  build:
+    if: github.repository == 'landquart/interal' && github.event.repository.private == false && github.ref == 'refs/heads/audit/production-index-30-20261225'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v6
+        with: {ref: '${{ github.sha }}', fetch-depth: 1, show-progress: false}
+      - name: Build independently of previously materialized results
+        shell: bash
+        run: |
+          set -euo pipefail
+          S="$GITHUB_WORKSPACE/scripts/production-frequency-refresh"
+          export NODE_OPTIONS=--max-old-space-size=4096 INDEX_BUILD_DATE="$(git show -s --format=%cI HEAD)"
+          mkdir "$RUNNER_TEMP/index30"
+          cd "$RUNNER_TEMP/index30"
+          for l in ru en de fr es it; do
+            node "$S/pilot.mjs" "$l"
+            node "$S/verify.mjs" "$l"
+            node "$S/static-stage.mjs" "$l"
+            python "$S/qa.py" "$l"
+            node "$S/verify-entry.mjs" "$l"
+            python "$S/members-stage.py" "$l"
+            python "$S/verify_members.py" "$l"
+            node "$S/materialize.mjs" "$l"
+          done
+          python "$S/finish.py"
+          rsync -a staged/ "$GITHUB_WORKSPACE/associativvordes/"
+          cd "$GITHUB_WORKSPACE"
+          node "$S/provenance.mjs"
+          node --test tests/ranked-frequency-reserved-names.test.mjs
+          node scripts/audit-repository-associative-family-v5.mjs associativvordes/family-index-v5 "$RUNNER_TEMP/v5-audit.json"
+      - name: Commit only index data on the review branch, never main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/audit/production-index-30-20261225
+          git add -- associativvordes/search-index/ associativvordes/family-index-v5/members/ associativvordes/family-index-v5/manifest.json associativvordes/family-index-v5/repository-provenance.json
+          test -z "$(git diff --cached --diff-filter=D --name-only)"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage 30-source profiles and append lexical IDs; retain family structure'
+          git push origin HEAD:"$GITHUB_REF"
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$(git rev-parse HEAD)"
