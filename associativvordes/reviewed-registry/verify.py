@@ -15,3 +15,8 @@ assert weak==set(c.execute('select lang,family,lemma_id from weak_path')) and le
 assert c.execute('select count(*) from historical_lead').fetchone()[0]==697
 assert not c.execute("select 1 from primary_result where decision='confirmed'").fetchone()
 print('All 8188 route IDs, families, senses and models; 4329 weak path keys; 697 unpromoted leads verified.')
+
+expected=set(s.execute('select n.census_id,n.slot,n.family,n.language,n.status,n.model,r.pos,o.disposition,r.dictionary_id from national n left join national_reading r using(census_id,slot) left join scope_overlay o using(census_id,slot)'))
+assert len(expected)==5831 and expected==set(c.execute('select * from original_national'))
+assert len([r for r in expected if r[7] is not None])==456
+print('All 5831 native keys, reading IDs and original decisions, including 456 scope dispositions, match D423 exactly.')

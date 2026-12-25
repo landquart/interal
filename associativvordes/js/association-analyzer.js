@@ -1,3 +1,4 @@
+import {directnessFromLiveRequest} from '../reviewed-registry/word-pe.js';
 import { finiteNumberOrNull } from '../../shared/finite-number.mjs';
 import { METHODOLOGY_VERSION } from '../../shared/methodology-calculation.mjs';
 import { getFrequencyProfile } from './frequency-loader.js';
@@ -442,6 +443,7 @@ export async function analyzeAssociativeWord({ language, targetMeaning, localize
 
   return {
     methodology_version: METHODOLOGY_VERSION,
+    word_pe_directness: directnessFromLiveRequest(frequency,primary),
     review_required: shouldReviewPrimaryScore(primary.final_score) && !review,
     review_status: review ? 'confirmed' : reviewErrorCode ? 'error' : reviewDiagnostics.reviewSkippedDisabledCount ? 'disabled' : reviewDiagnostics.reviewSkippedBudgetCount ? 'budget_exhausted' : 'not_required',
     review_error_code: reviewErrorCode,

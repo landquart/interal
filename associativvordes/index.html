@@ -444,7 +444,12 @@
   <main class="interal-page-shell interal-page-shell--medium">
   <header class="interal-page-hero">
     <h1 class="interal-page-title">Associativ vordes</h1>
-    <p><a href="./reviewed-registry/">Проверенный реестр корней: первичные слова и национальные цепочки</a></p>
+    <section aria-label="Проверка первичности">
+      <p><a href="./reviewed-registry/">Проверенный реестр корней: первичные слова и национальные цепочки</a></p>
+      <button type="button" id="checkPrimaryRegistry">Проверить корень и значение в реестре (без расчёта)</button>
+      <details><summary>Дополнительный подтверждённый Pe для проверки гибридности</summary><label>Исходные оценки Di/Pr/Sh по конкретному смыслу в формате JSON (только в этой сессии) <input type="file" id="externalReviewedPe" accept=".json,application/json"></label><p>Обычный P калькулятора не заменяет Pe. Pe рассчитывается по актуальному F и Di основной оценки. Файл используется как предоставленное свидетельство, а не как независимая проверка его автора.</p><output id="externalReviewedPeStatus"></output></details>
+      <div id="registrySummary" aria-live="polite"></div>
+    </section>
   </header>
     <section class="interal-panel card grid grid-2 associativ-search-card">
       <div class="card-tools">

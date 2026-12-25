@@ -30,9 +30,24 @@ def build(source,guard,out,overlay=None):
   if overlay:
    # Only reviewed statements, no arbitrary SQL or executable input.
    permitted={'evidence':3,'element_review':3,'reading':7,'check_fact':4,'pos_target':4,'applicability':5,'absence':4,'support':4}
-   for table,records in json.loads(Path(overlay).read_text()).items():
+   package=json.loads(Path(overlay).read_text())
+   for table in package:
+    if table not in permitted and table not in ('sense_frequency','samples'):raise ValueError(table)
+   for table in permitted:
+    records=package.get(table,[])
     if table not in permitted:raise ValueError(table)
     c.executemany('insert into '+table+' values ('+','.join(['?']*permitted[table])+')',records)
+   for row in package.get('sense_frequency',[]):
+    if len(row)!=7 or row[2]=='wilson_sample':raise ValueError('Supply dated population, direct sense bounds and evidence; use samples for Wilson')
+    # Six SQL fields + separate nonempty comparable-population explanation, persisted in evidence.
+    rid,pop,method,lo,hi,ev,scope=row
+    if not scope or not pop or not all(math.isfinite(x) for x in (lo,hi)):raise ValueError('Unspecified frequency scope')
+    c.execute('insert into sense_frequency values (?,?,?,?,?,?)',(rid,pop,method,lo,hi,ev))
+    c.execute('insert into population_scope values (?,?)',(rid,scope))
+   for rid,pop,pos_ipm,k,n,ev,scope in package.get('samples',[]):
+    if not scope or not pop:raise ValueError('Document same population, POS and period')
+    sampled(c,rid,pop,pos_ipm,k,n,ev)
+    c.execute('insert into population_scope values (?,?)',(rid,scope))
   counts=[c.execute('select count(*) from '+t).fetchone()[0] for t in ('binding','historical_lead','weak_path')]
   if counts!=[8188,697,4329] or c.execute('pragma foreign_key_check').fetchall():raise ValueError(counts)
   if set(c.execute('select id,sense,model from binding'))!=set(s.execute("select id,sense,model from catalogue where kind='binding'")):raise ValueError('Membership mismatch')

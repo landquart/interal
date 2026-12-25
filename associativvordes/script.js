@@ -1,3 +1,5 @@
+import {bindWordEvidence,calculateWordPe,formatWordPe} from './reviewed-registry/word-pe.js';
+import {createRegistry, allowed as chainAllows, renderRegistry, qualifiedPe, hybridOutcome} from './reviewed-registry/calculator.js';
 import { createCandidateTaskRegistry } from './js/candidate-task-registry.js';
 import { finiteNumberOrNull as finiteOrNull } from '../shared/finite-number.mjs';
 import { getFrequencyProfile } from './js/frequency-loader.js';
@@ -50,7 +52,7 @@ const TEXT_I18N = {
           Germanic: 'Германская', Romance: 'Романская', Slavic: 'Славянская'
         },
         panel: {
-          group: 'Группа', languageScore: 'Балл языка', weightSum: 'сумма весов', addWord: 'Добавить слово', use: 'Учитывать', word: 'Слово', model: 'Модель', frequencyPercent: 'F — частотность', directness: 'Di — прямота связи', fieldRelatedness: 'Pr — близость поля', domainShift: 'Sh — сдвиг области', swowBonus: 'SWOW-связь', associationPercent: 'A — ассоциация', finalPercent: 'P — вес деривата', status: 'Статус', explanation: 'Объяснение', warnings: 'Предупреждения', details: 'Детали', analyze: 'Анализировать', delete: 'Удалить', association: 'Ассоциация', rank: 'Ранг', frequency: 'Частота', weightP: 'Вес P'
+          group: 'Группа', languageScore: 'Балл языка', weightSum: 'сумма весов', addWord: 'Добавить слово', use: 'Учитывать', word: 'Слово', model: 'Модель', frequencyPercent: 'F — частотность', directness: 'Di — прямота связи', fieldRelatedness: 'Pr — близость поля', domainShift: 'Sh — сдвиг области', swowBonus: 'SWOW-связь', associationPercent: 'A — ассоциация', finalPercent: 'Методический Pe / прежний P', status: 'Статус', explanation: 'Объяснение', warnings: 'Предупреждения', details: 'Детали', analyze: 'Анализировать', delete: 'Удалить', association: 'Ассоциация', rank: 'Ранг', frequency: 'Частота', weightP: 'Вес P'
         },
         results: {
           finalAssociation: 'FA<sub>v</sub> — конечная ассоциация слова', averageAssociation: 'Ā — средняя ассоциация', totalAssociation: 'Σ(N<sub>l</sub> × P̄<sub>l</sub>)', speakersTotal: 'ΣN представленных языков', languagesRepresented: 'языков представлено', languageGroups: 'языковых групп', language: 'Язык', speakers: 'Число говорящих N', selectedDerivatives: 'Выбрано дериватов', languageAverageP: 'Максимальный P̄<sub>l</sub>', languageAverageA: 'Ā представителя<sub>l</sub>', weightedLanguageP: 'N<sub>l</sub> × P̄<sub>l</sub>', calculationDetails: 'Детализация FA<sub>v</sub>', acceptanceCriteria: 'Критерии принятия', criterionLanguages: 'Минимум 3 языка', criterionGroups: 'Минимум 2 языковые группы', criterionThreshold: 'FA<sub>v</sub> ≥ 35 %', criterionAssociationThreshold: 'Взвешенное среднее A ≥ 35 %', met: 'выполнено', notMet: 'не выполнено', accept: 'ПРИНЯТЬ', reject: 'НЕ ПРИНИМАТЬ', insufficientData: 'Недостаточно данных', noCalculatedData: 'Нет рассчитанных данных.', noCandidates: 'Кандидаты не найдены.', indexUnavailable: 'Индекс языка недоступен.', qwenUnavailable: 'Анализ Qwen недоступен.', calculationAborted: 'Расчёт был прерван.', calculationIncomplete: 'Расчёт не завершён.', partialErrors: 'Часть языков рассчитана с ошибками.', fewerLanguages: 'Представлено меньше 3 языков.', fewerGroups: 'Представлено меньше 2 языковых групп.', belowThreshold: 'FAᵥ ниже 35%.', associationBelowThreshold: 'Взвешенное среднее A ниже 35% или рассчитано не для всех выбранных производных.', semanticUnconfirmed: 'Семантическое соответствие не подтверждено.', reasons: 'Причины', warnings: 'Предупреждения', allMet: 'Все условия выполнены.'
@@ -102,7 +104,7 @@ const TEXT_I18N = {
           Germanic: 'Germanic', Romance: 'Romance', Slavic: 'Slavic'
         },
         panel: {
-          group: 'Group', languageScore: 'Language score', weightSum: 'weight sum', addWord: 'Add word', use: 'Use', word: 'Word', model: 'Model', frequencyPercent: 'F — frequency', directness: 'Di — directness', fieldRelatedness: 'Pr — field proximity', domainShift: 'Sh — domain shift', swowBonus: 'SWOW evidence', associationPercent: 'A — association', finalPercent: 'P — derivative weight', status: 'Status', explanation: 'Explanation', warnings: 'Warnings', details: 'Details', analyze: 'Analyze', delete: 'Delete', association: 'Association', rank: 'Rank', frequency: 'Frequency', weightP: 'Weight P'
+          group: 'Group', languageScore: 'Language score', weightSum: 'weight sum', addWord: 'Add word', use: 'Use', word: 'Word', model: 'Model', frequencyPercent: 'F — frequency', directness: 'Di — directness', fieldRelatedness: 'Pr — field proximity', domainShift: 'Sh — domain shift', swowBonus: 'SWOW evidence', associationPercent: 'A — association', finalPercent: 'Method Pe / legacy P', status: 'Status', explanation: 'Explanation', warnings: 'Warnings', details: 'Details', analyze: 'Analyze', delete: 'Delete', association: 'Association', rank: 'Rank', frequency: 'Frequency', weightP: 'Weight P'
         },
         results: {
           finalAssociation: 'FA<sub>v</sub> — final word association', averageAssociation: 'Ā — average association', totalAssociation: 'Σ(N<sub>l</sub> × P̄<sub>l</sub>)', speakersTotal: 'ΣN of represented languages', languagesRepresented: 'languages represented', languageGroups: 'language groups', language: 'Language', speakers: 'Speakers N', selectedDerivatives: 'Selected derivatives', languageAverageP: 'Maximum P̄<sub>l</sub>', languageAverageA: 'Representative Ā<sub>l</sub>', weightedLanguageP: 'N<sub>l</sub> × P̄<sub>l</sub>', calculationDetails: 'FA<sub>v</sub> details', acceptanceCriteria: 'Acceptance criteria', criterionLanguages: 'At least 3 languages', criterionGroups: 'At least 2 language groups', criterionThreshold: 'FA<sub>v</sub> ≥ 35%', criterionAssociationThreshold: 'Weighted mean A ≥ 35%', met: 'met', notMet: 'not met', accept: 'ACCEPT', reject: 'DO NOT ACCEPT', insufficientData: 'Insufficient data', noCalculatedData: 'No calculated data.', noCandidates: 'No candidates found.', indexUnavailable: 'The language index is unavailable.', qwenUnavailable: 'Qwen analysis is unavailable.', calculationAborted: 'The calculation was aborted.', calculationIncomplete: 'The calculation is incomplete.', partialErrors: 'Some languages were calculated with errors.', fewerLanguages: 'Fewer than 3 languages are represented.', fewerGroups: 'Fewer than 2 language groups are represented.', belowThreshold: 'FAᵥ is below 35%.', associationBelowThreshold: 'Weighted mean A is below 35% or is not available for every selected derivative.', semanticUnconfirmed: 'Semantic correspondence is not confirmed.', reasons: 'Reasons', warnings: 'Warnings', allMet: 'All conditions are met.'
@@ -166,6 +168,35 @@ const TEXT_I18N = {
     const LANGUAGES = CONTROL_LANGUAGE_CONFIG.map((language) => ({ ...language }));
 
     const candidateIndexLoader = createCandidateIndexLoader();
+    const primaryRegistry=createRegistry();
+    let latestRegistry=null, registrySeq=0, reviewedPe=[];
+    const normMeaning=s=>String(s??'').normalize('NFC').trim().toLowerCase();
+    const registryKey=(r,m,t)=>JSON.stringify([normMeaning(r),normMeaning(m),t]);
+    async function refreshRegistry(root,meaning,type){
+      const seq=++registrySeq,key=registryKey(root,meaning,type);
+      let ctx;try{ctx=await primaryRegistry.context(root,meaning,type)}catch{ctx={status:'unavailable',cells:{}}}
+      if(seq===registrySeq && key===registryKey(document.getElementById('rootInput').value,document.getElementById('targetMeaningInput').value,document.getElementById('elementType').value)){
+        latestRegistry={key,ctx};renderRegistry(document.getElementById('registrySummary'),ctx);
+      }
+      return ctx;
+    }
+    document.getElementById('checkPrimaryRegistry')?.addEventListener('click',()=>refreshRegistry(document.getElementById('rootInput').value,document.getElementById('targetMeaningInput').value,document.getElementById('elementType').value));
+    document.getElementById('externalReviewedPe')?.addEventListener('change',async ev=>{
+      const file=ev.target.files?.[0],ctx=latestRegistry?.ctx,notice=document.getElementById('externalReviewedPeStatus');
+      reviewedPe=[];notice.textContent='';
+      if(!file)return;
+      try{if(file.size>65536)throw Error('Слишком большой файл');
+        const r=JSON.parse(await file.text());
+        if(ctx!==latestRegistry?.ctx||!bindWordEvidence(ctx,r))throw Error('Не совпадают методика, источник, целевое чтение или модель');
+        const frequency=await getFrequencyProfile(r.language,r.word);
+        if(ctx!==latestRegistry?.ctx)throw Error('Целевое значение изменилось');
+        const pe=calculateWordPe(frequency,r.primary,r.review,r.independent);
+        const result={...r,...pe,schema:'interal/confirmed-sense-pe/v1'};
+        reviewedPe=qualifiedPe(ctx,result)?[result]:[];
+        notice.textContent='Методический Pe: '+(pe.nominal==null?'точка не установлена':formatWordPe(pe.nominal))+'; границы '+formatWordPe(pe.lower)+'–'+formatWordPe(pe.upper)+(pe.verified?' (по двум документированным оценкам).':' (проверка не завершена).')+' Источник: '+r.evidence;renderResults();
+      }catch(e){notice.textContent=e.message;renderResults()}finally{ev.target.value=''}
+    });
+    for(const id of ['rootInput','targetMeaningInput','elementType'])document.getElementById(id)?.addEventListener('input',()=>{registrySeq++;latestRegistry=null;reviewedPe=[];document.getElementById('externalReviewedPeStatus').textContent='';renderRegistry(document.getElementById('registrySummary'),null)});
     let state = emptyState();
     let activeRunId = 0;
     let activeRunAbortController = null;
@@ -585,7 +616,8 @@ const TEXT_I18N = {
     async function getLanguageCandidates(langCode, root, { signal } = {}) {
       const beforeIndex = candidateIndexLoader.getCandidateIndexDiagnostics?.() || {};
       const indexStartedAt = nowMs();
-      const entries = await candidateIndexLoader.loadCandidateEntries(langCode, root, { signal, elementType: state.elementType });
+      let entries = await candidateIndexLoader.loadCandidateEntries(langCode, root, { signal, elementType: state.elementType });
+      try {entries=await primaryRegistry.decorate(langCode,entries)} catch {entries=entries.map(e=>({...e,warnings:[...(e.warnings||[]),'reading_qualifiers_unavailable']}))}
       registerLexicalRootsFromEntries(langCode, entries, { prefix: state.elementType === 'preposition' ? root : '', config: getLanguageConfig(langCode) });
       addDuration('candidate_index', indexStartedAt);
       const afterIndex = candidateIndexLoader.getCandidateIndexDiagnostics?.() || beforeIndex;
@@ -678,6 +710,13 @@ const TEXT_I18N = {
         return false;
       }
       const signal = currentRunSignal();
+      const registryContext=await refreshRegistry(root,targetMeaning,elementType);
+      throwIfStaleRun(runId,'primary_registry',signal);
+      const eligibleLanguages=LANGUAGES.filter(l=>chainAllows(registryContext,l.code));
+      for(const l of LANGUAGES)if(!chainAllows(registryContext,l.code)){
+        state.languages[l.code]=[];if(state.languageStatuses)state.languageStatuses[l.code]=createLanguageStatus('no_candidates');
+      }
+      if(eligibleLanguages.length===0){renderAll();return true}
       clearTargetMeaningTranslationCache();
       const languageScore = (language, candidates) => {
         const selected = candidates
@@ -693,7 +732,7 @@ const TEXT_I18N = {
         runId,
         signal,
         dependencies: {
-          languages: LANGUAGES,
+          languages: eligibleLanguages,
           isCurrentRun,
           buttonStatusController: getCalculateButtonController(),
           buttonTexts: {
@@ -711,6 +750,7 @@ const TEXT_I18N = {
             load: async (language, _input, context) => {
               const languageName = textGroup('languages')[language.code] || language.name;
               context.onProgress?.(`${currentLang() === 'en' ? 'Searching similar roots' : 'Поиск похожих корней'}: ${languageName}`);
+              if(!chainAllows(registryContext,language.code))return [];
               const candidates = await getLanguageCandidates(language.code, root, { signal: context.signal });
               throwIfStaleRun(runId, 'candidate_index_after_await', context.signal);
               const seenWords = new Set();
@@ -734,11 +774,11 @@ const TEXT_I18N = {
                 elementType,
                 onProgress: context.onProgress,
                 onWarning: warning => auditWarnings.push(warning),
-                languages: LANGUAGES.map(language => language.code)
+                languages: eligibleLanguages.map(language => language.code)
               });
               const integrity = applyDeterministicCandidateIntegrity(response.candidatesByLanguage, {
                 root,
-                languages: LANGUAGES.map(language => language.code)
+                languages: eligibleLanguages.map(language => language.code)
               });
               const diagnostics = { ...(response.diagnostics || {}), ...integrity.diagnostics };
               if (diagnostics) {
@@ -769,6 +809,7 @@ const TEXT_I18N = {
           },
           candidateFinalizer: {
             finalize: async (language, candidates, context) => {
+              if(!chainAllows(registryContext,language.code))return [];
               for (const candidate of candidates) {
                 if (!candidate.frequencyProfile?.methodology_version) {
                   candidate.frequencyProfile = await getFrequencyProfile(language.code, candidate.word, { signal: context?.signal });
@@ -789,7 +830,7 @@ const TEXT_I18N = {
               root,
               targetMeaning,
               candidatesByLanguage: payload.candidatesByLanguage,
-              languages: LANGUAGES.map(language => language.code),
+              languages: eligibleLanguages.map(language => language.code),
               limit: MAX_ASSOCIATIVE_MODELS_PER_LANGUAGE,
               signal: context.signal,
               onProgress: context.onProgress
@@ -805,7 +846,7 @@ const TEXT_I18N = {
                 const semanticConfirmed = Number.isFinite(Number(score.normalized)) && candidates.some(item => item.analysis?.association?.semantic_confirmed === true);
                 return { ...score, semanticConfirmed, foundCount: allCandidates.length, selectedCount: allCandidates.filter(item => item.selected).length };
               });
-              return calculateFinalAssociation({ languages: LANGUAGES, languageResults, languageStatuses: current.languageStatuses });
+              return calculateFinalAssociation({ languages: eligibleLanguages, languageResults: languageResults.filter((_,i)=>chainAllows(registryContext,LANGUAGES[i].code)), languageStatuses: current.languageStatuses });
             }
           },
           renderer: { renderFinal: async () => renderAll(), renderAbort: async () => renderAll() },
@@ -828,6 +869,7 @@ const TEXT_I18N = {
     }
 
     function scoringCandidates(langCode) {
+      if(latestRegistry?.key===registryKey(state.root,state.targetMeaning,state.elementType)&&!chainAllows(latestRegistry.ctx,langCode))return [];
       const selected = (state.languages[langCode] || []).filter(item => item.selected);
       const scored = selected.filter(item => Number.isFinite(wordWeight(item)))
         .sort(compareFinalModelCandidates)
@@ -981,7 +1023,9 @@ const TEXT_I18N = {
               <input class="interal-input derivative-word-input word-input" value="${escapeHtml(item.word)}" onchange="updateItem('${lang}', ${idx}, 'word', this.value)">
             </label>
           </td>
-          <td class="col-score"><strong>${formatMetric(analysis.final_score ?? item.final_score, 2)}</strong></td>
+          <td class="col-score"><strong>${analysis.word_pe_directness?.nominal!=null?formatWordPe(analysis.word_pe_directness.nominal):'—'}</strong>
+          ${analysis.word_pe_directness ? '<br><small>['+formatWordPe(analysis.word_pe_directness.lower)+'–'+formatWordPe(analysis.word_pe_directness.upper)+'] · '+(currentLang()==='en'?'provisional':'предварительно')+'</small>' : ''}
+          <br><small>P: ${formatMetric(analysis.final_score ?? item.final_score,2)}</small></td>
           <td class="col-score">${displayStatus}</td>
           <td class="col-score">${formatMetric(assoc.association_score ?? item.association_score, 1)}</td>
           <td class="col-score">${formatMetric(analysis.frequency?.frequency_score ?? item.frequency_score, 2)}</td>
@@ -1008,6 +1052,11 @@ ${renderCandidateEvidenceDetails(item, labels, currentLang(), { developerDiagnos
 
     function renderResults() {
       const result = calculateFinal();
+      if(latestRegistry?.key===registryKey(state.root,state.targetMeaning,state.elementType)){
+        const confirmed=reviewedPe.filter(r=>qualifiedPe(latestRegistry.ctx,r));
+        renderRegistry(document.getElementById('registrySummary'),latestRegistry.ctx,confirmed);
+
+      }
       const labels = textGroup('results');
       const resultBox = document.getElementById('resultBox');
       resultBox.classList.remove('is-updated');
@@ -1027,6 +1076,12 @@ ${renderCandidateEvidenceDetails(item, labels, currentLang(), { developerDiagnos
       `;
       resultBox.classList.add('is-updated');
 
+      if(latestRegistry?.key===registryKey(state.root,state.targetMeaning,state.elementType)&&Object.values(latestRegistry.ctx.cells).filter(c=>c.status==='primary_complete').length>=4){
+        const outcome=hybridOutcome(latestRegistry.ctx,reviewedPe);
+        resultBox.querySelector('.acceptance-criteria')?.remove();
+        document.getElementById('decisionBox').textContent=({met:'Гибридный критерий выполнен по предоставленному проверенному расчёту.',not_met:'Гибридный критерий не выполнен.',conflict:'Конфликт решений о цепочках.'})[outcome]||'Для гибридного критерия требуется подтверждённая иная цепочка с опорным дериватом Pe ≥ 35. Обычный P не подставляется.';
+        return;
+      }
       const decision = decisionStatusForResult(result);
       const statusClass = decision === 'accept' ? 'ok' : (decision === 'insufficient_data' ? 'warn' : 'bad');
       const statusText = decision === 'accept' ? labels.accept : (decision === 'insufficient_data' ? labels.insufficientData : labels.reject);

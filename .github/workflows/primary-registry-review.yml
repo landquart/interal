@@ -1,0 +1,24 @@
+name: Primary registry review contract
+on:
+  push:
+    branches: [audit/primary-chain-registry-review-20261225]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            associativvordes/reviewed-registry
+            associativvordes/js
+          persist-credentials: false
+      - run: |
+          cd associativvordes/reviewed-registry
+          python -m unittest -v test_registry
+          node verify-web.mjs
+          node test-calculator.mjs
+          node --check ../script.js
+          node --check ../js/association-analyzer.js
