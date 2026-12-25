@@ -52,6 +52,11 @@ export function normalizeFrequencyData(data) {
   for (const [key, record] of Object.entries(data)) {
     if (typeof record === 'number') { addIpm(map, key, record); continue; }
     if (!record || typeof record !== 'object') continue;
+    // In rank -> {lemma: IPM}, even "frequency", "freq" and "ipm" are lemmas.
+    if (/^[1-9]\d*$/.test(key) && Object.keys(record).length === 1) {
+      const [lemma, value] = Object.entries(record)[0];
+      if (typeof value === 'number') { addIpm(map, lemma, value); continue; }
+    }
     const explicitWord = record.word ?? record.lemma ?? record.form;
     const explicitValue = record.ipm ?? record.IPM ?? record.frequency ?? record.freq;
     if (explicitValue != null) { addIpm(map, explicitWord || key, explicitValue); continue; }
