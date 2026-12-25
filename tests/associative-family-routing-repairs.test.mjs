@@ -10,6 +10,9 @@ const root=process.env.FAMILY_INDEX_TEST_ROOT?pathToFileURL(process.env.FAMILY_I
 const treeLoader=()=>new FamilyIndexLoader({baseUrl:'/family-index',fetchJson:async url=>{const n=url.replace('/family-index/',''),b=await readFile(new URL(n,root));return JSON.parse(n.endsWith('.gz')?gunzipSync(b).toString():b.toString())}});
 const ledger=()=>readFile(new URL('../audit/associative-family-v5/val-and-ru-short-decisions-20260930.json',import.meta.url),'utf8').then(JSON.parse);
 const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const frozen=JSON.parse(await readFile(new URL('./fixtures/val-members-structural-digests.json',import.meta.url),'utf8'));
+const frequencyFields=new Set(['frequency_entry_id','frequency_score','category_breakdown','sources','combined_ipm','frequency_interval']);
+const structural=ms=>ms.map(m=>Object.fromEntries(Object.entries(m).filter(([k])=>!frequencyFields.has(k))));
 const pairs=ms=>ms.map(m=>[m.lemma_id,m.word]).sort();
 const blocked=new Set(['blocked_from_runtime','rejected','split_required']);
 test('val routing retains member arrays, alternate roots, exact full results and no fallback',async()=>{
@@ -20,7 +23,7 @@ test('val routing retains member arrays, alternate roots, exact full results and
  for(const language of ['en','de','fr','es','it','ru']){
   const expected=new Map();
   for(const d of l.val.all_target_diagnostics){
-   const ms=await family.members(d.family_id,language),e=d.members[language];assert.equal(ms.length,e?.count||0);if(e)assert.equal(digest(ms),e.ordered_member_sha256);
+   const ms=await family.members(d.family_id,language),e=d.members[language];assert.equal(ms.length,e?.count||0);if(e){assert.equal(digest(ms.map(m=>[m.lemma_id,m.word])),e.ordered_id_word_sha256);assert.equal(digest(structural(ms)),frozen[e.ordered_member_sha256]);if(!ms.some(m=>Number.isInteger(m.frequency_entry_id)))assert.equal(digest(ms),e.ordered_member_sha256);}
    if(d.action==='retain_reverse_alias'&&!blocked.has(d.review_status))for(const m of ms)if(m.corpus_quality?.status!=='rejected')expected.set(m.lemma_id,m.word);
   }
   assert.deepEqual(pairs(await loader.loadCandidateEntries(language,'val')),[...expected].sort(),language);

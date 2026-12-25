@@ -231,6 +231,19 @@ export async function loadStaticCandidateEntries({ manifest, language, root, sig
     if (block) candidateBlocks.add(block.file);
   }
   diagnostics.candidateEntryBlocks = candidateBlocks.size;
+  // A packed block contains precisely the same ID set as the anchored postings.
+  const packed = info.query_packs?.[normalizedRoot];
+  if (packed && candidateBlocks.size > STATIC_MAX_ENTRY_BLOCKS && candidateIds.size <= info.block_size && candidateIds.size <= STATIC_MAX_CANDIDATE_IDS) {
+    const expectedPath = language + '/query-packs/' + normalizedRoot + '.json';
+    if (packed !== expectedPath || !context.isSafeRelativePath(packed)) throw context.makeError(context.codes.MANIFEST_INVALID, 'Invalid packed lookup path.', {language});
+    const ids = [...candidateIds].sort((a,b)=>a-b);
+    const rows = await loadResource(packed,{signal,code:context.codes.SHARD_FETCH_FAILED,language,shard:packed,validator:value=>{
+      if (!Array.isArray(value) || value.length !== ids.length || value.some((row,i)=>!Array.isArray(row)||row.length!==2||row[0]!==ids[i])) throw context.makeError(context.codes.SHARD_INVALID, 'Packed IDs do not match postings.', {language});
+      return value;
+    }});
+    diagnostics.candidateEntryBlocks=1; diagnostics.querySuppressed=false; diagnostics.querySuppressedReason=null;
+    return rows.map(([id,row])=>decodeCompactEntry(row,info.sources,language,id,context)).filter(entry=>acceptAffixBoundaryMatch(findRootMatch(entry.search_form,normalizedRoot,language)));
+  }
   if (candidateIds.size > STATIC_MAX_CANDIDATE_IDS || candidateBlocks.size > STATIC_MAX_ENTRY_BLOCKS) {
     diagnostics.querySuppressed = true;
     diagnostics.querySuppressedReason = candidateIds.size > STATIC_MAX_CANDIDATE_IDS ? 'candidate_id_limit' : 'entry_block_limit';

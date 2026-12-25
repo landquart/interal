@@ -6,7 +6,11 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 m=load(base/'search-index/manifest.json');proof={};mem={}
 assert sum(x['entries'] for x in m['languages'].values())==4924980
 for l in langs:
- p=s/'search-index'/l/'staging-manifest.json';d=load(p);p.unlink()
+ p=s/'search-index'/l/'staging-manifest.json';d=load(p)
+ if l=='en':
+  subprocess.run(['node',str(R/'scripts/production-frequency-refresh/pack-query.mjs'),str(s/'search-index'),str(p),l,'regul'],check=True)
+  d['query_packs']={'regul':'en/query-packs/regul.json'}
+ p.unlink()
  a=load(P(l+'.receipt.json'));b=load(P(l+'.members-receipt.json'));assert a['missing']==b['unmatched']==0 and a['old']==m['languages'][l]['entries'] and a['total']==d['entries']==load(P(l+'.qa.json'))['checked']
  for f,_,h in a['proof']:assert sha(base/'frequency lists'/l/f)==h
  proof[l]=a;mem[l]=b;d['language_config_hash']=hashlib.sha256(json.dumps(a['proof'],separators=(',',':')).encode()).hexdigest();m['languages'][l]=d
