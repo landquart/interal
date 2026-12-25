@@ -16,5 +16,5 @@ for(const v of [root,...specialRootVariants(lang,root)]){
 const rows=[],blocks=new Map();for(const id of [...ids].sort((a,b)=>a-b)){
  const b=m.entry_blocks.find(b=>b.first_id<=id&&id<b.first_id+b.entries);if(!blocks.has(b.file))blocks.set(b.file,json(path.join(base,b.file)));rows.push([id,blocks.get(b.file).entries[id-b.first_id]]);
 }
-if(blocks.size<=STATIC_MAX_ENTRY_BLOCKS||rows.length>STATIC_MAX_CANDIDATE_IDS||rows.length>m.block_size)throw Error('Not eligible for a single-block pack');
+if(blocks.size<=STATIC_MAX_ENTRY_BLOCKS||rows.length>STATIC_MAX_CANDIDATE_IDS||rows.length>m.block_size)process.exit(3);
 const file=path.join(base,lang,'query-packs',root+'.json');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(rows)+'\n');console.log(lang,root,rows.length,blocks.size,'=> one block');
