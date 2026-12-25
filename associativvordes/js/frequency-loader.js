@@ -136,7 +136,9 @@ export async function getFrequencyProfile(language, word, { signal, basePath = F
         if(observed===0 && truncated){
           ipm_values.push(null);
           ipm_intervals.push({ min: 0, max: Number.isFinite(cutoff) && cutoff >= 0 ? cutoff : null });
-          warnings.push(`Frequency is below an unknown or configured cutoff: ${lang}/${sourceId}`);
+          warnings.push(typeof source === 'object' && source.complete === false && !Number.isFinite(cutoff)
+            ? `Word not observed in incomplete frequency list: ${lang}/${sourceId}`
+            : `Frequency is below an unknown or configured cutoff: ${lang}/${sourceId}`);
         } else { ipm_values.push(observed); ipm_intervals.push({ min: observed, max: observed }); }
       } catch (error) {
         if (isAbortError(error, signal)) throw normalizeAbortError(error, { stage: `frequency:${category}` });

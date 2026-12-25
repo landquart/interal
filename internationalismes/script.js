@@ -1,4 +1,5 @@
 import { graphemes, internationalismFormPasses, METHODOLOGY_VERSION } from '../shared/methodology-calculation.mjs';
+import { normalizeLanguageSource } from '../associativvordes/js/language-source-descriptor.js';
 import { LANGUAGE_SOURCES, CATEGORY_ORDER } from '../associativvordes/js/config-frequency-sources.js';
 
 const LANGUAGES = [
@@ -14,7 +15,10 @@ function buildFrequencySources() {
   const base = '../associativvordes/frequency%20lists';
   return Object.fromEntries(Object.entries(LANGUAGE_SOURCES || {}).map(([lang, categories]) => [
     lang,
-    (CATEGORY_ORDER || Object.keys(categories)).flatMap(category => (categories[category] || []).map(file => `${base}/${lang}/${file}`))
+    CATEGORY_ORDER.flatMap(category => (categories[category] || []).map(source => {
+      const { fileName, optional } = normalizeLanguageSource(category, source);
+      return { url: `${base}/${lang}/${encodeURIComponent(fileName)}`, optional };
+    }))
   ]));
 }
 const FREQUENCY_SOURCES = buildFrequencySources();
@@ -41,6 +45,7 @@ const I18N = {
   }
 };
 
+function emptyLangMap(value) { return Object.fromEntries(LANGUAGES.map(({ code }) => [code, value])); }
 function getDefaultState() { return { word: '', part_of_speech: 'noun', semanticConfirmed: false, evidence: {}, autoPassed: {}, manualOverride: {}, matchMeta: {}, isSearching: false, searchError: '', checked: false }; }
 let state = getDefaultState();
 let activeRunId = 0;
@@ -155,8 +160,9 @@ function buildFrequencyIndex(entries, langCode) {
 async function loadLanguageFrequency(langCode) {
   if (frequencyCache.has(langCode)) return frequencyCache.get(langCode);
   const entries = [];
-  for (const source of FREQUENCY_SOURCES[langCode] || []) {
+  for (const { url: source, optional } of FREQUENCY_SOURCES[langCode] || []) {
     const response = await fetch(source);
+    if (optional && response.status === 404) continue;
     if (!response.ok) throw new Error(`${langCode}: ${response.status}`);
     extractFrequencyEntries(await response.json()).slice(0, MAX_FREQUENCY_ENTRIES_PER_SOURCE).forEach(item => entries.push({ ...item, source }));
   }
@@ -363,7 +369,7 @@ function renderResult() {
   setJsonEnabled(accepted);
 }
 function render() {
-  renderChrome(); applyJsonModalTexts(); document.title = t('title'); byId('pageTitle').textContent = t('title'); byId('pageLead').textContent = t('lead');
+  renderChrome(); document.title = t('title'); byId('pageTitle').textContent = t('title'); byId('pageLead').textContent = t('lead');
   byId('paramsTitle').textContent = t('params'); byId('wordLabel').textContent = t('word'); byId('posLabel').textContent = t('pos'); byId('semanticConfirmedLabel').textContent = t('semanticConfirmed'); setButtonStatus('#checkBtn', state.isSearching ? (currentLang() === 'en' ? 'Searching...' : 'Поиск...') : t('check'), state.isSearching, { loading: state.isSearching }); byId('evidenceTitle').textContent = t('evidence'); byId('decisionTitle').textContent = t('decision'); byId('jsonBtn').textContent = t('json'); byId('resetBtn').title = t('resetAria'); byId('resetBtn').setAttribute('aria-label', t('resetAria'));
   const posInput = byId('posInput');
   if (posInput && posInput.value !== state.part_of_speech) {
@@ -425,4 +431,4 @@ function bindJsonModal() {
 document.documentElement.lang = currentLang();
 try { bindJsonModal(); } catch (error) { console.error('Could not initialize JSON card module:', error); alert(currentLang() === 'en' ? 'Could not load the JSON card module. Reload the page.' : 'Не удалось загрузить модуль JSON-карточек. Обновите страницу.'); }
 syncPosSelectOptions();
-applyJsonModalTexts(); render();
+render();
