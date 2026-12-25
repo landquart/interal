@@ -13,8 +13,8 @@
   },
   "storage": "git_repository_static_files",
   "file_count_before_provenance": 2050,
-  "total_bytes_before_provenance": 720880701,
-  "tree_content_sha256": "b1b02de3b6e7b967a99c63380b8b0097214912efe402fef67a65f2d824eb4a83",
+  "total_bytes_before_provenance": 1131987583,
+  "tree_content_sha256": "eed69474cee33d4c91955643ac022d9d9671e1694b0807cb7b092e908bcc5872",
   "repository_repairs": [
     {
       "repair": "exclude_known_rejected_corpus_noise_from_runtime",
@@ -435,5 +435,11 @@
       "deleted_families": [],
       "not_individual_lexical_annotation": true
     }
-  ]
+  ],
+  "frequency_refresh": {
+    "profile_version": "30-r1",
+    "previous_tree": "b1b02de3b6e7b967a99c63380b8b0097214912efe402fef67a65f2d824eb4a83",
+    "structure_unchanged": true,
+    "receipt": "../search-index/frequency-refresh.json"
+  }
 }
