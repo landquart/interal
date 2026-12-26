@@ -1,0 +1,160 @@
+{
+  "format": "D426-verified/1",
+  "d426": "a8e2c26d7ba7af582dca1366359f914a5d7530171c1f839f9fd4f1ce4bb38e2b",
+  "active_rule": "578332ff1050cbcf249bf47d8a4ad730fa927e7a40138fddf7604b725da609a4",
+  "methodology": "Interal-PDF-libfile_7cf59cd316b481919a9d056a6c68f8a5-pp25-30",
+  "d423": "1df6d03c782303455a531fc36cc3baf27cb9a743efb2301fe78a51e832501925",
+  "origin_attestations": 388169,
+  "registered_source_blocks": 2559,
+  "search_words": 5234434,
+  "addresses": 10078319,
+  "protected_D423": 8188,
+  "active_journal_pairs": 7,
+  "distinct_historical_and_current_lexical_pairs": 7,
+  "sample": [
+    {
+      "l": "en",
+      "word": "lugubriously",
+      "status": "has_scoped_confirmation",
+      "created": 1,
+      "count": 1,
+      "cold_ms": 255.96,
+      "repeat_ms": 173.62,
+      "reasons": []
+    },
+    {
+      "l": "fr",
+      "word": "méthodiquement",
+      "status": "has_scoped_confirmation",
+      "created": 1,
+      "count": 1,
+      "cold_ms": 99.4,
+      "repeat_ms": 65.42,
+      "reasons": []
+    },
+    {
+      "l": "es",
+      "word": "melódicamente",
+      "status": "has_scoped_confirmation",
+      "created": 1,
+      "count": 1,
+      "cold_ms": 87.98,
+      "repeat_ms": 66.09,
+      "reasons": []
+    },
+    {
+      "l": "it",
+      "word": "metodicamente",
+      "status": "has_scoped_confirmation",
+      "created": 1,
+      "count": 1,
+      "cold_ms": 74.38,
+      "repeat_ms": 67.49,
+      "reasons": []
+    },
+    {
+      "l": "de",
+      "word": "kostenlos",
+      "status": "has_scoped_confirmation",
+      "created": 1,
+      "count": 1,
+      "cold_ms": 132.61,
+      "repeat_ms": 97.15,
+      "reasons": []
+    },
+    {
+      "l": "ru",
+      "word": "баскетболист",
+      "status": "has_scoped_confirmation",
+      "created": 1,
+      "count": 1,
+      "cold_ms": 254.55,
+      "repeat_ms": 227.36,
+      "reasons": []
+    },
+    {
+      "l": "en",
+      "word": "harpsichordist",
+      "status": "has_scoped_confirmation",
+      "created": 1,
+      "count": 1,
+      "cold_ms": 207.12,
+      "repeat_ms": 164.17,
+      "reasons": []
+    },
+    {
+      "l": "en",
+      "word": "mandolinist",
+      "status": "insufficient_evidence",
+      "created": 0,
+      "count": 0,
+      "cold_ms": 201.39,
+      "repeat_ms": 165.55,
+      "reasons": [
+        {
+          "parent": "mandolin",
+          "child": "mandolinist",
+          "status": "parent_reading_not_unique",
+          "source_readings": 2
+        }
+      ]
+    }
+  ],
+  "frequency_inventory": {
+    "columns": [
+      "published_scalar",
+      "interval_without_scalar",
+      "point_bounds_without_scalar",
+      "no_scalar_or_interval"
+    ],
+    "languages": {
+      "de": [
+        74083,
+        1167502,
+        0,
+        0
+      ],
+      "en": [
+        38623,
+        1101673,
+        0,
+        0
+      ],
+      "es": [
+        53949,
+        943569,
+        0,
+        0
+      ],
+      "fr": [
+        20315,
+        614357,
+        0,
+        0
+      ],
+      "it": [
+        36605,
+        591608,
+        0,
+        0
+      ],
+      "ru": [
+        73761,
+        518389,
+        0,
+        0
+      ]
+    },
+    "total": [
+      297336,
+      4937098,
+      0,
+      0
+    ]
+  },
+  "sqlite_bytes": 3126231040,
+  "sqlite_sha256": "b4f15ca6c6fe6e8e211f0f13a712d1563809a1ec3f5c58c9cecc3cbf63eeef7d",
+  "private_zip_bytes": 1521048940,
+  "private_zip_sha256": "6a395af5a94cf4f763c43db047bcbe9743a23763ec7fce519e0e4d21ef7c914f",
+  "readback_sha256": "b4f15ca6c6fe6e8e211f0f13a712d1563809a1ec3f5c58c9cecc3cbf63eeef7d"
+}
