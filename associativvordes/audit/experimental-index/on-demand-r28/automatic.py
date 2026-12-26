@@ -12,6 +12,15 @@ def sig(e,path):
    i=bit(r['word']);b[i>>3]|=1<<(i&7)
  return zlib.compress(b).hex()
 def word_rows(e,l,w):
+ from prepared import pdb
+ db=pdb(e,'v5',l)
+ if db is not None:
+  import struct
+  r=db.execute('select coords from loc where h=?',(zlib.crc32(w.encode()),)).fetchone();out=[]
+  for sh,j in struct.iter_unpack('>BI',r[0] if r else b''):
+   a=address('members/'+l+'/%02x.json.gz'%sh,j);f,item=e.at(a,l)
+   if item['word']==w:out.append(dict(word=w,v5_family=f,lemma_id=item['lemma_id'],address=a,status='search_candidate'))
+  return out
  paths=[r[0] for r in e.q.execute('select path from v5_evidence_shard where path like ? order by path',('members/'+l+'/%',))]
  stats=[stamp(e,p) for p in paths]
  def collect():
@@ -25,6 +34,22 @@ def word_rows(e,l,w):
   return out
  return e.cached('exact_word_addresses',[l,w,stats],collect)[0]
 def native_page(e,l,words,token):
+ from prepared import pdb,rurows
+ out={w:[] for w in words}
+ for k in ('glemm','ruwordnet'):
+  if k not in token or (k=='ruwordnet' and l!='ru'):continue
+  db=pdb(e,k,l)
+  if db is None:
+   fallback=_native_stream(e,l,words,{k:token[k]})
+   for w in words:out[w].extend(fallback[w])
+  elif k=='glemm':
+   for w in words:out[w].extend([p,pp,cp,'GLeMM2:'+l+':'+str(n),None] for p,pp,cp,n in db.execute('select p,pp,cp,n from g where w=? order by n',(w,)))
+  else:
+   for w in words:
+    for s,rels in rurows(db,w):
+     out[w].extend([p,a.split('-')[1],s.split('-')[1],'RuWordNet:'+s,a] for a,p in rels)
+ return out
+def _native_stream(e,l,words,token):
  # Batch every not-yet-indexed spelling on this page in one sequential pass per provider.
  memo=getattr(e,'_auto_native',{});e._auto_native=memo
  def key(w):return sha(data(['possible_native_readings',e.rule,[l,w,token]]).encode())

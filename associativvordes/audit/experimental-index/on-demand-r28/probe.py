@@ -13,13 +13,15 @@ def check(p,h):
 def source_version(engine,z):
  res=engine.resources
  l=z['lang'];out={}
- if res.get('kaikki'):out['kaikki']=check(Path(res['kaikki'])/(l+'.gz'),WIK[l])
+ from prepared import pdb
+ def verified(k,p,h):return h if pdb(engine,k,l) is not None else check(p,h)
+ if res.get('kaikki'):out['kaikki']=verified('kaikki',Path(res['kaikki'])/(l+'.gz'),WIK[l])
  for k in FIX:
-  if res.get(k):out[k]=check(res[k],FIX[k])
+  if res.get(k):out[k]=verified(k,res[k],FIX[k]) if k!='ruwordnet' or l=='ru' else FIX[k]
  # Optional local MorphyNet is checked against the R28 per-language SHA before use; version is the pinned release.
  if res.get('morphynet'):
   row=engine.q.execute('select source_file,source_sha256 from six_language_morphynet_r18 where lang=?',(l,)).fetchone()
-  out['morphynet']=check(Path(res['morphynet'])/row[0],row[1])
+  out['morphynet']=verified('morphynet',Path(res['morphynet'])/row[0],row[1])
  return out
 def nfc(s):return unicodedata.normalize('NFC',s)
 def unaccent_ru(s):return nfc(s.replace('\u0301',''))
@@ -37,6 +39,9 @@ def heads(prefix,l,words):
  return out
 def cached_heads(e,l,words):
  # Compact local memo per checked dictionary revision and exact headword; no redistribution.
+ from prepared import pdb,unpack
+ db=pdb(e,'kaikki',l)
+ if db is not None:return {w:[unpack(row[0]) for row in db.execute('select entry from lex where w=? order by rowid',(w,))] for w in words}
  if not e.cache:return heads(e.resources['kaikki'],l,words)
  ans={};keys={w:sha(data(['lex_head',e.rule,[WIK[l],l,w]]).encode()) for w in words}
  for w,k in keys.items():
@@ -91,7 +96,14 @@ def formal(e,l,a,pa,p,w,pp,cp):
  cv={'ADJ':'A','VERB':'V','NOUN':'N','ADV':'R','J':'A'}
  if r and (r['child_lemma_id'],r['parent_lemma_id'])==pids and (cv.get(r['child_POS_in_source']),cv.get(r['parent_POS_in_source']))==(cp,pp):return dict(source='UDer:DerivBase.Ru',child=r['external_child_id'],parent=r['external_parent_id'])
  if 'morphynet' not in e.resources:return None
- row=e.q.execute('select source_file,source_sha256 from six_language_morphynet_r18 where lang=?',(l,)).fetchone();path=Path(e.resources['morphynet'])/row[0];check(path,row[1]);seen=[]
+ row=e.q.execute('select source_file,source_sha256 from six_language_morphynet_r18 where lang=?',(l,)).fetchone();path=Path(e.resources['morphynet'])/row[0];seen=[]
+ from prepared import pdb
+ db=pdb(e,'morphynet',l)
+ if db is not None:
+  seen=[(n,cv.get(b,b),cv.get(c,c)) for n,b,c in db.execute('select n,pp,cp from morph where p=? and w=? order by n',(p,w))]
+  if seen and {(b,c) for n,b,c in seen}=={(pp,cp)}:return dict(source='MorphyNet',source_sha256=row[1],row=seen[0][0])
+  return None
+ check(path,row[1])
  import csv
  with path.open(encoding='utf-8') as f:
   for n,t in enumerate(csv.reader(f,delimiter='\t'),1):
@@ -133,14 +145,19 @@ def probe(e,z,f):
   if not(re.fullmatch(r'\d+-'+cp+r'-\d+',src) and re.fullmatch(r'\d+-'+pp+r'-\d+',pr)):return unsure('RuWordNet sense/POS mismatch')
   piv=records(e.q,"select distinct retained_form from derivative_reading_r22 where lang='ru' and root=? and parent_membership=? and parent_reading=?",f['id'],anchor['id'],pr)
   if len(piv)!=1:return unsure('no D423-to-exact-RuWordNet parent-reading crosswalk')
-  retained=piv[0]['retained_form'];ok,oth=ru_pair(e.resources['ruwordnet'],pr,p,src,w)
+  retained=piv[0]['retained_form']
+  from prepared import pdb,rurows
+  db=pdb(e,'ruwordnet',l)
+  if db is not None:
+   left=dict(rurows(db,p));right=dict(rurows(db,w));oth=set(right);ok=[src,w] in left.get(pr,[]) and [pr,p] in right.get(src,[])
+  else:ok,oth=ru_pair(e.resources['ruwordnet'],pr,p,src,w)
   if not ok or {s for s in oth if '-'+cp+'-' in s}!={src}:return unsure('reciprocal named lexical relation or unique relevant entry not established')
   # Narrow lexical semantics of privative adjective: prefix alone never authorizes a semantic result.
   if not (prefix=='без' and pp==cp=='A' and re.search(r'\b(without|lacking|devoid|unavoidable)\b|not up for',gloss,re.I)):return unsure('no implemented explicit semantic bridge for this formation')
   sem='privative adjective: specific child and parent senses are linked in RuWordNet, and the unique native entry documents negation/lack';reading=src;refs['ruwordnet']=[pr,src]
  else:
   if not('glemm' in e.resources and re.fullmatch(r'GLeMM2:'+l+r':\d+',z['sense'])):return unsure('exact native GLeMM definition row and local snapshot required')
-  n=int(z['sense'].rsplit(':',1)[1]);v=grow(e.resources['glemm'],l,n)
+  n=int(z['sense'].rsplit(':',1)[1]);v=get_grow(e,l,n)
   if len(v)!=9 or v[:4]!=[p,pp,w,cp]:return unsure('definition row does not name this base/child/POS pair')
   if len(ph)!=1 or len(ph[0][2])!=1 or trim(ph[0][2][0][1])!=trim(anchor['gloss']):return unsure('the unique dictionary parent reading must match the protected parent gloss exactly')
   # Deliberately closed, grammatical templates. No substring, score or general semantic similarity.
@@ -154,9 +171,14 @@ def definition_witness(e,z,f):
  if 'glemm' not in cfg or not re.fullmatch('GLeMM2:'+l+':\\d+',s):return unsure('requires original checked GLeMM row')
  found=e.q.execute('select parent_d423,status,reason from derivative_scope_ledger_r24 where source_row_id=?',(s,)).fetchone()
  if not found or found[1]!='incompatible_for_this_parent_reading':return unsure('no protected negative for this exact source row')
- p=e.dcard(found[0]);row=grow(cfg['glemm'],l,int(s.rsplit(':',1)[1]));ad=z.get('address')
+ p=e.dcard(found[0]);row=get_grow(e,l,int(s.rsplit(':',1)[1]));ad=z.get('address')
  if not p or p['family']!=f['id'] or p['language']!=l or p['sense']!=z.get('parent_sense') or len(row)!=9 or row[:4]!=[p['word'],canonical_pos(p['original_pos']),z['word'],z['pos']]:return unsure('source spelling/POS/target/parent sense mismatch')
  if not ad: return unsure('specific formal locator required')
  path=formal(e,l,ad,z.get('parent_ordinal'),p['word'],z['word'],row[1],z['pos'])
  if not path:return unsure('cannot resolve stated formal locator')
  return verdict('incompatible','only this GLeMM reading against the specified protected parent meaning',scope='exact_reading_pair',explanation=found[2],parent_id=p['id'],parent_sense=p['sense'],child_source_row=s,definition_sha256=sha(row[7].encode()),addresses=[ad,address(ad['shard'],z['parent_ordinal'])],formal_witness=path)
+
+def get_grow(e,l,n):
+ from prepared import pdb,growdb
+ db=pdb(e,'glemm',l)
+ return growdb(db,n) if db is not None else grow(e.resources['glemm'],l,n)

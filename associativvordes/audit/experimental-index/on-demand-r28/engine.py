@@ -61,8 +61,10 @@ class Engine:
   self.cache=None;self.protected={Path(r28).resolve(),Path(d423).resolve()}
   if cache:
    self.cache=sidecar(cache,0x44564331,self.protected,self.root);self.cache.execute('create table if not exists local_candidate_cache(k text primary key,axis text not null, payload text not null)');self.cache.commit()
-  self.rule=sha((METHOD+R28+D423+digest(__file__)+digest(Path(__file__).with_name('probe.py'))+digest(Path(__file__).with_name('automatic.py'))).encode())
+  self.rule=sha((METHOD+R28+D423+digest(__file__)+digest(Path(__file__).with_name('probe.py'))+digest(Path(__file__).with_name('automatic.py'))+digest(Path(__file__).with_name('prepared.py'))).encode())
  def close(self):
+  if getattr(self,'prepared',None):
+   for _,_,c in self.prepared.ds.values():c.close()
   self.q.close();self.d.close()
   if self.cache:self.cache.close()
  def cached(self,axis,key,fn):
