@@ -61,7 +61,7 @@ class Engine:
   self.cache=None;self.protected={Path(r28).resolve(),Path(d423).resolve()}
   if cache:
    self.cache=sidecar(cache,0x44564331,self.protected,self.root);self.cache.execute('create table if not exists local_candidate_cache(k text primary key,axis text not null, payload text not null)');self.cache.commit()
-  self.rule=sha((METHOD+R28+D423+digest(__file__)+digest(Path(__file__).with_name('probe.py'))).encode())
+  self.rule=sha((METHOD+R28+D423+digest(__file__)+digest(Path(__file__).with_name('probe.py'))+digest(Path(__file__).with_name('automatic.py'))).encode())
  def close(self):
   self.q.close();self.d.close()
   if self.cache:self.cache.close()
@@ -187,6 +187,9 @@ class Engine:
  def run(self,z,frequency=None):
   if z.get('lang') not in LANG:raise ValueError('unsupported language')
   kind=z['kind']
+  if kind=='verify':
+   from automatic import auto
+   return auto(self,z,frequency)
   if kind=='frequency':
    from frequency import lexical_profile
    zkey=[digest(Path(__file__).with_name('frequency.py')),z['lang'],z['word'],frequency.token(z['lang'],'rank_ipm') if frequency else 'base']

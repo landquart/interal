@@ -35,6 +35,20 @@ def heads(prefix,l,words):
     ss=[(v['id'],v['glosses'][-1]) for v in o.get('senses',[]) if v.get('id') and v.get('glosses') and not(v.get('form_of') or v.get('alt_of') or set(v.get('tags',[]))&{'obsolete','archaic','form-of','abbreviation','alternative','no-gloss'})]
     if ss:out[w].append((canonical_pos(o.get('pos')),ln,ss,o.get('etymology_templates',[]),o.get('etymology_text','')))
  return out
+def cached_heads(e,l,words):
+ # Compact local memo per checked dictionary revision and exact headword; no redistribution.
+ if not e.cache:return heads(e.resources['kaikki'],l,words)
+ ans={};keys={w:sha(data(['lex_head',e.rule,[WIK[l],l,w]]).encode()) for w in words}
+ for w,k in keys.items():
+  r=e.cache.execute('select payload from local_candidate_cache where k=?',(k,)).fetchone()
+  if r:ans[w]=json.loads(r[0])
+ missing=tuple(sorted(set(words)-set(ans)))
+ if missing:
+  found=heads(e.resources['kaikki'],l,missing)
+  for w in missing:
+   ans[w]=found[w];e.cache.execute('insert or replace into local_candidate_cache values(?,?,?)',(keys[w],'lex_head',data(ans[w])))
+  e.cache.commit()
+ return ans
 def explicit_affix(o,l,base,w):
  if not w.endswith(base) or w==base:return None
  pref=w[:-len(base)];tag=pref+'-';poss=set();spec=False
@@ -105,7 +119,7 @@ def probe(e,z,f):
  path=formal(e,l,a,j,p,w,pp,cp)
  if not path:return unsure('no exact, directed and POS-compatible parent at the same v5 address group')
  if 'kaikki' not in e.resources:return unsure('missing local lexicographic evidence',formal_path=path)
- hs=heads(e.resources['kaikki'],l,tuple(sorted({w,p})));ch=[x for x in hs[w] if x[0]==cp];ph=[x for x in hs[p] if x[0]==pp]
+ hs=cached_heads(e,l,tuple(sorted({w,p})));ch=[x for x in hs[w] if x[0]==cp];ph=[x for x in hs[p] if x[0]==pp]
  if len(ch)!=1 or len(ch[0][2])!=1 or not ph:return unsure('new automatic rule requires one attested child sense at this POS; absence or polysemy is not a negative',formal_path=path)
  child_id,gloss=ch[0][2][0];prefix=explicit_affix(ch[0],l,p,w)
  if not prefix:return unsure('dictionary does not unambiguously identify this prefix and this named immediate base')
