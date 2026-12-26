@@ -9,7 +9,9 @@ def reviewed(db,f,l,target):
  members=rows('select * from national_reading_member where family=? and language=? and target=? order by id',f,l,target) if hit else []
  notes=rows('select * from source_independence_note where family=? and language=?',f,l) if hit else []
  scoped=rows("select * from derivative_proof_not_new_model_binding where family=? and l=? and target=? order by role,ref,sense",f,l,target)
- return dict(declared_set=hit,members=members,primary=primary,derivative_readings_separate_from_model_binding=scoped,nonindependent_evidence=notes,all_counts_are_not_associativity_scores=True)
+ cand=(rows("select p.* from family_primary_candidates p join family f on p.family=f.id where p.family=? and p.language=? and f.target=? order by p.word,p.id",f,l,target) if d.execute("select 1 from sqlite_master where name='family_primary_candidates'").fetchone() else [])
+ traces=(rows("select t.member,t.role,t.source,t.locator from step1_reading_trace t join entry e on t.member=e.id join model m on m.id=e.model join family f on f.id=m.family where m.family=? and m.language=? and f.target=? order by t.member,t.role,t.locator",f,l,target) if d.execute("select 1 from sqlite_master where name='step1_reading_trace'").fetchone() else [])
+ return dict(unconfirmed_primary_candidates=cand,step1_reading_provenance=traces,declared_set=hit,members=members,primary=primary,derivative_readings_separate_from_model_binding=scoped,nonindependent_evidence=notes,all_counts_are_not_associativity_scores=True)
 if __name__=='__main__':
  cmd,*a=sys.argv[1:]
  if cmd=='reviewed':out=reviewed(*a)
