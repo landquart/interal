@@ -39,7 +39,7 @@ assert len(matches)==5 and sum(len(x[-1]) for x in matches)==30
 assert len({(r[0],r[1]) for x in matches for r in x[-1]})==18
 # Manually verified result applies to one word sense and one D423 family, not to every member of its surface bucket.
 SUPPORTED={"d423_root":"merc","target":"trade","scope":"retail trader","source_parent":"et11:membership:7066","source_child":"en-merchandiser-en-noun-TjCpFnvB","exclude_from_this_proof_only":"en-merchandiser-en-noun-XdClDoid","princeton_xls_row":1536,"v5_address":["members/en/91.json.gz",7939,7937],"status":"research_evidence_not_D423_decision"}
-assert any(x[1]==SUPPORTED["source_parent"] and x[5]=="merchandiser" and x[7]=="agent" and x[8]=="merch" and x[9]==1536 and any(z[:3]==SUPPORTED["v5_address"] for z in x[-1]) for x in matches)
+assert any(x[1]==SUPPORTED["source_parent"] and x[5]=="merchandiser" and x[7]=="agent" and x[8]=="merch" and x[9]==1536 and any(list(z[:3])==SUPPORTED["v5_address"] for z in x[-1]) for x in matches)
 ety={(p,j) for p,j in a.execute("select shard,ordinal from supplementary_direct_source")}; weak=set()
 for p,mask in a.execute('select path,overlay from v5_evidence_shard'):
  for j,b in struct.iter_unpack('<IB',mask):
