@@ -1,0 +1,945 @@
+{
+  "format": "D426-registry-1",
+  "production_sha": "b86ce188719d6ed257300f54e4261677b781b7af",
+  "d425_input_sha256": "db11a0200be8dd9fbf6b18d245d8e44f45a7c69a0af06bcf46bcafb3100cb4c9",
+  "sqlite_sha256": "a8e2c26d7ba7af582dca1366359f914a5d7530171c1f839f9fd4f1ce4bb38e2b",
+  "sqlite_bytes": 2935451648,
+  "python_sqlite": "3.55.0",
+  "external_coverage": {
+    "all": [
+      5234434,
+      10078319
+    ],
+    "any_exact": [
+      859915,
+      1405552
+    ],
+    "any_fold_only": [
+      328987,
+      567725
+    ],
+    "exact_D423_or_D424_D425_reviewed_reading": [
+      6949,
+      17161
+    ],
+    "exact_EtymDB_label_bor_inh_der": [
+      60826,
+      117425
+    ],
+    "exact_EtymDB_outgoing_record": [
+      77979,
+      150322
+    ],
+    "exact_EtymDB_term": [
+      248119,
+      494736
+    ],
+    "exact_GLeMM": [
+      294835,
+      500235
+    ],
+    "exact_IDS_WOLD_IECoR_concept": [
+      6848,
+      12367
+    ],
+    "exact_MorphyNet": [
+      309953,
+      536278
+    ],
+    "exact_RuWordNet_lexical_pointer_file": [
+      52945,
+      83308
+    ],
+    "exact_UDer_annotated_parent": [
+      184334,
+      289960
+    ],
+    "exact_UDer_native_node": [
+      347203,
+      557691
+    ],
+    "exact_article": [
+      636964,
+      1114226
+    ],
+    "exact_lexical_sense": [
+      398292,
+      697788
+    ],
+    "exact_primary_key": [
+      975,
+      1781
+    ],
+    "exact_source_etymology_text_or_template": [
+      301909,
+      555636
+    ],
+    "exact_wordnet": [
+      161628,
+      306927
+    ],
+    "external_exact": [
+      859841,
+      1405463
+    ],
+    "external_fold_only": [
+      328920,
+      567611
+    ],
+    "no_external_lexical_lookup": [
+      4045673,
+      8105245
+    ],
+    "no_registered_lexical_or_scoped_lookup": [
+      4045532,
+      8105042
+    ],
+    "search_without_member": [
+      310153,
+      0
+    ]
+  },
+  "by_language": {
+    "de": {
+      "all": [
+        1241585,
+        2205038
+      ],
+      "any_exact": [
+        106087,
+        143277
+      ],
+      "any_fold_only": [
+        198916,
+        329310
+      ],
+      "exact_D423_or_D424_D425_reviewed_reading": [
+        339,
+        424
+      ],
+      "exact_EtymDB_label_bor_inh_der": [
+        3181,
+        3974
+      ],
+      "exact_EtymDB_outgoing_record": [
+        4080,
+        5054
+      ],
+      "exact_EtymDB_term": [
+        9229,
+        11711
+      ],
+      "exact_GLeMM": [
+        35060,
+        49529
+      ],
+      "exact_IDS_WOLD_IECoR_concept": [
+        713,
+        892
+      ],
+      "exact_MorphyNet": [
+        17808,
+        22427
+      ],
+      "exact_UDer_annotated_parent": [
+        15904,
+        23359
+      ],
+      "exact_UDer_native_node": [
+        36282,
+        50132
+      ],
+      "exact_article": [
+        57293,
+        80280
+      ],
+      "exact_lexical_sense": [
+        24811,
+        28511
+      ],
+      "exact_primary_key": [
+        23,
+        27
+      ],
+      "exact_source_etymology_text_or_template": [
+        20333,
+        23378
+      ],
+      "exact_wordnet": [
+        21087,
+        25027
+      ],
+      "external_exact": [
+        106053,
+        143267
+      ],
+      "external_fold_only": [
+        198849,
+        329196
+      ],
+      "no_external_lexical_lookup": [
+        936683,
+        1732575
+      ],
+      "no_registered_lexical_or_scoped_lookup": [
+        936582,
+        1732451
+      ],
+      "search_without_member": [
+        128138,
+        0
+      ]
+    },
+    "en": {
+      "all": [
+        1140296,
+        2619261
+      ],
+      "any_exact": [
+        197571,
+        407632
+      ],
+      "any_fold_only": [
+        65311,
+        126711
+      ],
+      "exact_D423_or_D424_D425_reviewed_reading": [
+        1684,
+        4954
+      ],
+      "exact_EtymDB_label_bor_inh_der": [
+        25303,
+        51125
+      ],
+      "exact_EtymDB_outgoing_record": [
+        30984,
+        63108
+      ],
+      "exact_EtymDB_term": [
+        170298,
+        355352
+      ],
+      "exact_GLeMM": [
+        84341,
+        181819
+      ],
+      "exact_IDS_WOLD_IECoR_concept": [
+        1591,
+        2968
+      ],
+      "exact_MorphyNet": [
+        81196,
+        175303
+      ],
+      "exact_UDer_annotated_parent": [
+        20887,
+        43663
+      ],
+      "exact_UDer_native_node": [
+        57791,
+        121502
+      ],
+      "exact_article": [
+        183564,
+        380690
+      ],
+      "exact_lexical_sense": [
+        118775,
+        249509
+      ],
+      "exact_primary_key": [
+        192,
+        434
+      ],
+      "exact_source_etymology_text_or_template": [
+        110790,
+        235999
+      ],
+      "exact_wordnet": [
+        63715,
+        132884
+      ],
+      "external_exact": [
+        197571,
+        407632
+      ],
+      "external_fold_only": [
+        65311,
+        126711
+      ],
+      "no_external_lexical_lookup": [
+        877414,
+        2084918
+      ],
+      "no_registered_lexical_or_scoped_lookup": [
+        877414,
+        2084918
+      ],
+      "search_without_member": [
+        9351,
+        0
+      ]
+    },
+    "es": {
+      "all": [
+        997518,
+        1796516
+      ],
+      "any_exact": [
+        164659,
+        243118
+      ],
+      "any_fold_only": [
+        16537,
+        27399
+      ],
+      "exact_D423_or_D424_D425_reviewed_reading": [
+        1691,
+        3363
+      ],
+      "exact_EtymDB_label_bor_inh_der": [
+        11145,
+        19379
+      ],
+      "exact_EtymDB_outgoing_record": [
+        13960,
+        24684
+      ],
+      "exact_EtymDB_term": [
+        18011,
+        31169
+      ],
+      "exact_GLeMM": [
+        19617,
+        33235
+      ],
+      "exact_IDS_WOLD_IECoR_concept": [
+        1557,
+        2604
+      ],
+      "exact_MorphyNet": [
+        34319,
+        57792
+      ],
+      "exact_UDer_annotated_parent": [
+        32438,
+        49913
+      ],
+      "exact_UDer_native_node": [
+        78910,
+        112081
+      ],
+      "exact_article": [
+        141803,
+        219006
+      ],
+      "exact_lexical_sense": [
+        68703,
+        104203
+      ],
+      "exact_primary_key": [
+        272,
+        396
+      ],
+      "exact_source_etymology_text_or_template": [
+        45963,
+        76495
+      ],
+      "exact_wordnet": [
+        17502,
+        31047
+      ],
+      "external_exact": [
+        164642,
+        243081
+      ],
+      "external_fold_only": [
+        16537,
+        27399
+      ],
+      "no_external_lexical_lookup": [
+        816339,
+        1526036
+      ],
+      "no_registered_lexical_or_scoped_lookup": [
+        816322,
+        1525999
+      ],
+      "search_without_member": [
+        55997,
+        0
+      ]
+    },
+    "fr": {
+      "all": [
+        634672,
+        1143061
+      ],
+      "any_exact": [
+        112241,
+        163262
+      ],
+      "any_fold_only": [
+        8356,
+        14882
+      ],
+      "exact_D423_or_D424_D425_reviewed_reading": [
+        1242,
+        3509
+      ],
+      "exact_EtymDB_label_bor_inh_der": [
+        10922,
+        22840
+      ],
+      "exact_EtymDB_outgoing_record": [
+        15568,
+        32070
+      ],
+      "exact_EtymDB_term": [
+        26936,
+        52228
+      ],
+      "exact_GLeMM": [
+        58123,
+        86728
+      ],
+      "exact_IDS_WOLD_IECoR_concept": [
+        1442,
+        3174
+      ],
+      "exact_MorphyNet": [
+        57966,
+        85671
+      ],
+      "exact_UDer_annotated_parent": [
+        9511,
+        15960
+      ],
+      "exact_UDer_native_node": [
+        16789,
+        32789
+      ],
+      "exact_article": [
+        81267,
+        137658
+      ],
+      "exact_lexical_sense": [
+        57352,
+        95348
+      ],
+      "exact_primary_key": [
+        176,
+        406
+      ],
+      "exact_source_etymology_text_or_template": [
+        38904,
+        71062
+      ],
+      "exact_wordnet": [
+        26743,
+        51504
+      ],
+      "external_exact": [
+        112238,
+        163257
+      ],
+      "external_fold_only": [
+        8356,
+        14882
+      ],
+      "no_external_lexical_lookup": [
+        514078,
+        964922
+      ],
+      "no_registered_lexical_or_scoped_lookup": [
+        514075,
+        964917
+      ],
+      "search_without_member": [
+        75768,
+        0
+      ]
+    },
+    "it": {
+      "all": [
+        628213,
+        1187709
+      ],
+      "any_exact": [
+        115392,
+        206223
+      ],
+      "any_fold_only": [
+        7408,
+        13223
+      ],
+      "exact_D423_or_D424_D425_reviewed_reading": [
+        1170,
+        3682
+      ],
+      "exact_EtymDB_label_bor_inh_der": [
+        10275,
+        20107
+      ],
+      "exact_EtymDB_outgoing_record": [
+        13387,
+        25406
+      ],
+      "exact_EtymDB_term": [
+        23645,
+        44276
+      ],
+      "exact_GLeMM": [
+        11929,
+        23258
+      ],
+      "exact_IDS_WOLD_IECoR_concept": [
+        1377,
+        2508
+      ],
+      "exact_MorphyNet": [
+        48447,
+        91457
+      ],
+      "exact_UDer_annotated_parent": [
+        1698,
+        5386
+      ],
+      "exact_UDer_native_node": [
+        7863,
+        21590
+      ],
+      "exact_article": [
+        112271,
+        200364
+      ],
+      "exact_lexical_sense": [
+        84409,
+        149648
+      ],
+      "exact_primary_key": [
+        286,
+        477
+      ],
+      "exact_source_etymology_text_or_template": [
+        48831,
+        89241
+      ],
+      "exact_wordnet": [
+        32581,
+        66465
+      ],
+      "external_exact": [
+        115388,
+        206215
+      ],
+      "external_fold_only": [
+        7408,
+        13223
+      ],
+      "no_external_lexical_lookup": [
+        505417,
+        968271
+      ],
+      "no_registered_lexical_or_scoped_lookup": [
+        505413,
+        968263
+      ],
+      "search_without_member": [
+        18126,
+        0
+      ]
+    },
+    "ru": {
+      "all": [
+        592150,
+        1126734
+      ],
+      "any_exact": [
+        163965,
+        242040
+      ],
+      "any_fold_only": [
+        32459,
+        56200
+      ],
+      "exact_D423_or_D424_D425_reviewed_reading": [
+        823,
+        1229
+      ],
+      "exact_GLeMM": [
+        85765,
+        125666
+      ],
+      "exact_IDS_WOLD_IECoR_concept": [
+        168,
+        221
+      ],
+      "exact_MorphyNet": [
+        70217,
+        103628
+      ],
+      "exact_RuWordNet_lexical_pointer_file": [
+        52945,
+        83308
+      ],
+      "exact_UDer_annotated_parent": [
+        103896,
+        151679
+      ],
+      "exact_UDer_native_node": [
+        149568,
+        219597
+      ],
+      "exact_article": [
+        60766,
+        96228
+      ],
+      "exact_lexical_sense": [
+        44242,
+        70569
+      ],
+      "exact_primary_key": [
+        26,
+        41
+      ],
+      "exact_source_etymology_text_or_template": [
+        37088,
+        59461
+      ],
+      "external_exact": [
+        163949,
+        242011
+      ],
+      "external_fold_only": [
+        32459,
+        56200
+      ],
+      "no_external_lexical_lookup": [
+        395742,
+        828523
+      ],
+      "no_registered_lexical_or_scoped_lookup": [
+        395726,
+        828494
+      ],
+      "search_without_member": [
+        22773,
+        0
+      ]
+    }
+  },
+  "witness_crosswalk": [
+    [
+      "exact",
+      0,
+      1050876
+    ],
+    [
+      "exact",
+      1,
+      300287
+    ],
+    [
+      "exact",
+      2,
+      54194
+    ],
+    [
+      "exact",
+      3,
+      106
+    ],
+    [
+      "fold_only",
+      0,
+      447390
+    ],
+    [
+      "fold_only",
+      1,
+      114072
+    ],
+    [
+      "fold_only",
+      2,
+      6145
+    ],
+    [
+      "fold_only",
+      3,
+      4
+    ],
+    [
+      "no_external",
+      0,
+      6509886
+    ],
+    [
+      "no_external",
+      1,
+      1595357
+    ],
+    [
+      "no_external",
+      2,
+      0
+    ],
+    [
+      "no_external",
+      3,
+      2
+    ]
+  ],
+  "sources": {
+    "Kaikki": {
+      "de": {
+        "articles": 371793,
+        "source_sense_slots": 634188,
+        "slots_with_id": 634188
+      },
+      "en": {
+        "articles": 1499161,
+        "source_sense_slots": 1795048,
+        "slots_with_id": 1795048
+      },
+      "es": {
+        "articles": 814137,
+        "source_sense_slots": 879175,
+        "slots_with_id": 879175
+      },
+      "fr": {
+        "articles": 404127,
+        "source_sense_slots": 460826,
+        "slots_with_id": 460826
+      },
+      "it": {
+        "articles": 624122,
+        "source_sense_slots": 720157,
+        "slots_with_id": 720157
+      },
+      "ru": {
+        "articles": 443260,
+        "source_sense_slots": 493243,
+        "slots_with_id": 493243
+      }
+    },
+    "rg_scope": 9917,
+    "reviewed_derivative_route": 8188,
+    "historical_family_coverage": 180,
+    "d425_reading": 95,
+    "d425_primary_audit": 186,
+    "rg_rel": 1201424,
+    "rg_wn": 744569,
+    "rg_edterm": 1885106,
+    "rg_ededge": 724906,
+    "rg_edmulti": 79711,
+    "rg_eold": 20575,
+    "rg_morphaddr": 83479,
+    "exact_ru_derivation_r17": 18306,
+    "rg_extra_unode": 1175804,
+    "rg_extra_concepts": 12816,
+    "rg_extra_conceptlinks": 2115,
+    "rg_family": 2456543,
+    "rg_searchblock": 2559,
+    "rg_memberblock": 1536,
+    "rg_lid_exception": 0,
+    "rg_ode_sense_relation": 3498,
+    "rg_native_wn_gloss": 15525,
+    "OdeNet_lexical_relation_types": {
+      "antonym": 2490,
+      "derivation": 11,
+      "pertainym": 997
+    }
+  },
+  "coverage_scope": "over declared source panel; availability only, not affirmative membership",
+  "private_artifact_not_redistributed": true,
+  "before_extra_panel": {
+    "external_exact": [
+      786095,
+      1309471
+    ],
+    "external_fold_only": [
+      178654,
+      303692
+    ],
+    "no_external_lexical_lookup": [
+      4269685,
+      8465156
+    ]
+  },
+  "original_components": [
+    10078319,
+    10084559,
+    10091817
+  ],
+  "source_inventory": {
+    "Kaikki": {
+      "de": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+      "en": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      "fr": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+      "es": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+      "it": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+      "ru": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
+    },
+    "WordNet_aux": {
+      "wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+      "omw-1.4.zip": "3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d",
+      "odenet.txz": "d55407c48056ab3bc20d14d4d376de1799541fa0c9e34a82617dbb531c67ba2b",
+      "ru-ili.xml": "93392cfa9a3d54d33c0d33c9cdc75b122b5f581dd4e9de7f161a4a1dcf3bef78",
+      "v5-dictionary-crosscheck-local.tsv": "1b9c9b776e2d49c167d9f12efca9b4047367ad62767e07a6414d4c634852416f",
+      "de:morphynet": "21a5fb2432e14fd995cc3ce1b44fef0f975c25c2e8368232df006395cf97033c",
+      "de:glemm": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+      "en:morphynet": "5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50",
+      "en:glemm": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+      "es:morphynet": "1f1d98ec6ffa7ba1ef55dcae1db3d98931f749db5390c810887c71f80a20d519",
+      "es:glemm": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+      "fr:morphynet": "eaf40688e3175f21d05ee89fe3669d6f3b224e6a99b43260e24e0e1744563447",
+      "fr:glemm": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+      "it:morphynet": "b0988c57afdaef185bf6d9e557f994d9c960b634eb6cf9f5040c1de02f66ed99",
+      "it:glemm": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+      "ru:morphynet": "ad3c778df01ee168cb5fbebc25ef9d02195ce2337feb29e8b70405af4a6419a0",
+      "ru:glemm": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+      "ru:ruwordnet": "8bdd17f77a8bc1198a3801017ed7a30a47bd25c06a483a2fc99b292584f1c8cd"
+    },
+    "EtymDB": {
+      "edb-values": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+      "edb-links_info": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+      "edb-links_index": "eb8276477487a4134911aa65fff1742544d14659db84d5c0e664098d3f442f3d"
+    },
+    "other_pins": {
+      "IDS-languages.csv": "8a571c0bb7d8c5d408ed51135a55fde04f1feb558da27db43acc70d5938a606f",
+      "IDS-forms.csv": "1ff6caa439d27d05c0ce7e72b656bfae5595bc5d12ae57b494e481e90e4e9968",
+      "IDS-parameters.csv": "5eee0676fbea15c7b0a25e52d321a31cc0f23cd6aab68aeb9e51c10be9b976ff",
+      "WOLD-languages.csv": "b4138940684e909c1c64bfb8f680d307c97b4deedf0732ee83ab92c097413084",
+      "WOLD-forms.csv": "2a7e5f5bd981063758a018fa5b264d3e8ac63cf3768f38c56e6b18942a59a6c7",
+      "WOLD-parameters.csv": "c06348f803fc4d5a607d60e8d94d8dfe47d09afae11f623ea3083a5998251964",
+      "WOLD-borrowings.csv": "66d1bdc8a5ae9259bdc1f23cf09c0835eab3a57246f65c39a8c71b6e92e8a8e4",
+      "IECoR-languages.csv": "f46b326b117c7d0c5fba53225c4003c97f754e84549fb79495cc7daece0e8836",
+      "IECoR-forms.csv": "055ce127b4033d6b96f5589228bf9a63b20564a0c0d19e5b9e97fe80b1a77202",
+      "IECoR-parameters.csv": "659f799cca4cc76ee12e8d7388de57cc8d8b72553de24db479bb029a2215c0ea",
+      "IECoR-cognates.csv": "08473d6c668d266cb2477d2941a18563b219e8979d9b7e38a87b243b22a7fd34",
+      "UDer-1.1.tgz": "980ec9f8fb1b707d6681b3406e8f7527d2c3174ac7c3d4e4852b8193e450316a",
+      "de-DErivBase/LICENSE": "657994b615cd2f5abfa348cfcc371d95a5e5fbadabedc693929cfed13063a5a0",
+      "en-CatVar/LICENSE": "52611670514a7cc0478199c6b3a03146ce7bda8cbdd81e081c592ce4548d198b",
+      "en-WordNet/LICENSE": "066c01cbfb2f5d9d48bc33f250dd069729e18509f6f33153526fe07e4b8801aa",
+      "es-DeriNetES/LICENSE": "b8ed1ce7c01f92a632a6e7a692331ae8d5e2c947a49ef4c4429a7cd2ae95c7de",
+      "fr-Demonette/LICENSE": "b8ed1ce7c01f92a632a6e7a692331ae8d5e2c947a49ef4c4429a7cd2ae95c7de",
+      "it-DerIvaTario/LICENSE": "98068ed492ad759145aa2e45aeec78a80ac5e5f0a35a046d03ffccc8f34aa11c",
+      "ru-DeriNetRU/LICENSE": "44c1e084724ac24713dcd7f660bbe5a2f660d6f373c13f9bada4838ae19977d0",
+      "ru-DerivBaseRU/LICENSE": "df315f481523b8c620a38dba5b44eef01305d1624464f8eb9e9ab9f4e37b2474",
+      "ru-EtymWordNetRU/LICENSE": "657994b615cd2f5abfa348cfcc371d95a5e5fbadabedc693929cfed13063a5a0",
+      "ru-GoldenCompoundAnalyses/LICENSE": "cecae696fed6d8e49ef322892b996b655deb9a3d44f33ce5a9cdfaf045cb09cf"
+    }
+  },
+  "benchmark": {
+    "en": {
+      "example": "bank",
+      "dictionary_articles": 7,
+      "dictionary_sense_slots": 42,
+      "exact_wordnet_rows": 18,
+      "v5_routes_exact": 6,
+      "separate_search_spellings": 0,
+      "first_query_ms_in_new_process": 243.751,
+      "new_process_wall_ms": 299.88,
+      "same_process_repeat_median_ms": 234.624,
+      "returned_per_source": 3
+    },
+    "de": {
+      "example": "Band",
+      "dictionary_articles": 4,
+      "dictionary_sense_slots": 12,
+      "exact_wordnet_rows": 6,
+      "v5_routes_exact": 0,
+      "separate_search_spellings": 1,
+      "first_query_ms_in_new_process": 118.89,
+      "new_process_wall_ms": 187.66,
+      "same_process_repeat_median_ms": 95.908,
+      "returned_per_source": 3
+    },
+    "fr": {
+      "example": "vol",
+      "dictionary_articles": 1,
+      "dictionary_sense_slots": 2,
+      "exact_wordnet_rows": 7,
+      "v5_routes_exact": 1,
+      "separate_search_spellings": 0,
+      "first_query_ms_in_new_process": 63.49,
+      "new_process_wall_ms": 117.81,
+      "same_process_repeat_median_ms": 53.668,
+      "returned_per_source": 3
+    },
+    "es": {
+      "example": "banco",
+      "dictionary_articles": 2,
+      "dictionary_sense_slots": 5,
+      "exact_wordnet_rows": 8,
+      "v5_routes_exact": 1,
+      "separate_search_spellings": 0,
+      "first_query_ms_in_new_process": 67.057,
+      "new_process_wall_ms": 117.66,
+      "same_process_repeat_median_ms": 58.538,
+      "returned_per_source": 3
+    },
+    "it": {
+      "example": "pesca",
+      "dictionary_articles": 4,
+      "dictionary_sense_slots": 8,
+      "exact_wordnet_rows": 4,
+      "v5_routes_exact": 5,
+      "separate_search_spellings": 0,
+      "first_query_ms_in_new_process": 56.248,
+      "new_process_wall_ms": 110.14,
+      "same_process_repeat_median_ms": 49.037,
+      "returned_per_source": 3
+    },
+    "ru": {
+      "example": "лук",
+      "dictionary_articles": 4,
+      "dictionary_sense_slots": 4,
+      "exact_wordnet_rows": 2,
+      "v5_routes_exact": 1,
+      "separate_search_spellings": 0,
+      "first_query_ms_in_new_process": 212.481,
+      "new_process_wall_ms": 263.68,
+      "same_process_repeat_median_ms": 203.057,
+      "returned_per_source": 3
+    }
+  },
+  "measured_build_seconds": {
+    "v5_and_search_coordinate_pass_by_language": {
+      "de": 87.62,
+      "en": 103.29,
+      "es": 77.96,
+      "fr": 45.1,
+      "it": 45.9,
+      "ru": 43.96
+    },
+    "component_projection_by_language": {
+      "de": 89.594,
+      "en": 99.253,
+      "es": 79.526,
+      "fr": 50.797,
+      "it": 52.635,
+      "ru": 49.824
+    },
+    "Kaikki_by_language": {
+      "de": 14.53,
+      "en": 51.7,
+      "es": 17.88,
+      "fr": 9.61,
+      "it": 13.29,
+      "ru": 13.31
+    },
+    "full_final_bijection_and_regressions_seconds": 49.822,
+    "note": "Separate measured passes; some ran concurrently. Query process timings use OS filesystem cache, but no precomputed answer."
+  },
+  "private_readback": {
+    "sqlite_sha256": "a8e2c26d7ba7af582dca1366359f914a5d7530171c1f839f9fd4f1ce4bb38e2b",
+    "sqlite_bytes": 2935451648,
+    "private_zip_sha256": "4466f8b9810d9e373c2f1afd06fa64017988deffe400b2a456727a4287cbd910",
+    "private_zip_bytes": 1375977577,
+    "extracted_sha256": "a8e2c26d7ba7af582dca1366359f914a5d7530171c1f839f9fd4f1ce4bb38e2b",
+    "elapse_s": 51.005
+  }
+}
