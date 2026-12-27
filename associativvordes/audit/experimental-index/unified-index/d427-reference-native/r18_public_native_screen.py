@@ -7,7 +7,7 @@ LANG={'en':'eng','fr':'fra','es':'spa','it':'ita','de':'deu','ru':'rus'}
 PINS={'wordnet.zip':'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59','omw-1.4.zip':'3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d','odenet.txz':'d55407c48056ab3bc20d14d4d376de1799541fa0c9e34a82617dbb531c67ba2b','ili-map-pwn30.tab':'13b6741395a8bdf20e5a19686ffa49167653696d4f523db17a79dce3211a6627','ruwordnet.db':'584892becc590ab287aa5eb407204962f8ccb58283482fbbbe9e1a75b6d1bd53','eng.derivational.v1.tsv':'5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50','fra.derivational.v1.tsv':'eaf40688e3175f21d05ee89fe3669d6f3b224e6a99b43260e24e0e1744563447','spa.derivational.v1.tsv':'1f1d98ec6ffa7ba1ef55dcae1db3d98931f749db5390c810887c71f80a20d519','ita.derivational.v1.tsv':'b0988c57afdaef185bf6d9e557f994d9c960b634eb6cf9f5040c1de02f66ed99','deu.derivational.v1.tsv':'21a5fb2432e14fd995cc3ce1b44fef0f975c25c2e8368232df006395cf97033c','rus.derivational.v1.tsv':'ad3c778df01ee168cb5fbebc25ef9d02195ce2337feb29e8b70405af4a6419a0'}
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-def main(out):
+def main(out,private_targets=None):
  start=time.monotonic()
  for n,pin in PINS.items():assert sha(HERE/n)==pin,n
  z=zipfile.ZipFile(HERE/'wordnet.zip');words={};pointers=[]
@@ -88,5 +88,12 @@ def main(out):
  for (cs,ps,ci,pi,k),langs in sorted(G.items()):
   elig={l:sorted(v) for l,v in langs.items() if len(direct[ps]-{l})>=4}
   if elig:hybrid.append({'target_synset':ps,'derivative_synset':cs,'english_pointer':[ci,pi,k],'direct_lexical_languages':sorted(direct[ps]),'derivative_language_rows':elig,'status':'hybrid_discovery_only_no_common_root_or_primary_claim'})
+ if private_targets:
+  syset={r['target_synset'] for r in result+hybrid}; local=collections.defaultdict(lambda:collections.defaultdict(set))
+  for l,vals in W.items():
+   for (w,pn),ss in vals.items():
+    if pn in ('n','v'):
+     for sy in ss&syset:local[sy][l].add(w)
+  pathlib.Path(private_targets).write_text(json.dumps({s:{l:sorted(w) for l,w in sorted(val.items())} for s,val in sorted(local.items())},ensure_ascii=False,separators=(',',':'),sort_keys=True))
  res={'source_pins':PINS,'summary':{'languages':stats,'ordinary_screen_rows':len(result),'ordinary_target_synsets':len({r['target_synset'] for r in result}),'hybrid_broad_rows':len(hybrid),'hybrid_target_synsets':len({r['target_synset'] for r in hybrid})},'ordinary':result,'hybrid_broad':hybrid};pathlib.Path(out).write_text(json.dumps(res,ensure_ascii=False,separators=(',',':'),sort_keys=True));print(json.dumps(res['summary'],ensure_ascii=False), 'seconds',round(time.monotonic()-start,3))
-if __name__=='__main__':main(sys.argv[1])
+if __name__=='__main__':main(*sys.argv[1:])
