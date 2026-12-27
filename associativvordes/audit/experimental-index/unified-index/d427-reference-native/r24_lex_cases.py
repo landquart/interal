@@ -1,0 +1,42 @@
+# Six proposed national noun readings in fixed EN, DE, FR, ES, IT, RU order.
+# Values are explicit human-selected exact meanings, not a bulk grapheme-only output.
+CASES={
+'03743902-n':('monument','monument|Denkmal|monument|monumento|monumento|монумент','памятник-сооружение, воздвигнутое в память о человеке или событии; не документ и не погребальный склеп'),
+'06323612-n':('adverbio','adverb|Adverb|adverbe|adverbio|avverbio|наречие','отдельное наречие; не диалект и не наречный оборот'),
+'06384708-n':('vers','verse|Vers|vers|verso|verso|стих','одна стихотворная строка; не стихотворение целиком, не строфа'),
+'06619428-n':('programm','program|Programm|programme|programa|programma|передача','радио- или телевизионная передача; не расписание сетки и не программный код'),
+'06568978-n':('programma','program|Programm|programme|programa|programma|программа','исполняемая компьютерная программа; не план и не радиоэфир'),
+'07971582-n':('dinastia','dynasty|Dynastie|dynastie|dinastía|dinastia|династия','ряд правителей из одного рода; не любая профессиональная династия'),
+'07974025-n':('classe','class|Klasse|classe|clase|classe|класс','социальный класс; не классная комната, учебная группа или таксон'),
+'07997703-n':('classe','class|Klasse|classe|clase|classe|класс','категория предметов, объединённых общим признаком; не социальный слой'),
+'08103777-n':('classe','class|Klasse|classe|clase|classe|класс','биологический класс как таксономический ранг; не ботанический порядок'),
+'08280124-n':('academia','academy|Akademie|académie|academia|accademia|академия','учёное/творческое общество; не средняя школа, физическое здание или учебный курс'),
+'08324514-n':('commission','commission|Kommission|commission|comisión|commissione|комиссия','группа лиц, уполномоченная рассмотреть вопрос; не денежное вознаграждение'),
+'08366753-n':('economia','economy|Volkswirtschaft|économie|economía|economia|экономика','экономическая система производства, обмена и потребления; не бережливость и не научная дисциплина'),
+'14519366-n':('climat','climate|Klima|climat|clima|clima|климат','многолетний режим погоды в местности; не психологическая атмосфера'),
+'14855724-n':('urina','urine|Urin|urine|orina|urina|моча','выделяемая жидкость; не действие мочеиспускания, исп. orina в этом именном значении'),
+'04487394-n':('trombone','trombone|Posaune|trombone|trombón|trombone|тромбон','медный духовой инструмент тромбон; не исполнитель на нём'),
+'03037709-n':('clarinete','clarinet|Klarinette|clarinette|clarinete|clarinetto|кларнет','один язычковый деревянный духовой инструмент; итальянский clarinetto, не старинная труба'),
+'13865298-n':('cylindre','cylinder|Zylinder|cylindre|cilindro|cilindro|цилиндр','геометрический цилиндр, а не головной убор и не цилиндр двигателя'),
+'09428967-n':('sediment','sediment|Sediment|sédiment|sedimento|sedimento|осадок','вещество, осаждённое естественным процессом; переносный осадок исключён'),
+'07480068-n':('emotion','emotion|Emotion|émotion|emoción|emozione|эмоция','эмоция как переживание, а не возбуждение социальной массы или событие'),
+'06168855-n':('etymologie','etymology|Etymologie|étymologie|etimología|etimologia|этимология','этимология как область изучения происхождения слов, не история одного слова'),
+'06514621-n':('etymologie','etymology|Etymologie|étymologie|etimología|etimologia|этимология','происхождение и историческое развитие отдельного слова, не научная дисциплина'),
+'14708720-n':('alcohol','alcohol|Alkohol|alcool|alcohol|alcool|спирт','химический спирт — органическое соединение с гидроксильной группой; не только этиловый спирт и не напиток'),
+'07155661-n':('dialect','dialect|Dialekt|dialecte|dialecto|dialetto|диалект','языковая разновидность определённой группы; не простое фонетическое произношение'),
+'05868954-n':('element','element|Element|élément|elemento|elemento|элемент','составная часть сложного целого; не химический элемент и не математический множитель'),
+'11410625-n':('resultat','result|Resultat|résultat|resultado|risultato|результат','результат как следствие предшествующего события; итал. нормативная лемма risultato'),
+'06724559-n':('paradoks','paradox|Paradox|paradoxe|paradoja|paradosso|парадокс','логически парадоксальное утверждение; не просто странность, неожиданность или человек-парадокс'),
+'05772667-n':('analysis','analysis|Analyse|analyse|análisis|analisi|анализ','аналитическое рассмотрение путём разложения на составные части; не медицинский лабораторный тест'),
+'05245906-n':('pore','pore|Pore|pore|poro|poro|по́ра','малое отверстие на коже/на наружной поверхности тела; не поры горной породы, не пора́ «время»'),
+'05765415-n':('symbol','symbol|Symbol|symbole|símbolo|simbolo|символ','символическое представление как процесс: названия знака не должны подменить действие'),
+'06806469-n':('simbol','symbol|Symbol|symbole|símbolo|simbolo|символ','знак, представляющий что-либо; не процесс символизации'),
+'03699975-n':('macchina','machine|Maschine|machine|máquina|macchina|машина','механическое устройство из взаимосвязанных частей; не только автомобиль'),
+'08375526-n':('lobby','lobby|Lobby|lobby|lobby|lobby|лобби','группа давления, стремящаяся влиять на решения; не вестибюль или действие лоббирования')}
+
+CASES.update({
+'06057539-n':('anatomia','anatomy|Anatomie|anatomie|anatomía|anatomia|анатомия','наука о строении организмов; не строение одной части тела и не метафорическое устройство'),
+'06182144-n':('teologia','theology|Theologie|théologie|teología|teologia|теология','изучение природы божественного и религиозных представлений; не духовное лицо'),
+'06514093-n':('historia','history|Historie|histoire|historia|storia|история','изложение прошедших событий; не любое вымышленное повествование'),
+'06156752-n':('historia','history|Historie|histoire|historia|storia|история','история как дисциплина; не просто реально произошедшие события; значение нем. Historie устанавливается отдельно'),
+'06136258-n':('psychologia','psychology|Psychologie|psychologie|psicología|psicologia|психология','психология как наука; готовая форма Psychòlogia из §100, не новая ассоциативная основа')})
