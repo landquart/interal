@@ -1,0 +1,36 @@
+"""python r48_organ_routes.py recovered-r47.sqlite d423-reference.sqlite r48-organ-evidence.json r19-named-donors.json recovered-r48.sqlite"""
+import ast,sqlite3,pathlib,shutil,hashlib,sys,json,re,unicodedata
+src,ref,proof,seed,dst=sys.argv[1:];assert not pathlib.Path(dst).exists()
+sha=lambda f:hashlib.file_digest(open(f,'rb'),'sha256').hexdigest()
+assert sha(src)=='aee33c2c8c54bbdfa622700cc107440df6f18c09a62a1afbfcc55308239881d4';e=json.load(open(proof));s=json.load(open(seed));targets=('00404642-v','00710005-v','01651444-v','02432530-v','02448185-v')
+a=ast.parse(pathlib.Path(__file__).with_name('r29_sense_routes.py').read_text());exec(compile(ast.Module([n for n in a.body if isinstance(n,ast.FunctionDef) and n.name in ('norm','calc')],[]),'distance','exec'))
+shutil.copyfile(src,dst);c=sqlite3.connect(dst);c.execute('pragma foreign_keys=on');c.execute('attach ? as exemplar',(ref,))
+route='documented:type3:organ:bodypart';assert not c.execute("select 1 from family where form='organ'").fetchone()
+c.execute('insert into documented_lexical_route values(?,?,?,?,?)',(route,'organ','type3','Owner decision: organ = functioning body part. Six complete national nouns satisfy p39. Method §82 records -is/ar as a verbal formative.','Bounded separate general lexical route, not a row in associative family. Organizing, putting in order, planning, founding etc. are not five independent meanings of the bare root. This does not equate every generic plan or creation with organizing.'))
+c.executescript("""create table r48_organ_national(lang text primary key,word text,D int,L int,pass_graph int,source text) without rowid;
+create table r48_non_type2_derivative(route text references documented_lexical_route,lang text,lemma text,pos text,relation text,evidence text,primary key(route,lang,lemma,pos)) without rowid;
+create table r48_original_donor_path(target text references exact_target_semantic_source,source_lang text,donor text,etym_id int,lang text,original_target_pos text,original_row int,original_relation text,etym_edges text,primary key(target,source_lang,donor,etym_id,lang)) without rowid;""")
+for l,w,refsrc in [('en','organ','Cambridge English Dictionary organ, BODY PART'),('de','Organ','https://www.duden.de/rechtschreibung/Organ'),('fr','organe','https://www.cnrtl.fr/definition/organe'),('es','órgano','https://dle.rae.es/órgano'),('it','organo','https://www.treccani.it/vocabolario/organo/'),('ru','орган','RuWordNet 106580-N-144931, NOT the institution, periodical or pipe instrument.')]:
+ d,L,ok=calc('organ',w);assert ok;c.execute('insert into r48_organ_national values(?,?,?,?,?,?)',(l,w,d,L,ok,refsrc))
+for l,form,sourceid,mor,other in [('en',('organize','organization','organizer'),'eng','organize → organization/organizer','https://www.ahdictionary.com/word/search.html?q=organize'),('de',('organisieren','Organisation','Organisator'),'deu','UDer 1.1 DErivBase parent 227325.0; distinct children 227325.1 and .10','https://www.duden.de/rechtschreibung/organisieren'),('fr',('organiser','organisation','organisateur'),'fra','organe → organiser; modern structured arrangement is a later sense of equipping with organs, not medieval playing a musical instrument. MorphyNet POS of organiser row 3427 is not used as grammatical authority.','https://www.cnrtl.fr/etymologie/organiser'),('es',('organizar','organización','organizador'),'spa','RAE: from French organiser, itself from organe. National word-formation edges checked separately; does not require independent invention of the same loan.','https://dle.rae.es/organizar'),('it',('organizzare','organizzazione','organizzatore'),'ita','Treccani: from organo, distinguish biological provision of organs and figurative deployment of a functioning structure. For the agent noun use row 38573, not the adjective POS in row 1660.','https://www.treccani.it/vocabolario/organizzare/'),('ru',('организовать','организация','организатор'),'rus','MorphyNet 6703 даёт связь глагола с действием; 16309 свидетельствует об организаторе как основе следующего деривата, а не доказывает прямое образование организатора от глагола.','https://gramota.ru/poisk?query=организатор&mode=slovari')]:
+ for w,pos,role in zip(form,['verb','noun','noun'],['structured action, not the meaning of the bare organ','action/process and context-dependent organization, not a bodily organ','person who organizes; not a new unsegmented root']):
+  pin=json.dumps(e['national_morphynet'][sourceid],sort_keys=True,ensure_ascii=False)
+  if l=='de':pin+=' '+json.dumps(e['uder_de'],sort_keys=True)
+  c.execute('insert into r48_non_type2_derivative values(?,?,?,?,?,?)',(route,l,w,pos,role,mor+' '+other+' '+pin))
+hits=[a for a in s['ordinary'] if a['target_synset'] in targets and a['donor_form'] in ('organum','ὄργανον')]
+assert {(a['target_synset'],a['donor_language'],a['donor_form']) for a in hits}=={(t,l,w) for t in targets for l,w in [('grc','ὄργανον'),('la','organum')]}
+for a in hits:
+ t,l,w=a['target_synset'],a['donor_language'],a['donor_form'];assert c.execute("select 1 from current_candidate_source_disposition where (target_synset,donor_language,donor_form)=(?,?,?) and latest_disposition='individual_source_sense_review_outstanding'",(t,l,w)).fetchone()
+ for lang,q in a['language_paths'].items():
+  assert q['derivative_synset'] in ('01008378-n','01136519-n') and q['row']=={'en':2766,'fr':294,'es':314}[lang]
+  c.execute('insert into r48_original_donor_path values(?,?,?,?,?,?,?,?,?)',(t,l,w,a['donor_id'],lang,q['derivative_synset'],q['row'],json.dumps(q['english_pointer']),json.dumps(q['path'])))
+assert c.execute('select count(*) from r48_non_type2_derivative').fetchone()==(18,)
+assert c.execute('select count(*) from r48_original_donor_path').fetchone()==(45,)
+v='current_candidate_source_disposition';before=c.execute("select sql from sqlite_master where name=?",(v,)).fetchone()[0];c.execute(before.replace(v,'r47_current_source_status',1));c.execute('drop view '+v)
+c.execute("""create view current_candidate_source_disposition as select p.target_synset,p.donor_language,p.donor_form,p.source_ids,p.r20,p.disposition,p.current_disposition,p.stage1_disposition,case when p.latest_disposition='individual_source_sense_review_outstanding' and exists(select 1 from r48_original_donor_path x where(x.target,x.source_lang,x.donor)=(p.target_synset,p.donor_language,p.donor_form)) then 'R48_owner_organ_type3_national_derivatives_not_independent_bare_root_meanings' else p.latest_disposition end latest_disposition from r47_current_source_status p""")
+assert c.execute("select count(*) from current_candidate_source_disposition where latest_disposition='individual_source_sense_review_outstanding'").fetchone()==(53,)
+print('shared lookup jobs',c.execute('select count(*) from outstanding_shared_lookup_jobs').fetchone()[0])
+for tab,n in [('current_boundary_eligible_family',140),('current_boundary_model',4080),('current_boundary_entry',8281)]:assert c.execute('select count(*) from '+tab).fetchone()==(n,)
+for tab in ('family','model','entry','history'):assert not c.execute('select * from exemplar.'+tab+' except select * from main.'+tab).fetchall()
+assert not c.execute('pragma foreign_key_check').fetchall() and c.execute('pragma integrity_check').fetchone()==('ok',)
+c.commit();c.close();print('SHA256',sha(dst))
