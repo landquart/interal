@@ -45,4 +45,28 @@ class Tests(unittest.TestCase):
  def test_ambiguity_certificate(self):
   q=case('FFFFFF');q['countries']['en']['validated_national_certificate']={'state':'nonfull','ref':'x','target':'t'}
   with self.assertRaises(ValueError):select(q)
+ def test_frequency_from_another_meaning_leaves_primary_open(self):
+  q=case('FFFFDU')
+  q['countries']['en']['operands']['n']['options'][0]['frequency']['target']='homonym'
+  result=select(q)
+  self.assertEqual(result['status'],'insufficient_evidence')
+  self.assertEqual(result['countries']['en']['operands'],{'n':'unknown'})
+ def test_derivative_from_another_language_cannot_complete_profile(self):
+  q=case('DDDFFF')
+  q['countries']['en']['derivatives'][0].update(lang='de')
+  result=select(q)
+  self.assertEqual(result['status'],'insufficient_evidence')
+  self.assertIn(('en','verify_national_derivatives'),result['actions'])
+ def test_exhaustion_for_another_meaning_cannot_exclude_primarity(self):
+  q=case('DDDFFF')
+  q['countries']['en']['operands']['n']['target']='homonym'
+  self.assertEqual(select(q)['countries']['en']['state'],'primary_unknown')
+ def test_primary_member_from_another_meaning_cannot_supply_a_vote(self):
+  q=case('FFFFDU')
+  q['countries']['en']['operands']['n']['options'][0]['primary_member']={'scope':'another'}
+  self.assertEqual(select(q)['full'],3)
+ def test_earlier_type_from_another_meaning_cannot_veto(self):
+  q=case('DDDFFF')
+  q['earlier_type']={'type':3,'target':'unrelated meaning','exact_scope_ref':'verified'}
+  self.assertEqual(select(q)['status'],'ordinary')
 if __name__=='__main__':unittest.main()

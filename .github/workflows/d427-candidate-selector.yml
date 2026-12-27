@@ -1,0 +1,24 @@
+name: D427 candidate classification
+on:
+  push:
+    paths:
+      - 'associativvordes/audit/experimental-index/unified-index/d427-reference-native/**'
+      - '.github/workflows/d427-candidate-selector.yml'
+  pull_request:
+    paths:
+      - 'associativvordes/audit/experimental-index/unified-index/d427-reference-native/**'
+      - '.github/workflows/d427-candidate-selector.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  classification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay classifier and review tests
+        working-directory: associativvordes/audit/experimental-index/unified-index/d427-reference-native
+        run: python -m unittest -v test_associative_candidate_selector test_review_candidate_profiles

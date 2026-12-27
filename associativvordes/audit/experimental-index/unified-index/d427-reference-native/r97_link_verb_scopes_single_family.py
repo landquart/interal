@@ -1,5 +1,5 @@
 import sqlite3,json,gzip,pathlib,shutil,hashlib,sys
-from associative_candidate_selector import select
+from associative_candidate_selector import option,select,valid_derivative
 from associative_selector_native import store_result
 from admit_with_frequency import admit_complete,fill
 from r97_present_profiles import build,T1,T2,FID,sent
@@ -11,12 +11,18 @@ create table selected_existing_lexical_form(family text references family,form t
 c.execute('savepoint two_targets_one_family');q1,i1=build(c,T1);r,added,_=admit_complete(c,q1,i1,inv,p);assert added and r['status']=='ordinary' and r['nonfull_with_derivative']==4
 c.execute('insert into selected_family_sense values(?,?,?,?)',(FID,T1,q1['id'],r['status']))
 for l,row in q1['countries'].items():
- for d in row.get('derivatives',[]):c.execute('insert into selected_member_scope_usage values(?,?,?,?)',(FID,T1,d['id'],d['national_lexeme_ref']))
+ if r['countries'][l]['state']!='nonfull_with_derivative':continue
+ for d in row.get('derivatives',[]):
+  if valid_derivative(d,target=T1,lang=l):c.execute('insert into selected_member_scope_usage values(?,?,?,?)',(FID,T1,d['id'],d['national_lexeme_ref']))
 q2,i2=build(c,T2);r2=select(q2);assert r2['status']=='ordinary' and r2['nonfull_with_derivative']==4;store_result(c,q2,r2)
 c.execute('insert into selected_family_sense values(?,?,?,?)',(FID,T2,q2['id'],r2['status']))
 for l,row in q2['countries'].items():
- for d in row.get('derivatives',[]):c.execute('insert into selected_member_scope_usage values(?,?,?,?)',(FID,T2,d['id'],d['national_lexeme_ref']))
+ if r2['countries'][l]['state']=='nonfull_with_derivative':
+  for d in row.get('derivatives',[]):
+   if valid_derivative(d,target=T2,lang=l):c.execute('insert into selected_member_scope_usage values(?,?,?,?)',(FID,T2,d['id'],d['national_lexeme_ref']))
+ if r2['countries'][l]['operands'].get('v')!='pass':continue
  for o in row['operands'].get('v',{}).get('options',[]):
+  if option('v',o,target=T2,lang=l)!='pass':continue
   pc=o.get('primary_member')
   if not pc:continue
   mid=pc['id']

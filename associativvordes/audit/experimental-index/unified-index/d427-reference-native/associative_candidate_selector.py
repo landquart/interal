@@ -31,29 +31,38 @@ def frequency(pos,mode,ref,ipm=None,k=None,n=None,lower=None,upper=None,loss_ipm
   lo,hi=lower,upper
  else:raise ValueError('unknown measurement mode')
  return 'pass' if lo is not None and lo>=t else 'fail' if hi is not None and hi<t else 'unknown'
-def option(pos,o):
+def matches_scope(record, target=None, lang=None, pos=None):
+ return all(expected is None or field not in record or record[field] == expected
+            for field, expected in (('target', target), ('lang', lang), ('pos', pos)))
+
+def option(pos,o,*,target=None,lang=None):
  # Historical grammatical adaptation is permitted; validated lexical affixes relative to base are not.
- if not o.get('ref'):return 'unknown'
+ if not o.get('ref') or not matches_scope(o,target,lang,pos):return 'unknown'
+ member=o.get('primary_member')
+ if member and target is not None and (member.get('scope')!=target or not matches_scope(member,target,lang,pos)):return 'unknown'
  tests=[o.get(f) for f in ('same_root_form','no_extra_lexical_affix','exact_primary_meaning','right_pos')]
  if any(v is False for v in tests):return 'fail'
- f=frequency(pos,**o.get('frequency',{'mode':'missing','ref':None}))
+ measurement=o.get('frequency',{'mode':'missing','ref':None})
+ if not matches_scope(measurement,target,lang,pos):return 'unknown'
+ f=frequency(pos,**{k:v for k,v in measurement.items() if k not in ('target','lang','pos')})
  if f=='fail':return 'fail'
  return 'pass' if all(v is True for v in tests) and f=='pass' else 'unknown'
-def operand(pos,rec):
- options=rec.get('options',[]);verdict=[option(pos,o) for o in options]
+def operand(pos,rec,*,target=None,lang=None):
+ if not matches_scope(rec,target,lang,pos):return 'unknown'
+ options=rec.get('options',[]);verdict=[option(pos,o,target=target,lang=lang) for o in options]
  if 'pass' in verdict:return 'pass'
  # An explicit dictionary/complete source finding is required to exhaust ALL viable national alternatives.
  if rec.get('alternatives_exhausted_ref') and 'unknown' not in verdict:return 'fail'
  return 'unknown'
-def primary(c):
+def primary(c,*,target=None,lang=None):
  parts=c.get('required_pos');proof=c.get('pos_applicability_ref')
- if not proof or parts is None:return 'unknown',{}
+ if not proof or parts is None or not matches_scope(c,target,lang):return 'unknown',{}
  if not parts or not set(parts)<=set(TH):raise ValueError('explicit N/V applicability required for roots')
- ev={p:operand(p,c.get('operands',{}).get(p,{})) for p in set(parts)}
+ ev={p:operand(p,c.get('operands',{}).get(p,{}),target=target,lang=lang) for p in sorted(set(parts))}
  return ('nonfull' if 'fail' in ev.values() else 'full' if set(ev.values())=={'pass'} else 'unknown'),ev
-def valid_derivative(d):
+def valid_derivative(d,*,target=None,lang=None):
  # No requirement that derivative DENOTE what the root denotes. The relationship, not an identical meaning, must be documented.
- return bool(d.get('id') and all(d.get(s) for s in ('national_lexeme_ref','etymology_ref','preserved_base_ref','relation_of_meanings_ref')))
+ return bool(matches_scope(d,target,lang) and d.get('id') and all(d.get(s) for s in ('national_lexeme_ref','etymology_ref','preserved_base_ref','relation_of_meanings_ref')))
 def confirmed_earlier_type(case):
  # Explicit source evidence on this scope only; no lexical blacklist for a field, ending, POS or substring.
  supplied=list(case.get('earlier_type_evidence',[]))
@@ -68,6 +77,8 @@ def confirmed_earlier_type(case):
    return typ
  return None
 def select(case):
+ target=case.get('target')
+ if not isinstance(target,str) or not target.strip():raise ValueError('exact target is required')
  blocked=confirmed_earlier_type(case);boundary=case.get('boundary',{})
  if blocked:
   return {'status':'earlier_type_'+str(blocked),'countries':{},'actions':[]}
@@ -79,16 +90,18 @@ def select(case):
  if set(case.get('countries',{}))!=set(LANGS):raise ValueError('exactly six control languages')
  states={};actions=[]
  for l in LANGS:
-  rec=case['countries'][l];p,ops=primary(rec)
+  rec=case['countries'][l]
+  if not matches_scope(rec,target,l):rec={}
+  p,ops=primary(rec,target=target,lang=l)
   # Previously fully adjudicated national certificate, allowed only with a source locator/scope and an explicit fixed outcome;
   # never infer it from reference membership, rank absence, or an English lexical pointer.
   cert=rec.get('validated_national_certificate')
-  if cert and cert.get('ref') and cert.get('target')==case.get('target') and cert.get('state') in ('full','nonfull'):
+  if cert and cert.get('ref') and cert.get('target')==target and matches_scope(cert,target,l) and cert.get('state') in ('full','nonfull'):
    if p!='unknown' and p!=cert['state']:raise ValueError('conflicting national certificates')
    p=cert['state']
   if p=='full':state='full';actions.append((l,'skip_derivatives'))
   elif p=='unknown':state='primary_unknown';actions.append((l,'verify_applicable_primary_N_V'))
-  elif any(valid_derivative(d) for d in rec.get('derivatives',[])):state='nonfull_with_derivative'
+  elif any(valid_derivative(d,target=target,lang=l) for d in rec.get('derivatives',[])):state='nonfull_with_derivative'
   elif rec.get('exhaustive_no_derivative_ref'):state='nonfull_no_support'
   else:state='nonfull_needs_derivative';actions.append((l,'verify_national_derivatives'))
   states[l]={'state':state,'operands':ops}

@@ -1,0 +1,130 @@
+import copy
+import json
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from associative_candidate_selector import wilson
+from r75_ear_profile import build as build_ear, get as load_ranks
+from r81_sexus_profile import build as build_sex
+from r91_admit_spleen_family import profile as build_spleen
+from r94_admit_hemat_atomically import make as build_blood
+from r97_present_profiles import T1, T2, build as build_present
+from review_candidate_profiles import evaluate, persist
+
+
+HERE = Path(__file__).resolve().parent
+
+
+def published_json(name):
+    return json.loads((HERE / name).read_text(encoding='utf-8'))
+
+
+def published_inputs():
+    ranks = load_ranks(HERE / 'r75-checked-ranks.json.gz')
+    measurements = published_json('r81-national-measurements.json')
+    early_sex, _ = build_sex(measurements, ranks)
+    measurements['sex/en'] = published_json('r84-en-measurement.json')
+    sex, _ = build_sex(measurements, ranks)
+    return build_ear(ranks), early_sex, sex
+
+
+def selector_tables(connection):
+    # Mirror the three R75 tables used by the live reviewer. No lexical data in this fixture.
+    runner = (HERE / 'r75_run_selector.py').read_text(encoding='utf-8')
+    schema = runner.split('c.executescript("""', 1)[1]
+    connection.executescript(schema.split('create table candidate_selector_blind_named', 1)[0])
+
+
+class PublishedCases(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ear, cls.early_sex, cls.sex = published_inputs()
+
+    def test_published_ordinary_and_hybrid(self):
+        for case, expected in ((self.ear, ('ordinary', 0, 3)),
+                               (self.sex, ('hybrid', 4, 1))):
+            with self.subTest(case=case['id']):
+                result = evaluate([case])[0]['result']
+                self.assertEqual((result['status'], result['full'], result['nonfull_with_derivative']),
+                                 expected)
+        self.assertEqual(evaluate([self.early_sex])[0]['result']['status'], 'insufficient_evidence')
+
+    def test_published_anatomical_cases(self):
+        spleen, _ = build_spleen(load_ranks(HERE / 'r91-scoped-rank-receipts.json.gz'))
+        blood, _ = build_blood(load_ranks(HERE / 'r94-verified-frequency.json.gz'))
+        for case, expected in ((spleen, 4), (blood, 6)):
+            with self.subTest(case=case['id']):
+                result = evaluate([case])[0]['result']
+                self.assertEqual((result['status'], result['nonfull_with_derivative']),
+                                 ('ordinary', expected))
+
+    def test_two_present_readings_share_forms_without_sharing_ipm(self):
+        with sqlite3.connect(':memory:') as connection:
+            connection.execute('CREATE TABLE selection_present_distinct_verbs (target, lang, lower_ipm)')
+            for key, measurement in published_json('r96-present-national-measurements.json').items():
+                target, lang = key.split(':')
+                connection.execute('INSERT INTO selection_present_distinct_verbs VALUES (?, ?, ?)',
+                                   (target, lang, measurement['lower']))
+            for row in published_json('r64-national-receipts.json'):
+                if row['t'] in (T1, T2) and row['pos'] == 'v' and row['l'] == 'fr':
+                    lower = wilson(len(row['idx']), row['n'])[0] * row['M'] * 1e6 / row['N']
+                    connection.execute('INSERT INTO selection_present_distinct_verbs VALUES (?, ?, ?)',
+                                       (row['t'], row['l'], lower))
+            introduction, _ = build_present(connection, T1)
+            exposition, _ = build_present(connection, T2)
+        profiles = {item['case']['target']: item['result'] for item in evaluate([introduction, exposition])}
+        for profile in profiles.values():
+            self.assertEqual((profile['status'], profile['nonfull_with_derivative']), ('ordinary', 4))
+        self.assertEqual(profiles[T1]['countries']['en']['operands'], {'n': 'fail', 'v': 'unknown'})
+        self.assertEqual(profiles[T2]['countries']['en']['operands'], {'n': 'fail', 'v': 'pass'})
+
+    def test_dry_run_and_resumable_sqlite_review(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'review.sqlite'
+            cases = Path(directory) / 'cases.json'
+            connection = sqlite3.connect(path)
+            try:
+                connection.execute('PRAGMA foreign_keys=ON')
+                selector_tables(connection)
+                cases.write_text(json.dumps([self.early_sex, self.ear]), encoding='utf-8')
+                command = [sys.executable, str(HERE / 'review_candidate_profiles.py'), str(cases)]
+                previous = path.read_bytes()
+                dry_run = subprocess.check_output(command, text=True)
+                self.assertEqual(path.read_bytes(), previous)
+                self.assertEqual(dry_run, subprocess.check_output(command + ['--write-to', str(path)], text=True))
+                persist(connection, evaluate([self.sex]))
+                # Restarting an earlier batch after the result advanced must not roll it back.
+                persist(connection, json.loads(dry_run))
+                self.assertEqual(dict(connection.execute('SELECT candidate, result FROM candidate_selector_result')),
+                                 {self.ear['id']: 'ordinary', self.sex['id']: 'hybrid'})
+                self.assertEqual(connection.execute('SELECT count(*) FROM candidate_selector_review_evidence').fetchone(),
+                                 (3,))
+                self.assertEqual(connection.execute('PRAGMA foreign_key_check').fetchall(), [])
+                self.assertEqual(connection.execute('PRAGMA integrity_check').fetchone(), ('ok',))
+            finally:
+                connection.close()
+
+    def test_conflicting_target_rolls_back_whole_batch(self):
+        with sqlite3.connect(':memory:') as connection:
+            connection.execute('PRAGMA foreign_keys=ON')
+            selector_tables(connection)
+            persist(connection, evaluate([self.sex]))
+            wrong_target = copy.deepcopy(self.sex)
+            wrong_target['target'] = 'another-sense'
+            before = list(connection.iterdump())
+            with self.assertRaisesRegex(ValueError, 'already belongs to'):
+                persist(connection, evaluate([self.ear, wrong_target]))
+            self.assertEqual(list(connection.iterdump()), before)
+            reopened = copy.deepcopy(self.early_sex)
+            reopened['countries']['de']['target'] = 'another-sense'
+            with self.assertRaisesRegex(ValueError, 'already settled'):
+                persist(connection, evaluate([reopened]))
+            self.assertEqual(list(connection.iterdump()), before)
+
+
+if __name__ == '__main__':
+    unittest.main()
