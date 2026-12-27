@@ -54,11 +54,24 @@ def primary(c):
 def valid_derivative(d):
  # No requirement that derivative DENOTE what the root denotes. The relationship, not an identical meaning, must be documented.
  return bool(d.get('id') and all(d.get(s) for s in ('national_lexeme_ref','etymology_ref','preserved_base_ref','relation_of_meanings_ref')))
+def confirmed_earlier_type(case):
+ # Explicit source evidence on this scope only; no lexical blacklist for a field, ending, POS or substring.
+ supplied=list(case.get('earlier_type_evidence',[]))
+ if case.get('earlier_type'):supplied.append(case['earlier_type'])
+ order=(5,3,4,1)
+ for typ in order:
+  for record in supplied:
+   if record.get('type')!=typ or not record.get('exact_scope_ref'):continue
+   if 'target' in record and record['target']!=case.get('target'):continue
+   if typ==5 and not record.get('functional_grammatical_ref'):continue
+   if typ==4 and not ((record.get('community_use_ref') and record.get('usual_direct_borrowing_ref')) or record.get('methodology_explicit_example_ref')):continue
+   return typ
+ return None
 def select(case):
+ blocked=confirmed_earlier_type(case);boundary=case.get('boundary',{})
+ if blocked:
+  return {'status':'earlier_type_'+str(blocked),'countries':{},'actions':[]}
  if case.get('non_root_kind') and case.get('non_root_ref'):return {'status':'not_a_root_object','countries':{},'actions':[]}
- blocked=case.get('earlier_type');boundary=case.get('boundary',{})
- if blocked and blocked.get('type') in (1,3) and blocked.get('exact_scope_ref'):
-  return {'status':'earlier_type_'+str(blocked['type']),'countries':{},'actions':[]}
  if boundary.get('state')=='proved_affixed' and boundary.get('attested_segmentation') and boundary.get('inventory_ref'):
   return {'status':'not_an_independent_root','countries':{},'actions':[]}
  if boundary.get('state')!='pass' or not boundary.get('proof'):
