@@ -33,24 +33,27 @@ def closest(s,opts):
  vals={a:dist(s,a) for a in opts};return tuple(a for a,z in vals.items() if z==min(vals.values()))
 def query(d,opts,inputs,groups,proto=None):
  # positions with shared lemma variants must have been verified against the actual linked article.
- # No arbitrary split among disagreeing pronunciation standards. Until a policy is supplied, such cases return a request for resolution.
+ # Owner decision, 2026-12-26: split one lemma's mean IPM equally across distinct attested pronunciations;
+ # then split each pronunciation's share equally across its equidistant closest candidate sounds.
  if len(set(opts))<2 or len(opts)!=len(set(opts)):raise ValueError('distinct candidate sounds required')
- rates=collections.defaultdict(lambda:collections.defaultdict(F));att=collections.defaultdict(set);seen=set();conflicts=[]
+ rates=collections.defaultdict(lambda:collections.defaultdict(F));att=collections.defaultdict(set);seen=set()
  for r in inputs:
   l,w=r['lang'],r['word'];key=(l,w)
   if key in seen:raise ValueError('repeat lemma, merge source pronunciations first')
-  seen.add(key);treat=set()
+  seen.add(key);treat={}
   for line,idx,start,end,seg in r['reviewed_segments']:
    hit=d.execute('select ipa from pronunciation_observation where lang=? and word=? and line=? and idx=?',(l,w,line,idx)).fetchone()
    if not hit or not (0<=start<end<=len(hit[0])) or hit[0][start:end]!=seg:raise ValueError('does not match linked source IPA')
-   choices=closest(seg,opts);treat.add(choices);att[l].update(choices)
+   choices=closest(seg,opts)
+   ipa=hit[0]
+   if ipa in treat and treat[ipa]!=choices:raise ValueError('conflicting reviewed positions for identical pronunciation')
+   treat[ipa]=choices;att[l].update(choices)
   if not treat:raise ValueError('need reviewed homologous position')
   vals=[F(str(v)) for v, in d.execute('select ipm from indexed_lemma_rate where lang=? and word=?',(l,w))]
   if not vals or not sum(vals):continue
-  if len(treat)!=1:conflicts.append(key);continue
-  ch,=treat;mean=sum(vals)/len(vals)
-  for o in ch:rates[l][o]+=mean/len(ch)
- if conflicts:return {'action':'resolve_attested_pronunciation_distribution_first','lemmas':conflicts}
+  mean=sum(vals)/len(vals)
+  for ch in treat.values():
+   for o in ch:rates[l][o]+=mean/len(treat)/len(ch)
  shares={l:{o:a/sum(v.values()) for o,a in v.items()} for l,v in rates.items() if sum(v.values())}
  sums={o:sum((s.get(o,0) for s in shares.values()),F()) for o in opts};best=[o for o in opts if sums[o]==max(sums.values())]
  group_counts={o:len({groups[l] for l,a in att.items() if o in a}) for o in best}
