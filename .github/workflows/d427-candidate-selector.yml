@@ -27,6 +27,7 @@ jobs:
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r94-verified-frequency.json.gz
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r96-present-national-measurements.json
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r104-whole-word-cases.json
+            /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r105-causa-review.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:

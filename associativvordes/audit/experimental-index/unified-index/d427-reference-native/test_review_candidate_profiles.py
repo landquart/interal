@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from associative_candidate_selector import wilson
+from apply_r105_causa import OUTSTANDING, RESOLVED, apply
 from r75_ear_profile import build as build_ear, get as load_ranks
 from r81_sexus_profile import build as build_sex
 from r91_admit_spleen_family import profile as build_spleen
@@ -59,6 +60,42 @@ class PublishedCases(unittest.TestCase):
         # Counterfactual tests the fifth vote. The published German reading stays unresolved.
         german['target'] = cause['target']
         self.assertEqual(evaluate([cause])[0]['result']['status'], 'earlier_type_3')
+
+    def test_published_causa_resolution_is_exact_and_preserves_history(self):
+        reviewed, = evaluate(published_json('r105-causa-review.json'))
+        self.assertEqual(reviewed['whole_word_comparison']['votes_by_anchor']['causa'],
+                         ['de', 'en', 'es', 'fr', 'it'])
+        with tempfile.TemporaryDirectory() as directory:
+            source, output = (Path(directory) / name for name in ('source.sqlite', 'reviewed.sqlite'))
+            with sqlite3.connect(source) as connection:
+                selector_tables(connection)
+                connection.executescript("""
+                    CREATE TABLE routes (
+                        target_synset, donor_language, donor_form, source_ids, r20,
+                        disposition, current_disposition, stage1_disposition, latest_disposition
+                    );
+                    CREATE VIEW current_candidate_source_disposition AS SELECT * FROM routes;
+                """)
+                connection.executemany('INSERT INTO routes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', (
+                    ('06740402-n', 'la', 'causa', '[29796]', 0, '', '', '', OUTSTANDING),
+                    ('07326557-n', 'la', 'causa', '[29796]', 0, '', '', '', 'R71'),
+                    ('06740402-n', 'itc-ola', 'caussa', '[160234]', 0, '', '', '', 'R58'),
+                    ('08374049-n', 'la', 'colōnia', '[43114]', 0, '', '', '', OUTSTANDING),
+                ))
+            original_bytes = source.read_bytes()
+            self.assertEqual(apply(source, output), 1)
+            self.assertEqual(source.read_bytes(), original_bytes)
+            with sqlite3.connect(output) as connection:
+                decisions = dict(connection.execute("""
+                    SELECT target_synset || ':' || donor_form, latest_disposition
+                    FROM current_candidate_source_disposition
+                """))
+                self.assertEqual(decisions, {'06740402-n:causa': RESOLVED, '07326557-n:causa': 'R71',
+                                             '06740402-n:caussa': 'R58', '08374049-n:colōnia': OUTSTANDING})
+                self.assertEqual(connection.execute('SELECT count(*) FROM candidate_selector_review_evidence').fetchone(),
+                                 (2,))
+            with self.assertRaises(FileExistsError):
+                apply(source, output)
 
     def test_published_ordinary_and_hybrid(self):
         for case, expected in ((self.ear, ('ordinary', 0, 3)),
