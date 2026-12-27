@@ -1,0 +1,75 @@
+{
+  "aggregate": {
+    "by_language": {
+      "en": 76,
+      "es": 10,
+      "fr": 15,
+      "it": 21,
+      "ru": 4
+    },
+    "total": 126,
+    "uder": 12
+  },
+  "samples": [
+    {
+      "family": "candidate:la:minae:PWN30:14543231-n",
+      "language": "it",
+      "related": "minaccioso",
+      "rows": {
+        "GLeMM/ita/pairs.tsv.bz2": [
+          67650,
+          "58419f246baa406e9d1098ae0df73b5cbaf02f67b2d397fea9c80246c297a3ae"
+        ]
+      },
+      "seed": "minaccia"
+    },
+    {
+      "family": "candidate:la:minae:PWN30:14543231-n",
+      "language": "it",
+      "related": "minaccioso",
+      "rows": {
+        "GLeMM/ita/defs.tsv.bz2": [
+          6236,
+          "84a5878aa77e609785d66c7bdf6738cbd8ac11821a9424fa9b0e023856a7ce91"
+        ],
+        "GLeMM/ita/pairs.tsv.bz2": [
+          67657,
+          "63709eba555d4cc07863b1f182fc0db2f042e0cd2584458145c14989a9678142"
+        ]
+      },
+      "seed": "minacciare"
+    },
+    {
+      "family": "candidate:la:pulmo:PWN30:05387544-n",
+      "language": "ru",
+      "related": "пульмонолог",
+      "rows": {
+        "GLeMM/rus/pairs.tsv.bz2": [
+          544936,
+          "0ad72244c13bb2f78e13764328ad1dd4b5d3bc4ba04cb8fd97205846bce5894c"
+        ],
+        "ru-DerivBaseRU": [
+          305947,
+          "6d23060c0d7f5db903d0e2a427c818e4c5e89bf882f877646369bee544fbca54"
+        ]
+      },
+      "seed": "пульмонология"
+    },
+    {
+      "family": "candidate:la:vendere:PWN30:02242464-v",
+      "language": "it",
+      "related": "vendere",
+      "rows": {
+        "GLeMM/ita/defs.tsv.bz2": [
+          9355,
+          "776585db9853e5612f75539d888bcd6a655c4c93e1638edd1ac140e010241f0d"
+        ],
+        "GLeMM/ita/pairs.tsv.bz2": [
+          118420,
+          "84fa2bb8a3cf64ab59f41c7bc002bf153d8a8088d79311ef23d353ac0981204f"
+        ]
+      },
+      "seed": "vendita"
+    }
+  ]
+}
