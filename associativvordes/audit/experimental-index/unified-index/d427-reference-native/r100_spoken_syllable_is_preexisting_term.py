@@ -1,0 +1,25 @@
+"""Specific technical term of phonetics, not a hobby inference and not a bulk rule for familiar school words. Retain all earlier measured positives."""
+import sys,pathlib,sqlite3,shutil,hashlib,json,ast,re,unicodedata
+from associative_candidate_selector import select
+from associative_selector_native import store_result
+a=ast.parse(pathlib.Path(__file__).with_name('r29_sense_routes.py').read_text());exec(compile(ast.Module([n for n in a.body if isinstance(n,ast.FunctionDef) and n.name in ('norm','calc')],[]),'d','exec'))
+sha=lambda f:hashlib.file_digest(open(f,'rb'),'sha256').hexdigest()
+t='06304671-n';docs={'en':'Princeton 06304671-n: spoken-language unit; not a figure for silence. BNC checked earlier.','de':'Duden https://www.duden.de/rechtschreibung/Silbe distinguishes the phonological unit from idioms, and documents Latin transmission.','fr':'Académie française https://www.dictionnaire-academie.fr/article/A9S3815 explicitly documents borrowing via Latin syllaba of the Greek word for that SAME unit; divides sounds, writing and poetic measures into senses.','es':'RAE https://dle.rae.es/sílaba ; Real Academia Española scientific orthography https://www.rae.es/sites/default/files/1ortografia_espanola_2010.pdf p.27: phonological unit, not an arbitrary sequence of phonemes.','it':'Treccani https://www.treccani.it/vocabolario/sillaba/ independently identifies the phonetic unit and chain Greek συλλαβή → Latin syllaba → Italian.','ru':'Contemporary neutral термин слог; Russian syllabic derivatives kept, not counted as a complete native loan.'}
+words=['syllable','Silbe','syllabe','sílaba','sillaba','слог'];anchors=list(dict.fromkeys(words+['syllaba','sillabe','silabe','silaba']));checks={f:[calc(f,x)[2] for x in words] for f in anchors};assert max(map(sum,checks.values()))<5
+def run(src,dst,ref,pin):
+ assert sha(src)==pin and not pathlib.Path(dst).exists();shutil.copyfile(src,dst);c=sqlite3.connect(dst);c.execute('pragma foreign_keys=on');c.execute('attach ? as exemplar',(ref,));oid=c.execute("select source_ids from current_candidate_source_disposition where target_synset=? and donor_form='syllaba' and latest_disposition='individual_source_sense_review_outstanding'",(t,)).fetchone();assert oid is not None
+ c.execute('create table r100_spoken_syllable_resolution(target text primary key,submitted_latin_ids text,exact_scope text,community_proof text,borrowing_proof text,whole_forms text) without rowid')
+ community='Technical lexical item of the phonological/grammatical tradition for the sound unit of a word. Not a claim that only linguists know the word. '+docs['fr']+' '+docs['es'];borrow='Documented direct named interlinguistic transmission of the terminology, rather than a reconstruction from unrelated modern derivatives: '+docs['fr']+' '+docs['es']+' '+docs['it']+' '+docs['de'];c.execute('insert into r100_spoken_syllable_resolution values(?,?,?,?,?,?)',(t,oid[0],'звуковой слог, не написание и не метафора',community,borrow,json.dumps([words,checks],ensure_ascii=False,sort_keys=True)))
+ case={'id':'r100:phonetic_term:'+t,'target':t,'earlier_type':{'target':t,'type':4,'exact_scope_ref':'r100_spoken_syllable_resolution:06304671-n','community_use_ref':community,'usual_direct_borrowing_ref':borrow}};store_result(c,case,select(case))
+ c.execute('drop view current_candidate_source_disposition');c.execute("""create view current_candidate_source_disposition as select p.target_synset,p.donor_language,p.donor_form,p.source_ids,p.r20,p.disposition,p.current_disposition,p.stage1_disposition,case when p.latest_disposition='individual_source_sense_review_outstanding' and p.target_synset='06304671-n' and p.donor_form='syllaba' then 'R100_documented_classical_technical_loan_for_spoken_syllable' else p.latest_disposition end latest_disposition from r99_verified_r19_source_snapshot p""")
+ assert c.execute("select count(*) from current_candidate_source_disposition where latest_disposition='individual_source_sense_review_outstanding'").fetchone()==(5,)
+ for tab in ('selection_expensive_work','selection_alt_scope_queue'):
+  col,val=('work','exclude_exact_higher_type') if tab=='selection_expensive_work' else ('method_gate','stop_exact_previously_substantiated_type')
+  c.execute('update '+tab+' set '+col+'=? where target=?',(val,t))
+ c.execute("update r59_extended_queue set action='exact_cultural_borrowing_type4_stop',decision='r100_documented_phonetics' where target=? and action='national_complete_word_and_primaries_first'",(t,))
+ assert c.execute('select count(*) from r58_syllabe_scope where target=?',(t,)).fetchone()==(3,)
+ assert c.execute('select count(*) from unified_index_family_catalog').fetchone()==(176,)
+ for tb in ('family','model','entry','history'):assert not c.execute('select * from exemplar.'+tb+' except select * from main.'+tb).fetchall()
+ assert not c.execute('pragma foreign_key_check').fetchall() and c.execute('pragma integrity_check').fetchone()==('ok',)
+ c.commit();c.close();print('R19 5; sha',sha(dst))
+if __name__=='__main__':run(*sys.argv[1:])
