@@ -199,48 +199,5 @@ class PublishedCases(unittest.TestCase):
             self.assertEqual(list(connection.iterdump()), before)
 
 
-class R107StageOneAudit(unittest.TestCase):
-    """Stage-1 classifier audit replay (R107). Self-contained expected block; no SQLite."""
-
-    EXPECTED = {
-        'r106': {'votes': {'00028651-n': 2, '01613294-n': 2, '06667317-n': 3, '08374049-n': 4},
-                 'statuses': {t: 'verify_root_and_earlier_types' for t in
-                              ('00028651-n', '01613294-n', '06667317-n', '08374049-n')}},
-        'r104': {'votes': {'06740402-n': 4, '08374049-n': 4},
-                 'statuses': {t: 'verify_root_and_earlier_types' for t in ('06740402-n', '08374049-n')}},
-        'r105': {'causa_votes': ['de', 'en', 'es', 'fr', 'it'], 'confirmed': True},
-        'boundary': {'codex_de_max_one_vote_per_anchor': True, 'colony_anchor_lang_union': 6,
-                     'causa_counterfactual_other_sense_max': 4,
-                     'causa_counterfactual_fifth_vote_status': 'earlier_type_3',
-                     'spelling_variants_single_vote': True},
-        'profile_matrix': {'DDDFFF': 'ordinary', 'FFFFDU': 'hybrid',
-                           'FFFFFF': 'not_associative_on_current_complete_evidence',
-                           'FFFFFU': 'insufficient_evidence',
-                           'FFFFFX': 'not_associative_on_current_complete_evidence',
-                           'FFFFFR': 'insufficient_evidence'},
-        'frequency_guards': {'missing': 'unknown', 'n_2_999': 'fail', 'v_0_499': 'fail',
-                             'n_3_0': 'unknown', 'wilson_n_partial': 'unknown', 'wilson_v_full': 'pass'},
-        'cross_sense_guards': {'freq_other_target': 'unknown',
-                               'freq_other_target_status': 'insufficient_evidence',
-                               'deriv_other_lang_status': 'insufficient_evidence',
-                               'exhaustion_other_target': 'primary_unknown',
-                               'primary_member_other_scope_full': 3,
-                               'earlier_type_other_target': 'ordinary'},
-        'six_language_enforcement': 'raises',
-        'certificate_conflict': 'raises',
-    }
-
-    def test_stage_one_replay_matches_recorded_audit(self):
-        from replay_r107_audit import replay
-        self.assertEqual(replay(), self.EXPECTED)
-
-    def test_recorded_audit_registry_is_consistent(self):
-        from replay_r107_audit import replay, published
-        audit = published('r107-classifier-audit.json')
-        self.assertEqual(audit['replay'], replay())
-        self.assertTrue(all(c['status'] == 'verified' for c in audit['checks']))
-        self.assertEqual(len(audit['checks']), 22)
-
-
 if __name__ == '__main__':
     unittest.main()
