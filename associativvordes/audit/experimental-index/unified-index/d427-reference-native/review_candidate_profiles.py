@@ -23,6 +23,9 @@ def evaluate(cases):
         candidate = case.get('id')
         if not isinstance(candidate, str) or not candidate.strip() or candidate in by_id:
             raise ValueError(f'Missing or duplicate candidate ID: {candidate!r}')
+        target = case.get('target')
+        if not isinstance(target, str) or not target.strip():
+            raise ValueError(f'Exact target is required: {candidate}')
         result = select(case)
         # Normalize tuple actions for portable JSON and stable comparisons across runs.
         by_id[candidate] = {'case': case, 'result': json.loads(canonical(result))}

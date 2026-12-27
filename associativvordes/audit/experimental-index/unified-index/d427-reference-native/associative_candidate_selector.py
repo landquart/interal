@@ -78,11 +78,13 @@ def confirmed_earlier_type(case):
  return None
 def select(case):
  target=case.get('target')
- if not isinstance(target,str) or not target.strip():raise ValueError('exact target is required')
- blocked=confirmed_earlier_type(case);boundary=case.get('boundary',{})
+ has_target=isinstance(target,str) and bool(target.strip())
+ blocked=confirmed_earlier_type(case) if has_target else None
  if blocked:
   return {'status':'earlier_type_'+str(blocked),'countries':{},'actions':[]}
  if case.get('non_root_kind') and case.get('non_root_ref'):return {'status':'not_a_root_object','countries':{},'actions':[]}
+ if not has_target:raise ValueError('exact target is required')
+ boundary=case.get('boundary',{})
  if boundary.get('state')=='proved_affixed' and boundary.get('attested_segmentation') and boundary.get('inventory_ref'):
   return {'status':'not_an_independent_root','countries':{},'actions':[]}
  if boundary.get('state')!='pass' or not boundary.get('proof'):

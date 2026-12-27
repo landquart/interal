@@ -21,4 +21,6 @@ jobs:
           python-version: '3.12'
       - name: Replay classifier and review tests
         working-directory: associativvordes/audit/experimental-index/unified-index/d427-reference-native
-        run: python -m unittest -v test_associative_candidate_selector test_review_candidate_profiles
+        run: >-
+          python -m unittest -v test_associative_candidate_selector test_review_candidate_profiles
+          test_selection_type_priority test_standardize_root_position
