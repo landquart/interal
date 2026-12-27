@@ -44,6 +44,22 @@ class PublishedCases(unittest.TestCase):
     def setUpClass(cls):
         cls.ear, cls.early_sex, cls.sex = published_inputs()
 
+    def test_whole_word_votes_require_one_anchor_and_exact_meaning(self):
+        cases = published_json('r104-whole-word-cases.json')
+        reviewed = {item['case']['target']: item for item in evaluate(cases)}
+        for item in reviewed.values():
+            self.assertEqual(item['whole_word_comparison']['maximum'], 4)
+            self.assertEqual(item['result']['status'], 'verify_root_and_earlier_types')
+        colony = reviewed['08374049-n']['whole_word_comparison']['votes_by_anchor']
+        self.assertEqual(len(set().union(*colony.values())), 6)
+        cause = next(case for case in cases if case['target'] == '06740402-n')
+        german = next(row for row in cause['whole_word_panel']['forms'] if row['lang'] == 'de')
+        german.update(exact_meaning=True, target='07326557-n')
+        self.assertEqual(evaluate([cause])[0]['whole_word_comparison']['maximum'], 4)
+        # Counterfactual tests the fifth vote. The published German reading stays unresolved.
+        german['target'] = cause['target']
+        self.assertEqual(evaluate([cause])[0]['result']['status'], 'earlier_type_3')
+
     def test_published_ordinary_and_hybrid(self):
         for case, expected in ((self.ear, ('ordinary', 0, 3)),
                                (self.sex, ('hybrid', 4, 1))):

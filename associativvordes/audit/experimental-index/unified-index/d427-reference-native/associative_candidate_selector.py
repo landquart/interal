@@ -69,6 +69,9 @@ def confirmed_earlier_type(case):
  if case.get('earlier_type'):supplied.append(case['earlier_type'])
  order=(5,3,4,1)
  for typ in order:
+  if typ==3 and case.get('whole_word_panel'):
+   from whole_word_type3 import assess
+   if assess(case['whole_word_panel'],case['target'],LANGS)['confirmed']:return typ
   for record in supplied:
    if record.get('type')!=typ or not record.get('exact_scope_ref'):continue
    if 'target' in record and record['target']!=case.get('target'):continue

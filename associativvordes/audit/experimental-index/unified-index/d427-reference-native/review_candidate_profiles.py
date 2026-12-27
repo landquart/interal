@@ -6,8 +6,9 @@ import json
 import sqlite3
 from pathlib import Path
 
-from associative_candidate_selector import select
+from associative_candidate_selector import LANGS, select
 from associative_selector_native import result_fields, store_result
+from whole_word_type3 import assess
 
 
 OPEN_RESULTS = {'verify_root_and_earlier_types', 'insufficient_evidence'}
@@ -29,6 +30,8 @@ def evaluate(cases):
         result = select(case)
         # Normalize tuple actions for portable JSON and stable comparisons across runs.
         by_id[candidate] = {'case': case, 'result': json.loads(canonical(result))}
+        if case.get('whole_word_panel'):
+            by_id[candidate]['whole_word_comparison'] = assess(case['whole_word_panel'], target, LANGS)
     return [by_id[candidate] for candidate in sorted(by_id)]
 
 
