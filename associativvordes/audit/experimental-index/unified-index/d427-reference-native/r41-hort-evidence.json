@@ -1,0 +1,448 @@
+{
+  "glemm_pair_receipts": {
+    "eng": [
+      [
+        "exhort",
+        "exhortation",
+        227433,
+        "GLeMM/eng/pairs.tsv.bz2",
+        "ab96d39f8d2d6820b68404dcd0dd0b09c0e52047d6690292cf124e295afb7701"
+      ],
+      [
+        "exhortation",
+        "exhort",
+        227442,
+        "GLeMM/eng/pairs.tsv.bz2",
+        "283e3e86ab3d9b80deceedc6d023351825a89f1ecaa5c3e4bdc53895a59a88e3"
+      ],
+      [
+        "exhort",
+        "exhortation",
+        83952,
+        "GLeMM/eng/defs.tsv.bz2",
+        "b705ee7e092dc5e58773a6093cf0e816de2528349fe79108f5980ba4f6d1bdc3"
+      ]
+    ],
+    "esp": [
+      [
+        "exhortación",
+        "exhortar",
+        32318,
+        "GLeMM/esp/pairs.tsv.bz2",
+        "016b94513dbeae44c2b55b734a4bb783776686e861fff77a82319eb15722c773"
+      ],
+      [
+        "exhortar",
+        "exhortación",
+        32322,
+        "GLeMM/esp/pairs.tsv.bz2",
+        "4acd308e4b2d1c373c51dec9b1349a213281311fd59aa9d6fcbad208e8ca21be"
+      ],
+      [
+        "exhortar",
+        "exhortación",
+        9194,
+        "GLeMM/esp/defs.tsv.bz2",
+        "e973109b4c8f46e0c998fe344a8e77061077197d06197d086eb4f2838e6b6485"
+      ]
+    ],
+    "fra": [
+      [
+        "exhortation",
+        "exhorter",
+        98058,
+        "GLeMM/fra/pairs.tsv.bz2",
+        "ae59e0a44eb0600cef895f9b69dc956faa3a3cd69cdc0d4aaf53d35bab7b95ca"
+      ],
+      [
+        "exhorter",
+        "exhortation",
+        98061,
+        "GLeMM/fra/pairs.tsv.bz2",
+        "f965573299d52b16f427b30be003d8a5782348dffcf0886de1dc155849165a50"
+      ],
+      [
+        "exhorter",
+        "exhortation",
+        31903,
+        "GLeMM/fra/defs.tsv.bz2",
+        "06c513764773de71de326ed052055ddfda130cae2cd79a3d59ebdf33b8c18acd"
+      ]
+    ],
+    "ita": [
+      [
+        "esortare",
+        "esortazione",
+        39886,
+        "GLeMM/ita/pairs.tsv.bz2",
+        "de745d8cfb491fa19ba2821fc5e2550b5b77167fcd262de3ef142fdf2a9f7c40"
+      ],
+      [
+        "esortazione",
+        "esortare",
+        39889,
+        "GLeMM/ita/pairs.tsv.bz2",
+        "a51e76605121aee460be23a3962b0c0828096073c8a6118a695a411e461de91f"
+      ],
+      [
+        "esortare",
+        "esortazione",
+        3688,
+        "GLeMM/ita/defs.tsv.bz2",
+        "de1ed994747c8fcc3c9411ca19c544a73c9c77abc51a92e3acb93b96d370a2fb"
+      ]
+    ]
+  },
+  "source_gloss": "PWN30:00765649-v; to urge someone to take a particular action, with the original example of urging a person to finish their studies. Do not mix with the plant or garden sense.",
+  "verified_positive_catalog_addresses": {
+    "de:hort": {
+      "git_blob": "435103ca2ffbd96c5b0033a377449a5f48670ca3",
+      "language": "de",
+      "ordinal": 430489,
+      "path": "de/entries/000210.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          1.216614
+        ],
+        [
+          "normative/deu_lemma_rank_word_ipm_corrected.json",
+          3.885166
+        ],
+        [
+          "normative/dlexdb.lemma.cleaned_ipm6.json",
+          2.501574
+        ],
+        [
+          "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          6.089978
+        ],
+        [
+          "mixed/german_mixed.rank_ipm6.json",
+          2.014756
+        ]
+      ],
+      "word": "hort"
+    },
+    "en:exhort": {
+      "git_blob": "f1f588508b407db7d6371592ba395cafa467d73b",
+      "language": "en",
+      "ordinal": 304543,
+      "path": "en/entries/000148.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.173912
+        ],
+        [
+          "subtitles/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.179483
+        ],
+        [
+          "normative/bnc-clean2.lemmatized_spacy_ipm6.json",
+          2.025134
+        ],
+        [
+          "web/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          1.45068
+        ],
+        [
+          "mixed/english_mixed.lemma.cleaned_ipm6.json",
+          0.933735
+        ]
+      ],
+      "word": "exhort"
+    },
+    "en:exhortation": {
+      "git_blob": "f1f588508b407db7d6371592ba395cafa467d73b",
+      "language": "en",
+      "ordinal": 304544,
+      "path": "en/entries/000148.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.072931
+        ],
+        [
+          "subtitles/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.060793
+        ],
+        [
+          "normative/bnc-clean2.lemmatized_spacy_ipm6.json",
+          1.993818
+        ],
+        [
+          "web/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          1.25286
+        ],
+        [
+          "mixed/english_mixed.lemma.cleaned_ipm6.json",
+          0.774801
+        ]
+      ],
+      "word": "exhortation"
+    },
+    "en:hort": {
+      "git_blob": "fa8b9e672c3cf3e62f071a7b275fadfc799785e5",
+      "language": "en",
+      "ordinal": 433295,
+      "path": "en/entries/000211.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.02057
+        ],
+        [
+          "subtitles/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.024607
+        ],
+        [
+          "normative/bnc-clean2.lemmatized_spacy_ipm6.json",
+          0.062633
+        ],
+        [
+          "web/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          0.413675
+        ]
+      ],
+      "word": "hort"
+    },
+    "en:hortatory": {
+      "git_blob": "fa8b9e672c3cf3e62f071a7b275fadfc799785e5",
+      "language": "en",
+      "ordinal": 433306,
+      "path": "en/entries/000211.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.00374
+        ],
+        [
+          "subtitles/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.002895
+        ],
+        [
+          "normative/bnc-clean2.lemmatized_spacy_ipm6.json",
+          0.125266
+        ],
+        [
+          "mixed/english_mixed.lemma.cleaned_ipm6.json",
+          0.019867
+        ]
+      ],
+      "word": "hortatory"
+    },
+    "es:exhortación": {
+      "git_blob": "d062c26235b6593c4fb3826721787796522045ea",
+      "language": "es",
+      "ordinal": 318486,
+      "path": "es/entries/000155.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.058931
+        ],
+        [
+          "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.052157
+        ],
+        [
+          "normative/corpes_xxi.lemma.cleaned_ipm6.json",
+          1.651203
+        ],
+        [
+          "web/fineweb2_es.lemma.cleaned_ipm6.json",
+          1.041663
+        ],
+        [
+          "mixed/es_wordlist.lemmatized_stanza_ipm6.json",
+          4.614727
+        ],
+        [
+          "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          0.717863
+        ]
+      ],
+      "word": "exhortación"
+    },
+    "es:exhortar": {
+      "git_blob": "d062c26235b6593c4fb3826721787796522045ea",
+      "language": "es",
+      "ordinal": 318495,
+      "path": "es/entries/000155.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.538798
+        ],
+        [
+          "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.538164
+        ],
+        [
+          "normative/corpes_xxi.lemma.cleaned_ipm6.json",
+          11.542129
+        ],
+        [
+          "web/fineweb2_es.lemma.cleaned_ipm6.json",
+          8.431078
+        ],
+        [
+          "mixed/es_wordlist.lemmatized_stanza_ipm6.json",
+          50.668466
+        ],
+        [
+          "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          3.068641
+        ]
+      ],
+      "word": "exhortar"
+    },
+    "es:horto": {
+      "git_blob": "c4affa3234e043a4eddb7e9d6b18a24d587ed46d",
+      "language": "es",
+      "ordinal": 411294,
+      "path": "es/entries/000200.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.016837
+        ],
+        [
+          "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.014225
+        ]
+      ],
+      "word": "horto"
+    },
+    "fr:exhortation": {
+      "git_blob": "70296e5b4b2a54b8699156d24623de19e923fa39",
+      "language": "fr",
+      "ordinal": 176472,
+      "path": "fr/entries/000086.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.044823
+        ],
+        [
+          "normative/lexique383.livres.lemma.cleaned_ipm6.json",
+          1.69
+        ],
+        [
+          "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          1.234695
+        ],
+        [
+          "web/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          0.75
+        ],
+        [
+          "mixed/french_mixed.lemma.cleaned_ipm6.json",
+          0.181258
+        ]
+      ],
+      "word": "exhortation"
+    },
+    "fr:exhorter": {
+      "git_blob": "70296e5b4b2a54b8699156d24623de19e923fa39",
+      "language": "fr",
+      "ordinal": 176473,
+      "path": "fr/entries/000086.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.706823
+        ],
+        [
+          "normative/lexique383.livres.lemma.cleaned_ipm6.json",
+          3.51
+        ],
+        [
+          "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          2.665484
+        ],
+        [
+          "web/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          4.951
+        ],
+        [
+          "mixed/french_mixed.lemma.cleaned_ipm6.json",
+          1.671604
+        ]
+      ],
+      "word": "exhorter"
+    },
+    "fr:hort": {
+      "git_blob": "00dc28fff92cf1ae49f63a39dbc759bfe3b5f79c",
+      "language": "fr",
+      "ordinal": 235326,
+      "path": "fr/entries/000114.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.006896
+        ]
+      ],
+      "word": "hort"
+    },
+    "it:esortare": {
+      "git_blob": "7c6ec2e5d17d43a5a77fc18633e612925b0fa709",
+      "language": "it",
+      "ordinal": 176417,
+      "path": "it/entries/000086.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          1.842645
+        ],
+        [
+          "subtitles/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          1.967329
+        ],
+        [
+          "normative/italian_news.lemma.cleaned_ipm6.json",
+          6.128567
+        ],
+        [
+          "web/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          7.66138
+        ],
+        [
+          "mixed/it_mixed_50m.lemma.cleaned_final_ipm6.json",
+          8.478463
+        ]
+      ],
+      "word": "esortare"
+    },
+    "it:esortazione": {
+      "git_blob": "7c6ec2e5d17d43a5a77fc18633e612925b0fa709",
+      "language": "it",
+      "ordinal": 176426,
+      "path": "it/entries/000086.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.085954
+        ],
+        [
+          "subtitles/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          0.111827
+        ],
+        [
+          "normative/italian_news.lemma.cleaned_ipm6.json",
+          1.244008
+        ],
+        [
+          "web/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          3.246435
+        ],
+        [
+          "mixed/it_mixed_50m.lemma.cleaned_final_ipm6.json",
+          2.313991
+        ]
+      ],
+      "word": "esortazione"
+    }
+  }
+}
