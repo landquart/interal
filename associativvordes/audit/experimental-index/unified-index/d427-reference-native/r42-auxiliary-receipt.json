@@ -1,0 +1,69 @@
+{
+  "four_count": 4,
+  "literal_max_five": [
+    {
+      "aux": [
+        [
+          "swe",
+          "industri"
+        ]
+      ],
+      "control_matches": {
+        "en": "industry",
+        "es": "industria",
+        "fr": "industrie",
+        "it": "industria",
+        "ru": "индустрия"
+      },
+      "original_national_form_max": 5,
+      "target": "00923444-n",
+      "test": "industri"
+    },
+    {
+      "aux": [
+        [
+          "swe",
+          "poesi"
+        ]
+      ],
+      "control_matches": {
+        "de": "Poesie",
+        "en": "poesy",
+        "es": "poesía",
+        "fr": "poésie",
+        "it": "poesia"
+      },
+      "original_national_form_max": 5,
+      "target": "07092592-n",
+      "test": "poesi"
+    },
+    {
+      "aux": [
+        [
+          "ron",
+          "caramelă"
+        ]
+      ],
+      "control_matches": {
+        "en": "caramel",
+        "es": "caramelo",
+        "fr": "caramel",
+        "it": "caramello",
+        "ru": "карамель"
+      },
+      "original_national_form_max": 5,
+      "target": "07601809-n",
+      "test": "caramela"
+    }
+  ],
+  "new_single_forms_beyond_national_inputs": 111,
+  "note": "Four official auxiliary languages covered by local OMW1.4, not four extra votes. No Romanian/Swedish lemma was added by automatically accepting a screen.",
+  "open_meanings": 45,
+  "source_archive_sha256": "3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d",
+  "source_members": {
+    "cat": "omw-1.4/mcr/wn-data-cat.tab",
+    "pol": "omw-1.4/pol/wn-data-pol.tab",
+    "ron": "omw-1.4/ron/wn-data-ron.tab",
+    "swe": "omw-1.4/swe/wn-data-swe.tab"
+  }
+}
