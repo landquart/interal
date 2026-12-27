@@ -23,13 +23,13 @@ def posting(l,k):
  for d in a:s+=d;out.add(s)
  return out
 
-def locate(l,w):
- w=unicodedata.normalize('NFC',w.lower());keys=[f'{i}:{w[i:i+3]}' for i in [0,len(w)//2,len(w)-3]]; sets=[posting(l,k) for k in keys];ids=set.intersection(*sets);print(l,w,keys,[len(x) for x in sets],len(ids),flush=True); results=[]
+def locate(l,w,roman=None):
+ w=unicodedata.normalize('NFC',w.lower());key_word=roman or w;keys=[f'{i}:{key_word[i:i+3]}' for i in [0,len(key_word)//2,len(key_word)-3]]; sets=[posting(l,k) for k in keys];ids=set.intersection(*sets);print(l,w,keys,[len(x) for x in sets],len(ids),flush=True); results=[]
  for i in sorted(ids):
   p,n,h,first=DB.execute('select path,n,git_blob,first_id from search_block where language=? and first_id<=? order by first_id desc limit 1',(l,i)).fetchone();j,got=read(p,h);v=j['entries'][i-first];
   if v[0]==w:results.append((l,w,i,p,got))
  return results
 if __name__=='__main__':
  out=[]
- for l,w in [('de','definierbar'),('de','undefinierbar'),('ru','инвестирование'),('ru','проинвестировать')]:out+=locate(l,w)
+ for l,w,roman in [('de','definierbar',None),('de','undefinierbar',None),('ru','инвестирование','investirovanie'),('ru','проинвестировать','proinvestirovat')]:out+=locate(l,w,roman)
  print(json.dumps(out,ensure_ascii=False));Path('r15-search-addresses.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
