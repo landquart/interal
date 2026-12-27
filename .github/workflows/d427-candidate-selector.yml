@@ -19,6 +19,8 @@ jobs:
         with:
           sparse-checkout: |
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/*.py
+            /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r21-routes.json.gz
+            /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r24-semantic-routes.json.gz
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r64-national-receipts.json
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r75-checked-ranks.json.gz
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r81-national-measurements.json
@@ -28,6 +30,8 @@ jobs:
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r96-present-national-measurements.json
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r104-whole-word-cases.json
             /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r105-causa-review.json
+            /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r106-r19-profiles.json
+            /associativvordes/audit/experimental-index/unified-index/d427-reference-native/r106-r19-queue.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:

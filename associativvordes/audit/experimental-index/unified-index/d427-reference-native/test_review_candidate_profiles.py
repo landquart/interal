@@ -14,6 +14,7 @@ from r81_sexus_profile import build as build_sex
 from r91_admit_spleen_family import profile as build_spleen
 from r94_admit_hemat_atomically import make as build_blood
 from r97_present_profiles import T1, T2, build as build_present
+from reconstruct_r19_queue import reconstruct
 from review_candidate_profiles import evaluate, persist
 
 
@@ -44,6 +45,25 @@ class PublishedCases(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.ear, cls.early_sex, cls.sex = published_inputs()
+
+    def test_published_route_residue_replays_and_profiles_match(self):
+        snapshot = reconstruct()
+        self.assertEqual(snapshot, published_json('r106-r19-queue.json'))
+        self.assertEqual(len(snapshot['counts']), 40)
+        expected_routes = {(r['target'], r['source_language'], r['source_form'], tuple(r['original_source_ids']))
+                           for r in snapshot['r105_open_routes']}
+        review = evaluate(published_json('r106-r19-profiles.json'))
+        reviewed_routes = set()
+        votes = {}
+        for item in review:
+            case = item['case']
+            route = case['r19_source']
+            reviewed_routes.add((case['target'], route['donor_language'], route['donor_form'],
+                                 tuple(route['source_ids'])))
+            votes[case['target']] = item['whole_word_comparison']['maximum']
+            self.assertEqual(item['result']['status'], 'verify_root_and_earlier_types')
+        self.assertEqual(reviewed_routes, expected_routes)
+        self.assertEqual(votes, {'00028651-n': 2, '01613294-n': 2, '06667317-n': 3, '08374049-n': 4})
 
     def test_whole_word_votes_require_one_anchor_and_exact_meaning(self):
         cases = published_json('r104-whole-word-cases.json')
