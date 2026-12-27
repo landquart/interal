@@ -1,0 +1,901 @@
+{
+  "cldf": {
+    "ids": {
+      "cognate_count": 0,
+      "files": {
+        "forms.csv": "1ff6caa439d27d05c0ce7e72b656bfae5595bc5d12ae57b494e481e90e4e9968",
+        "languages.csv": "8a571c0bb7d8c5d408ed51135a55fde04f1feb558da27db43acc70d5938a606f",
+        "parameters.csv": "5eee0676fbea15c7b0a25e52d321a31cc0f23cd6aab68aeb9e51c10be9b976ff"
+      },
+      "form_count": 106,
+      "repo": "intercontinental-dictionary-series/ids",
+      "rev": "bf6c9f8c7d25c15e61e338f3ed29ae46b844c0f8"
+    },
+    "iecor": {
+      "cognate_count": 21,
+      "files": {
+        "cognates.csv": "08473d6c668d266cb2477d2941a18563b219e8979d9b7e38a87b243b22a7fd34",
+        "forms.csv": "055ce127b4033d6b96f5589228bf9a63b20564a0c0d19e5b9e97fe80b1a77202",
+        "languages.csv": "f46b326b117c7d0c5fba53225c4003c97f754e84549fb79495cc7daece0e8836",
+        "parameters.csv": "659f799cca4cc76ee12e8d7388de57cc8d8b72553de24db479bb029a2215c0ea"
+      },
+      "form_count": 21,
+      "repo": "lexibank/iecor",
+      "rev": "dd1ebc997bc38c824fb18a1ef234bbf2c229420b"
+    },
+    "wold": {
+      "cognate_count": 0,
+      "files": {
+        "forms.csv": "2a7e5f5bd981063758a018fa5b264d3e8ac63cf3768f38c56e6b18942a59a6c7",
+        "languages.csv": "b4138940684e909c1c64bfb8f680d307c97b4deedf0732ee83ab92c097413084",
+        "parameters.csv": "c06348f803fc4d5a607d60e8d94d8dfe47d09afae11f623ea3083a5998251964"
+      },
+      "form_count": 9,
+      "repo": "lexibank/wold",
+      "rev": "1df62b9bdc7292b35982aea49b4d5bd1951f6f3e"
+    }
+  },
+  "cldf_rows": {
+    "ids": [
+      {
+        "cognate_set": null,
+        "concept": "sell",
+        "form": "vendere",
+        "id": "169-11-820-1",
+        "language": "Latin",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "lūdus",
+        "id": "169-17-280-1",
+        "language": "Latin",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "schola",
+        "id": "169-17-280-2",
+        "language": "Latin",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "threaten",
+        "form": "minārī",
+        "id": "169-18-440-1",
+        "language": "Latin",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "sell",
+        "form": "vendere",
+        "id": "170-11-820-1",
+        "language": "Italian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "scuola",
+        "id": "170-17-280-1",
+        "language": "Italian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "threaten",
+        "form": "minacciare",
+        "id": "170-18-440-1",
+        "language": "Italian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "sell",
+        "form": "vendre",
+        "id": "171-11-820-1",
+        "language": "French",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "école",
+        "id": "171-17-280-1",
+        "language": "French",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "threaten",
+        "form": "menacer",
+        "id": "171-18-440-1",
+        "language": "French",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "sell",
+        "form": "vender",
+        "id": "176-11-820-1",
+        "language": "Spanish",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "escuela",
+        "id": "176-17-280-1",
+        "language": "Spanish",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "colegio",
+        "id": "176-17-280-2",
+        "language": "Spanish",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "threaten",
+        "form": "amenazar",
+        "id": "176-18-440-1",
+        "language": "Spanish",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "sell",
+        "form": "sell",
+        "id": "190-11-820-1",
+        "language": "English",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "school",
+        "id": "190-17-280-1",
+        "language": "English",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "threaten",
+        "form": "threaten",
+        "id": "190-18-440-1",
+        "language": "English",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "sell",
+        "form": "verkaufen",
+        "id": "194-11-820-1",
+        "language": "German",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "Schule",
+        "id": "194-17-280-1",
+        "language": "German",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "threaten",
+        "form": "drohen",
+        "id": "194-18-440-1",
+        "language": "German",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "sell",
+        "form": "prodat",
+        "id": "204-11-820-1",
+        "language": "Russian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "škola",
+        "id": "204-17-280-1",
+        "language": "Russian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "učilišče",
+        "id": "204-17-280-2",
+        "language": "Russian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": null,
+        "concept": "threaten",
+        "form": "grozit",
+        "id": "204-18-440-1",
+        "language": "Russian",
+        "loan": "",
+        "loan_rating": null
+      }
+    ],
+    "iecor": [
+      {
+        "cognate_set": "6432",
+        "concept": "head",
+        "form": "head",
+        "id": "22-71-1",
+        "language": "English",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "1349",
+        "concept": "hunt",
+        "form": "hunt",
+        "id": "22-80-1",
+        "language": "English",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "3171",
+        "concept": "head",
+        "form": "tête",
+        "id": "25-71-1",
+        "language": "French",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "894",
+        "concept": "hunt",
+        "form": "chasser",
+        "id": "25-80-1",
+        "language": "French",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "3857",
+        "concept": "head",
+        "form": "Kopf",
+        "id": "27-71-1",
+        "language": "German",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "243",
+        "concept": "hunt",
+        "form": "jagen",
+        "id": "27-80-1",
+        "language": "German",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "3171",
+        "concept": "head",
+        "form": "testa",
+        "id": "39-71-1",
+        "language": "Italian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "894",
+        "concept": "hunt",
+        "form": "cacciare",
+        "id": "39-80-1",
+        "language": "Italian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "1142",
+        "concept": "head",
+        "form": "golova",
+        "id": "60-71-1",
+        "language": "Russian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "2062",
+        "concept": "hunt",
+        "form": "ohotit'sâ",
+        "id": "60-80-1",
+        "language": "Russian",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "6432",
+        "concept": "head",
+        "form": "cabeza",
+        "id": "68-71-1",
+        "language": "Spanish",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "894",
+        "concept": "hunt",
+        "form": "cazar",
+        "id": "68-80-1",
+        "language": "Spanish",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "6432",
+        "concept": "head",
+        "form": "caput",
+        "id": "112-71-1",
+        "language": "Latin",
+        "loan": "",
+        "loan_rating": null
+      },
+      {
+        "cognate_set": "2722",
+        "concept": "hunt",
+        "form": "uēnāri",
+        "id": "112-80-1",
+        "language": "Latin",
+        "loan": "",
+        "loan_rating": null
+      }
+    ],
+    "wold": [
+      {
+        "cognate_set": null,
+        "concept": "head",
+        "form": "head",
+        "id": "English-4-2-1",
+        "language": "English",
+        "loan": "false",
+        "loan_rating": "5. no evidence for borrowing"
+      },
+      {
+        "cognate_set": null,
+        "concept": "sell",
+        "form": "sell",
+        "id": "English-11-82-1",
+        "language": "English",
+        "loan": "false",
+        "loan_rating": "5. no evidence for borrowing"
+      },
+      {
+        "cognate_set": null,
+        "concept": "school",
+        "form": "school",
+        "id": "English-17-28-1",
+        "language": "English",
+        "loan": "true",
+        "loan_rating": "1. clearly borrowed"
+      },
+      {
+        "cognate_set": null,
+        "concept": "cause",
+        "form": "cause",
+        "id": "English-17-42-1",
+        "language": "English",
+        "loan": "true",
+        "loan_rating": "1. clearly borrowed"
+      },
+      {
+        "cognate_set": null,
+        "concept": "because",
+        "form": "because",
+        "id": "English-17-52-1",
+        "language": "English",
+        "loan": "true",
+        "loan_rating": "1. clearly borrowed"
+      },
+      {
+        "cognate_set": null,
+        "concept": "threaten",
+        "form": "threaten",
+        "id": "English-18-44-1",
+        "language": "English",
+        "loan": "false",
+        "loan_rating": "5. no evidence for borrowing"
+      },
+      {
+        "cognate_set": null,
+        "concept": "hunt",
+        "form": "hunt",
+        "id": "English-20-61-1",
+        "language": "English",
+        "loan": "false",
+        "loan_rating": "5. no evidence for borrowing"
+      }
+    ]
+  },
+  "frequency_receipts": {
+    "de:artothek": {
+      "git_blob": "b94306ea06d832fba9c02b0bcc7844ad4d44ab82",
+      "language": "de",
+      "ordinal": 48949,
+      "path": "de/entries/000023.json",
+      "positive_ipm": [
+        [
+          "normative/deu_lemma_rank_word_ipm_corrected.json",
+          0.155407
+        ],
+        [
+          "normative/dlexdb.lemma.cleaned_ipm6.json",
+          0.0327
+        ],
+        [
+          "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          0.159643
+        ],
+        [
+          "mixed/german_mixed.rank_ipm6.json",
+          0.021664
+        ]
+      ],
+      "word": "artothek"
+    },
+    "ru:вотирование": {
+      "git_blob": "a90a550944608cb2f8f544201f62f483a86abade",
+      "language": "ru",
+      "ordinal": 540045,
+      "path": "ru/entries/000263.json",
+      "positive_ipm": [
+        [
+          "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          0.157016
+        ]
+      ],
+      "word": "вотирование"
+    },
+    "ru:вотировать": {
+      "git_blob": "af467debf53e5b607e990dcef6bdc0bf4b8f30ce",
+      "language": "ru",
+      "ordinal": 572714,
+      "path": "ru/entries/000279.json",
+      "positive_ipm": [
+        [
+          "mixed/russian_mixed.rank_ipm6.json",
+          0.02205
+        ]
+      ],
+      "word": "вотировать"
+    },
+    "ru:вотум": {
+      "git_blob": "a90a550944608cb2f8f544201f62f483a86abade",
+      "language": "ru",
+      "ordinal": 540126,
+      "path": "ru/entries/000263.json",
+      "positive_ipm": [
+        [
+          "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+          0.451144
+        ],
+        [
+          "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          6.413316
+        ],
+        [
+          "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          0.511327
+        ],
+        [
+          "mixed/russian_mixed.rank_ipm6.json",
+          1.631683
+        ]
+      ],
+      "word": "вотум"
+    }
+  },
+  "glemm": {
+    "by_language": {
+      "de": {
+        "archive_rows": {
+          "defs": 42438,
+          "pairs": 136248
+        },
+        "distinct_other_words_not_in_active_index_for_new_edges": 541,
+        "glemm_edges_not_in_checked_morphynet": 544,
+        "glemm_unique_undirected_edges_at_seeds": 654,
+        "morphynet_unordered_edge_count_at_seeds": 177,
+        "selected_seed_count": 145,
+        "target_senses_with_additional_edges": 27
+      },
+      "en": {
+        "archive_rows": {
+          "defs": 271496,
+          "pairs": 779170
+        },
+        "distinct_other_words_not_in_active_index_for_new_edges": 1273,
+        "glemm_edges_not_in_checked_morphynet": 1289,
+        "glemm_unique_undirected_edges_at_seeds": 2647,
+        "morphynet_unordered_edge_count_at_seeds": 1426,
+        "selected_seed_count": 100,
+        "target_senses_with_additional_edges": 52
+      },
+      "es": {
+        "archive_rows": {
+          "defs": 19548,
+          "pairs": 70531
+        },
+        "distinct_other_words_not_in_active_index_for_new_edges": 67,
+        "glemm_edges_not_in_checked_morphynet": 76,
+        "glemm_unique_undirected_edges_at_seeds": 272,
+        "morphynet_unordered_edge_count_at_seeds": 216,
+        "selected_seed_count": 60,
+        "target_senses_with_additional_edges": 30
+      },
+      "fr": {
+        "archive_rows": {
+          "defs": 86526,
+          "pairs": 271343
+        },
+        "distinct_other_words_not_in_active_index_for_new_edges": 527,
+        "glemm_edges_not_in_checked_morphynet": 556,
+        "glemm_unique_undirected_edges_at_seeds": 1054,
+        "morphynet_unordered_edge_count_at_seeds": 552,
+        "selected_seed_count": 108,
+        "target_senses_with_additional_edges": 49
+      },
+      "it": {
+        "archive_rows": {
+          "defs": 9569,
+          "pairs": 121400
+        },
+        "distinct_other_words_not_in_active_index_for_new_edges": 40,
+        "glemm_edges_not_in_checked_morphynet": 41,
+        "glemm_unique_undirected_edges_at_seeds": 410,
+        "morphynet_unordered_edge_count_at_seeds": 381,
+        "selected_seed_count": 99,
+        "target_senses_with_additional_edges": 33
+      },
+      "ru": {
+        "archive_rows": {
+          "defs": 261713,
+          "pairs": 732633
+        },
+        "distinct_other_words_not_in_active_index_for_new_edges": 998,
+        "glemm_edges_not_in_checked_morphynet": 1066,
+        "glemm_unique_undirected_edges_at_seeds": 1344,
+        "morphynet_unordered_edge_count_at_seeds": 279,
+        "selected_seed_count": 147,
+        "target_senses_with_additional_edges": 34
+      }
+    },
+    "original": "Hathout, Calderone, Namer & Sajous (2026), GLeMM 2.0; https://arxiv.org/abs/2604.12442",
+    "policy": "Automated morphology, draws in part on MorphyNet. An edge not present in the checked MorphyNet file is added retrieval evidence, not an independent semantic vote.",
+    "sha": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40"
+  },
+  "martyrertod_frequency": {
+    "git_blob": "82af9f1d4d2d53b5c6b108579cbf4d14ed97d5c2",
+    "language": "de",
+    "ordinal": 594416,
+    "path": "de/entries/000290.json",
+    "positive_ipm": [
+      [
+        "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        0.141616
+      ],
+      [
+        "normative/deu_lemma_rank_word_ipm_corrected.json",
+        0.621627
+      ],
+      [
+        "normative/dlexdb.lemma.cleaned_ipm6.json",
+        0.384229
+      ],
+      [
+        "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        0.662125
+      ],
+      [
+        "mixed/german_mixed.rank_ipm6.json",
+        0.303297
+      ]
+    ],
+    "word": "märtyrertod"
+  },
+  "selected_glemm": [
+    {
+      "a": "märtyrer",
+      "b": "märtyrerakte",
+      "defs": {
+        "file": "GLeMM/deu/defs.tsv.bz2",
+        "line": 23695,
+        "pos": [
+          "N",
+          "N"
+        ],
+        "raw_sha256": "dcb9e3750a16696a763d7193e544cc842aa2d5f68bba134766cf46d703048d99",
+        "stem": "märtyrer"
+      },
+      "lang": "de",
+      "new_to_morphynet": true,
+      "pairs": {
+        "file": "GLeMM/deu/pairs.tsv.bz2",
+        "line": 76804,
+        "pos": [
+          "N",
+          "N"
+        ],
+        "raw_sha256": "177a58888221d5fafac2a2ee794722a242739b4dc1de9970319c763b1b29ecc5",
+        "stem": "märtyrer"
+      },
+      "related": "märtyrerakte",
+      "seed": "märtyrer"
+    },
+    {
+      "a": "märtyrer",
+      "b": "märtyrertod",
+      "defs": null,
+      "lang": "de",
+      "new_to_morphynet": true,
+      "pairs": {
+        "file": "GLeMM/deu/pairs.tsv.bz2",
+        "line": 76805,
+        "pos": [
+          "N",
+          "N"
+        ],
+        "raw_sha256": "a3e6d5519c8e59dd9aef234dbcc5baeea544139fb9f561d0c33907f56da5aac3",
+        "stem": "märtyrer"
+      },
+      "related": "märtyrertod",
+      "seed": "märtyrer"
+    },
+    {
+      "a": "вотирование",
+      "b": "вотировать",
+      "defs": {
+        "file": "GLeMM/rus/defs.tsv.bz2",
+        "line": 21494,
+        "pos": [
+          "V",
+          "N"
+        ],
+        "raw_sha256": "97462d2d0a6335c9404436a458194b4bad77841cb32607cdb50685b1ba61e215",
+        "stem": "вотирова"
+      },
+      "lang": "ru",
+      "new_to_morphynet": true,
+      "pairs": {
+        "file": "GLeMM/rus/pairs.tsv.bz2",
+        "line": 68395,
+        "pos": [
+          "N",
+          "V"
+        ],
+        "raw_sha256": "caf8b5bab218341e3a9475e33143c5291f695a9da6af9f0e306ffb90828d4e1e",
+        "stem": "вотирова"
+      },
+      "related": "вотирование",
+      "seed": "вотировать"
+    },
+    {
+      "a": "вотировать",
+      "b": "вотировка",
+      "defs": {
+        "file": "GLeMM/rus/defs.tsv.bz2",
+        "line": 21497,
+        "pos": [
+          "V",
+          "N"
+        ],
+        "raw_sha256": "42e6a56c89472967db5a538879998618579d3100081436818c5069ca172c46a4",
+        "stem": "вотиров"
+      },
+      "lang": "ru",
+      "new_to_morphynet": true,
+      "pairs": {
+        "file": "GLeMM/rus/pairs.tsv.bz2",
+        "line": 68403,
+        "pos": [
+          "V",
+          "N"
+        ],
+        "raw_sha256": "0d533133675ac57ab0f3354876fb72204b2d9113c13f2e4a97f63c908afd1738",
+        "stem": "вотиров"
+      },
+      "related": "вотировка",
+      "seed": "вотировать"
+    }
+  ],
+  "stage": "R37 working SQLite; 103 open original directions, 51 target IDs. R35 art added as a manual positive control.",
+  "uder": {
+    "archive_sha256": "980ec9f8fb1b707d6681b3406e8f7527d2c3174ac7c3d4e4852b8193e450316a",
+    "resources": {
+      "de-DErivBase": {
+        "lang": "de",
+        "license": "CC-BY-SA-3.0",
+        "new_relative_pilot": 7,
+        "nodes": 280775,
+        "parent_links": 43367,
+        "pilot_edges": 9,
+        "selected": [
+          {
+            "beyond_morphynet_and_glemm": false,
+            "child": "Märtyrerin",
+            "child_id": "122015.1",
+            "kind": "Rule=dNN02&Type=Derivation",
+            "parent": "Märtyrer",
+            "parent_id": "122015.0",
+            "raw_row_sha256": "8edb5a4f8b929aaa2c13547e07b4020d42f5914d44f15ed8a18ff2a2e246db8b",
+            "row": 256099,
+            "target_pos": "NOUN"
+          },
+          {
+            "beyond_morphynet_and_glemm": true,
+            "child": "Sondervotum",
+            "child_id": "197797.1",
+            "kind": "Rule=dNN50.2&Type=Derivation",
+            "parent": "Votum",
+            "parent_id": "197797.0",
+            "raw_row_sha256": "8abd7302d475ea02a53656a8e0de69dac71b57f4b470c1f2698539892a48929f",
+            "row": 415511,
+            "target_pos": "NOUN"
+          }
+        ],
+        "sha": "b541cc6a120dcc0741cbb3ca638a778753d682c61a77d129f07caea0507871f6"
+      },
+      "es-DeriNetES": {
+        "lang": "es",
+        "license": "CC-BY-NC-SA-3.0",
+        "new_relative_pilot": 3,
+        "nodes": 151173,
+        "parent_links": 42825,
+        "pilot_edges": 6,
+        "selected": [
+          {
+            "beyond_morphynet_and_glemm": true,
+            "child": "revotar",
+            "child_id": "106537.1",
+            "kind": "Type=Derivation",
+            "parent": "votar",
+            "parent_id": "106537.0",
+            "raw_row_sha256": "4ae1630869b2c56ed094e7ab98f0511dbf891c3ebb8868fa5c5ab7f35f0a7393",
+            "row": 255163,
+            "target_pos": ""
+          }
+        ],
+        "sha": "cf68c43f6c52f490c4a517d394a7197ff99e429f34e5a6edb58f890da45ab7d4"
+      },
+      "fr-Demonette": {
+        "lang": "fr",
+        "license": "CC-BY-NC-SA-3.0",
+        "new_relative_pilot": 0,
+        "nodes": 22060,
+        "parent_links": 13808,
+        "pilot_edges": 1,
+        "selected": [],
+        "sha": "1271bef98f1d1fc37546471d6d950d78e3e77cf612d56073b9f265c1e0f47cee"
+      },
+      "it-DerIvaTario": {
+        "lang": "it",
+        "license": "CC-BY-SA-4.0",
+        "new_relative_pilot": 0,
+        "nodes": 8267,
+        "parent_links": 1783,
+        "pilot_edges": 0,
+        "selected": [],
+        "sha": "055badea929d67c76e8011d7b3e0444db325a865d87443fd0c376413e39e2d1c"
+      },
+      "ru-DeriNetRU": {
+        "lang": "ru",
+        "license": "CC-BY-NC-SA-4.0",
+        "new_relative_pilot": 5,
+        "nodes": 337632,
+        "parent_links": 164725,
+        "pilot_edges": 8,
+        "selected": [
+          {
+            "beyond_morphynet_and_glemm": false,
+            "child": "вотирование",
+            "child_id": "160791.10",
+            "kind": "Type=Derivation",
+            "parent": "вотировать",
+            "parent_id": "160791.8",
+            "raw_row_sha256": "fc0791dc556caa089ca154e7fdac354ecd3703432a988ffc0a7c8c68377c8697",
+            "row": 472884,
+            "target_pos": "NOUN"
+          }
+        ],
+        "sha": "5c769d95a2e49caa7f50f75fdacb1db1f1d2a23aa06a9d3de0364b03ca92ac55"
+      },
+      "ru-DerivBaseRU": {
+        "lang": "ru",
+        "license": "Apache-2.0",
+        "new_relative_pilot": 4,
+        "nodes": 270473,
+        "parent_links": 134024,
+        "pilot_edges": 12,
+        "selected": [
+          {
+            "beyond_morphynet_and_glemm": true,
+            "child": "вотивный",
+            "child_id": "61016.1",
+            "kind": "Process=SFX&Rule=619&Type=Derivation",
+            "parent": "вотум",
+            "parent_id": "61016.0",
+            "raw_row_sha256": "30ed6d908038f497a735cd0489c7cbecb4ba7d76c18d54a7e730a91ad07ec3a5",
+            "row": 140814,
+            "target_pos": "ADJ"
+          },
+          {
+            "beyond_morphynet_and_glemm": true,
+            "child": "вотировать",
+            "child_id": "121837.134",
+            "kind": "Process=PFX&Rule=855&Type=Derivation",
+            "parent": "тировать",
+            "parent_id": "121837.133",
+            "raw_row_sha256": "85a7a867bcafe4247e59125b935382de39d0a63e838f0979a0971551ef366d21",
+            "row": 353833,
+            "target_pos": "VERB"
+          },
+          {
+            "beyond_morphynet_and_glemm": false,
+            "child": "вотировка",
+            "child_id": "121837.135",
+            "kind": "Process=SFX&Rule=262&Type=Derivation",
+            "parent": "вотировать",
+            "parent_id": "121837.134",
+            "raw_row_sha256": "01839a09e859714408c60a7c84c313bc69344041a516cb6b69de867cbd66906a",
+            "row": 353834,
+            "target_pos": "NOUN"
+          },
+          {
+            "beyond_morphynet_and_glemm": false,
+            "child": "вотирование",
+            "child_id": "121837.137",
+            "kind": "Process=SFX&Rule=256&Type=Derivation",
+            "parent": "вотировать",
+            "parent_id": "121837.134",
+            "raw_row_sha256": "8b925315c81147c28f41fe4405f5f8221ae3c7e409379a749a4a5dd032b7c21c",
+            "row": 353836,
+            "target_pos": "NOUN"
+          }
+        ],
+        "sha": "960c5f5ca0af8410223722ec9a34007d59c7ab3caf34c2cfbdbc3efadbbb7bed"
+      }
+    },
+    "source": "UDer 1.1, Kyjánek et al., https://hdl.handle.net/11234/1-3247; German DErivBase, Spanish DeriNetES, French Démonette, Italian DerIvaTario, Russian DeriNet.RU and DerivBase.Ru; original resource licenses and authors in respective archive directories."
+  }
+}
