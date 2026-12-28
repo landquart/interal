@@ -1411,16 +1411,6 @@ function makePhoneticBlock(row) {
   return phonetic;
 }
 
-const JSON_CARD_WRAPPER_LIMIT = 4096;
-const JSON_CARD_START_MARKER = "/card";
-const JSON_CARD_END_MARKER = "/done";
-
-function formatGeneratedJsonCard(card) {
-  const json = JSON.stringify(card, null, 2);
-  if (json.length <= JSON_CARD_WRAPPER_LIMIT) return json;
-  return `${JSON_CARD_START_MARKER}\n${json}\n${JSON_CARD_END_MARKER}`;
-}
-
 function makeIndoeuropanCard(payload, timeMeta, author = null) {
   const partOfSpeech = payload.matchedPieItem?.part_of_speech || "";
   const translationLanguage = payload.lookupLang || "";
@@ -3065,22 +3055,17 @@ generateJsonCardBtn.addEventListener("click", async () => {
     return;
   }
 
+  const calculation = lastCalculationPayload;
   try {
     generateJsonCardBtn.disabled = true;
     generateJsonCardBtn.textContent = TEXT_I18N[getCurrentLanguage()].jsonCard.generating;
+    jsonCardOutput.value = "";
 
     const author = getAuthorBlock();
     const timeMeta = await getCreatedAt();
-    const draftCard = makeIndoeuropanCard(lastCalculationPayload, timeMeta, author);
-    jsonCardOutput.value = formatGeneratedJsonCard({ ...draftCard, persistence: { saved: false, status: "local" } });
-    try {
-      const card = await createCardOnServer(draftCard);
-      jsonCardOutput.value = formatGeneratedJsonCard(card);
-    } catch (saveError) {
-      console.error("Indoeuropan JSON card persistence failed:", saveError);
-      jsonCardOutput.value = formatGeneratedJsonCard({ ...draftCard, persistence: { saved: false, status: "local", warning: saveError.message || String(saveError) } });
-      alert(TEXT_I18N[getCurrentLanguage()].jsonCard.localWarning || (getCurrentLanguage() === "en" ? "The JSON card was generated locally but was not saved on the server." : "JSON-карточка сформирована локально, но не была сохранена на сервере."));
-    }
+    const draftCard = makeIndoeuropanCard(calculation, timeMeta, author);
+    const card = await createCardOnServer(draftCard);
+    jsonCardOutput.value = JSON.stringify(card, null, 2);
   } catch (error) {
     console.error("Indoeuropan JSON card generation failed:", error);
     alert(error.message || String(error));
