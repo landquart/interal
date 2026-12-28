@@ -3,48 +3,48 @@
     ru: {
       title: 'Логотип и название',
       descriptionTitle: 'Описание логотипа',
-      descriptionText: 'Логотип Интераля представляет собой золотистую фигуру, состоящую из круга, четырёх волн и восьмиконечной звезды в верхней части. Круг означает единение людей, говорящих на индоевропейских языках. Волны символизируют речь. Звезда — распространённость индоевропейских языков во всех частях света. Золотой цвет выражает процветание и ассоциируется с солнцем. В свою очередь солнце символизирует свет знания и открытость миру.',
+      descriptionText: 'Логотип Интераля представляет собой золотистую фигуру, состоящую из круга, четырёх волн и восьмиконечной звезды в верхней части. Круг означает единение людей, говорящих на индоевропейских языках. Волны символизируют речь. Звезда — распространённость индоевропейских языков во всех частях света. Золотисто-абрикосовый цвет выражает процветание и ассоциируется с солнцем. В свою очередь солнце символизирует свет знания и открытость миру.',
       logoUseTitle: 'Использование логотипа',
       logoUseText1: 'Разрешается использовать неизменённый логотип для информационного упоминания проекта, размещения ссылок на его официальный сайт, публикации обзоров, научных и образовательных материалов, а также для распространения официальных материалов Интераля.',
       logoUseText2: 'Запрещается использование логотипа способом, создающим ложное впечатление об официальной связи с проектом или о том, что стороннее лицо либо организация официально представляет Интераль.',
       logoUseText3: 'Без предварительного разрешения не допускаются:<br>— изменение формы, пропорций, цветов или элементов логотипа;<br>— размещение логотипа на продукции, предназначенной для продажи.',
       colorsTitle: 'Цвета',
-      goldName: 'Золотисто-янтарный',
-      blackName: 'Чёрный',
-      whiteName: 'Белый',
+      goldName: 'Золотисто-абрикосовый',
+      blackName: 'Тёплый чёрный',
+      whiteName: 'Кремовый',
       nameUseTitle: 'Использование названия',
       nameUseText1: 'Название «Интераль»/Interal и все производные от него разрешается свободно использовать для обозначения языка и достоверного упоминания проекта, включая научные, образовательные, информационные и критические материалы.',
       nameUseText2: 'Запрещается регистрация доменных имён и названий аккаунтов, способных создать ложное впечатление, что они принадлежат официальному проекту Интераля или связаны с ним.',
       download: 'Скачать',
       formatLabel: 'Формат',
       sizeLabel: 'Размер',
-      altGold: 'Золотистый логотип Интераля',
-      altWhite: 'Белый логотип Интераля',
-      altBlack: 'Чёрный логотип Интераля',
+      altGold: 'Золотисто-абрикосовый логотип Интераля',
+      altWhite: 'Кремовый логотип Интераля',
+      altBlack: 'Тёплый чёрный логотип Интераля',
       copyColor: 'Скопировать',
       copiedColor: 'Скопировано'
     },
     en: {
       title: 'Logo and name',
       descriptionTitle: 'Logo description',
-      descriptionText: 'The Interal logo is a golden figure consisting of a circle, four waves, and an eight-pointed star at the top. The circle means the unity of people who speak Indo-European languages. The waves symbolize speech. The star is the spread of Indo-European languages in all parts of the world. The golden color expresses prosperity and is associated with the sun. In turn, the sun symbolizes the light of knowledge and openness to the world.',
+      descriptionText: 'The Interal logo is a golden figure consisting of a circle, four waves, and an eight-pointed star at the top. The circle means the unity of people who speak Indo-European languages. The waves symbolize speech. The star is the spread of Indo-European languages in all parts of the world. The golden apricot color expresses prosperity and is associated with the sun. In turn, the sun symbolizes the light of knowledge and openness to the world.',
       logoUseTitle: 'Logo use',
       logoUseText1: 'The unchanged logo may be used for informational mention of the project, placement of links to its official website, publication of reviews, scientific and educational materials, and distribution of official Interal materials.',
       logoUseText2: 'Use of the logo in a way that creates a false impression of an official connection with the project, or that a third party or organization officially represents Interal, is prohibited.',
       logoUseText3: 'Without prior permission, the following are not allowed:<br>— changing the shape, proportions, colors, or elements of the logo;<br>— placing the logo on products intended for sale.',
       colorsTitle: 'Colors',
-      goldName: 'Golden amber',
-      blackName: 'Black',
-      whiteName: 'White',
+      goldName: 'Golden apricot',
+      blackName: 'Warm black',
+      whiteName: 'Cream',
       nameUseTitle: 'Name use',
       nameUseText1: 'The name Interal and all derivatives of it may be used freely to designate the language and make accurate mention of the project, including scientific, educational, informational, and critical materials.',
       nameUseText2: 'Registration of domain names and account names that may create a false impression that they belong to or are connected with the official Interal project is prohibited.',
       download: 'Download',
       formatLabel: 'Format',
       sizeLabel: 'Size',
-      altGold: 'Golden Interal logo',
-      altWhite: 'White Interal logo',
-      altBlack: 'Black Interal logo',
+      altGold: 'Golden apricot Interal logo',
+      altWhite: 'Cream Interal logo',
+      altBlack: 'Warm black Interal logo',
       copyColor: 'Copy',
       copiedColor: 'Copied'
     }
@@ -68,7 +68,7 @@
   function variantKey(file) { return file.includes(' w.') ? 'white' : file.includes(' b.') ? 'black' : 'gold'; }
   function variantClass(file) { return `logo-preview--${variantKey(file)}`; }
   function logoAlt(file, t) { return t[`alt${variantKey(file).charAt(0).toUpperCase()}${variantKey(file).slice(1)}`]; }
-  function href(file) { return `../elements/${encodeURIComponent(file)}`; }
+  function href(file) { return `../elements/${encodeURIComponent(file)}?v=brand-colors-20261228`; }
 
   function renderLogos() {
     const files = format === 'svg' ? logoSets.svg.default : logoSets.png[size];
