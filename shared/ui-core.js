@@ -234,7 +234,7 @@
   brandLink.innerHTML = `
     <img
       class="top-brand-logo"
-      src="${joinUrl('elements/interalen%20logo.svg')}"
+      src="${joinUrl('elements/interalen%20logo%20b.svg')}"
       alt=""
       aria-hidden="true"
     />
@@ -477,6 +477,7 @@
     const t = i18n[getLang()];
     if (btn) btn.setAttribute('aria-label', theme === 'dark' ? t.themeToLight : t.themeToDark);
     updateThemeIcon(theme);
+    applyBrandLogo(theme);
     requestAnimationFrame(applyAdaptiveTextContrast);
   }
 
@@ -621,12 +622,12 @@
     document.dispatchEvent(new CustomEvent('interal:languagechange', { detail: { lang: nextLang } }));
   }
 
-  function applyBrandLogo() {
+  function applyBrandLogo(theme) {
     const logo = brandLink.querySelector('.top-brand-logo');
     if (!logo) return;
-    logo.src = joinUrl('elements/interalen%20logo.svg');
-    logo.alt = '';
-    logo.setAttribute('aria-hidden', 'true');
+    logo.src = joinUrl(theme === 'dark'
+      ? 'elements/interalen%20logo.svg'
+      : 'elements/interalen%20logo%20b.svg');
   }
 
 
@@ -913,7 +914,6 @@
 
   initTheme();
   applyLanguage(getLang());
-  applyBrandLogo();
   markCurrentPage();
   // Shared page-state restore is intentionally disabled: reset must not reapply URL/hash state.
 
