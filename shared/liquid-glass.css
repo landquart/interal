@@ -3,8 +3,8 @@
 :root {
   --glass-blur: 18px;
   --glass-saturation: 135%;
-  --glass-bg-top: rgba(252, 253, 255, 0.95);
-  --glass-bg-bottom: rgba(246, 248, 252, 0.90);
+  --glass-bg-top: rgb(240 225 206 / 0.95);
+  --glass-bg-bottom: rgb(233 212 184 / 0.90);
   --glass-border: rgba(255, 255, 255, 0.82);
   --glass-highlight: rgba(255, 255, 255, 0.78);
   --glass-highlight-soft: rgba(255, 255, 255, 0.22);
@@ -16,8 +16,8 @@
 }
 
 body.dark-theme {
-  --glass-bg-top: rgba(38, 40, 47, 0.95);
-  --glass-bg-bottom: rgba(22, 24, 29, 0.91);
+  --glass-bg-top: rgb(42 28 17 / 0.95);
+  --glass-bg-bottom: rgb(9 6 3 / 0.91);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-highlight: rgba(255, 255, 255, 0.16);
   --glass-highlight-soft: rgba(255, 255, 255, 0.055);
@@ -29,16 +29,16 @@ body.dark-theme {
 }
 
 body.nav-scrolled {
-  --glass-bg-top: rgba(252, 253, 255, 0.98);
-  --glass-bg-bottom: rgba(246, 248, 252, 0.94);
+  --glass-bg-top: rgb(240 225 206 / 0.98);
+  --glass-bg-bottom: rgb(233 212 184 / 0.94);
   --glass-shadow:
     0 15px 36px rgba(15, 23, 42, 0.16),
     0 3px 9px rgba(15, 23, 42, 0.07);
 }
 
 body.dark-theme.nav-scrolled {
-  --glass-bg-top: rgba(38, 40, 47, 0.97);
-  --glass-bg-bottom: rgba(22, 24, 29, 0.94);
+  --glass-bg-top: rgb(42 28 17 / 0.97);
+  --glass-bg-bottom: rgb(9 6 3 / 0.94);
   --glass-shadow:
     0 16px 38px rgba(0, 0, 0, 0.43),
     0 3px 10px rgba(0, 0, 0, 0.23);
@@ -101,25 +101,25 @@ body.dark-theme.nav-scrolled {
   (-webkit-backdrop-filter: blur(1px))
 ) {
   :root {
-    --glass-bg-top: rgba(255, 255, 255, 0.60);
-    --glass-bg-bottom: rgba(246, 248, 252, 0.43);
+    --glass-bg-top: rgb(240 225 206 / 0.60);
+    --glass-bg-bottom: rgb(233 212 184 / 0.43);
     --glass-border: rgba(255, 255, 255, 0.70);
   }
 
   body.dark-theme {
-    --glass-bg-top: rgba(38, 40, 47, 0.60);
-    --glass-bg-bottom: rgba(22, 24, 29, 0.46);
+    --glass-bg-top: rgb(42 28 17 / 0.60);
+    --glass-bg-bottom: rgb(9 6 3 / 0.46);
     --glass-border: rgba(255, 255, 255, 0.13);
   }
 
   body.nav-scrolled {
-    --glass-bg-top: rgba(255, 255, 255, 0.72);
-    --glass-bg-bottom: rgba(246, 248, 252, 0.56);
+    --glass-bg-top: rgb(240 225 206 / 0.72);
+    --glass-bg-bottom: rgb(233 212 184 / 0.56);
   }
 
   body.dark-theme.nav-scrolled {
-    --glass-bg-top: rgba(38, 40, 47, 0.69);
-    --glass-bg-bottom: rgba(22, 24, 29, 0.56);
+    --glass-bg-top: rgb(42 28 17 / 0.69);
+    --glass-bg-bottom: rgb(9 6 3 / 0.56);
   }
 
   html:not([data-liquid-glass-tier="solid"]) .top-nav-window {
@@ -138,23 +138,23 @@ html[data-liquid-glass-tier="lite"] {
 }
 
 html[data-liquid-glass-tier="lite"] body:not(.dark-theme) {
-  --glass-bg-top: rgba(255, 255, 255, 0.69);
-  --glass-bg-bottom: rgba(246, 248, 252, 0.53);
+  --glass-bg-top: rgb(240 225 206 / 0.69);
+  --glass-bg-bottom: rgb(233 212 184 / 0.53);
 }
 
 html[data-liquid-glass-tier="lite"] body.dark-theme {
-  --glass-bg-top: rgba(38, 40, 47, 0.68);
-  --glass-bg-bottom: rgba(22, 24, 29, 0.55);
+  --glass-bg-top: rgb(42 28 17 / 0.68);
+  --glass-bg-bottom: rgb(9 6 3 / 0.55);
 }
 
 html[data-liquid-glass-tier="lite"] body:not(.dark-theme).nav-scrolled {
-  --glass-bg-top: rgba(255, 255, 255, 0.77);
-  --glass-bg-bottom: rgba(246, 248, 252, 0.63);
+  --glass-bg-top: rgb(240 225 206 / 0.77);
+  --glass-bg-bottom: rgb(233 212 184 / 0.63);
 }
 
 html[data-liquid-glass-tier="lite"] body.dark-theme.nav-scrolled {
-  --glass-bg-top: rgba(38, 40, 47, 0.76);
-  --glass-bg-bottom: rgba(22, 24, 29, 0.64);
+  --glass-bg-top: rgb(42 28 17 / 0.76);
+  --glass-bg-bottom: rgb(9 6 3 / 0.64);
 }
 
 html[data-liquid-glass-tier="lite"] .top-nav-window::after {
@@ -162,23 +162,23 @@ html[data-liquid-glass-tier="lite"] .top-nav-window::after {
 }
 
 html[data-liquid-glass-tier="solid"] body:not(.dark-theme) {
-  --glass-bg-top: rgba(252, 253, 255, 0.95);
-  --glass-bg-bottom: rgba(246, 248, 252, 0.90);
+  --glass-bg-top: rgb(240 225 206 / 0.95);
+  --glass-bg-bottom: rgb(233 212 184 / 0.90);
 }
 
 html[data-liquid-glass-tier="solid"] body.dark-theme {
-  --glass-bg-top: rgba(38, 40, 47, 0.95);
-  --glass-bg-bottom: rgba(22, 24, 29, 0.91);
+  --glass-bg-top: rgb(42 28 17 / 0.95);
+  --glass-bg-bottom: rgb(9 6 3 / 0.91);
 }
 
 html[data-liquid-glass-tier="solid"] body:not(.dark-theme).nav-scrolled {
-  --glass-bg-top: rgba(252, 253, 255, 0.98);
-  --glass-bg-bottom: rgba(246, 248, 252, 0.95);
+  --glass-bg-top: rgb(240 225 206 / 0.98);
+  --glass-bg-bottom: rgb(233 212 184 / 0.95);
 }
 
 html[data-liquid-glass-tier="solid"] body.dark-theme.nav-scrolled {
-  --glass-bg-top: rgba(38, 40, 47, 0.98);
-  --glass-bg-bottom: rgba(22, 24, 29, 0.95);
+  --glass-bg-top: rgb(42 28 17 / 0.98);
+  --glass-bg-bottom: rgb(9 6 3 / 0.95);
 }
 
 @supports not (
@@ -198,26 +198,26 @@ html[data-liquid-glass-tier="solid"] body.dark-theme.nav-scrolled {
   }
 
   body:not(.dark-theme) .top-nav-window {
-    --glass-bg-top: rgba(252, 253, 255, 0.97);
-    --glass-bg-bottom: rgba(246, 248, 252, 0.93);
+    --glass-bg-top: rgb(240 225 206 / 0.97);
+    --glass-bg-bottom: rgb(233 212 184 / 0.93);
   }
 
   body.dark-theme .top-nav-window {
-    --glass-bg-top: rgba(38, 40, 47, 0.97);
-    --glass-bg-bottom: rgba(22, 24, 29, 0.94);
+    --glass-bg-top: rgb(42 28 17 / 0.97);
+    --glass-bg-bottom: rgb(9 6 3 / 0.94);
   }
 }
 
 @media (prefers-contrast: more) {
   body:not(.dark-theme) .top-nav-window {
-    --glass-bg-top: rgba(252, 253, 255, 0.88);
-    --glass-bg-bottom: rgba(246, 248, 252, 0.78);
+    --glass-bg-top: rgb(240 225 206 / 0.88);
+    --glass-bg-bottom: rgb(233 212 184 / 0.78);
     --glass-border: rgba(17, 24, 39, 0.30);
   }
 
   body.dark-theme .top-nav-window {
-    --glass-bg-top: rgba(32, 34, 40, 0.86);
-    --glass-bg-bottom: rgba(18, 20, 25, 0.78);
+    --glass-bg-top: rgb(33 22 14 / 0.86);
+    --glass-bg-bottom: rgb(9 6 3 / 0.78);
     --glass-border: rgba(255, 255, 255, 0.34);
   }
 
@@ -234,7 +234,7 @@ html[data-liquid-glass-tier="solid"] body.dark-theme.nav-scrolled {
   }
 }
 
-/* Homepage conversation quote glow: one shared diffuse blue-lavender field. */
+/* Homepage conversation quote glow: diffuse brand-color glow. */
 .homepage .home-intro-quotes {
   position: relative;
   isolation: isolate;
@@ -253,24 +253,24 @@ html[data-liquid-glass-tier="solid"] body.dark-theme.nav-scrolled {
   background:
     radial-gradient(
       ellipse at 34% 43%,
-      rgba(92, 145, 255, 0.38) 0%,
-      rgba(105, 137, 255, 0.27) 24%,
-      rgba(111, 131, 255, 0.11) 43%,
+      rgb(240 168 80 / 0.38) 0%,
+      rgb(240 168 80 / 0.27) 24%,
+      rgb(240 168 80 / 0.11) 43%,
       transparent 62%
     ),
     radial-gradient(
       ellipse at 68% 59%,
-      rgba(166, 112, 255, 0.38) 0%,
-      rgba(153, 116, 255, 0.27) 25%,
-      rgba(139, 122, 255, 0.11) 45%,
+      rgb(240 168 80 / 0.38) 0%,
+      rgb(240 168 80 / 0.27) 25%,
+      rgb(240 168 80 / 0.11) 45%,
       transparent 64%
     ),
     radial-gradient(
       ellipse at center,
-      rgba(112, 126, 255, 0.16) 0%,
-      rgba(119, 129, 255, 0.24) 34%,
-      rgba(145, 119, 255, 0.18) 56%,
-      rgba(125, 137, 255, 0.08) 72%,
+      rgb(240 168 80 / 0.16) 0%,
+      rgb(240 168 80 / 0.24) 34%,
+      rgb(240 168 80 / 0.18) 56%,
+      rgb(240 168 80 / 0.08) 72%,
       transparent 88%
     );
   filter: blur(42px);
@@ -287,24 +287,24 @@ body.dark-theme.homepage .home-intro-quotes::before {
   background:
     radial-gradient(
       ellipse at 34% 43%,
-      rgba(88, 136, 255, 0.34) 0%,
-      rgba(96, 125, 255, 0.24) 25%,
-      rgba(105, 117, 255, 0.10) 44%,
+      rgb(240 168 80 / 0.34) 0%,
+      rgb(240 168 80 / 0.24) 25%,
+      rgb(240 168 80 / 0.10) 44%,
       transparent 63%
     ),
     radial-gradient(
       ellipse at 68% 59%,
-      rgba(158, 106, 255, 0.34) 0%,
-      rgba(145, 108, 255, 0.24) 26%,
-      rgba(134, 113, 255, 0.10) 46%,
+      rgb(240 168 80 / 0.34) 0%,
+      rgb(240 168 80 / 0.24) 26%,
+      rgb(240 168 80 / 0.10) 46%,
       transparent 65%
     ),
     radial-gradient(
       ellipse at center,
-      rgba(98, 112, 255, 0.14) 0%,
-      rgba(106, 117, 255, 0.21) 35%,
-      rgba(138, 108, 255, 0.16) 57%,
-      rgba(111, 123, 255, 0.07) 74%,
+      rgb(240 168 80 / 0.14) 0%,
+      rgb(240 168 80 / 0.21) 35%,
+      rgb(240 168 80 / 0.16) 57%,
+      rgb(240 168 80 / 0.07) 74%,
       transparent 89%
     );
   opacity: .94;

@@ -19,7 +19,7 @@
     * { box-sizing: border-box; }
 
     body.homepage {
-      --homepage-section-bg: #ffffff;
+      --homepage-section-bg: var(--bg);
       margin: 0;
       min-height: 100vh;
       padding: 0 16px 16px;
@@ -30,44 +30,27 @@
     }
 
     body.homepage.has-global-menu { padding-top: 0; }
-    body.homepage.dark-theme { --homepage-section-bg: var(--bg); }
 
     .hero-stage {
       --hero-transition-height: clamp(116px, 17svh, 230px);
-      --interal-lavender: #B8A7DF;
-      --interal-ultramarine: #3658B0;
-      --interal-plum: #684270;
-      --interal-amber: #D78B32;
       position: relative;
       isolation: isolate;
       width: calc(100% + 32px);
       margin-left: -16px;
       overflow: hidden;
-      background: var(--interal-ultramarine);
-      color: #fff;
+      background:
+        radial-gradient(ellipse at 82% 39%, #F0A850 0%, transparent 58%),
+        radial-gradient(ellipse at 53% 0%, #F8D594 0%, transparent 56%),
+        var(--homepage-section-bg);
+      color: #090603;
     }
 
-    .hero-stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background: rgba(10, 16, 38, .12);
-      pointer-events: none;
-    }
-
-    .hero-stage-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      display: block;
-      pointer-events: none;
-      user-select: none;
-      transform: scale(1.045);
-      transform-origin: center;
+    body.dark-theme .hero-stage {
+      background:
+        radial-gradient(ellipse at 82% 39%, #542F15 0%, transparent 58%),
+        radial-gradient(ellipse at 53% 0%, #2C1A10 0%, transparent 56%),
+        var(--homepage-section-bg);
+      color: #F0E1CE;
     }
 
     .hero {
@@ -99,13 +82,13 @@
       grid-area: copy;
       min-width: 0;
       max-width: 930px;
-      color: #fff;
+      color: inherit;
     }
 
     .hero-title {
       margin: 0;
       display: grid;
-      color: #fff;
+      color: inherit;
     }
 
     .hero-brand-line {
@@ -155,6 +138,8 @@
       width: clamp(230px, 23vw, 400px);
       height: auto;
     }
+
+    body.dark-theme .hero-logo { content: url("elements/interalen%20logo%20w.svg"); }
 
     .hero-transition {
       position: relative;
@@ -357,7 +342,7 @@
       width: 38px;
       height: 3px;
       margin-top: 7px;
-      background: linear-gradient(90deg, #3658B0, #684270);
+      background: linear-gradient(90deg, #F0A850, #AD651F);
     }
 
     .homepage .container {
@@ -803,11 +788,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-stage-bg {
-        animation: none;
-        transform: none;
-      }
-
       .tool-link,
       .tool-icon-wrap {
         transition: none;
@@ -818,8 +798,6 @@
 </head>
 <body class="homepage">
   <div class="hero-stage">
-    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=natural-flow-20260806-1" alt="" aria-hidden="true" />
-
     <section class="hero" aria-labelledby="home-hero-title">
       <div class="hero-inner">
         <div class="hero-copy">
@@ -837,8 +815,7 @@
         </div>
 
         <div class="hero-logo-wrap">
-          <!-- Logo variants: gold on neutral light/dark surfaces; white on saturated color backgrounds such as the hero. -->
-          <img class="hero-logo" src="elements/interalen%20logo%20white.svg" alt="Interal" />
+          <img class="hero-logo" src="elements/interalen%20logo%20b.svg" alt="Interal" />
         </div>
       </div>
     </section>
