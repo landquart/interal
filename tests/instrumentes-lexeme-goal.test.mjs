@@ -26,8 +26,8 @@ assert.match(
 );
 assert.match(
   html,
-  /family=Cormorant\+Garamond:ital,wght@1,500/,
-  'instruments page loads the existing Garamond italic face'
+  /family=Playfair\+Display:ital,wght@1,400/,
+  'instruments page loads Playfair Display Italic at weight 400'
 );
 assert.match(
   script,
@@ -66,8 +66,8 @@ assert.equal(
 );
 assert.match(
   styles,
-  /\.instrumentes-lexeme-goal-title\{[^}]*font-family:"Cormorant Garamond"[^}]*font-style:italic/,
-  'goal title uses Garamond italic'
+  /\.instrumentes-lexeme-goal-title\{[^}]*font-family:"Playfair Display"[^}]*font-style:italic[^}]*font-weight:400/,
+  'goal title uses Playfair Display Italic at weight 400'
 );
 assert.match(
   styles,
