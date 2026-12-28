@@ -241,7 +241,7 @@
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.dataset.interalInstrumentesCss = 'true';
-    stylesheet.href = new URL('instrumentes.css?v=brand-surfaces-20261228', sharedRoot).href;
+    stylesheet.href = new URL('instrumentes.css?v=typography-20261228', sharedRoot).href;
     document.head.appendChild(stylesheet);
   }
 
