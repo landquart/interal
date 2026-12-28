@@ -1,6 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1895" viewBox="0 0 2560 1895" preserveAspectRatio="none">
   <defs>
     <style>
+      :root {
+        --hero-base: #F0E1CE;
+        --hero-shade: #DDB48D;
+        --hero-light: #F8D594;
+        --hero-gold: #F0A850;
+        --hero-honey: #F5BD72;
+        --hero-apricot: #E9A673;
+        --hero-peach: #F1B683;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --hero-base: #090603;
+          --hero-shade: #382317;
+          --hero-light: #61401F;
+          --hero-gold: #70421C;
+          --hero-honey: #5A3518;
+          --hero-apricot: #512E19;
+          --hero-peach: #4D2B18;
+        }
+      }
       .static-field { display: none; }
       @media (prefers-reduced-motion: reduce) {
         .motion-field { display: none; }
@@ -8,34 +28,34 @@
       }
     </style>
     <radialGradient id="plumField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-620 1580) scale(3200 2300)">
-      <stop stop-color="#684270" stop-opacity=".78"/>
-      <stop offset=".48" stop-color="#684270" stop-opacity=".48"/>
-      <stop offset=".76" stop-color="#3658B0" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#3658B0" stop-opacity="0"/>
+      <stop stop-color="var(--hero-shade)" stop-opacity=".78"/>
+      <stop offset=".48" stop-color="var(--hero-shade)" stop-opacity=".48"/>
+      <stop offset=".76" stop-color="var(--hero-base)" stop-opacity=".16"/>
+      <stop offset="1" stop-color="var(--hero-base)" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="lavenderField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(3050 -420) scale(3100 2200)">
-      <stop stop-color="#B8A7DF" stop-opacity=".74"/>
-      <stop offset=".46" stop-color="#B8A7DF" stop-opacity=".44"/>
-      <stop offset=".76" stop-color="#684270" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#3658B0" stop-opacity="0"/>
+      <stop stop-color="var(--hero-light)" stop-opacity=".74"/>
+      <stop offset=".46" stop-color="var(--hero-light)" stop-opacity=".44"/>
+      <stop offset=".76" stop-color="var(--hero-shade)" stop-opacity=".16"/>
+      <stop offset="1" stop-color="var(--hero-base)" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="warmField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-850 -520) scale(3200 2400)">
-      <stop stop-color="#D78B32" stop-opacity=".88"/>
-      <stop offset=".30" stop-color="#E0A04A" stop-opacity=".70"/>
-      <stop offset=".48" stop-color="#E56F5D" stop-opacity=".56"/>
-      <stop offset=".66" stop-color="#684270" stop-opacity=".38"/>
-      <stop offset=".84" stop-color="#3658B0" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#3658B0" stop-opacity="0"/>
+      <stop stop-color="var(--hero-gold)" stop-opacity=".88"/>
+      <stop offset=".30" stop-color="var(--hero-honey)" stop-opacity=".70"/>
+      <stop offset=".48" stop-color="var(--hero-apricot)" stop-opacity=".56"/>
+      <stop offset=".66" stop-color="var(--hero-shade)" stop-opacity=".38"/>
+      <stop offset=".84" stop-color="var(--hero-base)" stop-opacity=".18"/>
+      <stop offset="1" stop-color="var(--hero-base)" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="coralField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(3350 2200) scale(3300 2500)">
-      <stop stop-color="#F08B6A" stop-opacity=".62"/>
-      <stop offset=".38" stop-color="#E56F5D" stop-opacity=".46"/>
-      <stop offset=".66" stop-color="#684270" stop-opacity=".28"/>
-      <stop offset=".84" stop-color="#3658B0" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#3658B0" stop-opacity="0"/>
+      <stop stop-color="var(--hero-peach)" stop-opacity=".62"/>
+      <stop offset=".38" stop-color="var(--hero-apricot)" stop-opacity=".46"/>
+      <stop offset=".66" stop-color="var(--hero-shade)" stop-opacity=".28"/>
+      <stop offset=".84" stop-color="var(--hero-base)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--hero-base)" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="2560" height="1895" fill="#3658B0"/>
+  <rect width="2560" height="1895" fill="var(--hero-base)"/>
   <g class="motion-field hero-plum-field">
     <animateTransform attributeName="transform" type="translate" values="-180 80;220 -140;120 240;-180 80" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="7.4s" repeatCount="indefinite"/>
     <rect x="-900" y="-750" width="4360" height="3395" fill="url(#plumField)"/>

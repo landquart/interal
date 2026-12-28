@@ -20,6 +20,14 @@
 
     body.homepage {
       --homepage-section-bg: var(--bg);
+      --home-about-lexicon-bg: #E8C9A1;
+      --home-about-grammar-bg: #EAC9AF;
+      --home-about-derivation-bg: #E3CEA9;
+      --home-about-methodology-bg: #E6D1B9;
+      --home-about-lexicon-text: var(--text);
+      --home-about-grammar-text: var(--text);
+      --home-about-derivation-text: var(--text);
+      --home-about-methodology-text: var(--text);
       margin: 0;
       min-height: 100vh;
       padding: 0 16px 16px;
@@ -27,6 +35,13 @@
       background: var(--homepage-section-bg);
       font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif;
       line-height: 1.5;
+    }
+
+    body.homepage.dark-theme {
+      --home-about-lexicon-bg: #39291A;
+      --home-about-grammar-bg: #39271E;
+      --home-about-derivation-bg: #302719;
+      --home-about-methodology-bg: #34271D;
     }
 
     body.homepage.has-global-menu { padding-top: 0; }
@@ -38,19 +53,24 @@
       width: calc(100% + 32px);
       margin-left: -16px;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 82% 39%, #F0A850 0%, transparent 58%),
-        radial-gradient(ellipse at 53% 0%, #F8D594 0%, transparent 56%),
-        var(--homepage-section-bg);
+      background: var(--homepage-section-bg);
       color: #090603;
     }
 
-    body.dark-theme .hero-stage {
-      background:
-        radial-gradient(ellipse at 82% 39%, #542F15 0%, transparent 58%),
-        radial-gradient(ellipse at 53% 0%, #2C1A10 0%, transparent 56%),
-        var(--homepage-section-bg);
-      color: #F0E1CE;
+    body.dark-theme .hero-stage { color: #F0E1CE; }
+
+    .hero-stage-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      transform: scale(1.045);
+      transform-origin: center;
     }
 
     .hero {
@@ -485,15 +505,11 @@
       justify-content: space-between;
       gap: 14px;
       border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      background: color-mix(in srgb, var(--bg) 92%, var(--text) 8%);
+      background: var(--surface);
       border: 0;
       color: var(--text-muted);
       font-size: .92rem;
       box-shadow: none;
-    }
-
-    body.dark-theme .home-footer {
-      background: color-mix(in srgb, var(--bg) 78%, #000 22%);
     }
 
     .home-footer-info {
@@ -788,6 +804,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .hero-stage-bg { transform: none; }
+
       .tool-link,
       .tool-icon-wrap {
         transition: none;
@@ -798,6 +816,8 @@
 </head>
 <body class="homepage">
   <div class="hero-stage">
+    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=brand-surfaces-20261228" alt="" aria-hidden="true" />
+
     <section class="hero" aria-labelledby="home-hero-title">
       <div class="hero-inner">
         <div class="hero-copy">

@@ -6,15 +6,11 @@
   --brand-gold-control: #89501c;
   --bg: var(--identity-cream);
   --text: var(--identity-ink);
-  --surface: color-mix(in srgb, var(--identity-cream) 66%, white);
-  --surface-elevated: color-mix(in srgb, var(--identity-cream) 42%, white);
 }
 .logo-page.dark-theme {
   --brand-gold-control: var(--identity-gold);
   --bg: var(--identity-ink);
   --text: var(--identity-cream);
-  --surface: color-mix(in srgb, var(--identity-ink) 94%, var(--identity-cream));
-  --surface-elevated: color-mix(in srgb, var(--identity-ink) 90%, var(--identity-cream));
 }
 .logo-page-shell { --page-width: 760px; --page-section-gap: 14px; }
 .logo-page-hero { margin-bottom: 0; text-align: left; }

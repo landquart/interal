@@ -3,13 +3,13 @@
 :root {
   color-scheme: light;
   --bg: #F0E1CE;
-  --surface: #f3f4f6;
-  --surface-elevated: #ffffff;
-  --surface-soft: #f4f4f5;
-  --surface-hover: #e5e7eb;
+  --surface: #E3CEB3;
+  --surface-elevated: #ECD9C1;
+  --surface-soft: #E8D4BB;
+  --surface-hover: #DCC2A3;
   --text: #111111;
   --text-muted: #4b5563;
-  --placeholder: #6b7280;
+  --placeholder: #615343;
   --border-subtle: #d1d5db;
   --border-control: #9ca3af;
   --border-strong: #6b7280;
@@ -100,13 +100,13 @@
 body.dark-theme {
   color-scheme: dark;
   --bg: #090603;
-  --surface: #202124;
-  --surface-elevated: #25272c;
-  --surface-soft: #2b2d33;
-  --surface-hover: #343741;
+  --surface: #20170F;
+  --surface-elevated: #2A1F15;
+  --surface-soft: #251A11;
+  --surface-hover: #38291C;
   --text: #f5f5f5;
   --text-muted: #c7cbd1;
-  --placeholder: #a8adb7;
+  --placeholder: #B2A090;
   --border-subtle: #3c4048;
   --border-control: #6f7683;
   --border-strong: #9aa2af;
@@ -1099,7 +1099,7 @@ body.dark-theme .interal-reset-btn img {
   width: min(420px, 100%);
   border-radius: 28px;
   padding: 24px;
-  background: var(--card-bg, #ffffff);
+  background: var(--card-bg, var(--surface-elevated));
   color: var(--text, #151515);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
 }
