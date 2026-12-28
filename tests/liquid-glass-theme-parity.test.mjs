@@ -16,8 +16,8 @@ assert.match(
 );
 assert.match(
   material,
-  /body\.dark-theme[\s\S]*--glass-bg-top:\s*rgba\(38, 40, 47,[\s\S]*--glass-bg-bottom:\s*rgba\(22, 24, 29,/,
-  'dark glass stays graphite instead of using a white fill'
+  /body\.dark-theme[\s\S]*--glass-bg-top:\s*rgb\(42 28 17 \/[\s\S]*--glass-bg-bottom:\s*rgb\(9 6 3 \//,
+  'dark glass uses the warm dark brand palette'
 );
 assert.match(
   material,
@@ -65,7 +65,7 @@ assert.match(
 assert.match(
   core,
   /top-brand-logo[\s\S]*top-brand-text/,
-  'gold logo stays to the left of the Interal name'
+  'the logo stays to the left of the Interal name'
 );
 assert.doesNotMatch(
   runtime,
@@ -77,7 +77,7 @@ for (const signal of ['deviceMemory', 'hardwareConcurrency', 'saveData']) {
 }
 assert.doesNotMatch(core, /--glass-highlight-x|pointermove/, 'topbar highlight is static');
 assert.match(core, /addEventListener\(\s*['"]scroll['"][\s\S]*passive:\s*true/, 'scroll state uses a passive listener');
-assert.match(loader, /liquid-glass\.css\?v=mobile-brand-20260804-1/, 'glass CSS cache key is current');
+assert.match(loader, /liquid-glass\.css\?v=brand-backgrounds-20261228-1/, 'glass CSS cache key is current');
 assert.match(loader, /liquid-glass\.js\?v=ayu-material-20260804-1/, 'glass runtime cache key is current');
 
 console.log('liquid glass theme parity tests passed');

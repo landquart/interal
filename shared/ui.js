@@ -196,7 +196,7 @@
     const liquidGlassStylesheet = document.createElement('link');
     liquidGlassStylesheet.rel = 'stylesheet';
     liquidGlassStylesheet.dataset.interalLiquidGlassCss = 'true';
-    liquidGlassStylesheet.href = new URL('liquid-glass.css?v=brand-backgrounds-20261228', sharedRoot).href;
+    liquidGlassStylesheet.href = new URL('liquid-glass.css?v=brand-backgrounds-20261228-1', sharedRoot).href;
     document.head.appendChild(liquidGlassStylesheet);
   }
 
@@ -219,7 +219,7 @@
   const modalMotion = loadSource('modal-motion.js?v=modal-motion-20260820-2');
   (0, eval)(`${modalMotion.source}\n//# sourceURL=${modalMotion.url.href}`);
 
-  const core = loadSource('ui-core.js?v=topbar-logo-20261228');
+  const core = loadSource('ui-core.js?v=topbar-logo-20261228-1');
   const coreSource = core.source.replace(
     'const currentScript = document.currentScript;',
     'const currentScript = document.querySelector(\'script[data-interal-ui-loader="true"]\');'
