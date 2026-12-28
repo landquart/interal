@@ -234,7 +234,7 @@ html[data-liquid-glass-tier="solid"] body.dark-theme.nav-scrolled {
   }
 }
 
-/* Homepage conversation quote glow: diffuse brand-color glow. */
+/* Homepage conversation quote glow: one shared diffuse blue-lavender field. */
 .homepage .home-intro-quotes {
   position: relative;
   isolation: isolate;
@@ -253,24 +253,24 @@ html[data-liquid-glass-tier="solid"] body.dark-theme.nav-scrolled {
   background:
     radial-gradient(
       ellipse at 34% 43%,
-      rgb(240 168 80 / 0.38) 0%,
-      rgb(240 168 80 / 0.27) 24%,
-      rgb(240 168 80 / 0.11) 43%,
+      rgba(92, 145, 255, 0.38) 0%,
+      rgba(105, 137, 255, 0.27) 24%,
+      rgba(111, 131, 255, 0.11) 43%,
       transparent 62%
     ),
     radial-gradient(
       ellipse at 68% 59%,
-      rgb(240 168 80 / 0.38) 0%,
-      rgb(240 168 80 / 0.27) 25%,
-      rgb(240 168 80 / 0.11) 45%,
+      rgba(166, 112, 255, 0.38) 0%,
+      rgba(153, 116, 255, 0.27) 25%,
+      rgba(139, 122, 255, 0.11) 45%,
       transparent 64%
     ),
     radial-gradient(
       ellipse at center,
-      rgb(240 168 80 / 0.16) 0%,
-      rgb(240 168 80 / 0.24) 34%,
-      rgb(240 168 80 / 0.18) 56%,
-      rgb(240 168 80 / 0.08) 72%,
+      rgba(112, 126, 255, 0.16) 0%,
+      rgba(119, 129, 255, 0.24) 34%,
+      rgba(145, 119, 255, 0.18) 56%,
+      rgba(125, 137, 255, 0.08) 72%,
       transparent 88%
     );
   filter: blur(42px);
@@ -287,24 +287,24 @@ body.dark-theme.homepage .home-intro-quotes::before {
   background:
     radial-gradient(
       ellipse at 34% 43%,
-      rgb(240 168 80 / 0.34) 0%,
-      rgb(240 168 80 / 0.24) 25%,
-      rgb(240 168 80 / 0.10) 44%,
+      rgba(88, 136, 255, 0.34) 0%,
+      rgba(96, 125, 255, 0.24) 25%,
+      rgba(105, 117, 255, 0.10) 44%,
       transparent 63%
     ),
     radial-gradient(
       ellipse at 68% 59%,
-      rgb(240 168 80 / 0.34) 0%,
-      rgb(240 168 80 / 0.24) 26%,
-      rgb(240 168 80 / 0.10) 46%,
+      rgba(158, 106, 255, 0.34) 0%,
+      rgba(145, 108, 255, 0.24) 26%,
+      rgba(134, 113, 255, 0.10) 46%,
       transparent 65%
     ),
     radial-gradient(
       ellipse at center,
-      rgb(240 168 80 / 0.14) 0%,
-      rgb(240 168 80 / 0.21) 35%,
-      rgb(240 168 80 / 0.16) 57%,
-      rgb(240 168 80 / 0.07) 74%,
+      rgba(98, 112, 255, 0.14) 0%,
+      rgba(106, 117, 255, 0.21) 35%,
+      rgba(138, 108, 255, 0.16) 57%,
+      rgba(111, 123, 255, 0.07) 74%,
       transparent 89%
     );
   opacity: .94;

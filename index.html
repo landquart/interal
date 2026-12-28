@@ -20,14 +20,6 @@
 
     body.homepage {
       --homepage-section-bg: var(--bg);
-      --home-about-lexicon-bg: #E8C9A1;
-      --home-about-grammar-bg: #EAC9AF;
-      --home-about-derivation-bg: #E3CEA9;
-      --home-about-methodology-bg: #E6D1B9;
-      --home-about-lexicon-text: var(--text);
-      --home-about-grammar-text: var(--text);
-      --home-about-derivation-text: var(--text);
-      --home-about-methodology-text: var(--text);
       margin: 0;
       min-height: 100vh;
       padding: 0 16px 16px;
@@ -37,27 +29,32 @@
       line-height: 1.5;
     }
 
-    body.homepage.dark-theme {
-      --home-about-lexicon-bg: #39291A;
-      --home-about-grammar-bg: #39271E;
-      --home-about-derivation-bg: #302719;
-      --home-about-methodology-bg: #34271D;
-    }
-
     body.homepage.has-global-menu { padding-top: 0; }
+    body.homepage.dark-theme { --homepage-section-bg: var(--bg); }
 
     .hero-stage {
       --hero-transition-height: clamp(116px, 17svh, 230px);
+      --interal-lavender: #B8A7DF;
+      --interal-ultramarine: #3658B0;
+      --interal-plum: #684270;
+      --interal-amber: #D78B32;
       position: relative;
       isolation: isolate;
       width: calc(100% + 32px);
       margin-left: -16px;
       overflow: hidden;
-      background: var(--homepage-section-bg);
-      color: #090603;
+      background: var(--interal-ultramarine);
+      color: #fff;
     }
 
-    body.dark-theme .hero-stage { color: #F0E1CE; }
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: rgba(10, 16, 38, .12);
+      pointer-events: none;
+    }
 
     .hero-stage-bg {
       position: absolute;
@@ -102,13 +99,13 @@
       grid-area: copy;
       min-width: 0;
       max-width: 930px;
-      color: inherit;
+      color: #fff;
     }
 
     .hero-title {
       margin: 0;
       display: grid;
-      color: inherit;
+      color: #fff;
     }
 
     .hero-brand-line {
@@ -158,8 +155,6 @@
       width: clamp(230px, 23vw, 400px);
       height: auto;
     }
-
-    body.dark-theme .hero-logo { content: url("elements/interalen%20logo%20w.svg"); }
 
     .hero-transition {
       position: relative;
@@ -362,7 +357,7 @@
       width: 38px;
       height: 3px;
       margin-top: 7px;
-      background: linear-gradient(90deg, #F0A850, #AD651F);
+      background: linear-gradient(90deg, #3658B0, #684270);
     }
 
     .homepage .container {
@@ -505,11 +500,15 @@
       justify-content: space-between;
       gap: 14px;
       border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      background: var(--surface);
+      background: color-mix(in srgb, var(--bg) 92%, var(--text) 8%);
       border: 0;
       color: var(--text-muted);
       font-size: .92rem;
       box-shadow: none;
+    }
+
+    body.dark-theme .home-footer {
+      background: color-mix(in srgb, var(--bg) 78%, #000 22%);
     }
 
     .home-footer-info {
@@ -804,7 +803,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-stage-bg { transform: none; }
+      .hero-stage-bg {
+        animation: none;
+        transform: none;
+      }
 
       .tool-link,
       .tool-icon-wrap {
@@ -816,7 +818,7 @@
 </head>
 <body class="homepage">
   <div class="hero-stage">
-    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=brand-surfaces-20261228" alt="" aria-hidden="true" />
+    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=natural-flow-20260806-1" alt="" aria-hidden="true" />
 
     <section class="hero" aria-labelledby="home-hero-title">
       <div class="hero-inner">
@@ -835,7 +837,8 @@
         </div>
 
         <div class="hero-logo-wrap">
-          <img class="hero-logo" src="elements/interalen%20logo%20b.svg" alt="Interal" />
+          <!-- Logo variants: gold on neutral light/dark surfaces; white on saturated color backgrounds such as the hero. -->
+          <img class="hero-logo" src="elements/interalen%20logo%20white.svg" alt="Interal" />
         </div>
       </div>
     </section>
