@@ -203,7 +203,6 @@
   const menuButton = document.createElement('button');
   menuButton.className = 'top-menu-btn';
   menuButton.type = 'button';
-  const menuButtonHome = document.createComment('Menu toggle position');
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.setAttribute('aria-controls', 'interal-side-menu');
 
@@ -336,7 +335,7 @@
     const labels = i18n[currentLang()];
     menu.inert = !expanded;
     if (expanded && menuButton.parentNode !== menuScroll) menuScroll.prepend(menuButton);
-    if (!expanded && menuButton.previousSibling !== menuButtonHome) menuButtonHome.after(menuButton);
+    if (!expanded && menuButton.parentNode !== topNavWindow) topNavWindow.prepend(menuButton);
     menuButton.setAttribute('aria-expanded', String(expanded));
     menuButton.setAttribute('aria-label', expanded ? labels.closeMenu : labels.openMenu);
   }
@@ -848,7 +847,7 @@
 
   const topNavWindow = document.createElement('div');
   topNavWindow.className = 'top-nav-window';
-  topNavWindow.append(menuButtonHome, menuButton, brandLink, desktopControls, mobileCurrentPageLink);
+  topNavWindow.append(menuButton, brandLink, desktopControls, mobileCurrentPageLink);
 
   document.body.classList.add('has-global-menu');
   topNav.append(topNavWindow);
