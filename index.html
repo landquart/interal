@@ -90,14 +90,15 @@
     }
 
     .hero-title {
+      --hero-line-gap: clamp(3px, .42vw, 7px);
       text-shadow: 0 2px 18px #68102C90;
       margin: 0;
       display: grid;
+      row-gap: var(--hero-line-gap);
       color: inherit;
     }
 
     .hero-brand-line {
-      margin: 0 0 .32em;
       font-size: clamp(2.55rem, 4.15vw, 5.35rem);
       font-weight: 500;
       line-height: .95;
@@ -106,7 +107,7 @@
 
     .hero-main-lines {
       display: grid;
-      gap: .03em;
+      row-gap: var(--hero-line-gap);
       font-size: clamp(2.18rem, 3.32vw, 4.45rem);
       font-weight: 500;
       line-height: .96;
@@ -119,9 +120,8 @@
     }
 
     .hero-accent-lines {
-      margin-top: .18em;
       display: grid;
-      gap: 0;
+      row-gap: var(--hero-line-gap);
       font-family: "Playfair Display", Georgia, serif;
       font-size: clamp(2.75rem, 4.15vw, 5.5rem);
       font-style: italic;
@@ -193,7 +193,7 @@
       border: 1px solid #fff6;
       border-radius: 22px;
       background:
-        radial-gradient(ellipse at 86% 100%, #F0A85042, transparent 72%),
+        radial-gradient(ellipse at 95% 100%, #F0A850AD, #F0A85050 43%, transparent 79%),
         linear-gradient(140deg, #fff8, #fff2 75%);
       box-shadow: inset 0 1px 0 #fff4;
     }
@@ -201,7 +201,7 @@
     .dark-theme.homepage .home-intro-quotes {
       border-color: #F0E1CE24;
       background:
-        radial-gradient(ellipse at 86% 100%, #F0A85030, transparent 72%),
+        radial-gradient(ellipse at 95% 100%, #F0A85069, #F0A85030 43%, transparent 79%),
         linear-gradient(140deg, #F0E1CE1F, #F0E1CE0A 75%);
       box-shadow: inset 0 1px 0 #F0E1CE14;
     }
@@ -276,13 +276,53 @@
       padding: clamp(20px, 3vw, 30px);
       border-radius: var(--radius-lg);
       box-shadow: 0 10px 24px rgba(15, 23, 42, .08);
-      color: var(--about-card-text, #111827);
-      background: var(--about-card-bg);
+      color: var(--about-card-ink, var(--about-card-text, #111827));
+      background: var(--about-card-gradient, var(--about-card-bg));
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(112px, .75fr);
       align-items: stretch;
       gap: clamp(14px, 1.8vw, 22px);
       overflow: hidden;
+    }
+
+    .home-about-card[data-tone="lexicon"] {
+      --about-card-ink: #21140F;
+      --about-card-gradient: linear-gradient(128deg, #F9DEAA, #ECAF83 53%, #CA806D);
+    }
+
+    .home-about-card[data-tone="grammar"] {
+      --about-card-ink: #1A0C10;
+      --about-card-gradient: linear-gradient(235deg, #F6C3B1, #DA919B 55%, #B8667E);
+    }
+
+    .home-about-card[data-tone="derivation"] {
+      --about-card-ink: #FFFFFF;
+      --about-card-gradient: linear-gradient(137deg, #626A99, #55547C 58%, #744A76);
+    }
+
+    .home-about-card[data-tone="methodology"] {
+      --about-card-ink: #0A1719;
+      --about-card-gradient: linear-gradient(232deg, #B5DDD4, #86BAB9 50%, #5B91A1);
+    }
+
+    body.dark-theme .home-about .home-about-card {
+      --about-card-ink: #F0E1CE;
+    }
+
+    .dark-theme .home-about-card[data-tone="lexicon"] {
+      --about-card-gradient: linear-gradient(128deg, #352019, #663A2D 55%, #815335);
+    }
+
+    .dark-theme .home-about-card[data-tone="grammar"] {
+      --about-card-gradient: linear-gradient(235deg, #422432, #673546 55%, #823F58);
+    }
+
+    .dark-theme .home-about-card[data-tone="derivation"] {
+      --about-card-gradient: linear-gradient(137deg, #292D49, #454064 58%, #6A4263);
+    }
+
+    .dark-theme .home-about-card[data-tone="methodology"] {
+      --about-card-gradient: linear-gradient(232deg, #1B3639, #2C5356 53%, #3F6475);
     }
 
     .home-about-card-copy {
@@ -618,7 +658,6 @@
       }
 
       .hero-brand-line {
-        margin-bottom: .34em;
         font-size: clamp(2.35rem, 11.7vw, 3.15rem);
       }
 
@@ -628,7 +667,6 @@
       }
 
       .hero-accent-lines {
-        margin-top: .18em;
         font-size: clamp(1.7rem, 9.5vw, 2.75rem);
         line-height: .98;
       }
