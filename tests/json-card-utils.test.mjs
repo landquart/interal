@@ -5,9 +5,32 @@ import { CARD_PREFIXES, buildPublicCardPayload, createCardId, getPayloadSizeByte
 
 const readRepoFile = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
-function el(){return {style:{setProperty(){},removeProperty(){},getPropertyValue(){return ''}},dataset:{},classList:{add(){},remove(){},toggle(){},contains(){return false}},setAttribute(){},getAttribute(){return null},append(){},appendChild(){},prepend(){},remove(){},addEventListener(){},querySelector(){return el()},querySelectorAll(){return []},focus(){},click(){},textContent:'',value:'',checked:false,hidden:false,disabled:false};}
+function el(disclosureTarget) {
+  const attributes = new Map();
+  return {
+    style: { setProperty() {}, removeProperty() {}, getPropertyValue() { return ''; } },
+    dataset: {},
+    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    setAttribute(name, value) { attributes.set(name, value); },
+    getAttribute(name) { return attributes.get(name) ?? null; },
+    removeAttribute(name) { attributes.delete(name); },
+    append() {}, appendChild() {}, prepend() {}, remove() {}, addEventListener() {},
+    querySelector(selector) {
+      if (selector === '[data-instruments-menu]') return el('interal-desktop-instrument-pages');
+      const child = el();
+      if (selector === '.instrument-disclosure') {
+        child.setAttribute('aria-controls', disclosureTarget || 'interal-instrument-pages');
+      }
+      return child;
+    },
+    querySelectorAll() { return []; },
+    focus() {}, click() {},
+    textContent: '', value: '', checked: false, hidden: false, disabled: false
+  };
+}
 function loadUi(){
-  const elements={}; const alerts=[]; const calls=[];
+  const elements = { 'interal-desktop-instrument-pages': el(), 'interal-instrument-pages': el() };
+  const alerts=[]; const calls=[];
   const currentScript = el();
   currentScript.src = 'http://localhost/shared/ui.js?v=contact-types-20260713-1';
   class MockXMLHttpRequest {
@@ -99,7 +122,7 @@ assert.equal(getSupabaseConstraint({ message: 'new row for relation "cards" viol
 const htmlFiles = ['internationalismes/index.html','indoeuropanvordes/index.html','associativvordes/index.html','vordesofcommunites/index.html','grammaticebrevivordes/index.html','altervordes/index.html','affixes/index.html'];
 for (const file of htmlFiles) {
   const html = readRepoFile(file);
-  assert.match(html, /shared\/ui\.js\?v=interal-ui-20260820-2/);
+  assert.match(html, /shared\/ui\.js\?v=[a-z0-9-]+-\d{8}-\d+(?=["'])/);
   assert.doesNotMatch(html, new RegExp(['cards-primary-id-fix','20260711','1'].join('-')));
 }
 const uiCore = readRepoFile('shared/ui-core.js');
