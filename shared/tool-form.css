@@ -50,6 +50,19 @@ body.interal-tool-page .stage4-form :is(input, select, textarea, button, [role="
   outline: var(--focus-width, 2px) solid var(--focus-outline); outline-offset: var(--focus-offset, 2px);
 }
 body.interal-tool-page .stage4-form .interal-actions { margin-top: var(--space-2, 8px); display: flex; flex-wrap: wrap; gap: var(--space-3, 12px); }
+body.interal-tool-page .interal-page-shell .tool-submit-actions {
+  justify-content: center;
+  align-items: center;
+}
+body.interal-tool-page .interal-page-shell .tool-submit-actions > .interal-btn--primary {
+  flex: 0 1 auto;
+  width: auto;
+  min-height: 48px;
+  padding: 10px var(--space-5);
+  justify-content: center;
+  font-weight: var(--type-weight-label);
+  line-height: 1.25;
+}
 body.interal-tool-page .stage4-error { margin: 0; font-size: var(--type-size-label, .875rem); color: #962e2e; line-height: 1.4; }
 body.interal-tool-page.dark-theme .stage4-error { color: #ffb1a8; }
 body.interal-tool-page [aria-invalid="true"] { border-color: #b33838 !important; }
@@ -62,4 +75,12 @@ body.interal-tool-page .stage4-form > .params-grid { grid-column: 1 / -1; }
 @media (max-width: 640px) {
   body.interal-tool-page .stage4-form { grid-template-columns: minmax(0, 1fr); gap: var(--space-3, 12px); }
   body.interal-tool-page .stage4-form .interal-actions > .interal-btn { flex: 1 1 100%; }
+  body.interal-tool-page .interal-page-shell .tool-submit-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.interal-tool-page .interal-page-shell .tool-submit-actions > .interal-btn {
+    flex: 0 1 auto;
+    width: 100%;
+  }
 }

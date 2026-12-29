@@ -21,13 +21,24 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; }
     body.has-global-menu { padding-top: 94px; }
-    .registry-panel,
-    .registry-card,
+    .registry-page {
+      --registry-surface: #f4f3f1;
+      --registry-inset: #fdfcfb;
+    }
+    body.dark-theme .registry-page {
+      --registry-surface: #1d1c1b;
+      --registry-inset: #272625;
+    }
     .registry-modal-card {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
+    }
+    .registry-panel {
+      --control-bg: var(--registry-inset);
+      --select-trigger-bg: var(--registry-inset);
+      --select-trigger-hover-bg: var(--registry-inset);
     }
     .registry-toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: end; gap: 12px; }
     .registry-toolbar .field--search { grid-column: auto; }
@@ -36,8 +47,8 @@
     .registry-filter-panel[hidden], .registry-active-filters[hidden], .registry-message[hidden] { display: none; }
     .registry-active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .registry-chip { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; border-radius: var(--radius-pill); overflow-wrap: anywhere; max-width: 100%; text-align: start; }
-    .registry-card .card-translation { color: var(--text); font-size: 1.08rem; margin: 6px 0 0; overflow-wrap: anywhere; }
-    .card-details > summary { cursor: pointer; color: var(--text); font-weight: var(--type-weight-label); padding: 10px 0; }
+    .registry-card .card-translation { color: var(--text); font-size: 1.08rem; margin: 0; flex: 0 0 100%; overflow-wrap: anywhere; }
+    .card-details > summary { min-height: 44px; cursor: pointer; color: var(--text-muted); font-weight: var(--type-weight-label); padding: 10px 0; }
     .card-details > summary:focus-visible { outline: var(--focus-width) solid var(--focus-outline); outline-offset: var(--focus-offset); border-radius: var(--radius-sm); }
     .card-details[open] .card-actions { margin-top: 12px; }
     .registry-message .registry-btn { margin-top: 12px; display: block; }
@@ -97,18 +108,22 @@
     .registry-summary { margin: 14px 0; color: var(--text-muted); font-weight: var(--type-weight-label); }
     .registry-message { margin: 14px 0; padding: 16px; border-radius: var(--radius-md); background: var(--surface-soft); color: var(--text); border: 1px solid var(--border-subtle); }
     .registry-list { display: grid; gap: 12px; }
-    .registry-card { padding: 16px; display: grid; gap: 12px; }
-    .registry-card.is-accepted { border-left: 3px solid var(--brand-gold); }
-    .registry-card:hover { border-color: color-mix(in srgb, var(--brand-gold) 46%, var(--border-subtle)); }
-    .card-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
-    .card-word { margin: 0; color: var(--text); font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.1; overflow-wrap: anywhere; }
-    .card-ipa { color: var(--text-muted); font-weight: 600; overflow-wrap: anywhere; }
-    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .card-tag { display: inline-flex; align-items: center; min-height: 28px; border-radius: var(--radius-pill); padding: 3px 10px; background: var(--surface-soft); border: 1px solid var(--border-subtle); color: var(--text); font-size: .86rem; font-weight: var(--type-weight-label); }
-    .card-tag--type { background: color-mix(in srgb, var(--brand-gold) 14%, var(--surface-elevated)); border-color: var(--brand-gold-border); color: var(--brand-gold-text); }
-    .card-row--pi .card-value { color: var(--brand-gold-text); font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .registry-card {
+      padding: 16px 18px 6px;
+      display: grid;
+      gap: 4px;
+      border-radius: var(--radius-lg);
+      background: var(--registry-surface);
+    }
+    .card-head { display: grid; gap: 9px; }
+    .card-lexeme { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; }
+    .card-word { margin: 0; color: var(--text); font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.15; overflow-wrap: anywhere; }
+    .card-ipa { color: var(--text-muted); font-size: .94rem; overflow-wrap: anywhere; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+    .card-tag { color: var(--text-muted); font-size: .875rem; overflow-wrap: anywhere; }
+    .card-tag:last-child { font-variant-numeric: tabular-nums; }
     .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .card-row { min-width: 0; padding: 10px; border-radius: var(--radius-sm); background: var(--surface-elevated); border: 1px solid var(--border-subtle); }
+    .card-row { min-width: 0; padding: 10px; border-radius: var(--radius-sm); background: var(--registry-inset); }
     .card-label { display: block; color: var(--text-muted); font-size: .78rem; font-weight: var(--type-weight-label); text-transform: uppercase; letter-spacing: .04em; }
     .card-value { display: block; color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap; }
     .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -182,7 +197,7 @@
     /* Shared layout normalization */
     body.has-global-menu.interal-tool-page { padding-top: 86px; }
     .registry-title.interal-page-title { margin: 0; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1; letter-spacing: -0.05em; font-weight: var(--type-weight-page); }
-    .registry-panel.interal-panel { width: 100%; margin: 0; padding: var(--panel-padding, 18px); border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-md); }
+    .registry-panel.interal-panel { width: 100%; margin: 0; padding: var(--panel-padding, 18px); border-radius: var(--radius-lg); background: var(--registry-surface); border: 0; box-shadow: none; }
     @media (max-width: 640px) { .registry-panel.interal-panel { padding: 14px; border-radius: var(--radius-md); } }
   </style>
 </head>
@@ -610,7 +625,7 @@
         const article = document.createElement('article'); article.className = `registry-card${card.accepted_at ? ' is-accepted' : ''}`;
         article.dataset.wordType = codeOf(card);
         const head = document.createElement('div'); head.className = 'card-head';
-        const titleWrap = document.createElement('div'); const title = document.createElement('h2'); title.className = 'card-word'; title.textContent = card.word || t('noValue'); const ipa = document.createElement('div'); ipa.className = 'card-ipa'; ipa.textContent = card.ipa ? `/${card.ipa}/` : t('noValue'); const translation = document.createElement('p'); translation.className = 'card-translation'; translation.textContent = translationForSiteLanguage(card) || t('noValue'); titleWrap.append(title, ipa, translation);
+        const titleWrap = document.createElement('div'); titleWrap.className = 'card-lexeme'; const title = document.createElement('h2'); title.className = 'card-word'; title.textContent = card.word || t('noValue'); const ipa = document.createElement('div'); ipa.className = 'card-ipa'; ipa.textContent = card.ipa ? `/${card.ipa}/` : t('noValue'); const translation = document.createElement('p'); translation.className = 'card-translation'; translation.textContent = translationForSiteLanguage(card) || t('noValue'); titleWrap.append(title, ipa, translation);
         const tags = document.createElement('div'); tags.className = 'card-tags'; [typeLabel(card), posLabel(card.part_of_speech), formatFinalPercentage(card)].filter(Boolean).forEach((item, index) => { const tag = document.createElement('span'); tag.className = `card-tag${index === 0 ? ' card-tag--type' : ''}`; tag.textContent = item; tags.append(tag); });
         head.append(titleWrap, tags);
         const grid = document.createElement('div'); grid.className = 'card-grid';
