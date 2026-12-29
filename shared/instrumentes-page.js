@@ -8,8 +8,10 @@
 
   const text = {
     ru: {
+      lead: 'Выберите категорию, чтобы проверить слово или аффикс для Интераля.',
+      guideTitle: 'Как выбрать категорию',
       instruments: 'Инструменты', registry: 'Реестр лексических карточек',
-      promo: 'Внеси вклад в Интераль всего в пару кликов!', try: 'Попробовать',
+      promo: 'Предложите слово для Интераля', try: 'Выбрать инструмент',
       lexemeGoalTitle: 'Наша первая цель — зафиксировать 1000 лексем!',
       lexemeGoalLoading: 'Загрузка данных реестра',
       lexemeGoalUnavailable: 'Количество лексем временно недоступно',
@@ -21,7 +23,6 @@
       registre: 'Реестр лексических карточек',
       contribution: `
         <p>Вы можете помочь проекту, предлагая лексику, которой ещё нет в языке. Для этого придумайте слово-гипотезу. Проверьте, есть ли она в <a href="${context.joinUrl('registre/')}">реестре лексических карточек</a>. Если нет, то следуйте алгоритму ниже.</p>
-        <p><strong>Алгоритм выбора категории слова</strong></p>
         <ol>
           <li>Проверить, является ли слово грамматическим или кратким служебным элементом. Если да, оно относится к категории грамматических и кратких единиц.</li>
           <li>Проверить, является ли слово интернационализмом. Если оно проходит установленную процедуру, оно относится к категории интернационализмов.</li>
@@ -34,8 +35,10 @@
       `
     },
     en: {
+      lead: 'Choose a category to check a word or affix for Interal.',
+      guideTitle: 'How to choose a category',
       instruments: 'Tools', registry: 'Registry of lexical cards',
-      promo: 'Contribute to Interal in just a couple of clicks!', try: 'Try it',
+      promo: 'Propose a word for Interal', try: 'Choose a tool',
       lexemeGoalTitle: 'Our first goal is to register 1,000 lexemes!',
       lexemeGoalLoading: 'Loading registry data',
       lexemeGoalUnavailable: 'The lexeme count is temporarily unavailable',
@@ -47,7 +50,6 @@
       registre: 'Registry of lexical cards',
       contribution: `
         <p>You can contribute to the project by proposing vocabulary that is not yet included in the language. To do this, create a hypothetical word form and check whether it is already listed in the <a href="${context.joinUrl('registre/')}">registry of lexical cards</a>. If it is not, follow the algorithm below.</p>
-        <p><strong>Algorithm for selecting a word category</strong></p>
         <ol>
           <li>Check whether the word is a grammatical or short function element. If so, it belongs to the category of grammatical and short words.</li>
           <li>Check whether the word is an internationalism. If it passes the established procedure, it belongs to the category of internationalisms.</li>

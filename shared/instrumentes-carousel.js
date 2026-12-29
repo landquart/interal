@@ -26,8 +26,14 @@
   prevButton.replaceWith(prevSlot);
   nextButton.replaceWith(nextSlot);
 
-  prevButton.setAttribute('aria-label', 'Показать предыдущий инструмент');
-  nextButton.setAttribute('aria-label', 'Показать следующий инструмент');
+  function updateArrowLabels() {
+    const english = document.documentElement.lang === 'en';
+    prevButton.setAttribute('aria-label', english ? 'Previous tool' : 'Предыдущий инструмент');
+    nextButton.setAttribute('aria-label', english ? 'Next tool' : 'Следующий инструмент');
+  }
+
+  updateArrowLabels();
+  document.addEventListener('interal:languagechange', updateArrowLabels);
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const lerp = (from, to, progress) => from + (to - from) * progress;
@@ -255,7 +261,11 @@
 
   track.addEventListener('click', (event) => {
     if (isDesktop()) return;
-    if (suppressNextClick) { event.preventDefault(); suppressNextClick = false; return; }
+    if (suppressNextClick && event.detail !== 0) {
+      event.preventDefault();
+      suppressNextClick = false;
+      return;
+    }
     const card = event.target.closest('.instrument-card');
     if (!card || !track.contains(card)) return;
     const index = cards.indexOf(card);
@@ -265,16 +275,20 @@
   });
 
   track.addEventListener('pointerdown', (event) => {
-    if (!isMobile() || event.pointerType === 'mouse' && event.button !== 0) return;
+    if (!isMobile() || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    suppressNextClick = false;
     drag = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastTime: performance.now(), startTime: performance.now(), displayDeltaX: 0, mode: null };
-    track.setPointerCapture(event.pointerId);
   });
 
   track.addEventListener('pointermove', (event) => {
     if (!drag || event.pointerId !== drag.pointerId) return;
     const dx = event.clientX - drag.startX;
     const dy = event.clientY - drag.startY;
-    if (!drag.mode && Math.max(Math.abs(dx), Math.abs(dy)) > 8) drag.mode = Math.abs(dx) > Math.abs(dy) * 1.25 ? 'horizontal' : 'vertical';
+    if (!drag.mode && Math.max(Math.abs(dx), Math.abs(dy)) > 8) {
+      drag.mode = Math.abs(dx) > Math.abs(dy) * 1.25 ? 'horizontal' : 'vertical';
+      // Leave taps on the card's link. Capture only after a horizontal drag.
+      if (drag.mode === 'horizontal') track.setPointerCapture(event.pointerId);
+    }
     if (drag.mode !== 'horizontal') return;
     event.preventDefault();
     const atStart = dx > 0 && activeIndex === 0;

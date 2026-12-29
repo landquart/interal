@@ -17,7 +17,7 @@
   <title>Interal</title>
   <meta name="description" content="Interal — международный вспомогательный язык с международной лексикой, регулярной грамматикой и прозрачным словообразованием.">
   <link rel="canonical" href="https://interal.vercel.app/">
-  <link rel="stylesheet" href="shared/ui.css?v=navigation-localization-20261229-1" />
+  <link rel="stylesheet" href="shared/ui.css?v=layout-foundations-20261229-1" />
   <link rel="stylesheet" data-interal-home-scroll-reveal-css="true" href="shared/home-scroll-reveal.css?v=20260818-3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,13 +28,14 @@
 
     body.homepage {
       --homepage-section-bg: var(--bg);
+      --homepage-gutter: var(--layout-gutter);
       margin: 0;
       min-height: 100vh;
-      padding: 0 16px 16px;
+      padding: 0 var(--homepage-gutter) var(--space-4);
       overflow-x: clip;
       background: var(--homepage-section-bg);
-      font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      line-height: 1.5;
+      font-family: var(--font-interface);
+      line-height: var(--line-body);
     }
 
     body.homepage.has-global-menu { padding-top: 0; }
@@ -44,8 +45,8 @@
       --hero-transition-height: clamp(116px, 17svh, 230px);
       position: relative;
       isolation: isolate;
-      width: calc(100% + 32px);
-      margin-left: -16px;
+      width: calc(100% + 2 * var(--homepage-gutter));
+      margin-inline: calc(-1 * var(--homepage-gutter));
       overflow: hidden;
       background: linear-gradient(122deg, #B0183D 12%, #E23C64 37%, #FF5E5E 61%, #FFD464 86%, #FCEDD8);
       color: #fff;
@@ -65,97 +66,116 @@
       transform-origin: center;
     }
 
-    .hero {
-      position: relative;
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
       z-index: 1;
-      width: 100%;
-      height: 100vh;
-      height: 100svh;
-      min-height: 560px;
-      overflow: hidden;
+      background: linear-gradient(90deg, #2a0813c7 0%, #2a0813b3 52%, #2a081320 82%, transparent);
+      mask-image: linear-gradient(transparent, #000 180px);
+      pointer-events: none;
+    }
+
+    .homepage .hero-stage > .hero {
+      position: relative;
+      z-index: 2;
+      height: auto;
+      min-height: min(100svh, 800px);
+      display: grid;
+      align-items: center;
     }
 
     .hero-inner {
-      width: min(100%, 1680px);
-      height: 100%;
-      margin: 0 auto;
-      padding:
-        calc(var(--global-header-offset) + clamp(24px, 3.8vh, 58px))
-        clamp(34px, 7vw, 142px)
-        clamp(30px, 5vh, 72px);
+      width: min(var(--layout-wide), 100% - 2 * var(--homepage-gutter));
+      margin-inline: auto;
+      padding: calc(var(--global-header-offset) + var(--space-5)) clamp(8px, 2vw, 36px) clamp(36px, 6svh, 72px);
       display: grid;
-      grid-template-columns: minmax(0, 1.14fr) minmax(280px, .78fr);
+      grid-template-columns: minmax(0, 1.24fr) minmax(220px, .76fr);
       grid-template-areas: "copy logo";
       align-items: center;
-      gap: clamp(40px, 7vw, 130px);
+      gap: clamp(24px, 5vw, 100px);
     }
 
     .hero-copy {
       grid-area: copy;
       min-width: 0;
-      max-width: 930px;
-      color: inherit;
+      color: #fffaf5;
     }
 
     .hero-title {
-      --hero-line-gap: clamp(3px, .42vw, 7px);
-      text-shadow: 0 2px 18px #68102C90;
-      margin: 0;
       display: grid;
-      row-gap: var(--hero-line-gap);
+      gap: var(--space-2);
+      margin: 0;
       color: inherit;
+      text-wrap: balance;
     }
 
     .hero-brand-line {
-      font-size: clamp(2.55rem, 4.15vw, 5.35rem);
-      font-weight: 500;
-      line-height: .95;
-      letter-spacing: -.035em;
-    }
-
-    .hero-main-lines {
-      display: grid;
-      row-gap: var(--hero-line-gap);
-      font-size: clamp(2.18rem, 3.32vw, 4.45rem);
-      font-weight: 500;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: var(--type-weight-page);
       line-height: .96;
-      letter-spacing: -.032em;
+      letter-spacing: -.05em;
     }
 
-    .hero-main-lines span,
-    .hero-accent-lines span {
-      display: block;
-    }
-
-    .hero-accent-lines {
-      display: grid;
-      row-gap: var(--hero-line-gap);
+    .hero-accent-line {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(2.75rem, 4.15vw, 5.5rem);
+      font-size: clamp(1.95rem, 4vw, 4.25rem);
       font-style: italic;
       font-weight: 400;
-      line-height: .98;
-      letter-spacing: -.035em;
+      line-height: 1.08;
+    }
+
+    .hero-lead {
+      max-width: 45ch;
+      margin: var(--space-4) 0 0;
+      font-size: clamp(1rem, 1.45vw, 1.25rem);
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+
+    .hero-actions .interal-btn {
+      --button-primary-bg: #fffaf5;
+      --button-primary-text: #29141c;
+      --button-secondary-bg: #391824;
+      --button-secondary-text: #fffaf5;
+      --button-secondary-border: #ffdbd2;
+      --focus-outline: #fffaf5;
+      --focus-ring: #2a0813;
+      min-inline-size: 0;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .hero-actions .interal-btn:hover {
+      text-decoration: underline;
+      text-underline-offset: .17em;
     }
 
     .hero-logo-wrap {
       grid-area: logo;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       min-width: 0;
     }
 
     .hero-logo {
       display: block;
-      width: clamp(230px, 23vw, 400px);
+      width: clamp(205px, 26vw, 360px);
+      max-width: 100%;
       height: auto;
       filter: brightness(0) invert(1) drop-shadow(0 2px 10px #68102C70);
     }
 
     .hero-transition {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       height: var(--hero-transition-height);
       overflow: hidden;
@@ -174,13 +194,41 @@
     }
 
     .home-wrap {
-      width: min(1240px, 100%);
+      width: min(var(--layout-wide), 100%);
       margin: 0 auto;
       padding-top: clamp(10px, 2vw, 22px);
       display: grid;
       gap: 14px;
     }
 
+
+    .home-language-example {
+      width: min(var(--type-content-measure), 100%);
+      margin: 0 auto clamp(16px, 3vw, 36px);
+      padding: var(--space-4) var(--space-5);
+      border: 1px solid var(--border-subtle);
+      border-inline-start: 4px solid var(--brand-gold-control);
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+    }
+
+    .home-language-example figcaption {
+      color: var(--text-muted);
+      font-size: var(--type-size-label);
+      font-weight: var(--type-weight-label);
+    }
+
+    .home-example-phrase {
+      margin: var(--space-1) 0;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-weight: var(--type-weight-section);
+      overflow-wrap: anywhere;
+    }
+
+    .home-example-translation {
+      margin: 0;
+      color: var(--text-muted);
+    }
 
     .home-intro {
       display: grid;
@@ -401,7 +449,7 @@
     }
 
     .home-section { display: grid; gap: 10px; }
-    .home-section-title { margin: 2px 2px 0; color: var(--text); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.2; font-weight: var(--type-weight-section); }
+    .home-section-title { margin: 2px 2px 0; color: var(--text); font-size: var(--type-size-section); line-height: 1.2; font-weight: var(--type-weight-section); }
 
     #home-tools-title::after,
     #home-registry-title::after {
@@ -618,7 +666,7 @@
     body.dark-theme .home-footer-social img { filter: brightness(0) invert(1); }
 
     @media (max-width: 860px) {
-      body.homepage { padding-right: 12px; padding-left: 12px; }
+      body.homepage { --homepage-gutter: var(--space-3); }
 
       .home-footer {
         width: calc(100% + 24px);
@@ -630,55 +678,30 @@
         --hero-transition-height: clamp(52px, 9svh, 74px);
       }
 
-      .hero {
-        min-height: 0;
+      .hero-stage::after {
+        background: linear-gradient(180deg, #2a081322, #2a0813b3 35%, #2a0813bd);
+        mask-image: none;
       }
 
       .hero-inner {
-        width: 100%;
-        padding:
-          calc(var(--global-header-offset) + clamp(8px, 2.2svh, 18px))
-          clamp(20px, 5.4vw, 26px)
-          clamp(18px, 3svh, 28px);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: stretch;
-        gap: clamp(18px, 3svh, 26px);
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "logo" "copy";
+        justify-items: center;
+        gap: clamp(12px, 3svh, 28px);
+        padding: calc(var(--global-header-offset) + var(--space-3)) var(--space-2) var(--space-5);
       }
 
-      .hero-logo-wrap {
-        order: 1;
-        flex: 0 0 auto;
-        transform: translateY(calc(-1 * clamp(28px, 5svh, 48px)));
-        margin-bottom: -18px;
-      }
-
-      .hero-logo {
-        width: clamp(150px, 47vw, 210px);
-      }
+      .hero-logo { width: clamp(94px, min(29vw, 22svh), 150px); }
 
       .hero-copy {
-        order: 2;
-        width: 100%;
-        max-width: 600px;
-        margin: 0 auto;
+        width: min(100%, 560px);
+        text-align: center;
       }
 
-      .hero-brand-line {
-        font-size: clamp(2.35rem, 11.7vw, 3.15rem);
-      }
-
-      .hero-main-lines {
-        font-size: clamp(1.85rem, 9.2vw, 2.55rem);
-        line-height: .94;
-      }
-
-      .hero-accent-lines {
-        font-size: clamp(1.7rem, 9.5vw, 2.75rem);
-        line-height: .98;
-      }
-
+      .hero-brand-line { font-size: clamp(2.5rem, 11vw, 4.4rem); }
+      .hero-accent-line { font-size: clamp(1.65rem, 6.8vw, 2.85rem); }
+      .hero-lead { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
 
       .home-intro {
         gap: 14px;
@@ -771,11 +794,6 @@
     }
 
     @media (min-width: 861px) {
-      .hero {
-        height: calc(100vh + 1px);
-        height: calc(100svh + 1px);
-      }
-
       body.homepage .home-wrap > .home-intro {
         display: flex;
         align-items: center;
@@ -813,38 +831,15 @@
       }
     }
 
-    @media (max-height: 720px) and (min-width: 861px) {
-      .hero {
-        min-height: 0;
-      }
-
-      .hero-inner {
-        padding-top: calc(var(--global-header-offset) + 18px);
-        padding-bottom: 20px;
-      }
-
-      .hero-logo { width: clamp(205px, 20vw, 300px); }
-      .hero-brand-line { font-size: clamp(2.2rem, 3.6vw, 3.8rem); }
-      .hero-main-lines { font-size: clamp(1.9rem, 2.9vw, 3.25rem); }
-      .hero-accent-lines { font-size: clamp(2.35rem, 3.55vw, 4rem); }
+    @media (max-width: 360px) {
+      .hero-actions .interal-btn { flex-basis: 100%; }
+      .home-language-example { padding: var(--space-4); }
     }
 
-    @media (max-height: 700px) and (max-width: 860px) {
-      .hero-inner {
-        gap: 12px;
-        padding-top: calc(var(--global-header-offset) + 6px);
-        padding-bottom: 12px;
-      }
-
-      .hero-logo-wrap {
-        transform: translateY(-18px);
-        margin-bottom: -10px;
-      }
-
-      .hero-logo { width: clamp(130px, 38vw, 160px); }
-      .hero-brand-line { font-size: clamp(2.05rem, 10.4vw, 2.5rem); }
-      .hero-main-lines { font-size: clamp(1.62rem, 8.3vw, 2.05rem); }
-      .hero-accent-lines { font-size: clamp(1.65rem, 9.15vw, 2.45rem); }
+    @media (max-height: 560px) and (max-width: 860px) {
+      .hero-inner { gap: var(--space-3); }
+      .hero-logo { width: clamp(70px, 18svh, 94px); }
+      .hero-actions { margin-top: var(--space-4); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -875,16 +870,14 @@
       <div class="hero-inner">
         <div class="hero-copy">
           <h1 class="hero-title" id="home-hero-title">
-            <span class="hero-brand-line" data-i18n="home.heroBrand">Interal —</span>
-            <span class="hero-main-lines">
-              <span data-i18n="home.heroMainLine1">индоевропейский</span>
-              <span data-i18n="home.heroMainLine2">вспомогательный язык</span>
-            </span>
-            <span class="hero-accent-lines">
-              <span data-i18n="home.heroAccentLine1">для международных</span>
-              <span data-i18n="home.heroAccentLine2">отношений</span>
-            </span>
+            <span class="hero-brand-line">Interal</span>
+            <span class="hero-accent-line" data-i18n="home.heroHeading">Язык-посредник</span>
           </h1>
+          <p class="hero-lead" data-i18n="home.heroLead">Международный вспомогательный язык, основанный на индоевропейских языках.</p>
+          <div class="hero-actions">
+            <a class="interal-btn interal-btn--primary" href="instrumentes/" data-i18n="home.openTools">Открыть инструменты</a>
+            <a class="interal-btn interal-btn--secondary" href="registre/" data-i18n="home.findWord">Найти слово</a>
+          </div>
         </div>
 
         <div class="hero-logo-wrap">
@@ -897,6 +890,12 @@
   </div>
 
   <div class="home-wrap">
+
+    <figure class="home-language-example">
+      <figcaption data-i18n="home.exampleLabel">Пример на Интерале</figcaption>
+      <p class="home-example-phrase" lang="art-x-interal">International Auxiliari Lingua</p>
+      <p class="home-example-translation" data-i18n="home.exampleTranslation">Международный вспомогательный язык</p>
+    </figure>
 
     <section class="home-intro" aria-label="Описание Interal" data-i18n-aria-label="home.introAriaLabel">
       <div class="home-intro-quotes">
@@ -1033,16 +1032,17 @@
 
   <script src="./shared/copy-plain.js?v=homepage-fixes-20260724-2"></script>
   <script src="shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="shared/ui.js?v=navigation-localization-20261229-1" defer></script>
+  <script src="shared/ui.js?v=layout-foundations-20261229-1" defer></script>
   <script>
     (function () {
       const dict = {
         ru: {
-          'home.heroBrand': 'Interal —',
-          'home.heroMainLine1': 'индоевропейский',
-          'home.heroMainLine2': 'вспомогательный язык',
-          'home.heroAccentLine1': 'для международных',
-          'home.heroAccentLine2': 'отношений',
+          'home.heroHeading': 'Язык-посредник',
+          'home.heroLead': 'Международный вспомогательный язык, основанный на индоевропейских языках.',
+          'home.openTools': 'Открыть инструменты',
+          'home.findWord': 'Найти слово',
+          'home.exampleLabel': 'Пример на Интерале',
+          'home.exampleTranslation': 'Международный вспомогательный язык',
           'home.introAriaLabel': 'Описание Interal',
           'home.introQuoteLead': 'Национальная беседа',
           'home.introQuoteAccent': 'На национальном языке',
@@ -1077,11 +1077,12 @@
           'home.githubRepositoryLabel': 'Репозиторий GitHub'
         },
         en: {
-          'home.heroBrand': 'Interal —',
-          'home.heroMainLine1': 'Indo-European',
-          'home.heroMainLine2': 'auxiliary language',
-          'home.heroAccentLine1': 'for international',
-          'home.heroAccentLine2': 'relations',
+          'home.heroHeading': 'A bridge language',
+          'home.heroLead': 'An international auxiliary language based on Indo-European languages.',
+          'home.openTools': 'Open tools',
+          'home.findWord': 'Find a word',
+          'home.exampleLabel': 'Example in Interal',
+          'home.exampleTranslation': 'International auxiliary language',
           'home.introAriaLabel': 'Interal description',
           'home.introQuoteLead': 'National conversation',
           'home.introQuoteAccent': 'In a national language',

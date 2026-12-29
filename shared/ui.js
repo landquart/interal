@@ -256,7 +256,7 @@
   };
 
   {
-    const file = loadSource('instrumentes-page.js?v=navigation-localization-20261229-1');
+    const file = loadSource('instrumentes-page.js?v=layout-foundations-20261229-1');
     (0, eval)(`${file.source}\n//# sourceURL=${file.url.href}`);
   }
 
