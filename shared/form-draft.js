@@ -543,7 +543,7 @@
   }
 
   function syncCopyStateButton(pageState) {
-    const button = document.querySelector('[data-copy-state="true"]');
+    const button = document.getElementById('interal-copy-page-state');
     if (!button) return false;
 
     const snapshot = pageState === undefined ? collectPageStateExport() : pageState;

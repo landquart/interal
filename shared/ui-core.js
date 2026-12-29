@@ -316,7 +316,7 @@
         <a class="menu-nav-link" href="${joinUrl(pageNavItems.registry.path)}" data-nav="registry">${navIconHtml(pageNavItems.registry, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>
         <a class="menu-nav-link" href="${joinUrl(pageNavItems.logoName.path)}" data-nav="logoName">${navIconHtml(pageNavItems.logoName, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>
         ${canCopyPageState ? `
-        <button class="menu-copy-btn" type="button" data-copy-state="true" hidden disabled>
+        <button id="interal-copy-page-state" class="menu-copy-btn" type="button" data-copy-state="true" hidden disabled>
           <span class="menu-copy-icon-stack" aria-hidden="true">
             <img class="menu-copy-icon menu-copy-icon-link" src="${joinUrl('elements/Link%20Round%20Angle.svg')}" alt="" />
             <svg class="menu-copy-icon menu-copy-icon-check" viewBox="0 0 24 24" focusable="false">
