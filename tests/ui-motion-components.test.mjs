@@ -28,14 +28,14 @@ assert.match(css, /@supports \(-moz-appearance:none\)[\s\S]*scrollbar-width:thin
 assert.match(css, /:root\s*\{[^}]*--scrollbar-thumb:\s*rgba\(25, 25, 30, \.24\);[^}]*--scrollbar-thumb-hover:\s*rgba\(25, 25, 30, \.38\);[^}]*--scrollbar-thumb-active:\s*rgba\(25, 25, 30, \.50\);[^}]*--scrollbar-track:\s*transparent;/s, 'the light scrollbar uses the neutral service palette');
 assert.match(css, /:root:has\(body\.dark-theme\)\s*\{[^}]*--scrollbar-thumb:\s*rgba\(255, 255, 255, \.24\);[^}]*--scrollbar-thumb-hover:\s*rgba\(255, 255, 255, \.38\);[^}]*--scrollbar-thumb-active:\s*rgba\(255, 255, 255, \.50\);/s, 'the body theme propagates the neutral dark palette to the HTML scroll root');
 assert.doesNotMatch(css, /--scrollbar-thumb(?:-hover|-active)?:\s*#[0-9a-f]{3,8}/i, 'scrollbars no longer use saturated brand colors');
-assert.match(css, /:where\([\s\S]*html,[\s\S]*\.side-menu,[\s\S]*\.interal-select-modal-options[\s\S]*\)::\-webkit-scrollbar\{width:8px;height:8px;/, 'WebKit styles the real viewport and necessary internal scroll containers');
+assert.match(css, /:where\([\s\S]*html,[\s\S]*\.side-menu-scroll,[\s\S]*\.interal-select-modal-options[\s\S]*\)::\-webkit-scrollbar\{width:8px;height:8px;/, 'WebKit styles the real viewport and necessary internal scroll containers');
 assert.match(css, /::\-webkit-scrollbar-thumb\{[^}]*border:2px solid transparent;[^}]*border-radius:999px;/, 'WebKit renders a four-pixel pill thumb inside the eight-pixel hit area');
 assert.match(css, /::\-webkit-scrollbar-thumb:active\{background-color:var\(--scrollbar-thumb-active\)/, 'dragging uses the neutral active token');
 assert.doesNotMatch(css, /\*::\-webkit-scrollbar/, 'the scrollbar is not attached indiscriminately to every element');
 assert.match(css, /@media \(hover:none\) and \(pointer:coarse\)[\s\S]*width:4px/, 'coarse pointers keep a minimal mobile scrollbar');
 assert.doesNotMatch(css, /:where\([^)]*body[,)]/, 'body is not styled as a second document scroll root');
 assert.match(css, /html\{overflow-x:clip;\}/, 'the document has a final horizontal overflow guard after layout fixes');
-assert.match(css, /\.side-menu\{[^}]*overflow-x:clip;overflow-y:auto;/, 'the sidebar scrolls vertically only when needed and cannot create a horizontal bar');
+assert.match(css, /\.side-menu-scroll\s*\{[^}]*overflow-x:\s*clip;\s*overflow-y:\s*auto;/, 'the sidebar scrolls vertically only when needed and cannot create a horizontal bar');
 assert.match(css, /html\.menu-scroll-locked,[\s\S]*body\.select-modal-open\)\{overflow:hidden;\}/, 'the actual document scroll root is locked behind blocking overlays');
 assert.match(core, /document\.documentElement\.classList\.add\('menu-scroll-locked'\)/, 'opening the sidebar locks the HTML scroll root');
 assert.match(core, /document\.documentElement\.classList\.remove\('menu-scroll-locked'\)/, 'closing the sidebar restores the HTML scroll root');

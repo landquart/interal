@@ -126,9 +126,6 @@
     ru: {
       openMenu: 'Открыть меню',
       closeMenu: 'Закрыть меню',
-      menuTitle: 'Меню',
-      mobileMenuLabel: 'Меню',
-      desktopMenuLabel: 'Настройки',
       themeToLight: 'Светлая тема',
       themeToDark: 'Тёмная тема',
       themeLabel: 'Тема',
@@ -165,9 +162,6 @@
     en: {
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
-      menuTitle: 'Menu',
-      mobileMenuLabel: 'Menu',
-      desktopMenuLabel: 'Settings',
       themeToLight: 'Light theme',
       themeToDark: 'Dark theme',
       themeLabel: 'Theme',
@@ -222,11 +216,7 @@
     </svg>
   `;
 
-  const menuButtonText = document.createElement('span');
-  menuButtonText.className = 'top-menu-btn-text';
-  menuButtonText.textContent = 'Меню';
-
-  menuButton.append(menuButtonIcon, menuButtonText);
+  menuButton.append(menuButtonIcon);
 
   const brandLink = document.createElement('a');
   brandLink.className = 'top-brand';
@@ -272,9 +262,6 @@
   mobileCurrentPageLink.setAttribute('aria-current', 'page');
   mobileCurrentPageLink.innerHTML = '<img class="top-current-page-icon" alt="" aria-hidden="true" />';
 
-  const overlay = document.createElement('div');
-  overlay.className = 'side-menu-overlay';
-
   const backToTopButton = document.createElement('button');
   backToTopButton.className = 'interal-back-to-top';
   backToTopButton.type = 'button';
@@ -288,40 +275,46 @@
   const menu = document.createElement('aside');
   menu.className = 'side-menu';
   menu.id = 'interal-side-menu';
+  menu.inert = true;
+  menu.setAttribute('role', 'dialog');
+  menu.setAttribute('aria-modal', 'true');
   menu.innerHTML = `
-    <h2 class="menu-title"></h2>
-    <div class="menu-divider menu-divider--mobile" aria-hidden="true"></div>
-    <nav class="menu-nav" aria-label="Site sections">
-      <div class="menu-nav-section" data-menu-section="instruments">
-        <div class="menu-nav-heading"></div>
-        ${instrumentNavKeys.map((key) => {
-          const item = pageNavItems[key];
-          return `<a class="menu-nav-link" href="${joinUrl(item.path)}" data-nav="${key}">${navIconHtml(item, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>`;
-        }).join('')}
+    <div class="side-menu-scroll">
+      <button class="top-menu-btn side-menu-close" type="button" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <nav class="menu-nav" aria-label="Site sections">
+        <div class="menu-nav-section" data-menu-section="instruments">
+          <div class="menu-nav-heading"></div>
+          ${instrumentNavKeys.map((key) => {
+            const item = pageNavItems[key];
+            return `<a class="menu-nav-link" href="${joinUrl(item.path)}" data-nav="${key}">${navIconHtml(item, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>`;
+          }).join('')}
+        </div>
+        <a class="menu-nav-link" href="${joinUrl(pageNavItems.registry.path)}" data-nav="registry">${navIconHtml(pageNavItems.registry, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>
+        <a class="menu-nav-link" href="${joinUrl(pageNavItems.logoName.path)}" data-nav="logoName">${navIconHtml(pageNavItems.logoName, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>
+        ${canCopyPageState ? `
+        <button class="menu-copy-btn" type="button" data-copy-state="true">
+          <span class="menu-copy-icon-stack" aria-hidden="true">
+            <img class="menu-copy-icon menu-copy-icon-link" src="${joinUrl('elements/Link%20Round%20Angle.svg')}" alt="" />
+            <svg class="menu-copy-icon menu-copy-icon-check" viewBox="0 0 24 24" focusable="false">
+              <path d="M5 12.5l4.2 4.2L19 7" />
+            </svg>
+          </span>
+          <span class="menu-copy-label"></span>
+        </button>
+        ` : ''}
+      </nav>
+      <div class="menu-preferences-row">
+        <button class="menu-lang-btn menu-lang-trigger" type="button" data-lang-trigger="true" aria-label="Language" aria-expanded="false">
+          <img class="menu-lang-icon-img" src="${joinUrl('elements/lingue.svg')}" alt="" aria-hidden="true" />
+        </button>
+        <button class="menu-theme-toggle" type="button" aria-label="Theme toggle">
+        <img class="menu-theme-icon" src="${joinUrl('elements/moon.svg')}" alt="" aria-hidden="true" />
+        </button>
       </div>
-      <div class="menu-divider menu-divider--mobile" aria-hidden="true"></div>
-      <a class="menu-nav-link" href="${joinUrl(pageNavItems.registry.path)}" data-nav="registry">${navIconHtml(pageNavItems.registry, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>
-      <a class="menu-nav-link" href="${joinUrl(pageNavItems.logoName.path)}" data-nav="logoName">${navIconHtml(pageNavItems.logoName, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>
-      ${canCopyPageState ? `
-      <div class="menu-divider menu-divider--mobile" aria-hidden="true"></div>
-      <button class="menu-copy-btn" type="button" data-copy-state="true">
-        <span class="menu-copy-icon-stack" aria-hidden="true">
-          <img class="menu-copy-icon menu-copy-icon-link" src="${joinUrl('elements/Link%20Round%20Angle.svg')}" alt="" />
-          <svg class="menu-copy-icon menu-copy-icon-check" viewBox="0 0 24 24" focusable="false">
-            <path d="M5 12.5l4.2 4.2L19 7" />
-          </svg>
-        </span>
-        <span class="menu-copy-label"></span>
-      </button>
-      ` : ''}
-    </nav>
-    <div class="menu-preferences-row">
-      <button class="menu-lang-btn menu-lang-trigger" type="button" data-lang-trigger="true" aria-label="Language" aria-expanded="false">
-        <img class="menu-lang-icon-img" src="${joinUrl('elements/lingue.svg')}" alt="" aria-hidden="true" />
-      </button>
-      <button class="menu-theme-toggle" type="button" aria-label="Theme toggle">
-      <img class="menu-theme-icon" src="${joinUrl('elements/moon.svg')}" alt="" aria-hidden="true" />
-      </button>
     </div>
     <div class="menu-lang-modal select-modal-overlay profile-language-modal" hidden>
       <div class="menu-lang-modal-content profile-language-modal-card" role="dialog" aria-modal="true" aria-label="Language">
@@ -331,6 +324,9 @@
     </div>
   `;
 
+
+  const menuScroll = menu.querySelector('.side-menu-scroll');
+  const menuCloseButton = menu.querySelector('.side-menu-close');
 
   function currentLang() {
     return localStorage.getItem('interal.lang') === 'en' ? 'en' : 'ru';
@@ -343,6 +339,7 @@
   function syncMenuButtonState() {
     const expanded = document.body.classList.contains('menu-open');
     const labels = i18n[currentLang()];
+    menu.inert = !expanded;
     menuButton.setAttribute('aria-expanded', String(expanded));
     menuButton.setAttribute('aria-label', expanded ? labels.closeMenu : labels.openMenu);
   }
@@ -378,6 +375,7 @@
     toggleLanguageList(false);
     if (wasOpen) unlockPageScroll();
     syncMenuButtonState();
+    if (wasOpen) menuButton.focus({ preventScroll: true });
     scheduleScrollUiState();
   }
 
@@ -385,6 +383,8 @@
     if (!document.body.classList.contains('menu-open')) lockPageScroll();
     document.body.classList.add('menu-open');
     syncMenuButtonState();
+    menuScroll.scrollTop = 0;
+    menuCloseButton.focus({ preventScroll: true });
     scheduleScrollUiState();
   }
 
@@ -399,11 +399,13 @@
     const motion = window.InteralModalMotion;
     const applyOpen = () => {
       list.hidden = false;
+      menuScroll.inert = true;
       trigger.setAttribute('aria-expanded', 'true');
       document.body.classList.add('menu-modal-open');
     };
     const applyClose = () => {
       list.hidden = true;
+      menuScroll.inert = false;
       trigger.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('menu-modal-open');
     };
@@ -570,14 +572,12 @@
     document.documentElement.lang = currentLang();
 
     const t = i18n[nextLang];
-    const isDesktop = window.matchMedia('(min-width: 980px)').matches;
     syncMenuButtonState();
     backToTopButton.setAttribute('aria-label', t.backToTop);
-    const menuTitle = menu.querySelector('.menu-title');
-    if (menuTitle) menuTitle.textContent = isDesktop ? t.desktopMenuLabel : t.mobileMenuLabel;
+    menu.setAttribute('aria-label', t.navAriaLabel);
+    menuCloseButton.setAttribute('aria-label', t.closeMenu);
     const siteNav = menu.querySelector('.menu-nav');
     if (siteNav) siteNav.setAttribute('aria-label', t.navAriaLabel);
-    menuButtonText.textContent = isDesktop ? t.desktopMenuLabel : t.mobileMenuLabel;
 
     const labels = Object.fromEntries(Object.entries(pageNavItems).map(([key, item]) => [key, t[item.labelKey]]));
     menu.querySelectorAll('[data-nav]').forEach((link) => {
@@ -856,7 +856,6 @@
 
   document.body.classList.add('has-global-menu');
   topNav.append(topNavWindow);
-  document.body.prepend(overlay);
   document.body.prepend(menu);
   document.body.prepend(topNav);
   document.body.append(backToTopButton);
@@ -934,10 +933,28 @@
     else openMenu();
   });
 
-  overlay.addEventListener('click', closeMenu);
+  menuCloseButton.addEventListener('click', closeMenu);
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && document.body.classList.contains('menu-open')) closeMenu();
+    if (!document.body.classList.contains('menu-open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (document.body.classList.contains('menu-modal-open')) toggleLanguageList(false);
+      else closeMenu();
+    }
+    if (event.key !== 'Tab') return;
+
+    const scope = menuScroll.inert ? menu.querySelector('.menu-lang-modal') : menuScroll;
+    const controls = Array.from(scope.querySelectorAll('a[href], button:not([disabled])'))
+      .filter((element) => element.getClientRects().length);
+    const first = controls[0];
+    const last = controls.at(-1);
+    const active = document.activeElement;
+    if (!first) return;
+    if (!controls.includes(active) || active === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
   });
 
   menu.querySelector('.menu-theme-toggle').addEventListener('click', toggleTheme);
