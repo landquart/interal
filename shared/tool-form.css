@@ -25,7 +25,7 @@ body.interal-tool-page .stage4-error { margin: 0; font-size: var(--type-size-lab
 body.interal-tool-page.dark-theme .stage4-error { color: #ffb1a8; }
 body.interal-tool-page [aria-invalid="true"] { border-color: #b33838 !important; }
 body.interal-tool-page.dark-theme [aria-invalid="true"] { border-color: #ffb1a8 !important; }
-body.interal-tool-page .stage4-semantic { display: flex; align-items: flex-start; gap: var(--space-3, 12px); padding: var(--space-3, 12px); margin-block: var(--space-3, 12px); border: 1px solid var(--border-control); border-radius: var(--radius-md, 12px); background: var(--surface-soft); }
+body.interal-tool-page .stage4-semantic { display: flex; align-items: flex-start; gap: var(--space-3, 12px); padding: var(--space-3, 12px); margin-block: var(--space-3, 12px); border: 0; border-radius: var(--radius-md, 12px); background: transparent; }
 body.interal-tool-page .stage4-semantic input { flex: 0 0 auto; }
 body.interal-tool-page #tableWrap[style*="display:none"] + .stage4-semantic,
 body.interal-tool-page #tableWrap[style*="display: none"] + .stage4-semantic { display: none; }
