@@ -18,7 +18,7 @@
 <title>Общие индоевропейские слова</title>
   <meta name="description" content="Анализ индоевропейской лексики в Interal: сравнение слов разных языков, их сходства и пригодности для международного вспомогательного языка.">
   <link rel="canonical" href="https://interal.vercel.app/indoeuropanvordes/">
-<link rel="stylesheet" href="../shared/ui.css?v=visual-corrections-20261229-1" />
+<link rel="stylesheet" href="../shared/ui.css?v=modal-contrast-20261229-1" />
 
 <style>
 .internationalita-page {
@@ -1274,6 +1274,7 @@ function applyLocalizedTexts(lang = currentLang()) {
   setText("#explainBtn", text.explainBtn);
   setText("#jsonCardBtn", text.jsonCardBtn);
   setText("#closeExplainBtn", text.closeExplainBtn);
+  document.querySelector("#explainModal .modal-inner")?.setAttribute("aria-label", text.explainBtn);
   resetBtn.setAttribute("aria-label", text.resetAria);
   document.querySelector('[data-i18n="tableLanguage"]').textContent = text.table.language;
   document.querySelector('[data-i18n="tableGroup"]').textContent = text.table.group;
@@ -3151,7 +3152,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <script src="./download-json-card.js?v=contact-types-20260713-1"></script>
 <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
 <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-<script src="../shared/ui.js?v=visual-corrections-20261229-1" defer></script>
+<script src="../shared/ui.js?v=modal-contrast-20261229-1" defer></script>
   <script src="../shared/form-draft.js?v=page-state-20260716-1" defer></script>
 
 </body>

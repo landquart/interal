@@ -1695,3 +1695,266 @@ body.dark-theme .top-current-page-link[aria-current="page"]:hover {
 body.interal-tool-page :is(.interal-panel, .card, .panel, .interal-card, .interal-result-card, .result-card, .interal-notice, .interal-empty-state, .registry-panel, .registry-card, .registry-message, .card-row, .registry-modal-card, .giscus-modal-card, .json-author-fields) {
   border-color: transparent !important;
 }
+
+/* Dialog surfaces only. Site/page backgrounds and card styles stay unchanged.
+   Opaque neutral panels keep contrast independent of the page beneath them. */
+:root {
+  --dialog-bg: #FAFAFA;
+  --dialog-field: #FFFFFF;
+  --dialog-text: #171717;
+  --dialog-muted: #4B5563;
+  --dialog-placeholder: #595959;
+  --dialog-border: #767676;
+  --dialog-hover: #E7E7E7;
+  --dialog-selected: #DEDEDE;
+  --dialog-success: #166534;
+  --dialog-focus: #171717;
+  --dialog-primary: #171717;
+  --dialog-primary-text: #FFFFFF;
+  --dialog-shadow: 0 18px 50px rgba(0,0,0,.28);
+  --dialog-padding: clamp(16px, 4vw, 24px);
+}
+body.dark-theme {
+  --dialog-bg: #212121;
+  --dialog-field: #2A2A2A;
+  --dialog-text: #F5F5F5;
+  --dialog-muted: #C7CBD1;
+  --dialog-placeholder: #BABABA;
+  --dialog-border: #A0A0A0;
+  --dialog-hover: #383838;
+  --dialog-selected: #444444;
+  --dialog-success: #166534;
+  --dialog-focus: #F5F5F5;
+  --dialog-primary: #FFFFFF;
+  --dialog-primary-text: #171717;
+  --dialog-shadow: 0 18px 50px rgba(0,0,0,.48);
+}
+:root, body.dark-theme { --dialog-scrim: rgba(0,0,0,.45); }
+
+body :is(#jsonCardModal, #explainModal, .interal-confirm-overlay, .menu-lang-modal, .interal-modal, .interal-modal-backdrop) {
+  background: var(--dialog-scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+body :is(.interal-select-modal-backdrop, .registry-backdrop, .giscus-backdrop) {
+  background: var(--dialog-scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* The more specific scope also overrides historic calculator-local rules. */
+body :is(#jsonCardModal .modal-inner, #explainModal .modal-inner, .interal-modal-card,
+  .interal-confirm-dialog, .interal-select-modal-panel, .menu-lang-modal-content,
+  .registry-modal-card, .giscus-modal-card) {
+  --bg: var(--dialog-bg);
+  --surface: var(--dialog-bg);
+  --surface-elevated: var(--dialog-field);
+  --surface-soft: var(--dialog-hover);
+  --surface-hover: var(--dialog-hover);
+  --text: var(--dialog-text);
+  --text-muted: var(--dialog-muted);
+  --muted-text: var(--dialog-muted);
+  --placeholder: var(--dialog-placeholder);
+  --border-control: var(--dialog-border);
+  --border-strong: var(--dialog-border);
+  --control-bg: var(--dialog-field);
+  --control-text: var(--dialog-text);
+  --control-border: var(--dialog-border);
+  --button-primary-bg: var(--dialog-primary);
+  --button-primary-text: var(--dialog-primary-text);
+  --button-secondary-bg: var(--dialog-field);
+  --button-secondary-text: var(--dialog-text);
+  --button-secondary-border: var(--dialog-border);
+  --select-trigger-bg: var(--dialog-field);
+  --select-trigger-text: var(--dialog-text);
+  --select-trigger-border: var(--dialog-border);
+  --select-trigger-hover-bg: var(--dialog-hover);
+  --focus-outline: var(--dialog-focus);
+  box-sizing: border-box;
+  color: var(--dialog-text);
+  background: var(--dialog-bg);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--dialog-shadow);
+  font-family: var(--font-interface);
+  padding: var(--dialog-padding);
+  max-width: 100%;
+  min-width: 0;
+  max-height: min(760px, calc(var(--visual-viewport-height, 100dvh) - var(--app-safe-top, 0px) - var(--app-safe-bottom, 0px) - 32px));
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+body #jsonCardModal .modal-inner { width: min(680px,100%); overflow: auto; display: block; margin: 0; }
+body #explainModal .modal-inner { width: min(860px,100%); }
+body .interal-confirm-dialog { overflow-y: auto; }
+body .registry-modal-card { grid-template-rows: auto minmax(0, 1fr) auto; overflow: auto; }
+body .giscus-modal-card { overflow: auto; }
+body .menu-lang-modal-content { width: min(420px,100%); overflow-y: auto; gap: 12px; }
+body .interal-select-modal-panel { width: min(460px,100%); display:flex; flex-direction:column; padding: var(--dialog-padding); overflow: hidden; backdrop-filter:none; -webkit-backdrop-filter:none; }
+body .interal-select-modal-head { padding: 0 0 12px; flex: 0 0 auto; }
+body .interal-select-modal-options { flex: 1 1 auto; min-height: 0; max-height: none; padding: 4px; margin: 0 -4px -4px; }
+body :is(.interal-select-modal-title, .interal-confirm-title, .menu-lang-title,
+  .registry-modal-title, .giscus-modal-title, #jsonCardModal .json-card-title, #explainModal .explain-title) {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--dialog-text);
+  text-align: start;
+  margin: 0;
+}
+body #jsonCardModal .json-card-title { margin: 0 54px 20px 0; min-height: 44px; display:flex; align-items:center; }
+body .menu-lang-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+body .interal-confirm-message { color: var(--dialog-muted); }
+body .interal-confirm-icon { background: var(--dialog-hover); color: var(--dialog-text); }
+body .interal-confirm-actions { flex-wrap: wrap; }
+
+body :is(#jsonCardModal, #explainModal, .interal-confirm-dialog, .interal-modal-card,
+    .registry-modal-card, .giscus-modal-card) :is(label, .checkbox-line) {
+  color: var(--dialog-text);
+}
+body :is(#jsonCardModal, #explainModal, .registry-modal-card, .giscus-modal-card,
+    .interal-confirm-dialog, .interal-modal-card) :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select, .interal-select-trigger) {
+  background: var(--dialog-field);
+  color: var(--dialog-text);
+  border: 1px solid var(--dialog-border);
+  border-radius: var(--radius-sm);
+}
+body :is(#jsonCardModal, #explainModal, .registry-modal-card, .giscus-modal-card, .interal-modal-card) :is(input,textarea)::placeholder {
+  color: var(--dialog-placeholder); opacity: 1;
+}
+body #jsonCardModal :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--dialog-primary); }
+body #jsonCardModal .json-card-form { display: grid; gap: 12px; overflow: visible; min-width: 0; }
+body #jsonCardModal .json-author-fields {
+  background: transparent;
+  border: 0;
+  padding: 12px 0 0;
+  margin: 0;
+  min-width: 0;
+}
+body #jsonCardModal .json-card-output, body .registry-modal-card .registry-json-view {
+  min-height: clamp(140px, 30dvh, 240px);
+  width: 100%;
+  max-width: 100%;
+  resize: vertical;
+  font: .875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+body #explainModal .explain-code { background:var(--dialog-field); color:var(--dialog-text); font-size:.875rem; }
+body #explainModal #explainText { color:var(--dialog-text); font-size:.95rem; }
+body #explainModal .explain-section h4 { font-size:1rem; color:var(--dialog-text); }
+
+body :is(#jsonCardModal .json-card-icon-btn, #jsonCardModal .json-card-close-btn,
+    .interal-select-modal-close, .menu-lang-modal-close, #json-modal-x, #giscus-modal-x, #modal-copy-json) {
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content:center;
+  align-items:center;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  flex:0 0 44px;
+  padding:0;
+  border:1px solid var(--dialog-border);
+  border-radius:var(--radius-pill);
+  background:var(--dialog-field);
+  color:var(--dialog-text);
+  font:600 1.35rem/1 var(--font-interface);
+  box-shadow:none;
+  cursor:pointer;
+}
+body #jsonCardModal .json-card-close-btn { top:var(--dialog-padding); right:var(--dialog-padding); }
+body :is(#jsonCardModal .json-card-icon-btn, #jsonCardModal .json-card-close-btn,
+    .interal-select-modal-close, .menu-lang-modal-close, #json-modal-x, #giscus-modal-x, #modal-copy-json):hover {
+  transform:none;
+  background:var(--dialog-hover);
+  color:var(--dialog-text);
+  border-color:var(--dialog-border);
+  box-shadow:none;
+}
+body :is(#jsonCardModal .json-card-icon-btn, #modal-copy-json).is-copied,
+body :is(#jsonCardModal .json-card-icon-btn, #modal-copy-json).is-copied:hover {
+  background:var(--dialog-success);
+  color:#FFFFFF;
+  border-color:var(--dialog-success);
+  box-shadow:none;
+}
+body :is(#jsonCardModal .json-card-icon-btn, #modal-copy-json).is-copied .menu-copy-icon-check { stroke:#FFFFFF; }
+body #jsonCardModal .json-card-actions, body .registry-modal-card .registry-modal-actions {
+  display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-top:12px;
+}
+body :is(#jsonCardModal, #explainModal, .interal-confirm-dialog, .interal-modal-card, .registry-modal-card, .giscus-modal-card) :is(.interal-btn--primary,#generateJsonCardBtn) {
+  min-height:44px;
+  background:var(--dialog-primary);
+  color:var(--dialog-primary-text);
+  border-color:var(--dialog-primary);
+}
+body :is(#jsonCardModal, #explainModal, .interal-confirm-dialog, .interal-modal-card,
+    .registry-modal-card, .giscus-modal-card) :is(.interal-btn--secondary,#closeExplainBtn) {
+  min-height:44px;
+  color:var(--dialog-text);
+  background:var(--dialog-field);
+  border:1px solid var(--dialog-border);
+}
+body :is(#jsonCardModal, #explainModal, .interal-confirm-dialog, .interal-modal-card,
+    .registry-modal-card, .giscus-modal-card) .gradient-hover::before { display:none; }
+body #jsonCardModal .author-data-delete-button {
+  min-height:44px;
+  color:#8C1D18;
+  background:#FCE8E6;
+  border-color:#8C1D18;
+}
+body.dark-theme #jsonCardModal .author-data-delete-button {
+  color:#FFDAD6;
+  background:#482421;
+  border-color:#FFDAD6;
+}
+body :is(.menu-lang-modal .menu-lang-btn, .interal-select-modal .interal-select-option) {
+  min-height:48px;
+  border:1px solid var(--dialog-border);
+  border-radius:var(--radius-sm);
+  background:var(--dialog-field);
+  color:var(--dialog-text);
+  text-align:start;
+  gap:12px;
+  padding:12px 14px;
+  box-shadow:none;
+}
+body :is(.menu-lang-modal .menu-lang-btn:hover, .interal-select-modal .interal-select-option:hover:not(:disabled):not(.is-selected)) {
+  background:var(--dialog-hover);
+  color:var(--dialog-text);
+  border-color:var(--dialog-border);
+  transform:none;
+}
+body :is(.menu-lang-modal .menu-lang-btn.is-active,
+    .interal-select-modal .interal-select-option.is-selected,
+    .interal-select-modal .interal-select-option.is-selected:hover,
+    .interal-select-modal .interal-select-option.is-selected:focus-visible) {
+  background:var(--dialog-selected);
+  color:var(--dialog-text);
+  border-color:var(--dialog-border);
+  box-shadow:none;
+  font-weight:600;
+  transform:none;
+}
+body .menu-lang-modal .menu-lang-btn.is-active::after { content:"✓"; margin-inline-start:auto; font-weight:700; color:var(--dialog-text); }
+body .interal-select-modal .interal-select-option:disabled { color:var(--dialog-muted); opacity:.75; }
+body .interal-select-empty { color:var(--dialog-muted); background:var(--dialog-bg); border:0; }
+
+/* Visibility, not just pointer-events, keeps closed modal controls out of Tab order. */
+#jsonCardModal[aria-hidden="true"]:not(.show),
+#explainModal[aria-hidden="true"]:not(.show) { visibility:hidden; }
+body :is(#jsonCardModal, #explainModal, .interal-confirm-dialog, .interal-modal-card,
+  .interal-select-modal-panel, .menu-lang-modal-content, .registry-modal-card,
+  .giscus-modal-card) :is(button, input, textarea, select, a, [role="combobox"], [role="option"], summary):focus-visible {
+  outline:2px solid var(--dialog-focus);
+  outline-offset:2px;
+  box-shadow:none;
+}
+@media (max-width:560px) {
+  body :is(#jsonCardModal, #explainModal, .interal-confirm-overlay, .registry-modal, .giscus-modal) { padding: 12px; }
+  body :is(#jsonCardModal .modal-inner, #explainModal .modal-inner, .interal-confirm-dialog,
+      .interal-select-modal-panel, .menu-lang-modal-content, .registry-modal-card, .giscus-modal-card) {
+    max-height:calc(var(--visual-viewport-height, 100dvh) - var(--app-safe-top, 0px) - var(--app-safe-bottom, 0px) - 24px);
+  }
+  body .interal-confirm-actions > .interal-btn { flex:1 1 auto; }
+}

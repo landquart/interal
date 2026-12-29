@@ -16,7 +16,7 @@
   <title>Реестр лексических карточек</title>
   <meta name="description" content="Реестр лексических карточек Interal: просмотр и систематизация данных о словах, их происхождении, анализе и статусе в проекте языка.">
   <link rel="canonical" href="https://interal.vercel.app/registre/">
-  <link rel="stylesheet" href="../shared/ui.css?v=visual-corrections-20261229-1" />
+  <link rel="stylesheet" href="../shared/ui.css?v=modal-contrast-20261229-1" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; }
@@ -271,7 +271,7 @@
     <div class="giscus-modal-card" role="dialog" aria-modal="true" aria-labelledby="giscus-modal-title">
       <div class="giscus-modal-head">
         <h2 class="giscus-modal-title" id="giscus-modal-title">Обсуждение</h2>
-        <button class="registry-btn" type="button" id="giscus-modal-x" aria-label="Закрыть">×</button>
+        <button class="registry-btn" type="button" id="giscus-modal-x" aria-label="Закрыть" data-i18n-attr="aria-label:close">×</button>
       </div>
 
       <div class="giscus-container" id="giscus-container"></div>
@@ -282,7 +282,7 @@
 
   <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
   <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="../shared/ui.js?v=visual-corrections-20261229-1" defer></script>
+  <script src="../shared/ui.js?v=modal-contrast-20261229-1" defer></script>
   <script>
     (function () {
       const TEXT_I18N = {
@@ -554,7 +554,7 @@
         script.setAttribute('data-reactions-enabled', '1');
         script.setAttribute('data-emit-metadata', '0');
         script.setAttribute('data-input-position', 'top');
-        script.setAttribute('data-theme', 'preferred_color_scheme');
+        script.setAttribute('data-theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
         script.setAttribute('data-lang', state.lang);
         script.setAttribute('crossorigin', 'anonymous');
         script.async = true;
