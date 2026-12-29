@@ -101,6 +101,39 @@ try {
           await page.waitForFunction(()=>document.querySelector('.top-menu-btn').getAttribute('aria-expanded')==='false');
           assert.equal(await btn.evaluate(e=>document.activeElement===e),true);
         });
+        if(path==='') await check(`${lang}/${theme} restored homepage heading`,async()=>{
+          assert.equal(await page.locator('.home-language-example').count(),0);
+          assert.equal(await page.locator('.hero-brand-line').innerText(),'Interal');
+          assert.equal(await page.locator('.hero-main-lines span').first().innerText(),lang==='ru'?'Индоевропейский':'Indo-European');
+          assert.ok(await page.locator('.hero-accent-lines').isVisible());
+          assert.equal(await page.locator('.hero-actions a').count(),2);
+        });
+        if(path==='instrumentes') await check(`${lang}/${theme} active menu and progress contrast`,async()=>{
+          await page.mouse.move(0,0);
+          const desktop=page.locator('.top-desktop-link[data-nav="instruments"]');
+          assert.equal(await desktop.getAttribute('aria-current'),'page');
+          assert.equal(await desktop.locator('.top-desktop-link-main').evaluate(e=>getComputedStyle(e).textDecorationLine),'underline');
+          assert.equal(await desktop.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+          await page.setViewportSize({width:390,height:844});
+          await page.locator('.top-menu-btn').click();
+          await page.waitForFunction(()=>document.querySelector('.top-menu-btn').getAttribute('aria-expanded')==='true');
+          const mobile=page.locator('.menu-nav-link[data-nav="instruments"]');
+          assert.equal(await mobile.locator('.menu-nav-main').evaluate(e=>getComputedStyle(e).textDecorationLine),'underline');
+          assert.equal(await mobile.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+          await page.keyboard.press('Escape');
+          const contrast=await page.locator('.instrumentes-lexeme-goal-percent').evaluate(e=>{
+            const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+            function rgba(value){ctx.clearRect(0,0,1,1);ctx.fillStyle=value;ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data).map(x=>x/255);}
+            function over(f,b){return [0,1,2].map(i=>f[i]*f[3]+b[i]*(1-f[3])).concat(1);}
+            function lum(v){return [0,1,2].reduce((t,i)=>t+[.2126,.7152,.0722][i]*(v[i]<=.04045?v[i]/12.92:((v[i]+.055)/1.055)**2.4),0);}
+            let bg=[1,1,1,1];const ancestors=[];for(let n=e;n;n=n.parentElement)ancestors.unshift(n);
+            for(const n of ancestors)bg=over(rgba(getComputedStyle(n).backgroundColor),bg);
+            const fg=over(rgba(getComputedStyle(e).color),bg), a=lum(fg),b=lum(bg);
+            return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+          });
+          assert.ok(contrast>=4.5,`progress text contrast ${contrast.toFixed(2)}:1`);
+          assert.ok(await page.locator('.instrumentes-lexeme-goal').evaluate(e=>{const s=getComputedStyle(e);return s.borderTopWidth==='0px'||s.borderTopColor==='rgba(0, 0, 0, 0)';}),'goal block must have no visible outline');
+        });
         if(path==='instrumentes') await check(`${lang}/${theme} catalogue`,async()=>{
           assert.equal(await page.locator('.instrument-card').count(),7);
           assert.ok(await page.evaluate(()=>document.querySelector('[data-instrumentes-carousel]').compareDocumentPosition(document.querySelector('[data-lexeme-goal]')) & Node.DOCUMENT_POSITION_FOLLOWING));

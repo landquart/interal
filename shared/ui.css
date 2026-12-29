@@ -1667,3 +1667,31 @@ body.dark-theme .secondary-btn.gradient-hover:hover:not(:disabled) {
   font-weight: 500;
   text-align: center;
 }
+
+/* Navigation selections are text-only; disclosure chevrons are independent controls. */
+:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link)[aria-current="page"],
+:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link)[aria-current="page"]:hover,
+body.dark-theme .top-current-page-link[aria-current="page"]:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link)[aria-current="page"]:focus-visible {
+  outline: var(--focus-width) solid var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 5px var(--focus-ring);
+}
+.menu-lang-modal .menu-lang-btn.is-active,
+.menu-lang-modal .menu-lang-btn.is-active:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+/* Decorative page containers keep the existing surfaces and spacing, without outlines.
+   Input, select, textarea, progress, and focus boundaries remain intact. */
+body.interal-tool-page :is(.interal-panel, .card, .panel, .interal-card, .interal-result-card, .result-card, .interal-notice, .interal-empty-state, .registry-panel, .registry-card, .registry-message, .card-row, .registry-modal-card, .giscus-modal-card, .json-author-fields) {
+  border-color: transparent !important;
+}

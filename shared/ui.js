@@ -241,7 +241,7 @@
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.dataset.interalInstrumentesCss = 'true';
-    stylesheet.href = new URL('instrumentes.css?v=navigation-localization-20261229-1', sharedRoot).href;
+    stylesheet.href = new URL('instrumentes.css?v=visual-corrections-20261229-1', sharedRoot).href;
     document.head.appendChild(stylesheet);
   }
 
