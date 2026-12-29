@@ -542,11 +542,32 @@
     }
   }
 
+  function syncCopyStateButton(pageState) {
+    const button = document.querySelector('[data-copy-state="true"]');
+    if (!button) return false;
+
+    const snapshot = pageState === undefined ? collectPageStateExport() : pageState;
+    const associative = snapshot?.page === 'associativvordes';
+    const result = associative ? snapshot.state?.result : snapshot?.result;
+    const checked = associative ? snapshot.state?.checked : snapshot?.flags?.checked;
+    const complete = !associative || ['completed', 'completed_with_warnings'].includes(snapshot.state?.globalStatus);
+    const available = !isResetting && checked === true && complete && Boolean(result);
+
+    if (!available && !button.hidden) {
+      clearTimeout(button._interalCopyStateTimer);
+      setCopyButtonState(button, 'idle');
+    }
+    button.hidden = !available;
+    button.disabled = !available;
+    return available;
+  }
+
   function saveDraftNow() {
     if (isRestoring || isResetting || hasResetFlag()) return;
 
     try {
       const payload = collectDraft();
+      syncCopyStateButton(payload.pageState ?? null);
       const serialized = JSON.stringify(payload);
 
       if (serialized === lastSerialized) return;
@@ -692,6 +713,7 @@
       }
     }
 
+    syncCopyStateButton();
     return fieldsApplied || pageStateApplied;
   }
 
@@ -875,6 +897,7 @@
     if (!confirmed) return false;
 
     isResetting = true;
+    syncCopyStateButton(null);
     setResetFlag();
     try {
       window.InteralPageReset?.();
@@ -1002,7 +1025,7 @@
     event.preventDefault();
     event.stopPropagation();
 
-    copyShareUrl(button);
+    if (syncCopyStateButton()) copyShareUrl(button);
   }, true);
 
   document.addEventListener('input', (event) => {
@@ -1044,6 +1067,7 @@
     reset: performDirectReset,
     createShareUrl,
     createShortShareUrl,
+    syncCopyStateButton,
     getSharePath,
     key: storageKey,
     isRestoring: () => isRestoring,
