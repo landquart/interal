@@ -272,6 +272,10 @@
     </svg>
   `;
 
+  const menuEdge = document.createElement('div');
+  menuEdge.className = 'side-menu-edge';
+  menuEdge.setAttribute('aria-hidden', 'true');
+
   const menuBackdrop = document.createElement('div');
   menuBackdrop.className = 'side-menu-backdrop';
   menuBackdrop.setAttribute('aria-hidden', 'true');
@@ -855,7 +859,7 @@
 
   document.body.classList.add('has-global-menu');
   topNav.append(topNavWindow);
-  document.body.prepend(menuBackdrop, menu);
+  document.body.prepend(menuEdge, menuBackdrop, menu);
   document.body.prepend(topNav);
   document.body.append(backToTopButton);
 
@@ -988,70 +992,89 @@
     menuBackdrop.style.removeProperty('--sidebar-blur');
   }
 
-  document.addEventListener('touchstart', (event) => {
-    resetMenuSwipe();
-    if (event.touches.length !== 1) return;
-    const touch = event.touches[0];
-    const isOpen = document.body.classList.contains('menu-open');
-    if (isOpen) {
-      if (!menuScroll.contains(event.target) || menuScroll.inert) return;
-    } else if (touch.clientX > 36 || hasBlockingOverlay()) {
-      return;
-    }
-    if (event.target.closest?.('input, textarea, select, [contenteditable], .table-wrap, .instrumentes-track')) return;
-    menuSwipe = { touch, isOpen, startTime: event.timeStamp, dragging: false };
-  }, { passive: true });
+  function beginMenuSwipe(point, id, isOpen, startTime) {
+    menuSwipe = { x: point.clientX, y: point.clientY, id, isOpen, startTime, dragging: false };
+  }
 
-  document.addEventListener('touchmove', (event) => {
+  function moveMenuSwipe(point, id) {
     const swipe = menuSwipe;
-    if (!swipe || event.touches.length !== 1) return;
-    const touch = event.touches[0];
-    if (touch.identifier !== swipe.touch.identifier) return;
-    const dx = touch.clientX - swipe.touch.clientX;
-    const dy = touch.clientY - swipe.touch.clientY;
+    if (!swipe || swipe.id !== id) return false;
+    const dx = point.clientX - swipe.x;
+    const dy = point.clientY - swipe.y;
 
     if (!swipe.dragging) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return false;
       const travel = swipe.isOpen ? -dx : dx;
       if (travel < 8 || travel < Math.abs(dy) * 1.65) {
         resetMenuSwipe();
-        return;
+        return false;
       }
       swipe.dragging = true;
       menu.setAttribute('data-swipe-dragging', '');
       menuBackdrop.setAttribute('data-swipe-dragging', '');
     }
 
-    if (event.cancelable) event.preventDefault();
     const width = menu.clientWidth;
     const offset = Math.max(-width, Math.min(0, swipe.isOpen ? dx : dx - width));
     menu.style.setProperty('--sidebar-swipe-x', `${offset}px`);
     menuBackdrop.style.setProperty('--sidebar-blur', `${24 * (1 + offset / width)}px`);
-  }, { passive: false });
+    return true;
+  }
 
-  document.addEventListener('touchend', (event) => {
+  function finishMenuSwipe(point, id, timeStamp) {
     const swipe = menuSwipe;
-    const end = swipe && Array.from(event.changedTouches)
-      .find((touch) => touch.identifier === swipe.touch.identifier);
-    if (!end || event.touches.length) {
-      resetMenuSwipe();
-      return;
-    }
-
-    const dx = end.clientX - swipe.touch.clientX;
-    const dy = end.clientY - swipe.touch.clientY;
+    if (!swipe || swipe.id !== id) return;
+    const dx = point.clientX - swipe.x;
+    const dy = point.clientY - swipe.y;
     const travel = swipe.isOpen ? -dx : dx;
     const threshold = Math.min(120, menu.clientWidth * .28);
-    const isFlick = travel >= 52 && event.timeStamp - swipe.startTime < 250;
+    const isFlick = travel >= 52 && timeStamp - swipe.startTime < 250;
     const isSwipe = swipe.dragging || travel >= Math.abs(dy) * 1.65;
     if (isSwipe && (travel >= threshold || isFlick)) {
       if (swipe.isOpen && !menuScroll.inert) closeMenu();
       if (!swipe.isOpen && !hasBlockingOverlay()) openMenu();
     }
     resetMenuSwipe();
+  }
+
+  menuEdge.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.pointerType !== 'touch' || hasBlockingOverlay()) return;
+    resetMenuSwipe();
+    beginMenuSwipe(event, event.pointerId, false, event.timeStamp);
+    menuEdge.setPointerCapture(event.pointerId);
+  });
+  menuEdge.addEventListener('pointermove', (event) => moveMenuSwipe(event, event.pointerId));
+  menuEdge.addEventListener('pointerup', (event) => finishMenuSwipe(event, event.pointerId, event.timeStamp));
+  function cancelMenuEdgeSwipe(event) {
+    if (menuSwipe?.id === event.pointerId) resetMenuSwipe();
+  }
+  menuEdge.addEventListener('pointercancel', cancelMenuEdgeSwipe);
+  menuEdge.addEventListener('lostpointercapture', cancelMenuEdgeSwipe);
+
+  menuScroll.addEventListener('touchstart', (event) => {
+    resetMenuSwipe();
+    if (event.touches.length !== 1 || menuScroll.inert) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const touch = event.touches[0];
+    beginMenuSwipe(touch, touch.identifier, true, event.timeStamp);
   }, { passive: true });
 
-  document.addEventListener('touchcancel', resetMenuSwipe, { passive: true });
+  menuScroll.addEventListener('touchmove', (event) => {
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    if (moveMenuSwipe(touch, touch.identifier) && event.cancelable) event.preventDefault();
+  }, { passive: false });
+
+  menuScroll.addEventListener('touchend', (event) => {
+    const end = Array.from(event.changedTouches).find((touch) => touch.identifier === menuSwipe?.id);
+    if (!end || event.touches.length) {
+      resetMenuSwipe();
+      return;
+    }
+    finishMenuSwipe(end, end.identifier, event.timeStamp);
+  }, { passive: true });
+
+  menuScroll.addEventListener('touchcancel', resetMenuSwipe, { passive: true });
 
 
 function initCustomSelects(root = document) {
