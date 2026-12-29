@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'tests/browser/design-stage6.playwright.mjs'
+      - 'tests/browser/modal-contrast.playwright.mjs'
       - '.github/workflows/design-verification.yml'
       - '**/index.html'
       - 'index.html'
@@ -12,6 +13,7 @@ on:
     branches: [main]
     paths:
       - 'tests/browser/design-stage6.playwright.mjs'
+      - 'tests/browser/modal-contrast.playwright.mjs'
       - '.github/workflows/design-verification.yml'
       - '**/index.html'
       - 'index.html'
@@ -35,3 +37,6 @@ jobs:
       - run: npm ci
       - name: Verify all public page layouts and interactions against local fixtures
         run: node tests/browser/design-stage6.playwright.mjs
+
+      - name: Verify dialog consistency and contrast in both themes and languages
+        run: node tests/browser/modal-contrast.playwright.mjs

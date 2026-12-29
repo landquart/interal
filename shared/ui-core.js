@@ -333,7 +333,8 @@
       </div>
     </div>
     <div class="menu-lang-modal select-modal-overlay profile-language-modal" hidden>
-      <div class="menu-lang-modal-content profile-language-modal-card" role="dialog" aria-modal="true" aria-label="Language">
+      <div class="menu-lang-modal-content profile-language-modal-card" role="dialog" aria-modal="true" aria-labelledby="interal-language-title">
+        <div class="menu-lang-head"><h2 class="menu-lang-title" id="interal-language-title">Выбрать язык</h2><button class="menu-lang-modal-close" type="button" aria-label="Закрыть">×</button></div>
         <button class="menu-lang-btn" type="button" data-lang="ru"><img class="menu-lang-flag" src="${joinUrl('elements/russia_flag_duolingo_minimal.svg')}" alt="" aria-hidden="true" /><span class="menu-lang-name">Русский</span></button>
         <button class="menu-lang-btn" type="button" data-lang="en"><img class="menu-lang-flag" src="${joinUrl('elements/uk_flag_duolingo_minimal.svg')}" alt="" aria-hidden="true" /><span class="menu-lang-name">English</span></button>
       </div>
@@ -649,9 +650,13 @@
       const label = btn.querySelector('.menu-lang-name');
       if (label) label.textContent = t[code];
       btn.classList.toggle('is-active', code === nextLang);
+      btn.setAttribute('aria-pressed', String(code === nextLang));
     });
     const trigger = menu.querySelector('[data-lang-trigger="true"]');
     if (trigger) trigger.setAttribute('aria-label', t.langChoose);
+    const langTitle = menu.querySelector('#interal-language-title');
+    if (langTitle) langTitle.textContent = t.langChoose;
+    menu.querySelector('.menu-lang-modal-close')?.setAttribute('aria-label', t.close);
     document.querySelectorAll('[data-copy-state="true"]').forEach((copyBtn) => {
       const label = copyBtn.querySelector('.menu-copy-label, .top-desktop-copy-label');
       const isCopied = copyBtn.classList.contains('is-copied');
@@ -1024,6 +1029,7 @@
       toggleLanguageList(false);
     });
   });
+  menu.querySelector('.menu-lang-modal-close')?.addEventListener('click', () => toggleLanguageList(false));
   document.addEventListener('click', (event) => {
     const langModal = menu.querySelector('.menu-lang-modal');
     const trigger = menu.querySelector('[data-lang-trigger="true"]');
