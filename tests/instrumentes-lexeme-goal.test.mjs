@@ -100,26 +100,17 @@ assert.match(
   /prefers-reduced-motion:reduce[^}]*instrumentes-lexeme-goal-fill\{transition:none\}/,
   'progress animation respects reduced motion'
 );
-assert.match(
-  styles,
-  /\.instrument-card-background\{[^}]*position:absolute[^}]*width:100%[^}]*height:100%[^}]*object-fit:contain/,
-  'instrument backgrounds fill the card while preserving image proportions'
+const gradientImages = [...html.matchAll(/<img class="instrument-card-image" src="([^"]+)" width="800" height="800" alt=""/g)];
+assert.equal(gradientImages.length, 7, 'each tool has a square decorative image');
+assert.equal(new Set(gradientImages.map(([, src]) => src)).size, 7, 'each tool uses its own gradient');
+assert.equal(
+  [...html.matchAll(/class="instrument-card-image"[^>]*>\s*<span class="instrument-copy">/g)].length,
+  7,
+  'names come after the images'
 );
-assert.match(
-  html,
-  /<img[^>]*class="instrument-card-background"[^>]*src="[^"]+"/,
-  'the page renders the current image background'
-);
-assert.match(
-  styles,
-  /body\.dark-theme \.instrument-card[^}]*--instrument-card-surface:var\(--surface-elevated\)/,
-  'dark cards use the shared elevated surface'
-);
-assert.doesNotMatch(
-  styles,
-  /\.instrument-art::before\{[^}]*backdrop-filter/,
-  'cubic tiles do not create repeated backdrop-filter layers'
-);
+assert.match(styles, /\.instrumentes-track\s*\{[^}]*overflow-x:\s*auto[^}]*scroll-snap-type:\s*x mandatory/);
+assert.match(styles, /\.instrument-card-image\s*\{[^}]*aspect-ratio:\s*1/);
+assert.doesNotMatch(styles, /\.instrument-card[^}]*\{[^}]*(?:filter:|transform:)/);
 assert.match(
   html,
   /instrumentes\.css\?v=[a-z0-9-]+-\d{8}-\d+/,
