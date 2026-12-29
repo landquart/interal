@@ -39,7 +39,7 @@
       width: calc(100% + 32px);
       margin-left: -16px;
       overflow: hidden;
-      background: #9B471D;
+      background: linear-gradient(135deg, #99520D, #AF5535 52%, #8E2B41);
       color: #fff;
     }
 
@@ -90,6 +90,7 @@
     }
 
     .hero-title {
+      text-shadow: 0 2px 20px #41180D80;
       margin: 0;
       display: grid;
       color: inherit;
@@ -187,30 +188,19 @@
     }
 
     .homepage .home-intro-quotes {
-      --quote-accent: #8A3B24;
+      --quote-accent: #893D27;
       container-type: inline-size;
-      padding: clamp(16px, 2.4vw, 32px);
-      border-inline-start: 2px solid #C6743B;
-      border-radius: 0 18px 18px 0;
-      background: linear-gradient(110deg, #EBCBA8, #F0E1CE);
     }
 
     .dark-theme.homepage .home-intro-quotes {
       --quote-accent: #F0A850;
-      border-inline-start-color: #F0A850;
-      background: linear-gradient(110deg, #2C1A10, #150D07);
-    }
-
-    .home-intro-quotes .home-standalone-quote {
-      border-block-start: 1px solid color-mix(in srgb, var(--quote-accent) 32%, transparent);
-      padding-block-start: clamp(14px, 1.65vw, 22px);
     }
 
     .homepage .home-intro-quotes .home-quote {
       margin: 0;
       max-width: none;
       color: var(--text);
-      font-size: clamp(.88rem, 5.3cqi, 1.65rem);
+      font-size: clamp(1rem, 5.55cqi, 1.875rem);
       font-weight: 500;
       line-height: 1.18;
       letter-spacing: -.025em;
@@ -220,13 +210,16 @@
     .homepage .home-intro-quotes .home-quote em {
       display: block;
       margin-top: .24em;
-      color: var(--quote-accent);
       font-family: "Playfair Display", Georgia, serif;
       font-size: 1em;
       font-style: italic;
       font-weight: 400;
       line-height: 1.2;
       letter-spacing: inherit;
+    }
+
+    .homepage .home-intro-quotes .home-standalone-quote em {
+      color: var(--quote-accent);
     }
 
     .home-intro-description {
@@ -817,7 +810,7 @@
 </head>
 <body class="homepage">
   <div class="hero-stage">
-    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=copper-flow-20261229-1" alt="" aria-hidden="true" />
+    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=amber-coral-20261229-2" alt="" aria-hidden="true" />
 
     <section class="hero" aria-labelledby="home-hero-title">
       <div class="hero-inner">
@@ -981,7 +974,7 @@
 
   <script src="./shared/copy-plain.js?v=homepage-fixes-20260724-2"></script>
   <script src="shared/loader-paint-fix.js?v=interal-loader-20260819-3"></script>
-  <script src="shared/ui.js?v=home-contrast-20261229-1" defer></script>
+  <script src="shared/ui.js?v=amber-coral-20261229-2" defer></script>
   <script>
     (function () {
       const dict = {

@@ -255,7 +255,7 @@
     }
   };
 
-  for (const name of ['instrumentes-nav.js?v=tools-cleanup-20260823-1', 'instrumentes-page.js?v=copper-flow-20261229-1']) {
+  for (const name of ['instrumentes-nav.js?v=tools-cleanup-20260823-1', 'instrumentes-page.js?v=amber-coral-20261229-2']) {
     const file = loadSource(name);
     (0, eval)(`${file.source}\n//# sourceURL=${file.url.href}`);
   }

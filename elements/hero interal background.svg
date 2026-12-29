@@ -8,49 +8,55 @@
       }
     </style>
     <linearGradient id="amberBase" x1="0" y1="0" x2="1" y2=".8">
-      <stop stop-color="#9B471D"/>
-      <stop offset=".48" stop-color="#A64B24"/>
-      <stop offset="1" stop-color="#8F3229"/>
+      <stop stop-color="#A45A14"/>
+      <stop offset=".48" stop-color="#BC623D"/>
+      <stop offset="1" stop-color="#8F2944"/>
     </linearGradient>
     <radialGradient id="amberField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 1460) rotate(-23) scale(1840 970)">
-      <stop stop-color="#A15011"/>
-      <stop offset=".52" stop-color="#AC521B" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#AC521B" stop-opacity="0"/>
+      <stop stop-color="#91500A"/>
+      <stop offset=".52" stop-color="#C97516" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#C97516" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="apricotField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1560 610) rotate(-32) scale(1880 630)">
-      <stop stop-color="#B55730"/>
-      <stop offset=".45" stop-color="#B3542C" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#B35129" stop-opacity="0"/>
+    <radialGradient id="apricotField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 670) rotate(-38) scale(1570 625)">
+      <stop stop-color="#E99460"/>
+      <stop offset=".45" stop-color="#D87C51" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#CC6745" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="warmField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(160 -140) rotate(28) scale(1380 760)">
-      <stop stop-color="#AE561C"/>
-      <stop offset="1" stop-color="#B35324" stop-opacity="0"/>
+    <radialGradient id="warmField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(350 150) rotate(-18) scale(1200 680)">
+      <stop stop-color="#F1A746"/>
+      <stop offset="1" stop-color="#DA851B" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="coralField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(2360 1480) rotate(-34) scale(1580 1000)">
-      <stop stop-color="#992F32"/>
-      <stop offset=".49" stop-color="#AD413A" stop-opacity=".94"/>
-      <stop offset="1" stop-color="#AB4637" stop-opacity="0"/>
+    <radialGradient id="coralField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(2200 1240) rotate(-34) scale(1580 1000)">
+      <stop stop-color="#A22C4D"/>
+      <stop offset=".49" stop-color="#C34D58" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#BB4850" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heroContrast" cx="30%" cy="53%" r="62%">
+      <stop stop-color="#54260D" stop-opacity=".43"/>
+      <stop offset=".48" stop-color="#54260D" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#54260D" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="2560" height="1895" fill="url(#amberBase)"/>
   <g class="motion-field hero-amber-field">
-    <animateTransform attributeName="transform" type="translate" values="-180 80;220 -140;120 240;-180 80" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="22s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="-180 80;220 -140;120 240;-180 80" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="16s" repeatCount="indefinite"/>
     <rect x="-900" y="-750" width="4360" height="3395" fill="url(#amberField)"/>
   </g>
   <g class="motion-field hero-apricot-field">
-    <animateTransform attributeName="transform" type="translate" values="180 -100;-260 160;-80 280;180 -100" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="17s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="250 -200;-380 220;100 410;250 -200" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="11s" repeatCount="indefinite"/>
     <rect x="-900" y="-750" width="4360" height="3395" fill="url(#apricotField)"/>
   </g>
   <g class="motion-field hero-warm-field">
-    <animateTransform attributeName="transform" type="translate" values="-220 -120;280 120;80 260;-220 -120" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="21s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="-240 -100;420 70;100 300;-240 -100" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="14s" repeatCount="indefinite"/>
     <rect x="-900" y="-750" width="4360" height="3395" fill="url(#warmField)"/>
   </g>
   <g class="motion-field hero-coral-field">
-    <animateTransform attributeName="transform" type="translate" values="220 120;-280 -160;-100 240;220 120" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="19s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="320 190;-420 -130;-210 250;320 190" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="13s" repeatCount="indefinite"/>
     <rect x="-900" y="-750" width="4360" height="3395" fill="url(#coralField)"/>
   </g>
   <g class="static-field"><rect x="-900" y="-750" width="4360" height="3395" fill="url(#amberField)"/></g>
   <g class="static-field"><rect x="-900" y="-750" width="4360" height="3395" fill="url(#apricotField)"/></g>
   <g class="static-field"><rect x="-900" y="-750" width="4360" height="3395" fill="url(#warmField)"/></g>
   <g class="static-field"><rect x="-900" y="-750" width="4360" height="3395" fill="url(#coralField)"/></g>
+  <rect width="2560" height="1895" fill="url(#heroContrast)"/>
 </svg>
