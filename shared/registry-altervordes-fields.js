@@ -18,6 +18,9 @@
   }
 
   function isAlterVordesCard(card) {
+    const typeCode = card.dataset.wordType;
+    if (typeCode) return typeCode === 'al';
+
     const typeTag = card.querySelector('.card-tag--type');
     return normalize(typeTag?.textContent) === ALTER_VORDES_TYPE;
   }

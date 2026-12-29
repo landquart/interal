@@ -233,7 +233,7 @@
   (0, eval)(`${authorAutosave.source}\n//# sourceURL=${authorAutosave.url.href}`);
 
   if (/\/registre\/?$/.test(window.location.pathname)) {
-    const registryFields = loadSource('registry-altervordes-fields.js?v=20260725-1');
+    const registryFields = loadSource('registry-altervordes-fields.js?v=navigation-localization-20261229-2');
     (0, eval)(`${registryFields.source}\n//# sourceURL=${registryFields.url.href}`);
   }
 

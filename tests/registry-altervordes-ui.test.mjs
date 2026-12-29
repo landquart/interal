@@ -7,6 +7,9 @@ assert.match(loader, /registry-altervordes-fields\.js/);
 
 const cleanup = await readFile('shared/registry-altervordes-fields.js', 'utf8');
 assert.match(cleanup, /ALTER_VORDES_TYPE = 'alter vordes'/);
+const registry = await readFile(new URL('../registre/index.html', import.meta.url), 'utf8');
+assert.match(registry, /article\.dataset\.wordType = codeOf\(card\)/);
+assert.match(cleanup, /if \(typeCode\) return typeCode === 'al'/);
 assert.match(cleanup, /'языковые группы'/);
 assert.match(cleanup, /'groups'/);
 assert.match(cleanup, /\^pi/);
