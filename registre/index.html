@@ -21,13 +21,16 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; }
     body.has-global-menu { padding-top: 94px; }
-    .registry-page {
+    body.registry-body {
       --registry-surface: #f4f3f1;
       --registry-inset: #fdfcfb;
+      --registry-button-bg: #e6e6e6;
+      --dialog-border: transparent;
     }
-    body.dark-theme .registry-page {
+    body.registry-body.dark-theme {
       --registry-surface: #1d1c1b;
       --registry-inset: #272625;
+      --registry-button-bg: #383838;
     }
     .registry-modal-card {
       background: var(--surface);
@@ -68,9 +71,10 @@
     .field label { color: var(--text-muted); font-size: .85rem; font-weight: var(--type-weight-label); }
     .field input,
     .field select {
-      width: 100%; min-height: var(--control-min-height); border-radius: var(--radius-sm); border: 1px solid var(--control-border);
+      width: 100%; min-height: var(--control-min-height); border-radius: var(--radius-sm); border: 1px solid transparent;
       background: var(--control-bg); color: var(--control-text); padding: 0 12px; font: inherit; outline: none;
     }
+    .registry-panel .field .interal-select-trigger { border-color: transparent; }
     .field input::placeholder { color: var(--placeholder); }
     .registry-search-wrap { position: relative; }
     .registry-search-wrap input { padding-left: 42px; }
@@ -81,11 +85,11 @@
       outline: var(--focus-width) solid var(--focus-outline); outline-offset: var(--focus-offset); box-shadow: 0 0 0 5px var(--focus-ring);
     }
     .registry-btn {
-      min-height: var(--control-min-height); border-radius: var(--radius-sm); border: 1px solid var(--button-secondary-border);
-      background: var(--button-secondary-bg); color: var(--button-secondary-text); padding: 0 14px; font: inherit; font-weight: var(--type-weight-label);
-      cursor: pointer; transition: transform .18s ease, background-color .18s ease, border-color .18s ease;
+      min-height: var(--control-min-height); border-radius: var(--radius-sm); border: 1px solid transparent;
+      background: var(--registry-button-bg); color: var(--text); padding: 0 14px; font: inherit; font-weight: var(--type-weight-label);
+      cursor: pointer; transition: transform .18s ease, background-color .18s ease;
     }
-    .registry-btn:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .registry-btn:hover { transform: translateY(-1px); }
     .registry-btn--primary { background: var(--button-primary-bg); color: var(--button-primary-text); border-color: transparent; }
     .registry-btn--primary:hover {
       background:
@@ -133,7 +137,7 @@
     .registry-modal-card { position: relative; z-index: 1; width: min(900px, 100%); max-height: min(82vh, 760px); padding: 16px; display: grid; grid-template-rows: auto minmax(220px, 1fr) auto; gap: 12px; }
     .registry-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .registry-modal-title { margin: 0; font-size: 1.25rem; color: var(--text); }
-    .registry-json-view { width: 100%; min-height: 260px; resize: vertical; border-radius: var(--radius-md); border: 1px solid var(--control-border); background: var(--control-bg); color: var(--control-text); padding: 12px; font: 0.9rem/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; white-space: pre; overflow: auto; }
+    .registry-json-view { width: 100%; min-height: 260px; resize: vertical; border-radius: var(--radius-md); border: 1px solid transparent; background: var(--control-bg); color: var(--control-text); padding: 12px; font: 0.9rem/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; white-space: pre; overflow: auto; }
     .registry-modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
     .registry-copy-icon-btn { width: 46px; min-height: 46px; padding: 0; justify-content: center; }
     .registry-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(18px); z-index: var(--z-toast); opacity: 0; pointer-events: none; border-radius: var(--radius-pill); background: var(--button-primary-bg); color: var(--button-primary-text); padding: 10px 14px; font-weight: var(--type-weight-label); transition: opacity .18s ease, transform .18s ease; }
