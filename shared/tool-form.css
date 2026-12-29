@@ -1,4 +1,27 @@
 /* Shared form presentation, scoped to the seven calculator pages. */
+body.interal-tool-page .interal-page-shell {
+  --surface: #eeecea;
+  --surface-elevated: #f4f3f1;
+  --surface-soft: #e8e6e3;
+  --surface-hover: #e4e1dd;
+  --tool-field-bg: #fdfcfb;
+  --control-bg: var(--tool-field-bg);
+  --select-trigger-bg: var(--tool-field-bg);
+  --select-trigger-hover-bg: var(--tool-field-bg);
+  --placeholder: #605e5b;
+}
+body.interal-tool-page.dark-theme .interal-page-shell {
+  --surface: #1d1c1b;
+  --surface-elevated: #252423;
+  --surface-soft: #292827;
+  --surface-hover: #323130;
+  --tool-field-bg: #30302f;
+  --placeholder: #bdbab7;
+}
+body.interal-tool-page .interal-page-shell :is(.interal-panel, .interal-result-card, .result-card, .note, .components-list, .table-wrap, .derivatives-table-wrap, .interal-data-table) {
+  border-color: transparent;
+}
+
 body.interal-tool-page .stage4-form {
   --form-gap: var(--space-4, 16px);
   display: grid;
@@ -16,6 +39,10 @@ body.interal-tool-page .stage4-form .field,
 body.interal-tool-page .stage4-form .stage4-field { min-width: 0; margin: 0; display: grid; gap: var(--space-2, 8px); }
 body.interal-tool-page .stage4-form label:not(.checkbox-line) { color: var(--text); font: var(--type-weight-label, 600) var(--type-size-label, .875rem)/1.35 var(--font-interface); margin: 0; }
 body.interal-tool-page .stage4-form :is(.interal-input, .interal-select, .interal-textarea) { width: 100%; min-width: 0; min-height: 44px; margin: 0; box-sizing: border-box; }
+body.interal-tool-page .stage4-form :is(.interal-input, .interal-select, .interal-textarea, .interal-select-trigger) {
+  background: var(--tool-field-bg);
+  border-color: transparent;
+}
 body.interal-tool-page .stage4-form textarea { min-height: 88px; resize: vertical; }
 body.interal-tool-page .stage4-form :is(input, select, textarea, button, [role="combobox"]):focus-visible {
   outline: var(--focus-width, 2px) solid var(--focus-outline); outline-offset: var(--focus-offset, 2px);
