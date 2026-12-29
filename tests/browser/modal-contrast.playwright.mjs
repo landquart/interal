@@ -123,6 +123,7 @@ try {
         await assertContrast(page,'.menu-lang-btn[data-lang="'+lang+'"]');
         await assertContrast(page,'.menu-lang-btn[data-lang="'+lang+'"]',3,'border');
         assert.equal(await page.locator('.menu-lang-btn[data-lang="'+lang+'"]').getAttribute('aria-pressed'),'true');
+        assert.ok(['none','normal','""'].includes(await page.locator('.menu-lang-btn[data-lang="'+lang+'"]').evaluate(e=>getComputedStyle(e,'::after').content)),'active language must have no checkmark');
         await page.locator('.menu-lang-modal-close').click();
         await page.waitForFunction(()=>document.querySelector('.menu-lang-modal').hidden);
         await page.keyboard.press('Escape');

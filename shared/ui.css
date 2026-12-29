@@ -1936,7 +1936,6 @@ body :is(.menu-lang-modal .menu-lang-btn.is-active,
   font-weight:600;
   transform:none;
 }
-body .menu-lang-modal .menu-lang-btn.is-active::after { content:"✓"; margin-inline-start:auto; font-weight:700; color:var(--dialog-text); }
 body .interal-select-modal .interal-select-option:disabled { color:var(--dialog-muted); opacity:.75; }
 body .interal-select-empty { color:var(--dialog-muted); background:var(--dialog-bg); border:0; }
 
