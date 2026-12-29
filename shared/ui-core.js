@@ -151,6 +151,9 @@
       showInstruments: 'Показать страницы инструментов',
       hideInstruments: 'Скрыть страницы инструментов',
       navAriaLabel: 'Разделы сайта',
+      projectLinks: 'Ссылки проекта',
+      telegramBot: 'Telegram-бот',
+      githubRepository: 'Репозиторий GitHub',
       ru: 'Русский',
       en: 'English',
       quickTitle: 'Быстрые действия',
@@ -189,6 +192,9 @@
       showInstruments: 'Show tool pages',
       hideInstruments: 'Hide tool pages',
       navAriaLabel: 'Site sections',
+      projectLinks: 'Project links',
+      telegramBot: 'Telegram bot',
+      githubRepository: 'GitHub repository',
       ru: 'Русский',
       en: 'English',
       quickTitle: 'Quick actions',
@@ -328,6 +334,14 @@
         <button class="menu-theme-toggle" type="button" aria-label="Theme toggle">
         <img class="menu-theme-icon" src="${joinUrl('elements/moon.svg')}" alt="" aria-hidden="true" />
         </button>
+      </div>
+      <div class="menu-socials" role="group" data-social-label="projectLinks">
+        <a class="menu-social-link menu-social-link--bot" href="https://t.me/interalen_bot" target="_blank" rel="noopener noreferrer" data-social-label="telegramBot">
+          <img src="${joinUrl('elements/telegram_bot_icon.svg')}?v=telegram-reference-20260724-2" alt="" width="24" height="24" />
+        </a>
+        <a class="menu-social-link" href="https://github.com/landquart/interal" target="_blank" rel="noopener noreferrer" data-social-label="githubRepository">
+          <img src="${joinUrl('elements/github-logo-transparent.svg')}" alt="" width="24" height="24" />
+        </a>
       </div>
     </div>
     <div class="menu-lang-modal select-modal-overlay profile-language-modal" hidden>
@@ -619,6 +633,10 @@
     menuShell.setAttribute('aria-label', t.navAriaLabel);
     const siteNav = menu.querySelector('.menu-nav');
     if (siteNav) siteNav.setAttribute('aria-label', t.navAriaLabel);
+
+    menu.querySelectorAll('[data-social-label]').forEach((element) => {
+      element.setAttribute('aria-label', t[element.dataset.socialLabel]);
+    });
 
     const labels = Object.fromEntries(Object.entries(pageNavItems).map(([key, item]) => [key, t[item.labelKey]]));
     menu.querySelectorAll('[data-nav]').forEach((link) => {

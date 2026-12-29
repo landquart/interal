@@ -17,7 +17,7 @@
   <title>Interal</title>
   <meta name="description" content="Interal — международный вспомогательный язык с международной лексикой, регулярной грамматикой и прозрачным словообразованием.">
   <link rel="canonical" href="https://interal.vercel.app/">
-  <link rel="stylesheet" href="shared/ui.css?v=footer-card-polish-20261229-1" />
+  <link rel="stylesheet" href="shared/ui.css?v=menu-socials-20261229-1" />
   <link rel="stylesheet" data-interal-home-scroll-reveal-css="true" href="shared/home-scroll-reveal.css?v=20260818-3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -625,41 +625,6 @@
 
     .home-footer a:hover { color: var(--text-muted); }
 
-    .home-footer-socials {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .home-footer-social {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      background: transparent;
-      border: 0;
-      transition: transform .18s ease;
-    }
-
-    .home-footer-social:hover {
-      transform: translateY(-1px);
-    }
-
-    .home-footer-social:focus-visible {
-      outline: 2px solid var(--focus-outline);
-      outline-offset: 3px;
-      box-shadow: 0 0 0 5px var(--focus-ring);
-    }
-
-    .home-footer-social img {
-      width: 24px;
-      height: 24px;
-      filter: brightness(0);
-    }
-
-    body.dark-theme .home-footer-social img { filter: brightness(0) invert(1); }
-
     @media (max-width: 860px) {
       body.homepage { --homepage-gutter: var(--space-3); }
 
@@ -1011,19 +976,11 @@
       <a href="https://www.figma.com/community/file/1166831539721848736" target="_blank" rel="noopener noreferrer">Solar Icons Set</a>
       <span>(</span><a href="https://t.me/Design480" target="_blank" rel="noopener noreferrer">480 Design</a><span>)</span>
     </p>
-    <div class="home-footer-socials" aria-label="Социальные ссылки" data-i18n-aria-label="home.socialLinksLabel">
-      <a class="home-footer-social" href="https://t.me/interalen_bot" target="_blank" rel="noopener noreferrer" aria-label="Telegram-бот" data-i18n-aria-label="home.telegramBotLabel">
-        <img src="elements/telegram_bot_icon.svg?v=telegram-reference-20260724-2" alt="Telegram-бот" data-i18n-alt="home.telegramBotLabel" />
-      </a>
-      <a class="home-footer-social" href="https://github.com/landquart/interal" target="_blank" rel="noopener noreferrer" aria-label="Репозиторий GitHub" data-i18n-aria-label="home.githubRepositoryLabel">
-        <img src="elements/github-logo-transparent.svg" alt="Репозиторий GitHub" data-i18n-alt="home.githubRepositoryLabel" />
-      </a>
-    </div>
   </footer>
 
   <script src="./shared/copy-plain.js?v=homepage-fixes-20260724-2"></script>
   <script src="shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="shared/ui.js?v=menu-lines-20261229-1" defer></script>
+  <script src="shared/ui.js?v=menu-socials-20261229-1" defer></script>
   <script>
     (function () {
       const dict = {
@@ -1064,9 +1021,6 @@
           'home.toolsTitle': 'Инструменты',
           'home.registryTitle': 'Реестр',
           'home.footerIcons': 'Иконки —',
-          'home.socialLinksLabel': 'Социальные ссылки',
-          'home.telegramBotLabel': 'Telegram-бот',
-          'home.githubRepositoryLabel': 'Репозиторий GitHub'
         },
         en: {
           'home.heroBrand': 'Interal',
@@ -1105,9 +1059,6 @@
           'home.toolsTitle': 'Tools',
           'home.registryTitle': 'Registry',
           'home.footerIcons': 'Icons —',
-          'home.socialLinksLabel': 'Social links',
-          'home.telegramBotLabel': 'Telegram bot',
-          'home.githubRepositoryLabel': 'GitHub repository'
         }
       };
 
