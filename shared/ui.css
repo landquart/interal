@@ -587,7 +587,9 @@ body.dark-theme .top-brand-logo{filter:none!important}
   color: var(--text);
   visibility: hidden;
   pointer-events: none;
+  translate: var(--sidebar-swipe-x, 0px) 0;
   transition:
+    translate .28s cubic-bezier(.22, 1, .36, 1),
     visibility 0s linear .36s,
     background-color .36s ease,
     -webkit-backdrop-filter .36s ease,
@@ -610,8 +612,15 @@ body.menu-open .side-menu {
   pointer-events: auto;
   transition-delay: 0s;
 }
+.side-menu[data-swipe-dragging] {
+  transition: none;
+}
+.side-menu[data-swipe-dismissed] {
+  --sidebar-swipe-x: -100%;
+}
 .side-menu-scroll {
   min-height: 0;
+  touch-action: pan-y pinch-zoom;
   overflow-x: clip;
   overflow-y: auto;
   overscroll-behavior: contain;
