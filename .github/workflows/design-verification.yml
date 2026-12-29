@@ -1,0 +1,37 @@
+name: Design verification
+
+on:
+  pull_request:
+    paths:
+      - 'tests/browser/design-stage6.playwright.mjs'
+      - '.github/workflows/design-verification.yml'
+      - '**/index.html'
+      - 'index.html'
+      - 'shared/**'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/browser/design-stage6.playwright.mjs'
+      - '.github/workflows/design-verification.yml'
+      - '**/index.html'
+      - 'index.html'
+      - 'shared/**'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify all public page layouts and interactions against local fixtures
+        run: node tests/browser/design-stage6.playwright.mjs
