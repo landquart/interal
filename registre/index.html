@@ -16,7 +16,7 @@
   <title>Реестр лексических карточек</title>
   <meta name="description" content="Реестр лексических карточек Interal: просмотр и систематизация данных о словах, их происхождении, анализе и статусе в проекте языка.">
   <link rel="canonical" href="https://interal.vercel.app/registre/">
-  <link rel="stylesheet" href="../shared/ui.css?v=footer-ticker-20261229-1" />
+  <link rel="stylesheet" href="../shared/ui.css?v=uniform-fields-20261229-1" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; }
@@ -49,7 +49,7 @@
     .registry-panel { padding: 18px; margin-bottom: 14px; display: grid; gap: 18px; }
     .registry-title { margin: 0 0 18px; color: var(--text); font-size: clamp(2rem, 4vw, 38px); line-height: 1.15; text-align: center; letter-spacing: -.02em; }
     .registry-controls { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; align-items: end; }
-    .field { display: grid; gap: 6px; min-width: 0; }
+    .field { display: grid; gap: var(--field-label-gap); min-width: 0; }
     .field--search { grid-column: span 6; }
     .field--type, .field--pos, .field--group { grid-column: span 3; }
     .field--author, .field--pi, .field--sort { grid-column: span 3; }
@@ -282,7 +282,7 @@
 
   <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
   <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="../shared/ui.js?v=footer-ticker-20261229-1" defer></script>
+  <script src="../shared/ui.js?v=uniform-fields-20261229-1" defer></script>
   <script>
     (function () {
       const TEXT_I18N = {

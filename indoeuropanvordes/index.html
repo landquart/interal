@@ -18,7 +18,7 @@
 <title>Общие индоевропейские слова</title>
   <meta name="description" content="Анализ индоевропейской лексики в Interal: сравнение слов разных языков, их сходства и пригодности для международного вспомогательного языка.">
   <link rel="canonical" href="https://interal.vercel.app/indoeuropanvordes/">
-<link rel="stylesheet" href="../shared/ui.css?v=footer-ticker-20261229-1" />
+<link rel="stylesheet" href="../shared/ui.css?v=uniform-fields-20261229-1" />
 
 <style>
 .internationalita-page {
@@ -610,7 +610,7 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
 .internationalita-page .json-card-bottom-actions { margin-top: 14px; }
 @media (max-width: 640px) { .internationalita-page .interal-panel.card { padding: 14px; border-radius: var(--radius-md); } }
 </style>
-  <link rel="stylesheet" href="../shared/tool-form.css?v=neutral-panels-20261229-1">
+  <link rel="stylesheet" href="../shared/tool-form.css?v=uniform-fields-20261229-1">
   <script src="../shared/tool-form.js?v=stage4-20261229-1"></script>
 </head>
 
@@ -632,14 +632,14 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
       <label for="interalWord" id="interalWordLabel">Слово-гипотеза на Интерале</label>
       <input class="interal-input" id="interalWord" type="text" autocomplete="off">
     </div>
-    <div>
+    <div class="stage4-field">
       <label for="lookupWord" id="lookupWordLabel">Слово на другом языке</label>
       <input class="interal-input" id="lookupWord" type="text" autocomplete="off">
     </div>
 
-    <div>
+    <div class="stage4-field">
       <label for="lookupLang" id="lookupLangLabel">Язык поиска</label>
-      <select class="interal-select js-custom-select" id="lookupLang">
+      <select class="interal-select js-custom-select" id="lookupLang" data-language-select>
         <option value="en">Английский</option>
         <option value="de">Немецкий</option>
         <option value="fr">Французский</option>
@@ -3152,7 +3152,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <script src="./download-json-card.js?v=contact-types-20260713-1"></script>
 <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
 <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-<script src="../shared/ui.js?v=footer-ticker-20261229-1" defer></script>
+<script src="../shared/ui.js?v=uniform-fields-20261229-1" defer></script>
   <script src="../shared/form-draft.js?v=page-state-20260716-1" defer></script>
 
 </body>

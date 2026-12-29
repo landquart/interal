@@ -76,6 +76,7 @@
   --danger-text: #b91c1c;
   --space-1: 4px;
   --space-2: 8px;
+  --field-label-gap: var(--space-2);
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
@@ -770,9 +771,8 @@ body.menu-modal-open .side-menu-scroll {
 .menu-lang-modal{background:transparent;z-index:calc(var(--z-page-modal) + 45)}
 .menu-lang-modal[hidden]{display:none}
 .menu-lang-modal-content{background:var(--bg);border-radius:22px;padding:16px;display:grid;gap:12px;min-width:min(320px,100%);width:min(100%,420px);max-height:calc(var(--visual-viewport-height, 100dvh) - var(--app-safe-top, 0px) - var(--app-safe-bottom, 0px) - 32px);overflow:hidden}
-.menu-lang-modal .menu-lang-btn{background:var(--surface-soft);color:var(--text);border-radius:16px;border:1px solid color-mix(in srgb,var(--text) 24%, transparent);display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:14px 16px;font-size:1rem}
+.menu-lang-modal .menu-lang-btn{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:12px 14px;min-height:48px;font-size:1rem}
 .menu-lang-flag{width:42px;height:28px;object-fit:cover;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.16);flex:0 0 auto}
-.menu-lang-modal .menu-lang-btn.is-active{background:var(--surface-elevated);color:var(--text)}
 .has-global-menu{padding-top:86px}
 .top-desktop-controls{margin-left:auto;display:none;align-items:center;gap:6px}
 .top-desktop-link{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:999px;background:transparent;border:1px solid transparent;font-weight:600;position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:6px;font:600 .95rem "Jost","Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
@@ -848,7 +848,6 @@ body.dark-theme .top-current-page-link:hover,body.dark-theme .menu-theme-toggle:
 .menu-theme-toggle{-webkit-tap-highlight-color:transparent;}
 .menu-theme-toggle:hover,body.dark-theme .menu-theme-toggle:hover{background:transparent;border-color:transparent;box-shadow:none}
 .menu-theme-toggle:active{background:transparent;border-color:transparent;box-shadow:none}
-.menu-lang-modal .menu-lang-btn:hover{background:var(--text);color:var(--bg)}
 .menu-lang-modal-content{border:1px solid color-mix(in srgb,var(--text) 18%, transparent);box-shadow:0 14px 34px rgba(0,0,0,.22)}
 .menu-modal-open .top-menu-btn{background:transparent;border-radius:0;box-shadow:none;}
 
@@ -1591,25 +1590,6 @@ body.dark-theme .secondary-btn.gradient-hover:hover:not(:disabled) {
     color .18s ease;
 }
 
-.interal-select-modal .interal-select-option:hover:not(:disabled):not(.is-selected) {
-  transform: translateY(-1px);
-  background: var(--select-option-hover-bg);
-  color: var(--select-option-text);
-  border-color: var(--border-control);
-}
-
-.interal-select-modal .interal-select-option.is-selected,
-.interal-select-modal .interal-select-option.is-selected:hover,
-.interal-select-modal .interal-select-option.is-selected:focus-visible {
-  background: var(--select-option-selected-bg);
-  color: var(--select-option-selected-text);
-  border-color: var(--select-option-selected-border);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--select-option-selected-border) 55%, transparent),
-    0 8px 18px color-mix(in srgb, var(--text) 8%, transparent);
-  transform: none;
-}
-
 .interal-select-modal .interal-select-option:disabled {
   cursor: not-allowed;
   opacity: .52;
@@ -1661,11 +1641,6 @@ body.dark-theme .secondary-btn.gradient-hover:hover:not(:disabled) {
   color: color-mix(in srgb, var(--select-option-text) 72%, transparent);
 }
 
-.interal-select-modal .interal-select-option.is-selected:hover {
-  background: var(--select-option-selected-bg);
-  color: var(--select-option-selected-text);
-}
-
 @media (max-width: 560px) {
   .interal-select-modal-panel {
     max-height: min(82dvh, 620px);
@@ -1704,14 +1679,6 @@ body.dark-theme .top-current-page-link[aria-current="page"]:hover {
   outline: var(--focus-width) solid var(--focus-outline);
   outline-offset: var(--focus-offset);
   box-shadow: 0 0 0 5px var(--focus-ring);
-}
-.menu-lang-modal .menu-lang-btn.is-active,
-.menu-lang-modal .menu-lang-btn.is-active:hover {
-  background: transparent;
-  border-color: transparent;
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: .22em;
 }
 /* Decorative page containers keep the existing surfaces and spacing, without outlines.
    Input, select, textarea, progress, and focus boundaries remain intact. */
@@ -1846,8 +1813,12 @@ body :is(#jsonCardModal, #explainModal, .registry-modal-card, .giscus-modal-card
   color: var(--dialog-placeholder); opacity: 1;
 }
 body #jsonCardModal :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--dialog-primary); }
-body #jsonCardModal .json-card-form { display: grid; gap: 12px; overflow: visible; min-width: 0; }
+body #jsonCardModal .json-card-form { display: grid; gap: var(--field-label-gap); overflow: visible; min-width: 0; }
+body #jsonCardModal .json-card-form :is(label[for]:not(.checkbox-line), .interal-input, .interal-textarea, .interal-select, .interal-select-modal-field, .interal-select-trigger) {
+  margin: 0;
+}
 body #jsonCardModal .json-author-fields {
+  gap: var(--field-label-gap);
   background: transparent;
   border: 0;
   padding: 12px 0 0;
@@ -1931,7 +1902,7 @@ body.dark-theme #jsonCardModal .author-data-delete-button {
   background:#482421;
   border-color:#FFDAD6;
 }
-body :is(.menu-lang-modal .menu-lang-btn, .interal-select-modal .interal-select-option) {
+body .interal-select-modal .interal-select-option {
   min-height:48px;
   border:1px solid var(--dialog-border);
   border-radius:var(--radius-sm);
@@ -1942,22 +1913,34 @@ body :is(.menu-lang-modal .menu-lang-btn, .interal-select-modal .interal-select-
   padding:12px 14px;
   box-shadow:none;
 }
-body :is(.menu-lang-modal .menu-lang-btn:hover, .interal-select-modal .interal-select-option:hover:not(:disabled):not(.is-selected)) {
+body .interal-select-modal:not(:where(.interal-select-modal--language)) .interal-select-option:hover:not(:disabled):not(.is-selected) {
   background:var(--dialog-hover);
   color:var(--dialog-text);
   border-color:var(--dialog-border);
   transform:none;
 }
-body :is(.menu-lang-modal .menu-lang-btn.is-active,
-    .interal-select-modal .interal-select-option.is-selected,
-    .interal-select-modal .interal-select-option.is-selected:hover,
-    .interal-select-modal .interal-select-option.is-selected:focus-visible) {
+body .interal-select-modal:not(:where(.interal-select-modal--language)) .interal-select-option.is-selected {
   background:var(--dialog-selected);
   color:var(--dialog-text);
   border-color:var(--dialog-border);
   box-shadow:none;
   font-weight:600;
   transform:none;
+}
+body .menu-lang-modal .menu-lang-btn,
+body .interal-select-modal--language .interal-select-option {
+  border: 0;
+  background: transparent;
+  color: var(--dialog-text);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  font-weight: 400;
+  transform: none;
+}
+.menu-lang-modal .menu-lang-btn.is-active .menu-lang-name,
+.interal-select-modal--language .interal-select-option.is-selected .interal-select-option-text {
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
 body .interal-select-modal .interal-select-option:disabled { color:var(--dialog-muted); opacity:.75; }
 body .interal-select-empty { color:var(--dialog-muted); background:var(--dialog-bg); border:0; }

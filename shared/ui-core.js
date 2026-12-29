@@ -1277,7 +1277,9 @@ function setupModalSelects(root = document) {
     }
   }
 
-  function buildModalOptions(select, trigger) {
+  function buildModalOptions(select) {
+    const isLanguageSelect = select.hasAttribute('data-language-select');
+    modal.classList.toggle('interal-select-modal--language', isLanguageSelect);
     optionsBox.replaceChildren();
     ensureSelectHasValidSelection(select);
 
@@ -1304,18 +1306,20 @@ function setupModalSelects(root = document) {
       labelText.className = 'interal-select-option-text';
       labelText.textContent = option.textContent || option.label || option.value;
 
-      const check = document.createElement('img');
-      check.className = 'interal-select-option-check';
-      check.src = joinUrl('elements/Unread.svg');
-      check.alt = '';
-      check.setAttribute('aria-hidden', 'true');
-      check.draggable = false;
-      check.width = 18;
-      check.height = 18;
-      check.style.display = 'block';
-      check.style.filter = 'var(--menu-icon-filter, none)';
-
-      btn.append(labelText, check);
+      btn.append(labelText);
+      if (!isLanguageSelect) {
+        const check = document.createElement('img');
+        check.className = 'interal-select-option-check';
+        check.src = joinUrl('elements/Unread.svg');
+        check.alt = '';
+        check.setAttribute('aria-hidden', 'true');
+        check.draggable = false;
+        check.width = 18;
+        check.height = 18;
+        check.style.display = 'block';
+        check.style.filter = 'var(--menu-icon-filter, none)';
+        btn.append(check);
+      }
 
       if (option.selected) {
         btn.classList.add('is-selected');
@@ -1347,7 +1351,7 @@ function setupModalSelects(root = document) {
     const label = select.id ? document.querySelector(`label[for="${cssEscape(select.id)}"]`) : null;
     title.textContent = label?.textContent?.trim() || getUiText('selectChoose');
     closeButton?.setAttribute('aria-label', getUiText('close'));
-    buildModalOptions(select, trigger);
+    buildModalOptions(select);
 
     syncVisualViewportVars();
     document.body.style.setProperty('--select-modal-scroll-y', `-${state.scrollY}px`);
@@ -1427,7 +1431,7 @@ function setupModalSelects(root = document) {
 
       const state = modal._modalSelectState;
       if (!modal.hidden && state?.activeSelect === select) {
-        buildModalOptions(select, trigger);
+        buildModalOptions(select);
       }
     }
 
