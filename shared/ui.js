@@ -196,7 +196,7 @@
     const liquidGlassStylesheet = document.createElement('link');
     liquidGlassStylesheet.rel = 'stylesheet';
     liquidGlassStylesheet.dataset.interalLiquidGlassCss = 'true';
-    liquidGlassStylesheet.href = new URL('liquid-glass.css?v=brand-backgrounds-20261228-1', sharedRoot).href;
+    liquidGlassStylesheet.href = new URL('liquid-glass.css?v=home-contrast-20261229-1', sharedRoot).href;
     document.head.appendChild(liquidGlassStylesheet);
   }
 
@@ -255,7 +255,7 @@
     }
   };
 
-  for (const name of ['instrumentes-nav.js?v=tools-cleanup-20260823-1', 'instrumentes-page.js?v=tools-cleanup-20260823-1']) {
+  for (const name of ['instrumentes-nav.js?v=tools-cleanup-20260823-1', 'instrumentes-page.js?v=copper-flow-20261229-1']) {
     const file = loadSource(name);
     (0, eval)(`${file.source}\n//# sourceURL=${file.url.href}`);
   }

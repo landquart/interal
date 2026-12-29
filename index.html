@@ -39,12 +39,8 @@
       width: calc(100% + 32px);
       margin-left: -16px;
       overflow: hidden;
-      background: #F0A850;
-      color: #090603;
-    }
-
-    .homepage .home-instruments-promo-title {
-      color: #090603;
+      background: #9B471D;
+      color: #fff;
     }
 
     .hero-stage-bg {
@@ -145,6 +141,7 @@
       display: block;
       width: clamp(230px, 23vw, 400px);
       height: auto;
+      filter: brightness(0) invert(1);
     }
 
     .hero-transition {
@@ -189,30 +186,47 @@
       gap: clamp(22px, 3.2vw, 40px);
     }
 
-    .home-quote {
-      margin: 0;
-      width: 100%;
-      max-width: 540px;
-      color: var(--text);
-      font-size: clamp(1.55rem, 2.65vw, 2.55rem);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -.035em;
-      text-transform: uppercase;
-      overflow-wrap: anywhere;
+    .homepage .home-intro-quotes {
+      --quote-accent: #8A3B24;
+      container-type: inline-size;
+      padding: clamp(16px, 2.4vw, 32px);
+      border-inline-start: 2px solid #C6743B;
+      border-radius: 0 18px 18px 0;
+      background: linear-gradient(110deg, #EBCBA8, #F0E1CE);
     }
 
-    .home-quote em {
+    .dark-theme.homepage .home-intro-quotes {
+      --quote-accent: #F0A850;
+      border-inline-start-color: #F0A850;
+      background: linear-gradient(110deg, #2C1A10, #150D07);
+    }
+
+    .home-intro-quotes .home-standalone-quote {
+      border-block-start: 1px solid color-mix(in srgb, var(--quote-accent) 32%, transparent);
+      padding-block-start: clamp(14px, 1.65vw, 22px);
+    }
+
+    .homepage .home-intro-quotes .home-quote {
+      margin: 0;
+      max-width: none;
+      color: var(--text);
+      font-size: clamp(.88rem, 5.3cqi, 1.65rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -.025em;
+      text-wrap: pretty;
+    }
+
+    .homepage .home-intro-quotes .home-quote em {
       display: block;
+      margin-top: .24em;
+      color: var(--quote-accent);
       font-family: "Playfair Display", Georgia, serif;
+      font-size: 1em;
       font-style: italic;
       font-weight: 400;
-      line-height: 1.04;
-      letter-spacing: -.025em;
-    }
-
-    html[lang="en"] .home-quote {
-      font-size: clamp(1.42rem, 2.35vw, 2.28rem);
+      line-height: 1.2;
+      letter-spacing: inherit;
     }
 
     .home-intro-description {
@@ -631,12 +645,6 @@
         gap: 14px;
       }
 
-      .home-quote,
-      html[lang="en"] .home-quote {
-        max-width: none;
-        justify-self: start;
-        font-size: clamp(1.35rem, 6.4vw, 2rem);
-      }
 
       .home-intro-description {
         font-size: 1rem;
@@ -809,7 +817,7 @@
 </head>
 <body class="homepage">
   <div class="hero-stage">
-    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=apricot-flow-20261228-1" alt="" aria-hidden="true" />
+    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=copper-flow-20261229-1" alt="" aria-hidden="true" />
 
     <section class="hero" aria-labelledby="home-hero-title">
       <div class="hero-inner">
@@ -828,7 +836,7 @@
         </div>
 
         <div class="hero-logo-wrap">
-          <img class="hero-logo" src="elements/interalen%20logo%20b.svg" alt="Interal" />
+          <img class="hero-logo" src="elements/interalen%20logo%20white.svg" alt="Interal" />
         </div>
       </div>
     </section>
@@ -973,7 +981,7 @@
 
   <script src="./shared/copy-plain.js?v=homepage-fixes-20260724-2"></script>
   <script src="shared/loader-paint-fix.js?v=interal-loader-20260819-3"></script>
-  <script src="shared/ui.js?v=tools-cleanup-20260823-1" defer></script>
+  <script src="shared/ui.js?v=home-contrast-20261229-1" defer></script>
   <script>
     (function () {
       const dict = {
