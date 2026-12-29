@@ -589,7 +589,14 @@ body.menu-open .side-menu-overlay{opacity:1;pointer-events:auto}
 .menu-theme-icon{width:28px;height:28px;opacity:1;filter:none;}
 
 .menu-lang-icon-img{width:30px;height:30px;opacity:1}
-.menu-lang-modal{background:rgba(0,0,0,.45);z-index:calc(var(--z-page-modal) + 45)}
+/* Keep the dimming attached to the scrollable sidebar, outside the language overlay. */
+body.menu-modal-open .side-menu {
+  background-color: color-mix(in srgb, var(--sidebar-bg) 55%, #000);
+}
+body.menu-modal-open .side-menu > :where(.menu-title, .menu-divider, .menu-nav, .menu-preferences-row) {
+  opacity: .55;
+}
+.menu-lang-modal{background:transparent;z-index:calc(var(--z-page-modal) + 45)}
 .menu-lang-modal[hidden]{display:none}
 .menu-lang-modal-content{background:var(--bg);border-radius:22px;padding:16px;display:grid;gap:12px;min-width:min(320px,100%);width:min(100%,420px);max-height:calc(var(--visual-viewport-height, 100dvh) - var(--app-safe-top, 0px) - var(--app-safe-bottom, 0px) - 32px);overflow:hidden}
 .menu-lang-modal .menu-lang-btn{background:var(--surface-soft);color:var(--text);border-radius:16px;border:1px solid color-mix(in srgb,var(--text) 24%, transparent);display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:14px 16px;font-size:1rem}
