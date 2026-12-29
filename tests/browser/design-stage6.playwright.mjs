@@ -42,7 +42,7 @@ async function context(lang,theme,reducedMotion='reduce') {
   // No real API calls, including any external translation/AI and card creation.
   await c.route('**/*',async route=>{
     const u=new URL(route.request().url());
-    if (u.origin!==origin || route.request().method()!=='GET' || /\/api\//.test(u.pathname) || /frequency%20lists|search-index|family-index/i.test(u.pathname)) return route.abort();
+    if (u.origin!==origin || route.request().method()!=='GET' || /\/api\//.test(u.pathname) || (/\.(?:json|jsonl)(?:$)/i.test(u.pathname) && /frequency%20lists|search-index|family-index/i.test(u.pathname))) return route.abort();
     await route.continue();
   });
   return c;
@@ -85,7 +85,7 @@ try {
         if (forms[path]) await check(`${lang}/${theme}/${path} empty input`,async()=>{
           const [button,field]=forms[path];
           await page.locator(button).click();
-          await page.waitForFunction(id=>document.querySelector(id)?.getAttribute('aria-invalid')==='true',field);
+          await page.waitForFunction(id=>document.querySelector(id)?.getAttribute('aria-invalid')==='true',field,{timeout:10000});
           assert.equal(unexpectedDialogs.length,0);
           const f=page.locator(field);
           assert.ok((await f.getAttribute('aria-describedby'))?.includes(field.slice(1)+'-stage4-error'));
