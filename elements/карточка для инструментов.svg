@@ -10,40 +10,43 @@
 <clipPath id="cardSurfaceClip">
 <path d="M575 117C575 77.7878 543.212 46 504 46H114C74.7878 46 43 77.7878 43 117V306C43 345.212 74.7878 377 114 377H504C543.212 377 575 345.212 575 306V117Z"/>
 </clipPath>
-<linearGradient id="cardBase" x1="43" y1="377" x2="575" y2="46" gradientUnits="userSpaceOnUse">
-<stop stop-color="#C27515"/>
-<stop offset=".48" stop-color="#9D511E"/>
-<stop offset="1" stop-color="#9E3044"/>
+<linearGradient id="cardBase" x1="0%" y1="100%" x2="100%" y2="10%">
+  <stop stop-color="#FFD464"/>
+  <stop offset=".42" stop-color="#FF5E5E"/>
+  <stop offset=".74" stop-color="#E23C64"/>
+  <stop offset="1" stop-color="#B0183D"/>
 </linearGradient>
-<radialGradient id="cardApricotField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(204 158) rotate(-37) scale(395 155)">
-<stop stop-color="#E69857"/>
-<stop offset=".46" stop-color="#BF6137" stop-opacity=".94"/>
-<stop offset="1" stop-color="#BF6137" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="cardCoralField" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(575 297) rotate(-32) scale(323 248)">
-<stop stop-color="#9E2D4D"/>
-<stop offset=".5" stop-color="#B94050" stop-opacity=".92"/>
-<stop offset="1" stop-color="#B94050" stop-opacity="0"/>
-</radialGradient>
+    <radialGradient id="cardGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(194 274) rotate(23) scale(248 168)">
+      <stop offset="0" stop-color="#FCEDD8" stop-opacity="1"/>
+      <stop offset=".28" stop-color="#FFD464" stop-opacity="1"/>
+      <stop offset=".60" stop-color="#FFD464" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFD464" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cardCoral" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(481 154) rotate(-29) scale(295 150)">
+      <stop offset="0" stop-color="#B0183D" stop-opacity="1"/>
+      <stop offset=".39" stop-color="#E23C64" stop-opacity=".97"/>
+      <stop offset=".72" stop-color="#FF5E5E" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#FF5E5E" stop-opacity="0"/>
+    </radialGradient>
 <linearGradient id="cardTitleContrast">
-<stop offset=".35" stop-color="#411522" stop-opacity="0"/>
-<stop offset=".65" stop-color="#411522" stop-opacity=".38"/>
-<stop offset="1" stop-color="#411522" stop-opacity=".25"/>
+  <stop offset=".32" stop-color="#B0183D" stop-opacity="0"/>
+  <stop offset=".65" stop-color="#981534" stop-opacity=".73"/>
+  <stop offset="1" stop-color="#981534" stop-opacity=".49"/>
 </linearGradient>
 </defs>
 <g clip-path="url(#cardSurfaceClip)">
-<rect width="575" height="377" fill="url(#cardBase)"/>
-<g class="motion-field card-apricot-field">
-<animateTransform attributeName="transform" type="translate" values="20 -30;-55 30;80 65;20 -30" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="11s" repeatCount="indefinite"/>
-<rect x="-360" y="-280" width="1295" height="937" fill="url(#cardApricotField)"/>
-</g>
-<g class="motion-field card-coral-field">
-<animateTransform attributeName="transform" type="translate" values="40 -10;90 35;-38 60;40 -10" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="14s" repeatCount="indefinite"/>
-<rect x="-360" y="-280" width="1295" height="937" fill="url(#cardCoralField)"/>
-</g>
-<g class="static-field"><rect x="-360" y="-280" width="1295" height="937" fill="url(#cardApricotField)"/></g>
-<g class="static-field"><rect x="-360" y="-280" width="1295" height="937" fill="url(#cardCoralField)"/></g>
-<rect width="575" height="377" fill="url(#cardTitleContrast)"/>
+  <rect width="575" height="377" fill="url(#cardBase)"/>
+  <g class="motion-field">
+    <animateTransform attributeName="transform" type="translate" values="-48 24;140 32;-40 -90;-48 24" dur="7.4s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
+    <rect x="-200" y="-200" width="975" height="777" fill="url(#cardGold)"/>
+  </g>
+  <g class="static-field"><rect x="-200" y="-200" width="975" height="777" fill="url(#cardGold)"/></g>
+  <g class="motion-field">
+    <animateTransform attributeName="transform" type="translate" values="50 58;-90 -40;65 -67;50 58" dur="8.6s" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
+    <rect x="-200" y="-200" width="975" height="777" fill="url(#cardCoral)"/>
+  </g>
+  <g class="static-field"><rect x="-200" y="-200" width="975" height="777" fill="url(#cardCoral)"/></g>
+  <rect width="575" height="377" fill="url(#cardTitleContrast)"/>
 </g>
 <mask id="mask0_5_10" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="273" height="272">
 <path d="M136.5 0C211.887 0 273 60.8893 273 136C273 211.111 211.887 272 136.5 272C61.1131 272 0 211.111 0 136C0 60.8893 61.1131 0 136.5 0Z" fill="white"/>

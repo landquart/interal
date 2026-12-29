@@ -39,7 +39,7 @@
       width: calc(100% + 32px);
       margin-left: -16px;
       overflow: hidden;
-      background: linear-gradient(135deg, #99520D, #AF5535 52%, #8E2B41);
+      background: linear-gradient(122deg, #B0183D 12%, #E23C64 37%, #FF5E5E 61%, #FFD464 86%, #FCEDD8);
       color: #fff;
     }
 
@@ -90,7 +90,7 @@
     }
 
     .hero-title {
-      text-shadow: 0 2px 20px #41180D80;
+      text-shadow: 0 2px 18px #68102C90;
       margin: 0;
       display: grid;
       color: inherit;
@@ -142,7 +142,7 @@
       display: block;
       width: clamp(230px, 23vw, 400px);
       height: auto;
-      filter: brightness(0) invert(1);
+      filter: brightness(0) invert(1) drop-shadow(0 2px 10px #68102C70);
     }
 
     .hero-transition {
@@ -188,12 +188,18 @@
     }
 
     .homepage .home-intro-quotes {
-      --quote-accent: #893D27;
       container-type: inline-size;
+      padding: clamp(16px, 2.25vw, 30px);
+      border: 1px solid #fff6;
+      border-radius: 22px;
+      background: linear-gradient(140deg, #fff8, #fff2 75%);
+      box-shadow: inset 0 1px 0 #fff4;
     }
 
     .dark-theme.homepage .home-intro-quotes {
-      --quote-accent: #F0A850;
+      border-color: #F0E1CE24;
+      background: linear-gradient(140deg, #F0E1CE1F, #F0E1CE0A 75%);
+      box-shadow: inset 0 1px 0 #F0E1CE14;
     }
 
     .homepage .home-intro-quotes .home-quote {
@@ -216,10 +222,6 @@
       font-weight: 400;
       line-height: 1.2;
       letter-spacing: inherit;
-    }
-
-    .homepage .home-intro-quotes .home-standalone-quote em {
-      color: var(--quote-accent);
     }
 
     .home-intro-description {
@@ -810,7 +812,7 @@
 </head>
 <body class="homepage">
   <div class="hero-stage">
-    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=amber-coral-20261229-2" alt="" aria-hidden="true" />
+    <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=coral-wave-20261229-1" alt="" aria-hidden="true" />
 
     <section class="hero" aria-labelledby="home-hero-title">
       <div class="hero-inner">
@@ -842,13 +844,13 @@
     <section class="home-intro" aria-label="Описание Interal" data-i18n-aria-label="home.introAriaLabel">
       <div class="home-intro-quotes">
         <p class="home-quote">
-          <span data-i18n="home.introQuoteLead">НАЦИОНАЛЬНАЯ БЕСЕДА</span>
-          <em data-i18n="home.introQuoteAccent">НА НАЦИОНАЛЬНОМ ЯЗЫКЕ</em>
+          <span data-i18n="home.introQuoteLead">Национальная беседа</span>
+          <em data-i18n="home.introQuoteAccent">На национальном языке</em>
         </p>
 
         <p class="home-quote home-standalone-quote">
-          <span data-i18n="home.secondQuoteLead">МЕЖДУНАРОДНАЯ БЕСЕДА</span>
-          <em data-i18n="home.secondQuoteAccent">НА МЕЖДУНАРОДНОМ ЯЗЫКЕ</em>
+          <span data-i18n="home.secondQuoteLead">Международная беседа</span>
+          <em data-i18n="home.secondQuoteAccent">На международном языке</em>
         </p>
       </div>
 
@@ -974,7 +976,7 @@
 
   <script src="./shared/copy-plain.js?v=homepage-fixes-20260724-2"></script>
   <script src="shared/loader-paint-fix.js?v=interal-loader-20260819-3"></script>
-  <script src="shared/ui.js?v=amber-coral-20261229-3" defer></script>
+  <script src="shared/ui.js?v=coral-wave-20261229-1" defer></script>
   <script>
     (function () {
       const dict = {
@@ -985,14 +987,14 @@
           'home.heroAccentLine1': 'для международных',
           'home.heroAccentLine2': 'отношений',
           'home.introAriaLabel': 'Описание Interal',
-          'home.introQuoteLead': 'НАЦИОНАЛЬНАЯ БЕСЕДА',
-          'home.introQuoteAccent': 'НА НАЦИОНАЛЬНОМ ЯЗЫКЕ',
+          'home.introQuoteLead': 'Национальная беседа',
+          'home.introQuoteAccent': 'На национальном языке',
           'home.introDescription1': 'Interal (от International Auxiliari Lingua — «международный вспомогательный язык») — плановый язык-посредник, объединяющий в единой системе наиболее практичные элементы натурализма и схематизма.',
           'home.introDescription2': 'Его лексика, приставки и суффиксы отбираются прежде всего из английского, французского, испанского, греческого и латыни, в меньшей степени — из немецкого, итальянского, русского, датского и шведского, а также из международно известных слов китайского, арабского, хинди, санскрита и других языков. Гибкое словообразование позволяет получать узнаваемые слова разными способами.',
           'home.introDescription3': 'Interal ориентирован прежде всего на носителей индоевропейских языков как общий и нейтральный язык, но открыт для всех и может быть проще в изучении, чем этнические индоевропейские языки.',
           'home.introDescription4': 'Это не претензия на совершенный или принципиально новый проект, а научно обоснованная компиляция интерлингвистических идей, построенная на объективности, удобстве и практической проверке решений; она служит основой для дальнейшего развития языка, пересмотра неэффективных элементов и сохранения тех, которые действительно работают.',
-          'home.secondQuoteLead': 'МЕЖДУНАРОДНАЯ БЕСЕДА',
-          'home.secondQuoteAccent': 'НА МЕЖДУНАРОДНОМ ЯЗЫКЕ',
+          'home.secondQuoteLead': 'Международная беседа',
+          'home.secondQuoteAccent': 'На международном языке',
           'home.aboutTitle': 'Интераль — это...',
           'home.aboutCard1Title': 'Международная лексика',
           'home.aboutCard1Text': 'Основан на наиболее распространённых словах, знакомых любому образованному человеку',
@@ -1032,14 +1034,14 @@
           'home.heroAccentLine1': 'for international',
           'home.heroAccentLine2': 'relations',
           'home.introAriaLabel': 'Interal description',
-          'home.introQuoteLead': 'NATIONAL CONVERSATION',
-          'home.introQuoteAccent': 'IN A NATIONAL LANGUAGE',
+          'home.introQuoteLead': 'National conversation',
+          'home.introQuoteAccent': 'In a national language',
           'home.introDescription1': 'Interal, derived from International Auxiliari Lingua, meaning “international auxiliary language”, is a planned intermediary language that combines the most practical elements of naturalism and schematism within a unified system.',
           'home.introDescription2': 'Its vocabulary, prefixes, and suffixes are selected primarily from English, French, Spanish, Greek, and Latin; to a lesser extent from German, Italian, Russian, Danish, and Swedish; and also from internationally known words of Chinese, Arabic, Hindi, Sanskrit, and other origins. Its flexible word-formation system makes it possible to create recognisable words in different ways.',
           'home.introDescription3': 'Interal is intended primarily as a common and neutral language for speakers of Indo-European languages, but it is open to everyone and may be easier to learn than ethnic Indo-European languages.',
           'home.introDescription4': 'It does not claim to be a perfect or fundamentally new project, but rather a scientifically grounded synthesis of interlinguistic ideas based on objectivity, usability, and practical evaluation of linguistic decisions. This provides a foundation for the language’s further development, the revision of ineffective elements, and the preservation of those that genuinely work.',
-          'home.secondQuoteLead': 'INTERNATIONAL CONVERSATION',
-          'home.secondQuoteAccent': 'IN AN INTERNATIONAL LANGUAGE',
+          'home.secondQuoteLead': 'International conversation',
+          'home.secondQuoteAccent': 'In an international language',
           'home.aboutTitle': 'Interal is...',
           'home.aboutCard1Title': 'International vocabulary',
           'home.aboutCard1Text': 'Based on the most widespread words familiar to any educated person',
