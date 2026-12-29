@@ -16,11 +16,11 @@
   <title>Инструменты</title>
   <meta name="description" content="Инструменты Interal для анализа и отбора лексики: индоевропейские и ассоциативные слова, интернационализмы, аффиксы и другие категории.">
   <link rel="canonical" href="https://interal.vercel.app/instrumentes/">
-  <link rel="stylesheet" href="../shared/ui.css?v=interal-ui-20260820-2">
+  <link rel="stylesheet" href="../shared/ui.css?v=navigation-localization-20261229-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" data-interal-instrumentes-css href="../shared/instrumentes.css?v=typography-20261228-1">
+  <link rel="stylesheet" data-interal-instrumentes-css href="../shared/instrumentes.css?v=navigation-localization-20261229-1">
   <style>
     .instrument-card-background[src*="card-3-yellow-topographic"] {
       filter: brightness(0.68) saturate(1.79) hue-rotate(-12deg);
@@ -86,10 +86,10 @@
   </script>
   <main class="instrumentes-shell">
     <header class="instrumentes-hero">
-      <h1 class="instrumentes-title" data-instruments-text="instruments">Инструменты</h1>
+      <h1 id="instrumentes-title" class="instrumentes-title" data-instruments-text="instruments">Инструменты</h1>
     </header>
 
-    <section class="instrumentes-section" aria-label="Инструменты">
+    <section class="instrumentes-section" aria-labelledby="instrumentes-title">
       <div class="instrumentes-contribution" data-instruments-html="contribution"></div>
 
       <section class="instrumentes-lexeme-goal" data-lexeme-goal data-goal="1000" aria-labelledby="instrumentes-lexeme-goal-title">
@@ -122,43 +122,43 @@
           <a class="instrument-card" href="../indoeuropanvordes/">
             <img class="instrument-card-background" src="../elements/card-5-pink-topographic%201.svg?v=surface-theme-20260817-1" alt="" aria-hidden="true">
             <span class="instrument-art"><img class="instrument-icon" src="../elements/indoeuropan%20vordes.svg" alt="" aria-hidden="true"></span>
-            <span class="instrument-copy"><span class="instrument-name">Indoeuropan vordes</span><span class="instrument-description" data-instruments-text="indoeuropan">Общие индоевропейские слова</span></span>
+            <span class="instrument-copy"><span class="instrument-name" data-instruments-text="indoeuropan">Общие индоевропейские слова</span><span class="instrument-description" lang="art-x-interal">Indoeuropan vordes</span></span>
             <img class="instrument-link-arrow" src="../elements/Alt%20Arrow%20Up.svg" alt="" aria-hidden="true">
           </a>
           <a class="instrument-card" href="../associativvordes/">
             <img class="instrument-card-background" src="../elements/card-4-purple-topographic%201.svg?v=surface-theme-20260817-1" alt="" aria-hidden="true">
             <span class="instrument-art"><img class="instrument-icon" src="../elements/associativ%20vordes.svg" alt="" aria-hidden="true"></span>
-            <span class="instrument-copy"><span class="instrument-name">Associativ vordes</span><span class="instrument-description" data-instruments-text="associativ">Ассоциативные слова</span></span>
+            <span class="instrument-copy"><span class="instrument-name" data-instruments-text="associativ">Ассоциативные слова</span><span class="instrument-description" lang="art-x-interal">Associativ vordes</span></span>
             <img class="instrument-link-arrow" src="../elements/Alt%20Arrow%20Up.svg" alt="" aria-hidden="true">
           </a>
           <a class="instrument-card" href="../internationalismes/">
             <img class="instrument-card-background" src="../elements/card-3-yellow-topographic%201.svg?v=surface-theme-20260817-1" alt="" aria-hidden="true">
             <span class="instrument-art"><img class="instrument-icon" src="../elements/internationalismes.svg" alt="" aria-hidden="true"></span>
-            <span class="instrument-copy"><span class="instrument-name">Internationalismes</span><span class="instrument-description" data-instruments-text="internationalismes">Интернационализмы</span></span>
+            <span class="instrument-copy"><span class="instrument-name" data-instruments-text="internationalismes">Интернационализмы</span><span class="instrument-description" lang="art-x-interal">Internationalismes</span></span>
             <img class="instrument-link-arrow" src="../elements/Alt%20Arrow%20Up.svg" alt="" aria-hidden="true">
           </a>
           <a class="instrument-card" href="../vordesofcommunites/">
             <img class="instrument-card-background" src="../elements/card-2-blue-topographic%201.svg?v=surface-theme-20260817-1" alt="" aria-hidden="true">
             <span class="instrument-art"><img class="instrument-icon" src="../elements/vordesofcommunites.svg" alt="" aria-hidden="true"></span>
-            <span class="instrument-copy"><span class="instrument-name">Vordes of communités</span><span class="instrument-description" data-instruments-text="communities">Слова каких-либо сообществ</span></span>
+            <span class="instrument-copy"><span class="instrument-name" data-instruments-text="communities">Слова каких-либо сообществ</span><span class="instrument-description" lang="art-x-interal">Vordes ap communités</span></span>
             <img class="instrument-link-arrow" src="../elements/Alt%20Arrow%20Up.svg" alt="" aria-hidden="true">
           </a>
           <a class="instrument-card" href="../grammaticebrevivordes/">
             <img class="instrument-card-background" src="../elements/card-1-exact-bridge%201%282%29%201.svg?v=surface-theme-20260817-1" alt="" aria-hidden="true">
             <span class="instrument-art"><img class="instrument-icon" src="../elements/grammaticebrevivordes.svg" alt="" aria-hidden="true"></span>
-            <span class="instrument-copy"><span class="instrument-name">Grammatic e brevi vordes</span><span class="instrument-description" data-instruments-text="grammar">Грамматические и краткие единицы</span></span>
+            <span class="instrument-copy"><span class="instrument-name" data-instruments-text="grammar">Грамматические и краткие единицы</span><span class="instrument-description" lang="art-x-interal">Grammatic e brevi vordes</span></span>
             <img class="instrument-link-arrow" src="../elements/Alt%20Arrow%20Up.svg" alt="" aria-hidden="true">
           </a>
           <a class="instrument-card" href="../altervordes/">
             <img class="instrument-card-background" src="../elements/card-1-exact-bridge%201.svg?v=surface-theme-20260817-1" alt="" aria-hidden="true">
             <span class="instrument-art"><img class="instrument-icon" src="../elements/altervordes.svg" alt="" aria-hidden="true"></span>
-            <span class="instrument-copy"><span class="instrument-name">Alter vordes</span><span class="instrument-description" data-instruments-text="altervordes">Иные слова</span></span>
+            <span class="instrument-copy"><span class="instrument-name" data-instruments-text="altervordes">Иные слова</span><span class="instrument-description" lang="art-x-interal">Alter vordes</span></span>
             <img class="instrument-link-arrow" src="../elements/Alt%20Arrow%20Up.svg" alt="" aria-hidden="true">
           </a>
           <a class="instrument-card" href="../affixes/">
             <img class="instrument-card-background" src="../elements/card-6-coral-topographic%281%29%201.svg?v=surface-theme-20260817-1" alt="" aria-hidden="true">
             <span class="instrument-art"><img class="instrument-icon" src="../elements/affixes.svg" alt="" aria-hidden="true"></span>
-            <span class="instrument-copy"><span class="instrument-name">Affixes</span><span class="instrument-description" data-instruments-text="affixes">Аффиксы</span></span>
+            <span class="instrument-copy"><span class="instrument-name" data-instruments-text="affixes">Аффиксы</span><span class="instrument-description" lang="art-x-interal">Affixes</span></span>
             <img class="instrument-link-arrow" src="../elements/Alt%20Arrow%20Up.svg" alt="" aria-hidden="true">
           </a>
         </div>
@@ -171,6 +171,6 @@
   <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
   <script src="../shared/instrumentes-carousel.js?v=carousel-edge-20260819-1" defer></script>
   <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="../shared/ui.js?v=interal-ui-20260820-2" defer></script>
+  <script src="../shared/ui.js?v=navigation-localization-20261229-1" defer></script>
 </body>
 </html>

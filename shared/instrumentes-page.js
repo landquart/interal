@@ -8,7 +8,7 @@
 
   const text = {
     ru: {
-      instruments: 'Инструменты', registry: 'Реестр',
+      instruments: 'Инструменты', registry: 'Реестр лексических карточек',
       promo: 'Внеси вклад в Интераль всего в пару кликов!', try: 'Попробовать',
       lexemeGoalTitle: 'Наша первая цель — зафиксировать 1000 лексем!',
       lexemeGoalLoading: 'Загрузка данных реестра',
@@ -34,7 +34,7 @@
       `
     },
     en: {
-      instruments: 'Instruments', registry: 'Registry',
+      instruments: 'Tools', registry: 'Registry of lexical cards',
       promo: 'Contribute to Interal in just a couple of clicks!', try: 'Try it',
       lexemeGoalTitle: 'Our first goal is to register 1,000 lexemes!',
       lexemeGoalLoading: 'Loading registry data',
@@ -42,7 +42,7 @@
       lexemeGoalAria: (count, goal) => `${count} of ${goal} lexemes`,
       indoeuropan: 'Indo-European words', associativ: 'Associative words',
       internationalismes: 'Internationalisms', communities: 'Words of communities',
-      grammar: 'Grammatic and brief words', altervordes: 'Other words',
+      grammar: 'Grammatical and short words', altervordes: 'Other words',
       affixes: 'Affixes',
       registre: 'Registry of lexical cards',
       contribution: `

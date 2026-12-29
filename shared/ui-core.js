@@ -14,6 +14,7 @@
   const canCopyPageState = /\/(indoeuropanvordes|associativvordes|internationalismes|vordesofcommunites|grammaticebrevivordes|altervordes|affixes)\//.test(window.location.pathname);
 
   const pageNavItems = {
+    instruments: { path: 'instrumentes/', icon: '', labelKey: 'instrumentsLabel', group: 'directory' },
     indoeuropanvordes: {
       path: 'indoeuropanvordes/',
       icon: 'elements/indoeuropan%20vordes.svg',
@@ -117,6 +118,7 @@
     if (path.includes('/grammaticebrevivordes/')) return 'grammar';
     if (path.includes('/altervordes/')) return 'altervordes';
     if (path.includes('/affixes/')) return 'affixes';
+    if (path.includes('/instrumentes/')) return 'instruments';
     if (path.includes('/registre/')) return 'registry';
     if (path.includes('/logotypenomine/')) return 'logoName';
     return '';
@@ -136,16 +138,18 @@
       close: 'Закрыть',
       langLabel: 'Язык',
       langChoose: 'Выбрать язык',
-      navSimilarita: 'Indoeuropan vordes',
-      navAssociativ: 'Associativ vordes',
-      navRegistry: 'Registre of lexical cartes',
-      navInternationalismes: 'Internationalismes',
-      navCommunities: 'Vordes of communités',
-      navGrammar: 'Grammatic e brevi vordes',
-      navAltervordes: 'Alter vordes',
-      navAffixes: 'Affixes',
+      navSimilarita: 'Общие индоевропейские слова',
+      navAssociativ: 'Ассоциативные слова',
+      navRegistry: 'Реестр лексических карточек',
+      navInternationalismes: 'Интернационализмы',
+      navCommunities: 'Слова каких-либо сообществ',
+      navGrammar: 'Грамматические и краткие единицы',
+      navAltervordes: 'Иные слова',
+      navAffixes: 'Аффиксы',
       navLogoName: 'Логотип и название',
       instrumentsLabel: 'Инструменты',
+      showInstruments: 'Показать страницы инструментов',
+      hideInstruments: 'Скрыть страницы инструментов',
       navAriaLabel: 'Разделы сайта',
       ru: 'Русский',
       en: 'English',
@@ -172,16 +176,18 @@
       close: 'Close',
       langLabel: 'Language',
       langChoose: 'Choose language',
-      navSimilarita: 'Indoeuropan vordes',
-      navAssociativ: 'Associativ vordes',
-      navRegistry: 'Registre of lexical cartes',
-      navInternationalismes: 'Internationalismes',
-      navCommunities: 'Vordes of communités',
-      navGrammar: 'Grammatic e brevi vordes',
-      navAltervordes: 'Alter vordes',
+      navSimilarita: 'Indo-European words',
+      navAssociativ: 'Associative words',
+      navRegistry: 'Registry of lexical cards',
+      navInternationalismes: 'Internationalisms',
+      navCommunities: 'Words of communities',
+      navGrammar: 'Grammatical and short words',
+      navAltervordes: 'Other words',
       navAffixes: 'Affixes',
       navLogoName: 'Logo and name',
-      instrumentsLabel: 'Instruments',
+      instrumentsLabel: 'Tools',
+      showInstruments: 'Show tool pages',
+      hideInstruments: 'Hide tool pages',
       navAriaLabel: 'Site sections',
       ru: 'Русский',
       en: 'English',
@@ -197,7 +203,7 @@
     }
   };
 
-  const topNav = document.createElement('div');
+  const topNav = document.createElement('nav');
   topNav.className = 'top-nav';
 
   const menuButton = document.createElement('button');
@@ -239,13 +245,14 @@
   desktopControls.className = 'top-desktop-controls';
   desktopControls.innerHTML = `
     <div class="top-desktop-dropdown" data-instruments-menu>
-      <button class="top-desktop-link top-desktop-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
-        <span class="top-desktop-link-main" data-instruments-label></span>
-      </button>
-      <div class="top-desktop-dropdown-menu" role="menu">
+      <a class="top-desktop-link" href="${joinUrl(pageNavItems.instruments.path)}" data-nav="instruments">
+        <span class="top-desktop-link-main"></span>
+      </a>
+      <button class="top-desktop-dropdown-trigger instrument-disclosure" type="button" aria-expanded="false" aria-controls="interal-desktop-instrument-pages"></button>
+      <div class="top-desktop-dropdown-menu" id="interal-desktop-instrument-pages" hidden>
         ${instrumentNavKeys.map((key) => {
           const item = pageNavItems[key];
-          return `<a class="top-desktop-dropdown-link" href="${joinUrl(item.path)}" data-nav="${key}" role="menuitem">${navIconHtml(item, 'top-desktop-dropdown-icon')}<span class="top-desktop-link-main"></span></a>`;
+          return `<a class="top-desktop-dropdown-link" href="${joinUrl(item.path)}" data-nav="${key}">${navIconHtml(item, 'top-desktop-dropdown-icon')}<span class="top-desktop-link-main"></span></a>`;
         }).join('')}
       </div>
     </div>
@@ -280,21 +287,27 @@
   menuBackdrop.className = 'side-menu-backdrop';
   menuBackdrop.setAttribute('aria-hidden', 'true');
 
+  const menuShell = document.createElement('div');
+  menuShell.className = 'side-menu-shell';
+
   const menu = document.createElement('aside');
   menu.className = 'side-menu';
   menu.id = 'interal-side-menu';
   menu.inert = true;
-  menu.setAttribute('role', 'dialog');
-  menu.setAttribute('aria-modal', 'true');
   menu.innerHTML = `
     <div class="side-menu-scroll">
       <nav class="menu-nav" aria-label="Site sections">
         <div class="menu-nav-section" data-menu-section="instruments">
-          <div class="menu-nav-heading"></div>
-          ${instrumentNavKeys.map((key) => {
-            const item = pageNavItems[key];
-            return `<a class="menu-nav-link" href="${joinUrl(item.path)}" data-nav="${key}">${navIconHtml(item, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>`;
-          }).join('')}
+          <div class="menu-instruments-row">
+            <a class="menu-nav-link menu-instruments-page-link" href="${joinUrl(pageNavItems.instruments.path)}" data-nav="instruments"><span class="menu-nav-main"></span></a>
+            <button class="menu-instruments-toggle instrument-disclosure" type="button" aria-expanded="false" aria-controls="interal-instrument-pages"></button>
+          </div>
+          <div class="menu-instruments-list" id="interal-instrument-pages" hidden>
+            ${instrumentNavKeys.map((key) => {
+              const item = pageNavItems[key];
+              return `<a class="menu-nav-link" href="${joinUrl(item.path)}" data-nav="${key}">${navIconHtml(item, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>`;
+            }).join('')}
+          </div>
         </div>
         <a class="menu-nav-link" href="${joinUrl(pageNavItems.registry.path)}" data-nav="registry">${navIconHtml(pageNavItems.registry, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>
         <a class="menu-nav-link" href="${joinUrl(pageNavItems.logoName.path)}" data-nav="logoName">${navIconHtml(pageNavItems.logoName, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>
@@ -329,6 +342,21 @@
 
 
   const menuScroll = menu.querySelector('.side-menu-scroll');
+  const desktopInstrumentMenu = desktopControls.querySelector('[data-instruments-menu]');
+  const desktopInstrumentToggle = desktopInstrumentMenu.querySelector('.instrument-disclosure');
+  const sideInstrumentToggle = menu.querySelector('.instrument-disclosure');
+  const instrumentToggles = [desktopInstrumentToggle, sideInstrumentToggle];
+
+  function updateInstrumentToggle(button, expanded) {
+    const labels = i18n[getLang()];
+    button.setAttribute('aria-expanded', String(expanded));
+    button.setAttribute('aria-label', expanded ? labels.hideInstruments : labels.showInstruments);
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
+  }
+
+  function isInstrumentListOpen(button) {
+    return button.getAttribute('aria-expanded') === 'true';
+  }
 
   function currentLang() {
     return localStorage.getItem('interal.lang') === 'en' ? 'en' : 'ru';
@@ -342,8 +370,15 @@
     const expanded = document.body.classList.contains('menu-open');
     const labels = i18n[currentLang()];
     menu.inert = !expanded;
-    if (expanded && menuButton.parentNode !== menuScroll) menuScroll.prepend(menuButton);
-    if (!expanded && menuButton.parentNode !== topNavWindow) topNavWindow.prepend(menuButton);
+    topNav.inert = expanded;
+    menuButton.inert = document.body.classList.contains('menu-modal-open');
+    if (expanded) {
+      menuShell.setAttribute('role', 'dialog');
+      menuShell.setAttribute('aria-modal', 'true');
+    } else {
+      menuShell.removeAttribute('role');
+      menuShell.removeAttribute('aria-modal');
+    }
     menuButton.setAttribute('aria-expanded', String(expanded));
     menuButton.setAttribute('aria-label', expanded ? labels.closeMenu : labels.openMenu);
   }
@@ -384,7 +419,10 @@
   }
 
   function openMenu(focusToggle = false) {
-    if (!document.body.classList.contains('menu-open')) lockPageScroll();
+    if (!document.body.classList.contains('menu-open')) {
+      lockPageScroll();
+      updateInstrumentToggle(desktopInstrumentToggle, false);
+    }
     document.body.classList.add('menu-open');
     syncMenuButtonState();
     menuScroll.scrollTop = 0;
@@ -457,7 +495,7 @@
   }
 
   function applyAdaptiveTextContrast() {
-    const targets = document.querySelectorAll('.menu-nav-link, .menu-copy-btn, .top-desktop-link, .top-desktop-dropdown-link, .menu-lang-modal .menu-lang-btn');
+    const targets = document.querySelectorAll('.menu-nav-link, .menu-copy-btn, .top-desktop-link, .top-desktop-dropdown-link, .instrument-disclosure, .menu-lang-modal .menu-lang-btn');
     targets.forEach((el) => {
       const bg = getComputedStyle(el).backgroundColor;
       const color = getContrastColorForBackground(bg);
@@ -578,7 +616,8 @@
     const t = i18n[nextLang];
     syncMenuButtonState();
     backToTopButton.setAttribute('aria-label', t.backToTop);
-    menu.setAttribute('aria-label', t.navAriaLabel);
+    topNav.setAttribute('aria-label', t.navAriaLabel);
+    menuShell.setAttribute('aria-label', t.navAriaLabel);
     const siteNav = menu.querySelector('.menu-nav');
     if (siteNav) siteNav.setAttribute('aria-label', t.navAriaLabel);
 
@@ -588,12 +627,12 @@
       const main = link.querySelector('.menu-nav-main, .top-desktop-link-main');
       if (main) main.textContent = label;
     });
-    const menuHeading = menu.querySelector('.menu-nav-heading');
-    if (menuHeading) menuHeading.textContent = t.instrumentsLabel;
-    const instrumentsLabel = desktopControls.querySelector('[data-instruments-label]');
-    if (instrumentsLabel) instrumentsLabel.textContent = t.instrumentsLabel;
-    const instrumentsTrigger = desktopControls.querySelector('.top-desktop-dropdown-trigger');
-    if (instrumentsTrigger) instrumentsTrigger.setAttribute('aria-label', t.instrumentsLabel);
+    instrumentToggles.forEach((button) => updateInstrumentToggle(button, isInstrumentListOpen(button)));
+    document.querySelectorAll('[data-interal-page-title]').forEach((heading) => {
+      const label = t[heading.dataset.interalPageTitle];
+      heading.textContent = label;
+      document.title = label;
+    });
     desktopControls.querySelectorAll('[data-nav]').forEach((link) => {
       const main = link.querySelector('.top-desktop-link-main');
       if (main) main.textContent = labels[link.dataset.nav] || '';
@@ -602,6 +641,7 @@
     if (currentMobileNav && labels[currentMobileNav]) {
       mobileCurrentPageLink.setAttribute('aria-label', labels[currentMobileNav]);
       mobileCurrentPageLink.setAttribute('title', labels[currentMobileNav]);
+      if (mobileCurrentPageLink.classList.contains('top-current-page-link--text')) mobileCurrentPageLink.dataset.label = labels[currentMobileNav];
     }
 
     menu.querySelectorAll('.menu-lang-btn[data-lang]').forEach((btn) => {
@@ -834,7 +874,8 @@
     });
 
     const currentItem = currentNav ? pageNavItems[currentNav] : null;
-    const hideMobileCurrentPageLink = !currentItem || currentNav === 'logoName';
+    const hideMobileCurrentPageLink = !currentItem || currentNav === 'logoName' || currentNav === 'instruments';
+    updateInstrumentToggle(sideInstrumentToggle, currentItem?.group === 'instruments');
     mobileCurrentPageLink.hidden = hideMobileCurrentPageLink;
     if (currentItem) {
       const t = i18n[getLang()];
@@ -855,12 +896,15 @@
 
   const topNavWindow = document.createElement('div');
   topNavWindow.className = 'top-nav-window';
-  topNavWindow.append(menuButton, brandLink, desktopControls, mobileCurrentPageLink);
+  const buttonSpace = document.createElement('div');
+  buttonSpace.className = 'top-menu-space';
+  buttonSpace.setAttribute('aria-hidden', 'true');
+  topNavWindow.append(buttonSpace, brandLink, desktopControls, mobileCurrentPageLink);
 
   document.body.classList.add('has-global-menu');
   topNav.append(topNavWindow);
-  document.body.prepend(menuEdge, menuBackdrop, menu);
-  document.body.prepend(topNav);
+  menuShell.append(menuButton, menu);
+  document.body.prepend(menuEdge, menuBackdrop, menuShell, topNav);
   document.body.append(backToTopButton);
 
 
@@ -910,7 +954,7 @@
   }
 
   document.addEventListener('mouseover', (event) => {
-    const target = event.target.closest?.('.menu-nav-link, .menu-copy-btn, .top-desktop-link, .top-desktop-dropdown-link, .menu-lang-modal .menu-lang-btn');
+    const target = event.target.closest?.('.menu-nav-link, .menu-copy-btn, .top-desktop-link, .top-desktop-dropdown-link, .instrument-disclosure, .menu-lang-modal .menu-lang-btn');
     if (target) requestAnimationFrame(applyAdaptiveTextContrast);
   });
 
@@ -920,16 +964,24 @@
   // Shared page-state restore is intentionally disabled: reset must not reapply URL/hash state.
 
 
-  const instrumentsMenu = desktopControls.querySelector('[data-instruments-menu]');
-  const instrumentsTrigger = desktopControls.querySelector('.top-desktop-dropdown-trigger');
-  if (instrumentsMenu && instrumentsTrigger) {
-    instrumentsMenu.addEventListener('mouseenter', () => instrumentsTrigger.setAttribute('aria-expanded', 'true'));
-    instrumentsMenu.addEventListener('mouseleave', () => instrumentsTrigger.setAttribute('aria-expanded', 'false'));
-    instrumentsMenu.addEventListener('focusin', () => instrumentsTrigger.setAttribute('aria-expanded', 'true'));
-    instrumentsMenu.addEventListener('focusout', (event) => {
-      if (!instrumentsMenu.contains(event.relatedTarget)) instrumentsTrigger.setAttribute('aria-expanded', 'false');
-    });
-  }
+  instrumentToggles.forEach((button) => {
+    button.addEventListener('click', () => updateInstrumentToggle(button, !isInstrumentListOpen(button)));
+  });
+
+  desktopInstrumentMenu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isInstrumentListOpen(desktopInstrumentToggle)) return;
+    event.preventDefault();
+    updateInstrumentToggle(desktopInstrumentToggle, false);
+    desktopInstrumentToggle.focus();
+  });
+  desktopInstrumentMenu.addEventListener('focusout', (event) => {
+    if (!desktopInstrumentMenu.contains(event.relatedTarget)) updateInstrumentToggle(desktopInstrumentToggle, false);
+  });
+  document.addEventListener('click', (event) => {
+    if (!desktopInstrumentMenu.contains(event.target) && isInstrumentListOpen(desktopInstrumentToggle)) {
+      updateInstrumentToggle(desktopInstrumentToggle, false);
+    }
+  });
 
   menuButton.addEventListener('click', function (event) {
     const keyboardActivation = event.detail === 0;
@@ -949,6 +1001,7 @@
     const scope = menuScroll.inert ? menu.querySelector('.menu-lang-modal') : menuScroll;
     const controls = Array.from(scope.querySelectorAll('a[href], button:not([disabled])'))
       .filter((element) => element.getClientRects().length);
+    if (!menuScroll.inert) controls.unshift(menuButton);
     const first = controls[0];
     const last = controls.at(-1);
     const active = document.activeElement;
@@ -981,8 +1034,6 @@
   });
 
 
-
-  window.addEventListener('resize', () => applyLanguage(getLang()));
 
   let menuSwipe = null;
   function resetMenuSwipe() {
@@ -1035,7 +1086,7 @@
     const isFlick = travel >= 52 && timeStamp - swipe.startTime < 250;
     const isSwipe = swipe.dragging || travel >= Math.abs(dy) * 1.65;
     if (isSwipe && (travel >= threshold || isFlick)) {
-      if (swipe.isOpen && !menuScroll.inert) closeMenu();
+      if (swipe.isOpen && !menuScroll.inert) closeMenu(menu.contains(document.activeElement));
       if (!swipe.isOpen && !hasBlockingOverlay()) openMenu();
     }
     resetMenuSwipe();
@@ -1075,8 +1126,9 @@
       resetMenuSwipe();
       return;
     }
+    if (menuSwipe.dragging && event.cancelable) event.preventDefault();
     finishMenuSwipe(end, end.identifier, event.timeStamp);
-  }, { passive: true });
+  }, { passive: false });
 
   menuScroll.addEventListener('touchcancel', resetMenuSwipe, { passive: true });
 

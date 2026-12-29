@@ -13,10 +13,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon%20interal%20contrast.svg?v=favicon-contrast-20260812-1" />
   <link rel="apple-touch-icon" sizes="512x512" href="../favicon/favicon%20interal%20512.png" />
-  <title>Registre of lexical cartes</title>
+  <title>Реестр лексических карточек</title>
   <meta name="description" content="Реестр лексических карточек Interal: просмотр и систематизация данных о словах, их происхождении, анализе и статусе в проекте языка.">
   <link rel="canonical" href="https://interal.vercel.app/registre/">
-  <link rel="stylesheet" href="../shared/ui.css?v=interal-ui-20260820-2" />
+  <link rel="stylesheet" href="../shared/ui.css?v=navigation-localization-20261229-1" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; }
@@ -179,7 +179,8 @@
     }
   </script>
   <main class="interal-page-shell interal-page-shell--wide registry-page">
-    <header class="interal-page-hero"><h1 class="interal-page-title registry-title" id="registry-title" data-i18n="title">Registre of lexical cartes</h1></header>
+    <header class="interal-page-hero"><h1 class="interal-page-title registry-title" id="registry-title" data-i18n="title">Реестр лексических карточек</h1>
+      <p class="interal-page-name" lang="art-x-interal">Registre ap lexical cartes</p></header>
     <section class="interal-panel registry-panel" data-i18n-attr="aria-label:filtersAria">
       <div class="registry-controls">
         <div class="field field--search">
@@ -261,12 +262,12 @@
 
   <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
   <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="../shared/ui.js?v=interal-ui-20260820-2" defer></script>
+  <script src="../shared/ui.js?v=navigation-localization-20261229-1" defer></script>
   <script>
     (function () {
       const TEXT_I18N = {
         ru: {
-          title: 'Registre of lexical cartes', filtersAria: 'Фильтры реестра',
+          title: 'Реестр лексических карточек', filtersAria: 'Фильтры реестра',
           searchLabel: 'Поиск', searchPlaceholder: 'Поиск по слову, переводу, ID, автору, группе...', typeLabel: 'Тип слова', allTypes: 'Все типы',
           posLabel: 'Часть речи', allParts: 'Все части речи', groupLabel: 'Языковая группа', allGroups: 'Все группы', authorLabel: 'Автор', authorPlaceholder: 'Автор',
           minPercentageLabel: 'Минимальный конечный процент', sortLabel: 'Сортировка', resetFilters: 'Сбросить', resetConfirm: 'Сбросить введённые данные? Это действие нельзя отменить.',
@@ -277,7 +278,7 @@
           noValue: '—', openJson: 'Открыть JSON', copyId: 'Скопировать ID', copyJson: 'Скопировать JSON-карточку', startDiscussion: 'Начать обсуждение', viewComments: (count) => `Смотреть комментарии (${count})`, discussionTitle: 'Обсуждение', fullJsonTitle: 'Полная JSON-карточка', close: 'Закрыть', jsonCopied: 'JSON-карточка скопирована', jsonCopyFailed: 'Не удалось скопировать JSON-карточку', idCopied: 'ID скопирован', idCopyFailed: 'Не удалось скопировать ID', jsonLoadFailed: 'Не удалось загрузить полную JSON-карточку.'
         },
         en: {
-          title: 'Registre of lexical cartes', filtersAria: 'Registry filters',
+          title: 'Registry of lexical cards', filtersAria: 'Registry filters',
           searchLabel: 'Search', searchPlaceholder: 'Search by word, translation, ID, author, group...', typeLabel: 'Word type', allTypes: 'All types',
           posLabel: 'Part of speech', allParts: 'All parts of speech', groupLabel: 'Language group', allGroups: 'All groups', authorLabel: 'Author', authorPlaceholder: 'Author',
           minPercentageLabel: 'Minimum final percentage', sortLabel: 'Sort', resetFilters: 'Reset', resetConfirm: 'Reset entered data? This action cannot be undone.',
@@ -288,7 +289,8 @@
           noValue: '—', openJson: 'Open JSON', copyId: 'Copy ID', copyJson: 'Copy JSON card', startDiscussion: 'Start discussion', viewComments: (count) => `View comments (${count})`, discussionTitle: 'Discussion', fullJsonTitle: 'Full JSON card', close: 'Close', jsonCopied: 'JSON card copied', jsonCopyFailed: 'Could not copy JSON card', idCopied: 'ID copied', idCopyFailed: 'Could not copy ID', jsonLoadFailed: 'Could not load the full JSON card.'
         }
       };
-      const TYPE_LABELS = { iv: 'indoeuropan vordes', av: 'associativ vordes', in: 'internationalismes', vc: 'vordes of communités', gv: 'grammatic vordes', al: 'alter vordes', af: 'affixes' };
+      const TYPE_LABELS = { ru: { iv: 'Общие индоевропейские слова', av: 'Ассоциативные слова', in: 'Интернационализмы', vc: 'Слова каких-либо сообществ', gv: 'Грамматические и краткие единицы', al: 'Иные слова', af: 'Аффиксы' }, en: { iv: 'Indo-European words', av: 'Associative words', in: 'Internationalisms', vc: 'Words of communities', gv: 'Grammatical and short words', al: 'Other words', af: 'Affixes' } };
+      const INTERAL_TYPE_LABELS = { iv: 'indoeuropan vordes', av: 'associativ vordes', in: 'internationalismes', vc: 'vordes ap communités', gv: 'grammatic vordes', al: 'alter vordes', af: 'affixes' };
       const TYPE_CODES = ['iv', 'av', 'in', 'vc', 'gv', 'al', 'af'];
       const LEGACY_TYPE_CODES = { iev: 'iv', gbv: 'gv', internationalism: 'in', community_word: 'vc', grammar_short_word: 'gv', affix: 'af' };
       const POS_VALUES = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'particle', 'numeral', 'other'];
@@ -350,7 +352,7 @@
       function normalize(value) { return String(value || '').toLowerCase().replace(/ё/g, 'е').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
       function normalizeTypeCode(value) { const code = String(value || '').trim(); return LEGACY_TYPE_CODES[code] || code; }
       function codeOf(card) { const explicit = normalizeTypeCode(card.vord_type_code || card.vord_type || card.type); if (TYPE_CODES.includes(explicit)) return explicit; const fromId = TYPE_CODES.find((code) => card.id && card.id.startsWith(`${code}_`)) || (card.id && card.id.startsWith('iev_') ? 'iv' : ''); return fromId; }
-      function typeLabel(card) { const code = codeOf(card); return code ? (TYPE_LABELS[code] || card.vord_type || '') : (card.vord_type || ''); }
+      function typeLabel(card) { const code = codeOf(card); return code ? (TYPE_LABELS[state.lang][code] || card.vord_type || '') : (card.vord_type || ''); }
       function posLabel(value) { return (POS_LABELS[state.lang] && POS_LABELS[state.lang][value]) || value || ''; }
       function groupLabel(value) { return (GROUP_LABELS[state.lang] && GROUP_LABELS[state.lang][value]) || value || ''; }
       function groupListLabel(values) { return Array.isArray(values) && values.length ? values.map(groupLabel).join(', ') : ''; }
@@ -425,7 +427,7 @@
         });
         els.search.placeholder = t('searchPlaceholder');
         els.author.placeholder = t('authorPlaceholder');
-        setOptions(els.type, [['', t('allTypes')], ...TYPE_CODES.map((code) => [code, TYPE_LABELS[code]])]);
+        setOptions(els.type, [['', t('allTypes')], ...TYPE_CODES.map((code) => [code, TYPE_LABELS[state.lang][code]])]);
         setOptions(els.pos, [['', t('allParts')], ...POS_VALUES.map((pos) => [pos, posLabel(pos)])]);
         const extraGroups = Array.from(new Set(state.cards.flatMap((card) => Array.isArray(card.supported_groups) ? card.supported_groups : []))).filter((group) => !BASE_GROUPS.includes(group)).sort((a, b) => a.localeCompare(b));
         setOptions(els.group, [['', t('allGroups')], ...BASE_GROUPS.map((group) => [group, groupLabel(group)]), ...extraGroups.map((group) => [group, groupLabel(group)])]);
@@ -443,7 +445,7 @@
         const query = normalize(filters.search);
         const author = normalize(filters.author);
         const minPi = filters.minPi === '' ? null : Number(filters.minPi);
-        const haystack = normalize(`${card.search_blob || ''} ${codeOf(card)} ${card.vord_type || ''} ${typeLabel(card)}`);
+        const haystack = normalize(`${card.search_blob || ''} ${codeOf(card)} ${card.vord_type || ''} ${typeLabel(card)} ${INTERAL_TYPE_LABELS[codeOf(card)] || ''}`);
         if (query && !haystack.includes(query)) return false;
         if (filters.type && codeOf(card) !== filters.type) return false;
         if (filters.pos && card.part_of_speech !== filters.pos) return false;
