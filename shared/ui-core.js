@@ -203,6 +203,7 @@
   const menuButton = document.createElement('button');
   menuButton.className = 'top-menu-btn';
   menuButton.type = 'button';
+  const menuButtonHome = document.createComment('Menu toggle position');
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.setAttribute('aria-controls', 'interal-side-menu');
 
@@ -280,11 +281,6 @@
   menu.setAttribute('aria-modal', 'true');
   menu.innerHTML = `
     <div class="side-menu-scroll">
-      <button class="top-menu-btn side-menu-close" type="button" aria-label="Close menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
-      </button>
       <nav class="menu-nav" aria-label="Site sections">
         <div class="menu-nav-section" data-menu-section="instruments">
           <div class="menu-nav-heading"></div>
@@ -326,7 +322,6 @@
 
 
   const menuScroll = menu.querySelector('.side-menu-scroll');
-  const menuCloseButton = menu.querySelector('.side-menu-close');
 
   function currentLang() {
     return localStorage.getItem('interal.lang') === 'en' ? 'en' : 'ru';
@@ -340,6 +335,8 @@
     const expanded = document.body.classList.contains('menu-open');
     const labels = i18n[currentLang()];
     menu.inert = !expanded;
+    if (expanded && menuButton.parentNode !== menuScroll) menuScroll.prepend(menuButton);
+    if (!expanded && menuButton.previousSibling !== menuButtonHome) menuButtonHome.after(menuButton);
     menuButton.setAttribute('aria-expanded', String(expanded));
     menuButton.setAttribute('aria-label', expanded ? labels.closeMenu : labels.openMenu);
   }
@@ -384,7 +381,7 @@
     document.body.classList.add('menu-open');
     syncMenuButtonState();
     menuScroll.scrollTop = 0;
-    menuCloseButton.focus({ preventScroll: true });
+    menuButton.focus({ preventScroll: true });
     scheduleScrollUiState();
   }
 
@@ -575,7 +572,6 @@
     syncMenuButtonState();
     backToTopButton.setAttribute('aria-label', t.backToTop);
     menu.setAttribute('aria-label', t.navAriaLabel);
-    menuCloseButton.setAttribute('aria-label', t.closeMenu);
     const siteNav = menu.querySelector('.menu-nav');
     if (siteNav) siteNav.setAttribute('aria-label', t.navAriaLabel);
 
@@ -852,7 +848,7 @@
 
   const topNavWindow = document.createElement('div');
   topNavWindow.className = 'top-nav-window';
-  topNavWindow.append(menuButton, brandLink, desktopControls, mobileCurrentPageLink);
+  topNavWindow.append(menuButtonHome, menuButton, brandLink, desktopControls, mobileCurrentPageLink);
 
   document.body.classList.add('has-global-menu');
   topNav.append(topNavWindow);
@@ -933,8 +929,6 @@
     else openMenu();
   });
 
-  menuCloseButton.addEventListener('click', closeMenu);
-
   document.addEventListener('keydown', function (event) {
     if (!document.body.classList.contains('menu-open')) return;
     if (event.key === 'Escape') {
@@ -982,31 +976,35 @@
 
   window.addEventListener('resize', () => applyLanguage(getLang()));
 
-  let touchStartX = null;
-  let touchStartY = null;
-  menu.addEventListener('touchstart', function (event) {
-    if (!document.body.classList.contains('menu-open')) return;
-    const t = event.touches[0];
-    touchStartX = t.clientX;
-    touchStartY = t.clientY;
-  }, { passive: true });
-
-  menu.addEventListener('touchmove', function (event) {
-    if (!document.body.classList.contains('menu-open') || touchStartX === null || touchStartY === null) return;
-    const t = event.touches[0];
-    const dx = t.clientX - touchStartX;
-    const dy = t.clientY - touchStartY;
-    if (Math.abs(dx) > 48 && dx < 0 && Math.abs(dx) > Math.abs(dy)) {
-      closeMenu();
-      touchStartX = null;
-      touchStartY = null;
+  let menuSwipe = null;
+  document.addEventListener('touchstart', (event) => {
+    menuSwipe = null;
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const isOpen = document.body.classList.contains('menu-open');
+    if (isOpen) {
+      if (!menuScroll.contains(event.target) || menuScroll.inert) return;
+    } else if (touch.clientX > 36 || hasBlockingOverlay()) {
+      return;
     }
+    if (event.target.closest?.('input, textarea, select, [contenteditable], .table-wrap, .instrumentes-track')) return;
+    menuSwipe = { touch, isOpen };
   }, { passive: true });
 
-  menu.addEventListener('touchend', function () {
-    touchStartX = null;
-    touchStartY = null;
+  document.addEventListener('touchend', (event) => {
+    const swipe = menuSwipe;
+    menuSwipe = null;
+    if (!swipe || event.touches.length) return;
+    const end = Array.from(event.changedTouches).find((touch) => touch.identifier === swipe.touch.identifier);
+    if (!end) return;
+    const dx = end.clientX - swipe.touch.clientX;
+    const dy = end.clientY - swipe.touch.clientY;
+    if (Math.abs(dx) < 52 || Math.abs(dx) < Math.abs(dy) * 1.65) return;
+    if (swipe.isOpen && dx < 0 && !menuScroll.inert) closeMenu();
+    if (!swipe.isOpen && dx > 0 && !hasBlockingOverlay()) openMenu();
   }, { passive: true });
+
+  document.addEventListener('touchcancel', () => { menuSwipe = null; }, { passive: true });
 
 
 function initCustomSelects(root = document) {
