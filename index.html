@@ -192,13 +192,17 @@
       padding: clamp(16px, 2.25vw, 30px);
       border: 1px solid #fff6;
       border-radius: 22px;
-      background: linear-gradient(140deg, #fff8, #fff2 75%);
+      background:
+        radial-gradient(ellipse at 86% 100%, #F0A85042, transparent 72%),
+        linear-gradient(140deg, #fff8, #fff2 75%);
       box-shadow: inset 0 1px 0 #fff4;
     }
 
     .dark-theme.homepage .home-intro-quotes {
       border-color: #F0E1CE24;
-      background: linear-gradient(140deg, #F0E1CE1F, #F0E1CE0A 75%);
+      background:
+        radial-gradient(ellipse at 86% 100%, #F0A85030, transparent 72%),
+        linear-gradient(140deg, #F0E1CE1F, #F0E1CE0A 75%);
       box-shadow: inset 0 1px 0 #F0E1CE14;
     }
 
@@ -206,11 +210,12 @@
       margin: 0;
       max-width: none;
       color: var(--text);
-      font-size: clamp(1rem, 5.55cqi, 1.875rem);
+      font-size: clamp(1.075rem, 6cqi, 2rem);
       font-weight: 500;
       line-height: 1.18;
       letter-spacing: -.025em;
-      text-wrap: pretty;
+      text-align: center;
+      text-wrap: balance;
     }
 
     .homepage .home-intro-quotes .home-quote em {
@@ -492,7 +497,7 @@
 
     .home-footer {
       width: calc(100% + 32px);
-      margin: 4px -16px -16px;
+      margin: clamp(20px, 2.4vw, 32px) -16px -16px;
       padding: 18px max(18px, calc((100% - 1240px) / 2 + 18px));
       display: flex;
       flex-wrap: wrap;
