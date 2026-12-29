@@ -29,6 +29,22 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
     }
+    .registry-toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: end; gap: 12px; }
+    .registry-toolbar .registry-summary { margin: 0; align-self: center; }
+    .registry-filter-panel { padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+    .registry-filter-panel[hidden], .registry-active-filters[hidden], .registry-message[hidden] { display: none; }
+    .registry-active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .registry-chip { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; border-radius: var(--radius-pill); overflow-wrap: anywhere; max-width: 100%; text-align: start; }
+    .registry-card .card-translation { color: var(--text); font-size: 1.08rem; margin: 6px 0 0; overflow-wrap: anywhere; }
+    .card-details > summary { cursor: pointer; color: var(--text); font-weight: var(--type-weight-label); padding: 10px 0; }
+    .card-details > summary:focus-visible { outline: var(--focus-width) solid var(--focus-outline); outline-offset: var(--focus-offset); border-radius: var(--radius-sm); }
+    .card-details[open] .card-actions { margin-top: 12px; }
+    .registry-message .registry-btn { margin-top: 12px; display: block; }
+    @media (max-width: 640px) {
+      .registry-toolbar { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+      .registry-toolbar .field--search { grid-column: 1 / -1; }
+      .registry-toolbar .registry-summary { font-size: .9rem; }
+    }
     .registry-panel { padding: 18px; margin-bottom: 14px; display: grid; gap: 18px; }
     .registry-title { margin: 0 0 18px; color: var(--text); font-size: clamp(2rem, 4vw, 38px); line-height: 1.15; text-align: center; letter-spacing: -.02em; }
     .registry-controls { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; align-items: end; }
@@ -180,7 +196,7 @@
     <header class="interal-page-hero"><h1 class="interal-page-title registry-title" id="registry-title" data-i18n="title">Реестр лексических карточек</h1>
       <p class="interal-page-name" lang="art-x-interal">Registre ap lexical cartes</p></header>
     <section class="interal-panel registry-panel" data-i18n-attr="aria-label:filtersAria">
-      <div class="registry-controls">
+      <div class="registry-toolbar">
         <div class="field field--search">
           <label for="registry-search" data-i18n="searchLabel">Поиск</label>
           <div class="registry-search-wrap">
@@ -188,6 +204,12 @@
             <input id="registry-search" type="search" autocomplete="off" />
           </div>
         </div>
+        <p class="registry-summary" id="registry-summary" aria-live="polite"></p>
+        <button class="registry-btn" id="registry-filter-toggle" type="button" aria-expanded="false" aria-controls="registry-filter-panel" data-i18n="filtersButton">Фильтры</button>
+      </div>
+      <div class="registry-active-filters" id="registry-active-filters" hidden></div>
+      <div class="registry-filter-panel" id="registry-filter-panel" hidden>
+      <div class="registry-controls">
         <div class="field field--type">
           <label for="registry-type" data-i18n="typeLabel">Тип слова</label>
           <select class="js-custom-select" id="registry-type"></select>
@@ -216,9 +238,8 @@
           <button class="registry-btn" id="registry-reset" type="button" data-i18n="resetFilters">Сбросить</button>
         </div>
       </div>
+      </div>
     </section>
-
-    <p class="registry-summary" id="registry-summary" aria-live="polite"></p>
     <div class="registry-message" id="registry-message" hidden></div>
     <section class="registry-list" id="registry-list" aria-live="polite"></section>
   </main>
@@ -268,7 +289,7 @@
           title: 'Реестр лексических карточек', filtersAria: 'Фильтры реестра',
           searchLabel: 'Поиск', searchPlaceholder: 'Поиск по слову, переводу, ID, автору, группе...', typeLabel: 'Тип слова', allTypes: 'Все типы',
           posLabel: 'Часть речи', allParts: 'Все части речи', groupLabel: 'Языковая группа', allGroups: 'Все группы', authorLabel: 'Автор', authorPlaceholder: 'Автор',
-          minPercentageLabel: 'Минимальный конечный процент', sortLabel: 'Сортировка', resetFilters: 'Сбросить', resetConfirm: 'Сбросить введённые данные? Это действие нельзя отменить.',
+          minPercentageLabel: 'Минимальный конечный процент', sortLabel: 'Сортировка', resetFilters: 'Очистить фильтры', filtersButton: 'Фильтры', removeFilter: 'Снять фильтр', details: 'Подробности',
           sortWord: 'По слову', sortAccepted: 'Новые принятые', sortCreated: 'Новые созданные', sortPercentage: 'Конечный процент по убыванию',
           found: (shown, total) => `Найдено карточек: ${shown} из ${total}`, nothingFound: 'Ничего не найдено.', emptyRegistry: 'В реестре пока нет карточек.',
           loadError: 'Не удалось загрузить registry.json. Реестр пока недоступен или файл не найден.', invalidRegistry: 'registry.json имеет неверный формат.', registrySourceNote: 'Публичный реестр показывает только accepted-карточки из cards/registry.json. Новые карточки из форм сохраняются как pending и проходят процесс: pending → review → accepted → public registry.',
@@ -279,7 +300,7 @@
           title: 'Registry of lexical cards', filtersAria: 'Registry filters',
           searchLabel: 'Search', searchPlaceholder: 'Search by word, translation, ID, author, group...', typeLabel: 'Word type', allTypes: 'All types',
           posLabel: 'Part of speech', allParts: 'All parts of speech', groupLabel: 'Language group', allGroups: 'All groups', authorLabel: 'Author', authorPlaceholder: 'Author',
-          minPercentageLabel: 'Minimum final percentage', sortLabel: 'Sort', resetFilters: 'Reset', resetConfirm: 'Reset entered data? This action cannot be undone.',
+          minPercentageLabel: 'Minimum final percentage', sortLabel: 'Sort', resetFilters: 'Clear filters', filtersButton: 'Filters', removeFilter: 'Remove filter', details: 'Details',
           sortWord: 'By word', sortAccepted: 'New accepted first', sortCreated: 'New created first', sortPercentage: 'Final percentage descending',
           found: (shown, total) => `Cards found: ${shown} of ${total}`, nothingFound: 'Nothing found.', emptyRegistry: 'There are no cards in the registry yet.',
           loadError: 'Could not load registry.json. The registry is unavailable or the file was not found.', invalidRegistry: 'registry.json has an invalid format.', registrySourceNote: 'The public registry shows only accepted cards from cards/registry.json. New form submissions are saved as pending and follow: pending → review → accepted → public registry.',
@@ -322,7 +343,8 @@
         lastFocused: null,
         lastDiscussionFocused: null,
         messageKey: '',
-        filters: { ...DEFAULT_FILTERS }
+        filters: { ...DEFAULT_FILTERS },
+        openDetails: new Set()
       };
       const els = {
         search: document.getElementById('registry-search'),
@@ -333,6 +355,9 @@
         minPi: document.getElementById('registry-min-pi'),
         sort: document.getElementById('registry-sort'),
         reset: document.getElementById('registry-reset'),
+        filterToggle: document.getElementById('registry-filter-toggle'),
+        filterPanel: document.getElementById('registry-filter-panel'),
+        activeFilters: document.getElementById('registry-active-filters'),
         summary: document.getElementById('registry-summary'),
         message: document.getElementById('registry-message'),
         list: document.getElementById('registry-list'),
@@ -410,6 +435,7 @@
         els.sort.value = state.filters.sort || 'word';
 
         window.initCustomSelects?.(document.querySelector('.registry-controls'));
+        [els.type, els.pos, els.group, els.sort].forEach(select => window.refreshCustomSelect?.(select));
       }
       function resetFiltersState() {
         state.filters = { ...DEFAULT_FILTERS };
@@ -436,6 +462,39 @@
         els.sort.value = SORTS.some(([value]) => value === state.filters.sort) ? state.filters.sort : 'word';
 
         window.initCustomSelects?.(document.querySelector('.registry-controls'));
+      }
+      function clearFilters() {
+        resetFiltersState();
+        render();
+        els.search.focus();
+      }
+      function renderActiveFilters() {
+        const labels = [
+          ['search', 'searchLabel', state.filters.search],
+          ['type', 'typeLabel', TYPE_LABELS[state.lang][state.filters.type] || state.filters.type],
+          ['pos', 'posLabel', posLabel(state.filters.pos)],
+          ['group', 'groupLabel', groupLabel(state.filters.group)],
+          ['author', 'authorLabel', state.filters.author],
+          ['minPi', 'minPercentageLabel', state.filters.minPi],
+          ['sort', 'sortLabel', state.filters.sort !== DEFAULT_FILTERS.sort ? t(SORTS.find(([value]) => value === state.filters.sort)?.[1]) : '']
+        ].filter(([, , label]) => label !== '' && label != null);
+        const chips = labels.map(([key, title, label]) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'registry-btn registry-chip';
+          const summary = t(title) + ': ' + label;
+          button.textContent = summary + ' ×';
+          button.setAttribute('aria-label', t('removeFilter') + ': ' + summary);
+          button.addEventListener('click', () => {
+            state.filters[key] = DEFAULT_FILTERS[key];
+            applyFiltersToDom();
+            render();
+            els.filterToggle.focus();
+          });
+          return button;
+        });
+        els.activeFilters.replaceChildren(...chips);
+        els.activeFilters.hidden = !chips.length;
       }
       function cardMatches(card) {
         const filters = state.filters;
@@ -550,14 +609,11 @@
         const article = document.createElement('article'); article.className = `registry-card${card.accepted_at ? ' is-accepted' : ''}`;
         article.dataset.wordType = codeOf(card);
         const head = document.createElement('div'); head.className = 'card-head';
-        const titleWrap = document.createElement('div'); const title = document.createElement('h2'); title.className = 'card-word'; title.textContent = card.word || t('noValue'); const ipa = document.createElement('div'); ipa.className = 'card-ipa'; ipa.textContent = card.ipa ? `/${card.ipa}/` : t('noValue'); titleWrap.append(title, ipa);
+        const titleWrap = document.createElement('div'); const title = document.createElement('h2'); title.className = 'card-word'; title.textContent = card.word || t('noValue'); const ipa = document.createElement('div'); ipa.className = 'card-ipa'; ipa.textContent = card.ipa ? `/${card.ipa}/` : t('noValue'); const translation = document.createElement('p'); translation.className = 'card-translation'; translation.textContent = translationForSiteLanguage(card) || t('noValue'); titleWrap.append(title, ipa, translation);
         const tags = document.createElement('div'); tags.className = 'card-tags'; [typeLabel(card), posLabel(card.part_of_speech), formatFinalPercentage(card)].filter(Boolean).forEach((item, index) => { const tag = document.createElement('span'); tag.className = `card-tag${index === 0 ? ' card-tag--type' : ''}`; tag.textContent = item; tags.append(tag); });
         head.append(titleWrap, tags);
         const grid = document.createElement('div'); grid.className = 'card-grid';
-        grid.append(row(t('type'), typeLabel(card)), row(t('partOfSpeech'), posLabel(card.part_of_speech)), row(t('translation'), translationForSiteLanguage(card)));
-        const percentageCode = finalPercentageCode(card);
-        const percentageValue = finalPercentageValue(card);
-        if (percentageCode && percentageValue !== null) grid.append(row(percentageCode, `${formatNumber(percentageValue)}%`, 'pi'));
+        // Type, POS and percentage are already visible in the header tags; translation is next to the word.
         grid.append(row(t('groups'), groupListLabel(card.supported_groups)), row(t('author'), card.author), row(t('authorContact'), card.author_contact_url ? `${card.author_contact_type} — ${card.author_contact_url}` : ''), row(t('createdAt'), formatDate(card.created_at)), row(t('acceptedAt'), formatDate(card.accepted_at)), row(t('id'), card.id));
         const actions = document.createElement('div');
         actions.className = 'card-actions';
@@ -582,11 +638,19 @@
         discussion.addEventListener('click', () => openDiscussion(card, discussion));
 
         actions.append(open, copyId, discussion);
-        article.append(head, grid, actions);
+        const details = document.createElement('details');
+        details.className = 'card-details';
+        const summary = document.createElement('summary'); summary.textContent = t('details');
+        const key = card.id || card.detail_path || card.word;
+        details.open = state.openDetails.has(key);
+        details.addEventListener('toggle', () => { if (!details.isConnected) return; if (details.open) state.openDetails.add(key); else state.openDetails.delete(key); });
+        details.append(summary, grid, actions);
+        article.append(head, details);
         return article;
       }
       function render() {
         updateStaticI18n();
+        renderActiveFilters();
         if (!state.registry) {
           if (state.messageKey) {
             els.message.hidden = false;
@@ -600,7 +664,14 @@
         els.message.hidden = true; els.message.textContent = '';
         els.list.replaceChildren(...filtered.map(renderCard));
         if (!state.cards.length) { els.message.hidden = false; els.message.textContent = t('emptyRegistry'); }
-        else if (!filtered.length) { els.message.hidden = false; els.message.textContent = t('nothingFound'); }
+        else if (!filtered.length) {
+          els.message.hidden = false;
+          els.message.textContent = t('nothingFound');
+          const clear = document.createElement('button');
+          clear.type = 'button'; clear.className = 'registry-btn'; clear.textContent = t('resetFilters');
+          clear.addEventListener('click', clearFilters);
+          els.message.append(clear);
+        }
       }
       async function loadFullJson(card) {
         if (!card.detail_path) throw new Error('Missing detail_path');
@@ -665,21 +736,12 @@
           render();
         });
       });
-      els.reset.addEventListener('click', async () => {
-        const shouldReset = await (
-          window.InteralUI?.confirmReset?.({
-            title: state.lang === 'en' ? 'Reset?' : 'Сбросить?',
-            message: t('resetConfirm'),
-            confirmLabel: state.lang === 'en' ? 'Reset' : 'Сбросить',
-            cancelLabel: state.lang === 'en' ? 'Cancel' : 'Отмена'
-          })
-          ?? Promise.resolve(window.confirm(t('resetConfirm')))
-        );
-
-        if (!shouldReset) return;
-
-        resetFiltersState();
-        render();
+      els.reset.addEventListener('click', clearFilters);
+      els.filterToggle.addEventListener('click', () => {
+        const opening = els.filterPanel.hidden;
+        els.filterPanel.hidden = !opening;
+        els.filterToggle.setAttribute('aria-expanded', String(opening));
+        if (opening) window.initCustomSelects?.(els.filterPanel);
       });
       els.modalX.addEventListener('click', closeModal);
       els.modal.addEventListener('click', (event) => {
