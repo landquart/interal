@@ -151,9 +151,18 @@ try {
         await fixtureModal(page,'#json-modal');
         await panel(page,'.registry-modal-card',width);
         await assertContrast(page,'#json-modal-title');
-        await assertContrast(page,'#json-view');
-        await assertContrast(page,'#json-modal-x');
-        await assertContrast(page,'#modal-copy-json',3,'border');
+        for (const selector of ['#json-view', '#json-modal-x', '#modal-copy-json']) {
+          const control = page.locator(selector);
+          await assertContrast(page, selector);
+          assert.equal(await control.evaluate(el => getComputedStyle(el).borderTopColor),
+            'rgba(0, 0, 0, 0)', selector + ' has a visible resting border');
+        }
+        const copyButton = page.locator('#modal-copy-json');
+        await copyButton.focus();
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        assert.equal(await copyButton.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+        await assertContrast(page, '#modal-copy-json', 3, 'focus');
         await page.locator('#json-modal-x').click();
         await page.waitForFunction(()=>document.querySelector('#json-modal').getAttribute('aria-hidden')==='true');
         await fixtureModal(page,'#giscus-modal');
