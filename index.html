@@ -17,7 +17,7 @@
   <title>Interal</title>
   <meta name="description" content="Interal — международный вспомогательный язык с международной лексикой, регулярной грамматикой и прозрачным словообразованием.">
   <link rel="canonical" href="https://interal.vercel.app/">
-  <link rel="stylesheet" href="shared/ui.css?v=brown-press-20261229-1" />
+  <link rel="stylesheet" href="shared/ui.css?v=footer-ticker-20261229-1" />
   <link rel="stylesheet" data-interal-home-scroll-reveal-css="true" href="shared/home-scroll-reveal.css?v=20260818-3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -310,73 +310,13 @@
       padding: clamp(20px, 3vw, 30px);
       border-radius: var(--radius-lg);
       box-shadow: 0 10px 24px rgba(15, 23, 42, .08);
-      color: var(--about-card-ink, var(--about-card-text, #111827));
-      background: var(--about-card-gradient, var(--about-card-bg));
+      color: var(--about-card-text, var(--text));
+      background: var(--about-card-bg, var(--surface));
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(112px, .75fr);
       align-items: stretch;
       gap: clamp(14px, 1.8vw, 22px);
       overflow: hidden;
-    }
-
-    .home-about-card {
-      --about-card-ink: #211a26;
-      --about-card-gradient:
-        radial-gradient(ellipse at 18% 14%, var(--about-card-light), transparent 68%),
-        radial-gradient(ellipse at 88% 94%, var(--about-card-accent), transparent 71%),
-        var(--about-card-base);
-    }
-
-    .home-about-card[data-tone="lexicon"] {
-      --about-card-light: #fff1d2;
-      --about-card-base: #f5d4a9;
-      --about-card-accent: #ebb3b9;
-    }
-
-    .home-about-card[data-tone="grammar"] {
-      --about-card-light: #ffe4d7;
-      --about-card-base: #f5c5ce;
-      --about-card-accent: #dc9dbd;
-    }
-
-    .home-about-card[data-tone="derivation"] {
-      --about-card-light: #efddee;
-      --about-card-base: #c9c7e9;
-      --about-card-accent: #a4afdf;
-    }
-
-    .home-about-card[data-tone="methodology"] {
-      --about-card-light: #e5f1df;
-      --about-card-base: #b6d9cd;
-      --about-card-accent: #9abed9;
-    }
-
-    .dark-theme .home-about-card {
-      --about-card-ink: #fffaf7;
-    }
-
-    .dark-theme .home-about-card[data-tone="lexicon"] {
-      --about-card-light: #665052;
-      --about-card-base: #352b38;
-      --about-card-accent: #543c55;
-    }
-
-    .dark-theme .home-about-card[data-tone="grammar"] {
-      --about-card-light: #674656;
-      --about-card-base: #442c44;
-      --about-card-accent: #58394c;
-    }
-
-    .dark-theme .home-about-card[data-tone="derivation"] {
-      --about-card-light: #514968;
-      --about-card-base: #303553;
-      --about-card-accent: #3c5077;
-    }
-
-    .dark-theme .home-about-card[data-tone="methodology"] {
-      --about-card-light: #365959;
-      --about-card-base: #253f49;
-      --about-card-accent: #3f4c63;
     }
 
     .home-about-card-copy {
@@ -591,12 +531,7 @@
     .home-footer {
       width: calc(100% + 32px);
       margin: clamp(20px, 2.4vw, 32px) -16px -16px;
-      padding: 18px max(18px, calc((100% - 1240px) / 2 + 18px));
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      padding: 18px 0 10px;
       border-radius: var(--radius-lg) var(--radius-lg) 0 0;
       background: color-mix(in srgb, var(--bg) 92%, var(--text) 8%);
       border: 0;
@@ -611,10 +546,39 @@
 
     .home-footer-info {
       margin: 0;
+      padding-inline: max(18px, calc((100% - 1240px) / 2 + 18px));
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+    }
+
+    .home-footer-ticker {
+      --ticker-width: clamp(294px, 45vw, 630px);
+      margin-block-start: 22px;
+      height: calc(var(--ticker-width) * 157 / 983);
+      overflow: hidden;
+    }
+
+    .home-footer-ticker-track {
+      width: calc(100% + var(--ticker-width));
+      height: 100%;
+      background: url("elements/interal-footer-wordmark.svg") repeat-x left center / var(--ticker-width) 100%;
+      animation: footer-ticker 19s linear infinite;
+    }
+
+    body.dark-theme .home-footer-ticker-track { filter: invert(1); }
+
+    @keyframes footer-ticker {
+      to { transform: translateX(calc(-1 * var(--ticker-width))); }
+    }
+
+    @media (hover: hover) {
+      .home-footer-ticker:hover .home-footer-ticker-track { animation-play-state: paused; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-footer-ticker-track { animation: none; }
     }
 
     .home-footer a {
@@ -983,11 +947,14 @@
       <a href="https://www.figma.com/community/file/1166831539721848736" target="_blank" rel="noopener noreferrer">Solar Icons Set</a>
       <span>(</span><a href="https://t.me/Design480" target="_blank" rel="noopener noreferrer">480 Design</a><span>)</span>
     </p>
+    <div class="home-footer-ticker" aria-hidden="true">
+      <div class="home-footer-ticker-track"></div>
+    </div>
   </footer>
 
   <script src="./shared/copy-plain.js?v=homepage-fixes-20260724-2"></script>
   <script src="shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="shared/ui.js?v=brown-press-20261229-1" defer></script>
+  <script src="shared/ui.js?v=footer-ticker-20261229-1" defer></script>
   <script>
     (function () {
       const dict = {

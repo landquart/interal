@@ -735,8 +735,6 @@ body.menu-open .side-menu {
 }
 .menu-socials {
   --menu-social-icon-filter: brightness(0);
-  --menu-bot-background: #000;
-  --menu-bot-icon-filter: brightness(0) invert(1);
   display: flex;
   gap: 8px;
   margin-block-start: auto;
@@ -744,8 +742,6 @@ body.menu-open .side-menu {
 }
 body.dark-theme .menu-socials {
   --menu-social-icon-filter: brightness(0) invert(1);
-  --menu-bot-background: #fff;
-  --menu-bot-icon-filter: brightness(0);
 }
 .menu-social-link {
   display: grid;
@@ -754,11 +750,6 @@ body.dark-theme .menu-socials {
   height: 44px;
 }
 .menu-social-link img { filter: var(--menu-social-icon-filter); }
-.menu-social-link--bot {
-  border-radius: 50%;
-  background: var(--menu-bot-background);
-}
-.menu-social-link--bot img { filter: var(--menu-bot-icon-filter); }
 .menu-social-link:focus-visible {
   outline: 2px solid var(--focus-outline);
   outline-offset: 3px;

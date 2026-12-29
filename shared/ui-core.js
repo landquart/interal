@@ -336,7 +336,7 @@
         </button>
       </div>
       <div class="menu-socials" role="group" data-social-label="projectLinks">
-        <a class="menu-social-link menu-social-link--bot" href="https://t.me/interalen_bot" target="_blank" rel="noopener noreferrer" data-social-label="telegramBot">
+        <a class="menu-social-link" href="https://t.me/interalen_bot" target="_blank" rel="noopener noreferrer" data-social-label="telegramBot">
           <img src="${joinUrl('elements/telegram_bot_icon.svg')}?v=telegram-reference-20260724-2" alt="" width="24" height="24" />
         </a>
         <a class="menu-social-link" href="https://github.com/landquart/interal" target="_blank" rel="noopener noreferrer" data-social-label="githubRepository">
