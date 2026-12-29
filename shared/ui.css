@@ -48,7 +48,7 @@
   --select-trigger-bg: var(--surface-elevated);
   --select-trigger-text: var(--text);
   --select-trigger-border: var(--border-control);
-  --select-trigger-hover-bg: var(--surface-hover);
+  --select-trigger-hover-bg: var(--select-trigger-bg);
   --select-option-bg: var(--surface-elevated);
   --select-option-text: var(--text);
   --select-option-border: var(--border-subtle);
@@ -150,7 +150,7 @@ body.dark-theme {
   --select-trigger-bg: var(--surface-elevated);
   --select-trigger-text: var(--text);
   --select-trigger-border: var(--border-control);
-  --select-trigger-hover-bg: var(--surface-hover);
+  --select-trigger-hover-bg: var(--select-trigger-bg);
   --select-option-bg: var(--surface-elevated);
   --select-option-text: var(--text);
   --select-option-border: var(--border-subtle);
@@ -376,7 +376,7 @@ body.select-modal-open{overflow:hidden;position:fixed;top:var(--select-modal-scr
 .interal-modal-card{width:min(760px,100%);max-height:calc(100vh - 2 * var(--space-5));overflow:auto;border-radius:var(--radius-lg);background:var(--surface-elevated);color:var(--text);box-shadow:var(--shadow-md);padding:var(--space-5);}
 .interal-modal-header,.interal-modal-actions{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);}
 .interal-modal-actions{justify-content:flex-end;flex-wrap:wrap;margin-top:var(--space-4);}
-@media (hover: hover) and (pointer: fine){.interal-button:hover{transform:translateY(-1px);background:var(--surface-hover);}}
+@media (hover: hover) and (pointer: fine){.interal-button:hover{transform:translateY(-1px);}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto!important;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}.interal-button{transform:none!important;}}
 
 /* Shared tool layout system */
@@ -814,7 +814,7 @@ body.menu-modal-open .side-menu-scroll {
   -webkit-backdrop-filter: blur(24px) saturate(1.6);
 }
 .top-desktop-dropdown-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;color:var(--text);text-decoration:none;font-weight:600;background:transparent;border:1px solid transparent;transition:transform .18s ease,background-color .18s ease,border-color .18s ease;}
-.top-desktop-dropdown-link:hover{transform:translateY(-1px);background:var(--surface-hover);border-color:var(--border-subtle);}
+.top-desktop-dropdown-link:hover{transform:translateY(-1px);border-color:var(--border-subtle);}
 .top-desktop-dropdown-icon{width:22px;height:22px;object-fit:contain;filter:var(--menu-icon-filter, none);}
 
 .menu-nav-heading{padding:2px 12px 8px;color:var(--text-muted);font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
@@ -851,7 +851,7 @@ body.dark-theme .top-current-page-link:hover,body.dark-theme .menu-theme-toggle:
 .top-menu-btn:focus{outline:none;box-shadow:none}
 .top-menu-btn:focus-visible .top-menu-btn-icon{box-shadow:0 2px var(--focus-outline)}
 .menu-nav-link,.menu-copy-btn,.top-desktop-link,.top-desktop-dropdown-link{color:var(--text)}
-.menu-nav-link:hover,.menu-copy-btn:hover{background:var(--surface-hover);color:var(--text)}
+
 .menu-theme-toggle:hover,.menu-lang-trigger:hover{transform:translateY(-1px)}
 .menu-lang-trigger:hover .menu-lang-icon-img,.menu-copy-btn:hover .menu-copy-icon-link,.menu-copy-btn:focus-visible .menu-copy-icon-link{filter:var(--menu-icon-filter, none)}
 .menu-theme-toggle{-webkit-tap-highlight-color:transparent;}
@@ -973,7 +973,7 @@ body,
 .interal-btn--primary{background:var(--button-primary-bg);color:var(--button-primary-text);border:1px solid transparent;}
 .interal-btn--secondary{background:var(--button-secondary-bg);color:var(--button-secondary-text);border:1px solid var(--button-secondary-border);}
 .interal-btn--ghost{background:transparent;color:var(--text-muted);border:0;box-shadow:none;}
-.interal-btn--ghost:hover{color:var(--text);background:var(--surface-hover);}
+.interal-btn--ghost:hover{color:var(--text);}
 .card,.panel,.interal-card{background:var(--surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);}
 .panel{border-radius:var(--radius-lg);}
 a{color:var(--text);text-decoration:none;}

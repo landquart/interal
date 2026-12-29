@@ -17,7 +17,7 @@
   <title>Interal</title>
   <meta name="description" content="Interal — международный вспомогательный язык с международной лексикой, регулярной грамматикой и прозрачным словообразованием.">
   <link rel="canonical" href="https://interal.vercel.app/">
-  <link rel="stylesheet" href="shared/ui.css?v=menu-socials-20261229-1" />
+  <link rel="stylesheet" href="shared/ui.css?v=brown-press-20261229-1" />
   <link rel="stylesheet" data-interal-home-scroll-reveal-css="true" href="shared/home-scroll-reveal.css?v=20260818-3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -566,7 +566,6 @@
     }
 
     .tool-link:hover {
-      background: var(--surface-hover);
       border-color: var(--border-control);
       box-shadow: 0 10px 24px color-mix(in srgb, var(--text) 10%, transparent);
     }
@@ -787,6 +786,10 @@
       }
     }
 
+    @media (max-width: 600px) {
+      .hero-logo { width: clamp(116px, min(36vw, 25svh), 184px); }
+    }
+
     @media (max-width: 360px) {
       .hero-actions .interal-btn { flex-basis: 100%; }
 
@@ -796,6 +799,10 @@
       .hero-inner { gap: var(--space-3); }
       .hero-logo { width: clamp(70px, 18svh, 94px); }
       .hero-actions { margin-top: var(--space-4); }
+    }
+
+    @media (max-height: 560px) and (max-width: 600px) {
+      .hero-logo { width: clamp(86px, 22svh, 116px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -980,7 +987,7 @@
 
   <script src="./shared/copy-plain.js?v=homepage-fixes-20260724-2"></script>
   <script src="shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="shared/ui.js?v=menu-socials-20261229-1" defer></script>
+  <script src="shared/ui.js?v=brown-press-20261229-1" defer></script>
   <script>
     (function () {
       const dict = {

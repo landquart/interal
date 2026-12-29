@@ -165,7 +165,7 @@ body.dark-theme .instrumentes-lexeme-goal-percent{box-shadow:none}
 }
 
 .instrumentes-carousel-button[aria-disabled="true"] { opacity: .4; cursor: default; }
-.instrumentes-carousel-button:not([aria-disabled="true"]):hover { background: var(--surface-hover); }
+.instrumentes-carousel-button:not([aria-disabled="true"]):active { transform: scale(.96); }
 
 @media (max-width: 979px) {
   .instrument-card { flex-basis: 43%; }

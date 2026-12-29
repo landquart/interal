@@ -241,7 +241,7 @@
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.dataset.interalInstrumentesCss = 'true';
-    stylesheet.href = new URL('instrumentes.css?v=menu-lines-20261229-1', sharedRoot).href;
+    stylesheet.href = new URL('instrumentes.css?v=brown-press-20261229-1', sharedRoot).href;
     document.head.appendChild(stylesheet);
   }
 
