@@ -9,10 +9,16 @@ const registry = JSON.parse(await readFile('cards/registry.json', 'utf8'));
 
 const goalPosition = html.indexOf('data-lexeme-goal');
 const carouselPosition = html.indexOf('data-instrumentes-carousel');
+const guidePosition = html.indexOf('id="instrumentes-guide-title"');
 assert(goalPosition >= 0, 'instruments page contains the lexeme goal');
 assert(
-  carouselPosition > goalPosition,
-  'lexeme goal is placed before the instrument cards carousel'
+  carouselPosition >= 0 && carouselPosition < guidePosition && guidePosition < goalPosition,
+  'instrument cards appear before the category guide and lexeme goal'
+);
+assert.equal(
+  [...html.matchAll(/<a class="instrument-card" href="[^\"]+">/g)].length,
+  7,
+  'the catalogue retains all seven instrument cards'
 );
 assert.match(
   html,
