@@ -610,6 +610,8 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
 .internationalita-page .json-card-bottom-actions { margin-top: 14px; }
 @media (max-width: 640px) { .internationalita-page .interal-panel.card { padding: 14px; border-radius: var(--radius-md); } }
 </style>
+  <link rel="stylesheet" href="../shared/tool-form.css?v=stage4-20261229-1">
+  <script src="../shared/tool-form.js?v=stage4-20261229-1"></script>
 </head>
 
 <body class="interal-tool-page internationalita-page" data-page-state="on">
@@ -625,18 +627,19 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
       <p class="interal-page-name" lang="art-x-interal">Indoeuropan vordes</p></header>
 
 <section class="interal-panel card">
-  <label for="interalWord" id="interalWordLabel">Слово-гипотеза на Интерале</label>
-  <input id="interalWord" type="text" autocomplete="off">
-
-  <div class="grid-2">
+  <div class="stage4-form">
+    <div class="stage4-field stage4-wide">
+      <label for="interalWord" id="interalWordLabel">Слово-гипотеза на Интерале</label>
+      <input class="interal-input" id="interalWord" type="text" autocomplete="off">
+    </div>
     <div>
       <label for="lookupWord" id="lookupWordLabel">Слово на другом языке</label>
-      <input id="lookupWord" type="text" autocomplete="off">
+      <input class="interal-input" id="lookupWord" type="text" autocomplete="off">
     </div>
 
     <div>
       <label for="lookupLang" id="lookupLangLabel">Язык поиска</label>
-      <select class="js-custom-select" id="lookupLang">
+      <select class="interal-select js-custom-select" id="lookupLang">
         <option value="en">Английский</option>
         <option value="de">Немецкий</option>
         <option value="fr">Французский</option>
@@ -650,10 +653,7 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
     </div>
   </div>
 
-  <label class="checkbox-line" for="semanticOk">
-    <input id="semanticOk" type="checkbox">
-    <span id="semanticOkLabel">Семантическое соответствие слов подтверждено</span>
-  </label>
+  
 
   <div class="table-wrap" id="tableWrap" style="display:none">
     <table>
@@ -673,6 +673,10 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
       <tbody id="languageRows"></tbody>
     </table>
   </div>
+  <label class="checkbox-line stage4-semantic" for="semanticOk">
+    <input id="semanticOk" type="checkbox">
+    <span id="semanticOkLabel">Семантическое соответствие слов подтверждено</span>
+  </label>
 
   <div class="card-tools">
     <button id="resetBtn" class="card-reset-btn interal-reset-btn is-hidden" type="button" aria-label="Сбросить">
@@ -2214,7 +2218,7 @@ async function calculateInternationality() {
   const minPercent = 40;
 
   if (!interalWord) {
-    showMessage("Введите гипотезу слова на Интерале.");
+    window.InteralToolForm.show("interalWord", currentLang() === "en" ? "Enter the proposed Interal word." : "Введите гипотезу слова на Интерале.");
     return;
   }
 
@@ -2231,7 +2235,7 @@ async function calculateInternationality() {
       await fillRowsFromPieItem(rowMatch.item);
     } else {
       tableWrap.style.display = "block";
-      showMessage("Строка в pie_vordes не найдена. Заполните таблицу вручную.");
+      window.InteralToolForm.show("lookupWord", currentLang() === "en" ? "No matching entry. Fill in the language table manually." : "Строка не найдена. Заполните таблицу вручную.");
       return;
     }
   } else {
@@ -2653,6 +2657,9 @@ function renderResult(data) {
 
   resultBox.style.display = "block";
   resultBox.innerHTML = `
+    <div class="small-note ${decisionClass}">
+      ${escapeHTML(decision)}
+    </div>
     <div class="result-grid">
       <div class="metric metric--primary">
         <span class="metric-label">${escapeHTML(piLabel)}</span>
@@ -2684,9 +2691,7 @@ function renderResult(data) {
 
     <div class="small-note">${formulaText}</div>
 
-    <div class="small-note ${decisionClass}">
-      ${escapeHTML(decision)}
-    </div>
+
   `;
 }
 

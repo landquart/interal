@@ -670,11 +670,11 @@ const TEXT_I18N = {
       state.inputLanguage = currentLang();
       state.elementType = elementType;
       if (!root) {
-        alert(textGroup('alerts').rootRequired);
+        window.InteralToolForm.show('rootInput', textGroup('alerts').rootRequired);
         return false;
       }
       if (!targetMeaning) {
-        alert(textGroup('alerts').targetMeaningRequired);
+        window.InteralToolForm.show('targetMeaningInput', textGroup('alerts').targetMeaningRequired);
         return false;
       }
       const signal = currentRunSignal();
