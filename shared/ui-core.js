@@ -214,11 +214,9 @@
 
   const menuButtonIcon = document.createElement('span');
   menuButtonIcon.className = 'top-menu-btn-icon';
-  const sidebarIconSource = joinUrl('elements/sidebar_corrected_v2.svg');
   menuButtonIcon.innerHTML = `
-    <svg class="sidebar-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <use class="sidebar-state-outline" href="${sidebarIconSource}#sidebar-outline" />
-      <use class="sidebar-state-divider" href="${sidebarIconSource}#sidebar-divider" />
+    <svg class="top-menu-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3 8h18M3 15h13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </svg>
   `;
 

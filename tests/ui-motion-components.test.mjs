@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [core, css, runtime, sidebar, loader, buttonStatus] = await Promise.all([
+const [core, css, runtime, loader, buttonStatus] = await Promise.all([
   readFile('shared/ui-core.js', 'utf8'),
   readFile('shared/ui.css', 'utf8'),
   readFile('shared/ui.js', 'utf8'),
-  readFile('elements/sidebar_corrected_v2.svg', 'utf8'),
   readFile('elements/material3_expressive_loader.svg', 'utf8'),
   readFile('shared/button-status.js', 'utf8'),
 ]);
@@ -49,11 +48,7 @@ assert.match(core, /scrollTo\(\{ top: 0, left: 0, behavior: reduceMotion \? 'aut
 assert.match(css, /\.interal-back-to-top\{[^}]*safe-area-inset-bottom/, 'mobile back-to-top placement respects the device safe area');
 assert.match(css, /body\.menu-open \.interal-back-to-top[\s\S]*interal-confirm-overlay\.show/, 'back-to-top stays below menus and modal overlays');
 
-assert.match(sidebar, /id="sidebar-outline"[\s\S]*<rect x="3" y="4" width="18" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1\.5"/, 'sidebar source keeps the requested rounded outline unchanged');
-assert.match(sidebar, /id="sidebar-divider"[\s\S]*<path d="M9 4V20" fill="none" stroke="currentColor" stroke-width="1\.5" stroke-linecap="round"/, 'sidebar divider is only one thin vertical line joined to both borders');
-assert.match(core, /sidebar_corrected_v2\.svg[\s\S]*#sidebar-outline[\s\S]*#sidebar-divider/, 'menu button references the static shell and moving divider from one SVG source');
-assert.match(css, /\.sidebar-state-divider\{[^}]*transition:transform 240ms cubic-bezier\(\.2,0,0,1\)/, 'divider movement keeps the requested timing and easing');
-assert.match(css, /body\.menu-open \.sidebar-state-divider\{transform:translateX\(6px\)\}/, 'divider alone moves to the symmetric right-hand position');
+assert.match(core, /class="top-menu-glyph"[\s\S]*d="M3 8h18M3 15h13\.5"[\s\S]*stroke="currentColor"/, 'menu icon uses two left-aligned lines that follow the theme');
 assert.match(core, /syncMenuButtonState[\s\S]*aria-expanded[\s\S]*closeMenu[\s\S]*openMenu/, 'accessible label and expanded state follow the actual sidebar state');
 assert.match(core, /MutationObserver[\s\S]*syncMenuButtonState[\s\S]*menu-open/, 'programmatic sidebar state changes stay synchronized');
 

@@ -219,7 +219,7 @@
   const modalMotion = loadSource('modal-motion.js?v=modal-motion-20260820-2');
   (0, eval)(`${modalMotion.source}\n//# sourceURL=${modalMotion.url.href}`);
 
-  const core = loadSource('ui-core.js?v=modal-contrast-20261229-1');
+  const core = loadSource('ui-core.js?v=menu-lines-20261229-1');
   const coreSource = core.source.replace(
     'const currentScript = document.currentScript;',
     'const currentScript = document.querySelector(\'script[data-interal-ui-loader="true"]\');'
@@ -241,7 +241,7 @@
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.dataset.interalInstrumentesCss = 'true';
-    stylesheet.href = new URL('instrumentes.css?v=visual-corrections-20261229-1', sharedRoot).href;
+    stylesheet.href = new URL('instrumentes.css?v=menu-lines-20261229-1', sharedRoot).href;
     document.head.appendChild(stylesheet);
   }
 
