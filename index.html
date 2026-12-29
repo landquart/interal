@@ -17,7 +17,7 @@
   <title>Interal</title>
   <meta name="description" content="Interal — международный вспомогательный язык с международной лексикой, регулярной грамматикой и прозрачным словообразованием.">
   <link rel="canonical" href="https://interal.vercel.app/">
-  <link rel="stylesheet" href="shared/ui.css?v=menu-lines-20261229-1" />
+  <link rel="stylesheet" href="shared/ui.css?v=footer-card-polish-20261229-1" />
   <link rel="stylesheet" data-interal-home-scroll-reveal-css="true" href="shared/home-scroll-reveal.css?v=20260818-3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -319,44 +319,64 @@
       overflow: hidden;
     }
 
+    .home-about-card {
+      --about-card-ink: #211a26;
+      --about-card-gradient:
+        radial-gradient(ellipse at 18% 14%, var(--about-card-light), transparent 68%),
+        radial-gradient(ellipse at 88% 94%, var(--about-card-accent), transparent 71%),
+        var(--about-card-base);
+    }
+
     .home-about-card[data-tone="lexicon"] {
-      --about-card-ink: #21140F;
-      --about-card-gradient: linear-gradient(128deg, #F9DEAA, #ECAF83 53%, #CA806D);
+      --about-card-light: #fff1d2;
+      --about-card-base: #f5d4a9;
+      --about-card-accent: #ebb3b9;
     }
 
     .home-about-card[data-tone="grammar"] {
-      --about-card-ink: #1A0C10;
-      --about-card-gradient: linear-gradient(235deg, #F6C3B1, #DA919B 55%, #B8667E);
+      --about-card-light: #ffe4d7;
+      --about-card-base: #f5c5ce;
+      --about-card-accent: #dc9dbd;
     }
 
     .home-about-card[data-tone="derivation"] {
-      --about-card-ink: #FFFFFF;
-      --about-card-gradient: linear-gradient(137deg, #626A99, #55547C 58%, #744A76);
+      --about-card-light: #efddee;
+      --about-card-base: #c9c7e9;
+      --about-card-accent: #a4afdf;
     }
 
     .home-about-card[data-tone="methodology"] {
-      --about-card-ink: #0A1719;
-      --about-card-gradient: linear-gradient(232deg, #B5DDD4, #86BAB9 50%, #5B91A1);
+      --about-card-light: #e5f1df;
+      --about-card-base: #b6d9cd;
+      --about-card-accent: #9abed9;
     }
 
-    body.dark-theme .home-about .home-about-card {
-      --about-card-ink: #F0E1CE;
+    .dark-theme .home-about-card {
+      --about-card-ink: #fffaf7;
     }
 
     .dark-theme .home-about-card[data-tone="lexicon"] {
-      --about-card-gradient: linear-gradient(128deg, #352019, #663A2D 55%, #815335);
+      --about-card-light: #665052;
+      --about-card-base: #352b38;
+      --about-card-accent: #543c55;
     }
 
     .dark-theme .home-about-card[data-tone="grammar"] {
-      --about-card-gradient: linear-gradient(235deg, #422432, #673546 55%, #823F58);
+      --about-card-light: #674656;
+      --about-card-base: #442c44;
+      --about-card-accent: #58394c;
     }
 
     .dark-theme .home-about-card[data-tone="derivation"] {
-      --about-card-gradient: linear-gradient(137deg, #292D49, #454064 58%, #6A4263);
+      --about-card-light: #514968;
+      --about-card-base: #303553;
+      --about-card-accent: #3c5077;
     }
 
     .dark-theme .home-about-card[data-tone="methodology"] {
-      --about-card-gradient: linear-gradient(232deg, #1B3639, #2C5356 53%, #3F6475);
+      --about-card-light: #365959;
+      --about-card-base: #253f49;
+      --about-card-accent: #3f4c63;
     }
 
     .home-about-card-copy {
@@ -617,16 +637,13 @@
       justify-content: center;
       width: 42px;
       height: 42px;
-      border-radius: 999px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+      background: transparent;
+      border: 0;
+      transition: transform .18s ease;
     }
 
     .home-footer-social:hover {
       transform: translateY(-1px);
-      border-color: var(--border-control);
-      background: var(--surface-hover);
     }
 
     .home-footer-social:focus-visible {

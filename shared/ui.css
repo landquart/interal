@@ -861,11 +861,12 @@ body:not(.dark-theme) .menu-theme-icon{filter:contrast(1.18) saturate(1.08)}
 body.dark-theme .menu-theme-icon{filter:none}
 .top-menu-btn-icon img{width:24px;height:24px;display:block}
 
-.interal-back-to-top{position:fixed;right:24px;bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 18px));z-index:1100;width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:var(--radius-pill);background:color-mix(in srgb,var(--surface-elevated) 76%,transparent);color:var(--text);box-shadow:0 6px 18px color-mix(in srgb,#000 12%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 34%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px) scale(.96);transition:opacity 180ms ease,visibility 0s linear 180ms,transform 220ms cubic-bezier(.2,0,0,1),background-color 180ms ease,border-color 180ms ease;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.interal-back-to-top{position:fixed;right:24px;bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 18px));z-index:1100;width:46px;height:46px;padding:0;display:grid;place-items:center;border:0;border-radius:var(--radius-pill);background:#000;color:#fff;box-shadow:0 6px 18px color-mix(in srgb,#000 12%,transparent);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px) scale(.96);transition:opacity 180ms ease,visibility 0s linear 180ms,transform 220ms cubic-bezier(.2,0,0,1),background-color 180ms ease,border-color 180ms ease;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+body.dark-theme .interal-back-to-top{background:#fff;color:#000}
 .interal-back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
 .interal-back-to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.interal-back-to-top:hover{background:color-mix(in srgb,var(--surface-elevated) 88%,transparent);border-color:color-mix(in srgb,var(--text) 28%,transparent);transform:translateY(-1px)}
-.interal-back-to-top:active{transform:scale(.96);background:color-mix(in srgb,var(--surface-hover) 88%,transparent)}
+.interal-back-to-top:hover{transform:translateY(-1px)}
+.interal-back-to-top:active{transform:scale(.96)}
 .interal-back-to-top:focus-visible{outline:2px solid var(--focus-outline);outline-offset:3px;box-shadow:0 0 0 5px var(--focus-ring)}
 body.menu-open .interal-back-to-top,
 body.select-modal-open .interal-back-to-top,
