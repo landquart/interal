@@ -2,6 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <style>html[data-interal-initial-dark] { background: #090603; color-scheme: dark; }</style>
+  <script>
+    try {
+      if (localStorage.getItem('interal.theme') === 'dark') {
+        document.documentElement.setAttribute('data-interal-initial-dark', '');
+      }
+    } catch (_) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Логотип и название</title>
   <meta name="description" content="Официальный логотип Interal, фирменные цвета и правила использования названия международного вспомогательного языка.">
@@ -16,6 +24,12 @@
   <link rel="stylesheet" href="./style.css?v=brand-surfaces-20261228" />
 </head>
 <body class="interal-tool-page logo-page">
+  <script>
+    if (document.documentElement.hasAttribute('data-interal-initial-dark')) {
+      document.body.classList.add('dark-theme');
+      document.documentElement.removeAttribute('data-interal-initial-dark');
+    }
+  </script>
   <main class="interal-page-shell interal-page-shell--medium logo-page-shell">
     <header class="interal-page-hero logo-page-hero">
       <h1 class="interal-page-title" data-i18n="title">Логотип и название</h1>

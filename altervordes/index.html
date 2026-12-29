@@ -2,6 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <style>html[data-interal-initial-dark] { background: #090603; color-scheme: dark; }</style>
+  <script>
+    try {
+      if (localStorage.getItem('interal.theme') === 'dark') {
+        document.documentElement.setAttribute('data-interal-initial-dark', '');
+      }
+    } catch (_) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alter vordes</title>
   <meta name="description" content="Иные слова Interal: инструмент для анализа и отбора лексики, не относящейся к основным категориям международного словаря.">
@@ -11,6 +19,12 @@
   <link rel="stylesheet" href="./style.css?v=contact-types-20260713-1" />
 </head>
 <body class="interal-tool-page altervordes-page" data-page-state="on">
+  <script>
+    if (document.documentElement.hasAttribute('data-interal-initial-dark')) {
+      document.body.classList.add('dark-theme');
+      document.documentElement.removeAttribute('data-interal-initial-dark');
+    }
+  </script>
   <main class="interal-page-shell interal-page-shell--narrow vord-page-shell">
     <header class="interal-page-hero vord-page-hero">
       <h1 class="interal-page-title" id="pageTitle">Alter vordes</h1>
@@ -91,7 +105,7 @@
   </div>
 
   <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
-  <script src="../shared/loader-paint-fix.js?v=interal-loader-20260819-3"></script>
+  <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
   <script src="../shared/ui.js?v=interal-ui-20260820-2" defer></script>
   <script src="../shared/altervordes-ipa-hook.js?v=interal-ipa-20260725-1" defer></script>
   <script src="../shared/button-status.js?v=button-loader-20260716-1" defer></script>

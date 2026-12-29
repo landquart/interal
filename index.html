@@ -2,6 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <style>html[data-interal-initial-dark] { background: #090603; color-scheme: dark; }</style>
+  <script>
+    try {
+      if (localStorage.getItem('interal.theme') === 'dark') {
+        document.documentElement.setAttribute('data-interal-initial-dark', '');
+      }
+    } catch (_) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <link rel="icon" type="image/svg+xml" href="favicon/favicon%20interal%20contrast.svg?v=favicon-contrast-20260812-1" />
@@ -854,6 +862,12 @@
   </style>
 </head>
 <body class="homepage">
+  <script>
+    if (document.documentElement.hasAttribute('data-interal-initial-dark')) {
+      document.body.classList.add('dark-theme');
+      document.documentElement.removeAttribute('data-interal-initial-dark');
+    }
+  </script>
   <div class="hero-stage">
     <img class="hero-stage-bg" src="elements/hero%20interal%20background.svg?v=coral-wave-20261229-1" alt="" aria-hidden="true" />
 
@@ -1018,7 +1032,7 @@
   </footer>
 
   <script src="./shared/copy-plain.js?v=homepage-fixes-20260724-2"></script>
-  <script src="shared/loader-paint-fix.js?v=interal-loader-20260819-3"></script>
+  <script src="shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
   <script src="shared/ui.js?v=coral-wave-20261229-1" defer></script>
   <script>
     (function () {
