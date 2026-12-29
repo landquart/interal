@@ -241,7 +241,7 @@
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.dataset.interalInstrumentesCss = 'true';
-    stylesheet.href = new URL('instrumentes.css?v=fullscreen-menu-20261229-1', sharedRoot).href;
+    stylesheet.href = new URL('instrumentes.css?v=menu-chevron-20261229-1', sharedRoot).href;
     document.head.appendChild(stylesheet);
   }
 

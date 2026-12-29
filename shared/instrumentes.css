@@ -1,7 +1,9 @@
 .menu-instruments-row{display:flex;align-items:center;gap:6px}
 .menu-instruments-page-link{min-width:0;flex:1 1 auto;font-weight:700}
 .menu-instruments-toggle{width:44px;height:44px;flex:0 0 44px;display:inline-grid;place-items:center;padding:0;border:0;border-radius:999px;background:transparent;color:var(--text);cursor:pointer;transition:transform .2s ease,background-color .2s ease}
-.menu-instruments-toggle::before{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+.menu-instruments-toggle::before{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;opacity:0;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease,opacity .22s ease}
+body.menu-open .menu-instruments-toggle::before,.side-menu[data-swipe-dragging] .menu-instruments-toggle::before{opacity:1}
+@media (prefers-reduced-motion:reduce){.menu-instruments-toggle::before{transition:none}}
 .menu-instruments-toggle[aria-expanded="true"]::before{transform:translateY(2px) rotate(225deg)}
 .menu-instruments-toggle:hover{background:var(--surface-hover)}
 .menu-instruments-toggle:focus-visible{outline:2px solid var(--focus-outline);outline-offset:2px;box-shadow:0 0 0 5px var(--focus-ring)}
