@@ -26,7 +26,7 @@ const forms=['affixes','altervordes','associativvordes','grammaticebrevivordes',
 let browser;
 const failures=[];
 let passed=0;
-async function check(label,fn){try{await fn();passed++;}catch(error){failures.push(label+': '+error.message);}}
+async function check(label,fn){try{await fn();passed++;}catch(error){const failure=label+': '+error.message;failures.push(failure);console.error(failure);}}
 async function assertContrast(page, selector, minimum=4.5, part='text') {
   const ratio=await page.locator(selector).first().evaluate((e,{part})=>{
     const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
@@ -51,7 +51,11 @@ async function panel(page, selector, width) {
   assert.ok(metrics.left>=-1&&metrics.right<=width+1,selector+' overflows width');
 }
 async function fixtureModal(page, selector) {
-  await page.locator(selector).evaluate(e=>{e.hidden=false;e.classList.add('show','is-open');e.setAttribute('aria-hidden','false');});
+  await page.locator(selector).evaluate(async e=>{
+    const applyOpen=()=>{e.hidden=false;e.classList.add(e.matches('.registry-modal,.giscus-modal')?'is-open':'show');e.setAttribute('aria-hidden','false');};
+    // Enter the same motion state the production close handlers require.
+    await window.InteralModalMotion.open(e,{applyOpen});
+  });
 }
 async function visit(page,path){
   await page.goto(origin+'/'+path+'/',{waitUntil:'domcontentloaded'});
@@ -62,6 +66,7 @@ try {
   catch { browser=await chromium.launch({headless:true}); }
   for(const lang of ['ru','en']) for(const theme of ['light','dark']) {
     const c=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+    c.setDefaultTimeout(8000);
     await c.addInitScript(({lang,theme})=>{localStorage.setItem('interal.lang',lang);localStorage.setItem('interal.theme',theme);},{lang,theme});
     await c.route('**/*',route=>{
       const u=new URL(route.request().url());
@@ -161,5 +166,4 @@ try {
   }
 } finally { await browser?.close();await new Promise(r=>server.close(r)); }
 console.log('Modal contrast:',passed,'groups passed;',failures.length,'failed');
-for(const failure of failures)console.error(failure);
 assert.equal(failures.length,0,'Review modal contrast and interaction failures above.');
