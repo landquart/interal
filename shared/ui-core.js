@@ -373,22 +373,22 @@
     else unlockPageScroll();
   }
 
-  function closeMenu() {
+  function closeMenu(restoreFocus = false) {
     const wasOpen = document.body.classList.contains('menu-open');
     document.body.classList.remove('menu-open');
     toggleLanguageList(false);
     if (wasOpen) unlockPageScroll();
     syncMenuButtonState();
-    if (wasOpen) menuButton.focus({ preventScroll: true });
+    if (wasOpen && restoreFocus) menuButton.focus({ preventScroll: true });
     scheduleScrollUiState();
   }
 
-  function openMenu() {
+  function openMenu(focusToggle = false) {
     if (!document.body.classList.contains('menu-open')) lockPageScroll();
     document.body.classList.add('menu-open');
     syncMenuButtonState();
     menuScroll.scrollTop = 0;
-    menuButton.focus({ preventScroll: true });
+    if (focusToggle) menuButton.focus({ preventScroll: true });
     scheduleScrollUiState();
   }
 
@@ -931,9 +931,10 @@
     });
   }
 
-  menuButton.addEventListener('click', function () {
-    if (document.body.classList.contains('menu-open')) closeMenu();
-    else openMenu();
+  menuButton.addEventListener('click', function (event) {
+    const keyboardActivation = event.detail === 0;
+    if (document.body.classList.contains('menu-open')) closeMenu(keyboardActivation);
+    else openMenu(keyboardActivation);
   });
 
   document.addEventListener('keydown', function (event) {
@@ -941,7 +942,7 @@
     if (event.key === 'Escape') {
       event.preventDefault();
       if (document.body.classList.contains('menu-modal-open')) toggleLanguageList(false);
-      else closeMenu();
+      else closeMenu(true);
     }
     if (event.key !== 'Tab') return;
 
@@ -988,6 +989,7 @@
     menuSwipe = null;
     menu.removeAttribute('data-swipe-dragging');
     menu.style.removeProperty('--sidebar-swipe-x');
+    menu.style.removeProperty('--sidebar-swipe-progress');
     menuBackdrop.removeAttribute('data-swipe-dragging');
     menuBackdrop.style.removeProperty('--sidebar-blur');
   }
@@ -1016,8 +1018,10 @@
 
     const width = menu.clientWidth;
     const offset = Math.max(-width, Math.min(0, swipe.isOpen ? dx : dx - width));
+    const progress = 1 + offset / width;
     menu.style.setProperty('--sidebar-swipe-x', `${offset}px`);
-    menuBackdrop.style.setProperty('--sidebar-blur', `${24 * (1 + offset / width)}px`);
+    menu.style.setProperty('--sidebar-swipe-progress', progress);
+    menuBackdrop.style.setProperty('--sidebar-blur', `${24 * progress}px`);
     return true;
   }
 

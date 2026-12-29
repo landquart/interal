@@ -791,7 +791,9 @@ body.dark-theme .top-desktop-link.is-active:hover {
 body.dark-theme .top-current-page-link:hover,body.dark-theme .menu-theme-toggle:hover,body.dark-theme .menu-lang-trigger:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 18px rgba(0,0,0,.22)}
 .menu-nav-link:hover,.menu-copy-btn:hover{transform:translateY(-2px) scale(1.01)}
 .top-current-page-link:active,.menu-theme-toggle:active,.menu-lang-trigger:active,.menu-nav-link:active,.menu-copy-btn:active,.top-desktop-link:active,.top-desktop-dropdown-link:active{transform:scale(.98)}
-.top-menu-btn:focus-visible,.top-current-page-link:focus-visible,.menu-theme-toggle:focus-visible,.menu-lang-trigger:focus-visible,.menu-nav-link:focus-visible,.menu-copy-btn:focus-visible,.top-desktop-link:focus-visible,.top-desktop-dropdown-link:focus-visible{outline:2px solid var(--focus-outline);outline-offset:2px;box-shadow:0 0 0 5px var(--focus-ring)}
+.top-current-page-link:focus-visible,.menu-theme-toggle:focus-visible,.menu-lang-trigger:focus-visible,.menu-nav-link:focus-visible,.menu-copy-btn:focus-visible,.top-desktop-link:focus-visible,.top-desktop-dropdown-link:focus-visible{outline:2px solid var(--focus-outline);outline-offset:2px;box-shadow:0 0 0 5px var(--focus-ring)}
+.top-menu-btn:focus{outline:none;box-shadow:none}
+.top-menu-btn:focus-visible .top-menu-btn-icon{box-shadow:0 2px var(--focus-outline)}
 .menu-nav-link,.menu-copy-btn,.top-desktop-link,.top-desktop-dropdown-link{color:var(--text)}
 .menu-nav-link:hover,.menu-copy-btn:hover{background:var(--surface-hover);color:var(--text)}
 .menu-theme-toggle:hover,.menu-lang-trigger:hover{transform:translateY(-1px)}

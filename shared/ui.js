@@ -219,7 +219,7 @@
   const modalMotion = loadSource('modal-motion.js?v=modal-motion-20260820-2');
   (0, eval)(`${modalMotion.source}\n//# sourceURL=${modalMotion.url.href}`);
 
-  const core = loadSource('ui-core.js?v=edge-swipe-20261229-1');
+  const core = loadSource('ui-core.js?v=menu-focus-20261229-1');
   const coreSource = core.source.replace(
     'const currentScript = document.currentScript;',
     'const currentScript = document.querySelector(\'script[data-interal-ui-loader="true"]\');'
@@ -241,7 +241,7 @@
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.dataset.interalInstrumentesCss = 'true';
-    stylesheet.href = new URL('instrumentes.css?v=menu-chevron-20261229-1', sharedRoot).href;
+    stylesheet.href = new URL('instrumentes.css?v=menu-chevron-20261229-2', sharedRoot).href;
     document.head.appendChild(stylesheet);
   }
 
