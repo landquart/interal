@@ -1,0 +1,36 @@
+/* Shared form presentation, scoped to the seven calculator pages. */
+body.interal-tool-page .stage4-form {
+  --form-gap: var(--space-4, 16px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--form-gap);
+  align-items: start;
+}
+body.interal-tool-page .stage4-form > .card-tools { grid-column: 1 / -1; }
+body.interal-tool-page .stage4-form > .params-header,
+body.interal-tool-page .stage4-form > .interal-actions,
+body.interal-tool-page .stage4-form > .visually-removed,
+body.interal-tool-page .stage4-form > .field-wide,
+body.interal-tool-page .stage4-form > .stage4-wide { grid-column: 1 / -1; }
+body.interal-tool-page .stage4-form .field,
+body.interal-tool-page .stage4-form .stage4-field { min-width: 0; margin: 0; display: grid; gap: var(--space-2, 8px); }
+body.interal-tool-page .stage4-form label:not(.checkbox-line) { color: var(--text); font: var(--type-weight-label, 600) var(--type-size-label, .875rem)/1.35 var(--font-interface); margin: 0; }
+body.interal-tool-page .stage4-form :is(.interal-input, .interal-select, .interal-textarea) { width: 100%; min-width: 0; min-height: 44px; margin: 0; box-sizing: border-box; }
+body.interal-tool-page .stage4-form textarea { min-height: 88px; resize: vertical; }
+body.interal-tool-page .stage4-form :is(input, select, textarea, button, [role="combobox"]):focus-visible {
+  outline: var(--focus-width, 2px) solid var(--focus-outline); outline-offset: var(--focus-offset, 2px);
+}
+body.interal-tool-page .stage4-form .interal-actions { margin-top: var(--space-2, 8px); display: flex; flex-wrap: wrap; gap: var(--space-3, 12px); }
+body.interal-tool-page .stage4-error { margin: 0; font-size: var(--type-size-label, .875rem); color: #962e2e; line-height: 1.4; }
+body.interal-tool-page.dark-theme .stage4-error { color: #ffb1a8; }
+body.interal-tool-page [aria-invalid="true"] { border-color: #b33838 !important; }
+body.interal-tool-page.dark-theme [aria-invalid="true"] { border-color: #ffb1a8 !important; }
+body.interal-tool-page .stage4-semantic { display: flex; align-items: flex-start; gap: var(--space-3, 12px); padding: var(--space-3, 12px); margin-block: var(--space-3, 12px); border: 1px solid var(--border-control); border-radius: var(--radius-md, 12px); background: var(--surface-soft); }
+body.interal-tool-page .stage4-semantic input { flex: 0 0 auto; }
+body.interal-tool-page #tableWrap[style*="display:none"] + .stage4-semantic,
+body.interal-tool-page #tableWrap[style*="display: none"] + .stage4-semantic { display: none; }
+body.interal-tool-page .stage4-form > .params-grid { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  body.interal-tool-page .stage4-form { grid-template-columns: minmax(0, 1fr); gap: var(--space-3, 12px); }
+  body.interal-tool-page .stage4-form .interal-actions > .interal-btn { flex: 1 1 100%; }
+}

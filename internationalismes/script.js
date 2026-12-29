@@ -263,7 +263,7 @@ function syncPosSelectOptions() {
 }
 async function analyze() {
   readState();
-  if (!state.word.trim()) { render(); return; }
+  if (!window.InteralToolForm.requireFields(['wordInput'], currentLang() === 'en' ? 'Enter a word.' : 'Введите слово.')) return;
   const runId = nextRunId();
   state.isSearching = true;
   state.searchError = '';
@@ -333,6 +333,8 @@ function setJsonEnabled(enabled) {
 function resetSuccessfulCheck() {
   if (window.InteralFormDraft?.isRestoring?.()) return;
   state.checked = false;
+  state.semanticConfirmed = false;
+  byId('semanticConfirmed').checked = false;
   state.autoPassed = emptyLangMap(false);
   state.matchMeta = emptyLangMap(null);
   setJsonEnabled(false);
@@ -423,7 +425,7 @@ function bindJsonModal() {
   byId('app')?.addEventListener('change', event => {
     const target = event.target;
     if (target?.id?.startsWith('pass_')) { const code = target.id.replace('pass_', ''); state.manualOverride[code] = Boolean(target.checked); resetSuccessfulCheck(); render(); window.InteralFormDraft?.save?.(); return; }
-    if (target?.id === 'semanticConfirmed') { state.semanticConfirmed = target.checked === true; resetSuccessfulCheck(); render(); window.InteralFormDraft?.save?.(); return; }
+    if (target?.id === 'semanticConfirmed') { state.semanticConfirmed = target.checked === true; render(); window.InteralFormDraft?.save?.(); return; }
     if (target?.id === 'posInput') { state.part_of_speech = target.value || 'noun'; resetSuccessfulCheck(); updateResetButtonVisibility(); window.refreshCustomSelect?.(target); window.InteralFormDraft?.save?.(); return; }
     readState(); render();
   });

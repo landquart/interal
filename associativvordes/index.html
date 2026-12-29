@@ -447,6 +447,8 @@
 
 
     </style>
+  <link rel="stylesheet" href="../shared/tool-form.css?v=stage4-20261229-1">
+  <script src="../shared/tool-form.js?v=stage4-20261229-1"></script>
 </head>
 <body class="interal-tool-page associativ-page" data-page-state="on">
   <script>
@@ -460,7 +462,7 @@
     <h1 class="interal-page-title" data-interal-page-title="navAssociativ">Ассоциативные слова</h1>
       <p class="interal-page-name" lang="art-x-interal">Associativ vordes</p>
   </header>
-    <section class="interal-panel card grid grid-2 associativ-search-card">
+    <section class="interal-panel card grid grid-2 associativ-search-card stage4-form">
       <div class="card-tools">
         <button class="card-reset-btn interal-reset-btn is-hidden" id="resetBtn" aria-label="Сбросить" title="Сбросить">
           <img src="../elements/Eraser%20Square.svg" alt="" aria-hidden="true"  />
@@ -470,15 +472,15 @@
         <h2 id="searchTitle">Параметры поиска</h2>
         <p class="muted" id="searchNote">Сначала задайте корень и тип элемента, затем запустите расчёт.</p>
       </div>
-      <div>
+      <div class="stage4-field">
         <label for="rootInput" id="rootLabel">Кандидатный корень / предлог</label>
         <input class="interal-input" id="rootInput" value="" placeholder="например: ocul, regul, inter" />
       </div>
-      <div>
+      <div class="stage4-field">
         <label for="targetMeaningInput" id="targetMeaningLabel">Значение для анализа</label>
         <input class="interal-input" id="targetMeaningInput" value="" placeholder="например: другой" />
       </div>
-      <div>
+      <div class="stage4-field">
         <label for="elementType" id="elementTypeLabel">Тип элемента</label>
         <select class="interal-select js-custom-select" id="elementType">
           <option value="root" id="rootOption">корень</option>
@@ -543,7 +545,7 @@
   <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
   <script src="../shared/ui.js?v=navigation-localization-20261229-1" defer></script>
   <script src="../shared/button-status.js?v=button-loader-20260716-1" defer></script>
-  <script type="module" src="./script.js?v=associative-review-recovery-20261010-1"></script>
+  <script type="module" src="./script.js?v=stage4-forms-20261229-1"></script>
   <script src="../shared/form-draft.js?v=page-state-20260716-1" defer></script>
 </body>
 </html>
