@@ -59,14 +59,6 @@
   }
 }
 
-/* Bring the side menu closer to the top-bar visual language. */
-.side-menu {
-  border-radius: 0 24px 24px 0;
-  background: color-mix(in srgb, var(--sidebar-bg) 94%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(125%);
-  backdrop-filter: blur(16px) saturate(125%);
-}
-
 /* Use one restrained modal treatment across the tool pages. */
 .interal-tool-page .modal-backdrop {
   background: rgba(0, 0, 0, .42);
