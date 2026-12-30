@@ -46,7 +46,7 @@ const I18N = {
 };
 
 function emptyLangMap(value) { return Object.fromEntries(LANGUAGES.map(({ code }) => [code, value])); }
-function getDefaultState() { return { word: '', part_of_speech: 'noun', semanticConfirmed: false, evidence: {}, autoPassed: {}, manualOverride: {}, matchMeta: {}, isSearching: false, searchError: '', checked: false }; }
+function getDefaultState() { return { word: '', part_of_speech: 'noun', semanticConfirmed: false, evidence: {}, autoPassed: {}, manualOverride: {}, matchMeta: {}, isSearching: false, evidenceOpen: false, checked: false }; }
 let state = getDefaultState();
 let activeRunId = 0;
 function setButtonStatus(selector, text, disabled = true, options = {}) { return window.InteralButtonStatus?.setButtonStatus(selector, text, disabled, options) ?? false; }
@@ -204,18 +204,15 @@ function findBestInternationalismMatch(langCode, interalWord, index) {
 }
 async function searchAllLanguages(runId, { onProgress } = {}) {
   const word = state.word.trim();
+  const matches = [];
   for (const lang of LANGUAGES) {
     onProgress?.(`${currentLang() === 'en' ? 'Loading' : 'Загрузка'}: ${langName(lang.code)}`);
     const index = await loadLanguageFrequency(lang.code);
     if (!isCurrentRun(runId)) return;
     onProgress?.(`${currentLang() === 'en' ? 'Checking' : 'Проверка'}: ${langName(lang.code)}`);
-    const match = findBestInternationalismMatch(lang.code, word, index);
-    if (!isCurrentRun(runId)) return;
-    state.evidence[lang.code] = match.form || '';
-    state.autoPassed[lang.code] = Boolean(match.passed);
-    state.manualOverride[lang.code] = null;
-    state.matchMeta[lang.code] = { distance: match.distance, source: match.source, match_type: match.match_type, frequency: match.frequency || 0 };
+    matches.push(findBestInternationalismMatch(lang.code, word, index));
   }
+  return matches;
 }
 function effectivePassed(langCode) { if (state.manualOverride[langCode] === true) { const form=state.evidence[langCode];return internationalismFormPasses(normalizeLatin(state.word),normalizeLatin(form),formDistance(state.word,form)); } if (state.manualOverride[langCode] === false) return false; return Boolean(state.autoPassed[langCode]); }
 function readEvidence() {
@@ -267,25 +264,32 @@ async function analyze() {
   const runId = nextRunId();
   state.isSearching = true;
   state.checked = false;
-  state.searchError = '';
   render();
   window.InteralFormDraft?.save?.();
   window.InteralToolForm.setStatus('busy');
   setButtonStatus('#checkBtn', currentLang() === 'en' ? 'Calculating...' : 'Расчёт...', true, { loading: true });
   try {
     if (!hasFrequencyConfiguration()) throw new Error('Missing frequency-source configuration');
-    await searchAllLanguages(runId, { onProgress: text => setButtonStatus('#checkBtn', text, true, { loading: true }) });
+    const matches = await searchAllLanguages(runId, { onProgress: text => setButtonStatus('#checkBtn', text, true, { loading: true }) });
     if (!isCurrentRun(runId)) return;
+    for (const match of matches) {
+      const code = match.language;
+      state.evidence[code] = match.form || '';
+      state.autoPassed[code] = Boolean(match.passed);
+      state.manualOverride[code] = null;
+      state.matchMeta[code] = { distance: match.distance, source: match.source, match_type: match.match_type, frequency: match.frequency || 0 };
+    }
     state.checked = true;
     window.InteralToolForm.setStatus('complete');
   } catch (error) {
     if (!isCurrentRun(runId)) return;
     console.error(error);
-    state.searchError = error.message === 'Missing frequency-source configuration' ? t('configError') : t('searchError');
-    window.InteralToolForm.setStatus('failed');
+    const message = error.message === 'Missing frequency-source configuration' ? 'configError' : 'searchError';
+    window.InteralToolForm.setStatus('failed', language => I18N[language][message]);
   } finally {
     if (!isCurrentRun(runId)) return;
     state.isSearching = false;
+    state.evidenceOpen = true;
     render();
     window.InteralFormDraft?.save?.();
     setButtonStatus('#checkBtn', t('check'), false, { loading: false });
@@ -338,7 +342,7 @@ function resetSuccessfulCheck() {
   if (state.isSearching) { nextRunId(); window.InteralToolForm.setStatus(); }
   state.isSearching = false;
   state.checked = false;
-  state.searchError = '';
+  state.evidenceOpen = false;
   state.semanticConfirmed = false;
   byId('semanticConfirmed').checked = false;
   state.autoPassed = emptyLangMap(false);
@@ -371,11 +375,30 @@ function renderResult() {
   const accepted = checked && r.accepted;
   byId('resultBox').innerHTML = `<span class="status-pill ${r.accepted ? 'ok' : 'bad'}">${r.accepted ? t('accept') : t('reject')}</span><dl><div><dt>${t('coverage')}</dt><dd>${r.passed}/${r.total}</dd></div><div><dt>${t('required')}</dt><dd>5/6</dd></div><div><dt>${t('semanticConfirmed')}</dt><dd>${r.semanticConfirmed ? '✓' : '×'}</dd></div></dl>${r.semanticConfirmed ? '' : `<p class="muted">${escapeHtml(t('semanticRequired'))}</p>`}`;
   const evidenceSection = byId('evidenceSection');
-  if (evidenceSection) evidenceSection.hidden = !checked && !state.searchError;
+  if (evidenceSection) evidenceSection.hidden = state.isSearching || !state.evidenceOpen;
   const resultSection = byId('resultSection');
   if (resultSection) resultSection.hidden = !checked;
   setJsonEnabled(accepted);
 }
+function updateManualEvidence(target) {
+  if (window.InteralFormDraft?.isRestoring?.()) return;
+  readEvidence();
+  state.checked = false;
+  state.semanticConfirmed = false;
+  byId('semanticConfirmed').checked = false;
+
+  const code = target.id.slice(5);
+  const mark = target.closest('.language-card').querySelector('.status-mark');
+  const passed = effectivePassed(code);
+  mark.textContent = passed ? '✓' : '×';
+  mark.classList.toggle('ok', passed);
+  mark.classList.toggle('bad', !passed);
+  byId(`pass_${code}`).dataset.override = state.manualOverride[code] == null ? 'auto' : 'manual';
+  renderResult();
+  updateResetButtonVisibility();
+  window.InteralFormDraft?.save?.();
+}
+
 function render() {
   renderChrome(); document.title = t('title'); byId('pageTitle').textContent = t('title'); byId('pageLead').textContent = t('lead');
   byId('paramsTitle').textContent = t('params'); byId('wordLabel').textContent = t('word'); byId('posLabel').textContent = t('pos'); byId('semanticConfirmedLabel').textContent = t('semanticConfirmed'); setButtonStatus('#checkBtn', state.isSearching ? (currentLang() === 'en' ? 'Searching...' : 'Поиск...') : t('check'), state.isSearching, { loading: state.isSearching }); byId('evidenceTitle').textContent = t('evidence'); byId('decisionTitle').textContent = t('decision'); byId('jsonBtn').textContent = t('json'); byId('resetBtn').title = t('resetAria'); byId('resetBtn').setAttribute('aria-label', t('resetAria'));
@@ -390,7 +413,7 @@ function render() {
 
 function collectInternationalismesPageState() {
   const r = result();
-  return { version: 2, methodology_version: METHODOLOGY_VERSION, page: location.pathname, fields: { word: state.word, partOfSpeech: state.part_of_speech, semanticConfirmed: state.semanticConfirmed === true, languageForms: { ...state.evidence }, manualOverrides: { ...state.manualOverride } }, result: state.checked ? { passed: r.passed, total: r.total, accepted: r.accepted, languageEvidence: LANGUAGES.map((lang) => ({ code: lang.code, form: state.evidence[lang.code] || '', passed: effectivePassed(lang.code), meta: state.matchMeta[lang.code] || null })) } : null, flags: { checked: Boolean(state.checked), accepted: Boolean(state.checked && r.accepted) }, ui: { activeTab: null, selectedLanguage: null }, savedAt: new Date().toISOString() };
+  return { version: 2, methodology_version: METHODOLOGY_VERSION, page: location.pathname, fields: { word: state.word, partOfSpeech: state.part_of_speech, semanticConfirmed: state.semanticConfirmed === true, languageForms: { ...state.evidence }, manualOverrides: { ...state.manualOverride } }, result: state.checked ? { passed: r.passed, total: r.total, accepted: r.accepted, languageEvidence: LANGUAGES.map((lang) => ({ code: lang.code, form: state.evidence[lang.code] || '', passed: effectivePassed(lang.code), meta: state.matchMeta[lang.code] || null })) } : null, flags: { checked: Boolean(state.checked), accepted: Boolean(state.checked && r.accepted) }, ui: { activeTab: null, selectedLanguage: null, evidenceOpen: state.evidenceOpen }, savedAt: new Date().toISOString() };
 }
 function importInternationalismesPageState(saved = {}) {
   const source = saved.version === 2 && saved.fields ? saved : { fields: { word: saved.word, partOfSpeech: saved.part_of_speech || saved.partOfSpeech, languageForms: saved.evidence || saved.languageForms, manualOverrides: saved.manualOverride || saved.manualOverrides }, result: saved.result, flags: { checked: saved.checked, accepted: saved.accepted } };
@@ -406,6 +429,7 @@ function importInternationalismesPageState(saved = {}) {
   for (const lang of LANGUAGES) { const code=lang.code,form=state.evidence[code]; const distance=form?formDistance(state.word,form):null;state.autoPassed[code]=internationalismFormPasses(normalizeLatin(state.word),normalizeLatin(form),distance); }
   if (saved.methodology_version !== METHODOLOGY_VERSION) state.manualOverride=emptyLangMap(null);
   state.checked = Boolean(source.flags?.checked || source.result);
+  state.evidenceOpen = state.checked || source.ui?.evidenceOpen === true;
   byId('wordInput').value = state.word; byId('posInput').value = state.part_of_speech; if (byId('semanticConfirmed')) byId('semanticConfirmed').checked = state.semanticConfirmed;
   render(); setJsonEnabled(Boolean(source.flags?.accepted));
   updateResetButtonVisibility();
@@ -417,19 +441,29 @@ window.InteralPageStateImport = importInternationalismesPageState;
 const jsonFilename = 'internationalism-card.json';
 function bindJsonModal() {
   if (!window.InteralJsonCardModal) throw new Error(t('jsonModuleUnavailable')); if (!window.InteralJsonCards) throw new Error(t('jsonModuleUnavailable')); window.InteralJsonCardModal.init({ getLanguage: currentLang, getTexts: () => t('jsonCard'), buildCard: async ({ onProgress } = {}) => { readState(); if (!canCreateCard()) throw new Error(t('jsonCard.unavailable')); onProgress?.(t('buildingCard')); return makeCard(); }, createCardOnServer: (card, ctx) => window.InteralJsonCards.createCardOnServer(card, { section: 'internationalismes', title: card?.interal?.word, category: 'in', onProgress: ctx?.onProgress }), formatCard: (card) => JSON.stringify(card, null, 2), getFilename: () => jsonFilename });
-  document.addEventListener('interal:languagechange', () => { document.documentElement.lang = currentLang(); if (state.searchError) state.searchError = state.searchError === I18N[state.lang === 'en' ? 'ru' : 'en']?.configError ? t('configError') : t('searchError'); readState(); syncPosSelectOptions(); render(); });
+  document.addEventListener('interal:languagechange', () => { document.documentElement.lang = currentLang(); readState(); syncPosSelectOptions(); render(); });
   byId('resetBtn')?.addEventListener('click', resetAll);
   byId('checkBtn')?.addEventListener('click', analyze);
   byId('app')?.addEventListener('input', event => {
     const target = event.target;
-    if (target?.id === 'wordInput') { state.word = target.value; resetSuccessfulCheck(); render(); return; }
+    if (target?.id === 'wordInput') {
+      state.word = target.value;
+      if (!window.InteralFormDraft?.isRestoring?.()) {
+        state.evidence = emptyLangMap('');
+        state.manualOverride = emptyLangMap(null);
+      }
+      resetSuccessfulCheck();
+      render();
+      return;
+    }
     if (target?.id === 'posInput') return;
-    if (target?.id?.startsWith('form_')) { readState(); resetSuccessfulCheck(); render(); return; }
+    if (target?.id?.startsWith('form_')) { updateManualEvidence(target); return; }
     updateResetButtonVisibility();
   });
   byId('app')?.addEventListener('change', event => {
     const target = event.target;
-    if (target?.id?.startsWith('pass_')) { const code = target.id.replace('pass_', ''); state.manualOverride[code] = Boolean(target.checked); resetSuccessfulCheck(); render(); window.InteralFormDraft?.save?.(); return; }
+    if (target?.id?.startsWith('pass_')) { updateManualEvidence(target); return; }
+    if (target?.id?.startsWith('form_')) return;
     if (target?.id === 'semanticConfirmed') { state.semanticConfirmed = target.checked === true; render(); window.InteralFormDraft?.save?.(); return; }
     if (target?.id === 'posInput') { state.part_of_speech = target.value || 'noun'; resetSuccessfulCheck(); updateResetButtonVisibility(); window.refreshCustomSelect?.(target); window.InteralFormDraft?.save?.(); return; }
     readState(); render();
