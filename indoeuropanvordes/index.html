@@ -18,7 +18,7 @@
 <title>Общие индоевропейские слова</title>
   <meta name="description" content="Анализ индоевропейской лексики в Interal: сравнение слов разных языков, их сходства и пригодности для международного вспомогательного языка.">
   <link rel="canonical" href="https://interal.vercel.app/indoeuropanvordes/">
-<link rel="stylesheet" href="../shared/ui.css?v=form-ux-20261230-1" />
+<link rel="stylesheet" href="../shared/ui.css?v=modal-surfaces-20261230-1" />
 
 <style>
 .internationalita-page {
@@ -698,18 +698,14 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
 
 <div id="explainModal" aria-hidden="true">
   <div class="modal-inner" role="dialog" aria-modal="true" aria-label="Пояснение">
+    <button id="closeExplainBtn" class="interal-dialog-close" type="button" aria-label="Закрыть"></button>
     <div id="explainText"></div>
-    <button id="closeExplainBtn" class="tool-btn secondary-btn" type="button">Закрыть</button>
   </div>
 </div>
 
 <div id="jsonCardModal" aria-hidden="true">
   <div class="modal-inner" role="dialog" aria-modal="true" aria-labelledby="jsonCardTitle">
-    <button id="closeJsonCardBtn" class="json-card-close-btn" type="button" aria-label="Закрыть JSON-карточку">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke-width="2.4" stroke-linecap="round" />
-      </svg>
-    </button>
+    <button id="closeJsonCardBtn" class="json-card-close-btn interal-dialog-close" type="button" aria-label="Закрыть JSON-карточку"></button>
     <h3 class="json-card-title" id="jsonCardTitle">JSON-карточка</h3>
     <div class="json-card-form">
       <label class="checkbox-line" for="useAuthorBlock">
@@ -1273,7 +1269,7 @@ function applyLocalizedTexts(lang = currentLang()) {
   setText("#calcBtn", text.calcBtn);
   setText("#explainBtn", text.explainBtn);
   setText("#jsonCardBtn", text.jsonCardBtn);
-  setText("#closeExplainBtn", text.closeExplainBtn);
+  closeExplainBtn.setAttribute("aria-label", text.closeExplainBtn);
   document.querySelector("#explainModal .modal-inner")?.setAttribute("aria-label", text.explainBtn);
   resetBtn.setAttribute("aria-label", text.resetAria);
   document.querySelector('[data-i18n="tableLanguage"]').textContent = text.table.language;
@@ -3152,7 +3148,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <script src="./download-json-card.js?v=contact-types-20260713-1"></script>
 <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
 <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-<script src="../shared/ui.js?v=form-ux-20261230-1" defer></script>
+<script src="../shared/ui.js?v=modal-surfaces-20261230-1" defer></script>
   <script src="../shared/form-draft.js?v=copy-result-20261229-2" defer></script>
 
 </body>

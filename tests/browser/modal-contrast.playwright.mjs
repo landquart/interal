@@ -42,6 +42,24 @@ async function assertContrast(page, selector, minimum=4.5, part='text') {
   },{part});
   assert.ok(ratio>=minimum, selector+' '+part+' '+ratio.toFixed(2)+':1 < '+minimum);
 }
+async function assertNoBorder(page, selector) {
+  const edges=await page.locator(selector).evaluate(el=>{
+    const css=getComputedStyle(el);
+    return ['Top','Right','Bottom','Left'].map(edge=>[css['border'+edge+'Width'],css['border'+edge+'Color']]);
+  });
+  assert.ok(edges.every(([width,color])=>width==='0px'||color==='rgba(0, 0, 0, 0)'),selector+' has a visible border');
+}
+async function assertCloseIcon(page, selector, theme) {
+  const style=await page.locator(selector).evaluate(el=>{
+    const css=getComputedStyle(el),icon=getComputedStyle(el,'::before');
+    return [css.backgroundColor,css.color,icon.maskImage,css.width,css.height];
+  });
+  const black='rgb(0, 0, 0)', white='rgb(255, 255, 255)';
+  assert.deepEqual(style.slice(0,2),theme==='dark'?[white,black]:[black,white]);
+  assert.match(style[2], /Close\.svg/);
+  assert.deepEqual(style.slice(3),['44px','44px']);
+  await assertNoBorder(page,selector);
+}
 async function panel(page, selector, width) {
   const el=page.locator(selector);
   assert.ok(await el.isVisible(), selector+' hidden');
@@ -85,7 +103,7 @@ try {
           await page.locator('#useAuthorBlock').check();
           // Real existing input and readonly output, fixture avoids card creation APIs.
           await assertContrast(page,'#authorDisplayName');
-          await assertContrast(page,'#authorDisplayName',3,'border');
+          await assertNoBorder(page,'#authorDisplayName');
           await page.locator('#authorDisplayName').evaluate(e=>e.setAttribute('placeholder','Name / Имя'));
           await assertContrast(page,'#authorDisplayName',4.5,'placeholder');
           await page.locator('#authorDisplayName').focus();
@@ -96,19 +114,21 @@ try {
           await assertContrast(page,'#jsonCardOutput');
           for(const button of ['#closeJsonCardBtn','#copyJsonCardBtn','#downloadJsonCardBtn']){
             await assertContrast(page,button,4.5);
-            await assertContrast(page,button,3,'border');
+            await assertNoBorder(page,button);
             const b=await page.locator(button).boundingBox();
             assert.ok(b.width>=44&&b.height>=44,button+' tap target');
           }
           await page.locator('#copyJsonCardBtn').evaluate(e=>e.classList.add('is-copied'));
           await assertContrast(page,'#copyJsonCardBtn',4.5);
+          await assertCloseIcon(page,'#closeJsonCardBtn',theme);
           await page.locator('#closeJsonCardBtn').click();
           await page.waitForFunction(()=>document.querySelector('#jsonCardModal').getAttribute('aria-hidden')==='true');
           if(path==='indoeuropanvordes'){
             await fixtureModal(page,'#explainModal');
             await panel(page,'#explainModal .modal-inner',width);
             await assertContrast(page,'#closeExplainBtn');
-            await page.locator('#closeExplainBtn').click();
+            await assertCloseIcon(page,'#closeExplainBtn',theme);
+          await page.locator('#closeExplainBtn').click();
           }
         });
         await page.close();
@@ -121,10 +141,11 @@ try {
         await panel(page,'.menu-lang-modal-content',width);
         await assertContrast(page,'.menu-lang-title');
         await assertContrast(page,'.menu-lang-btn[data-lang="'+lang+'"]');
-        await assertContrast(page,'.menu-lang-btn[data-lang="'+lang+'"]',3,'border');
+        await assertNoBorder(page,'.menu-lang-btn[data-lang="'+lang+'"]');
         assert.equal(await page.locator('.menu-lang-btn[data-lang="'+lang+'"]').getAttribute('aria-pressed'),'true');
         assert.ok(['none','normal','""'].includes(await page.locator('.menu-lang-btn[data-lang="'+lang+'"]').evaluate(e=>getComputedStyle(e,'::after').content)),'active language must have no checkmark');
-        await page.locator('.menu-lang-modal-close').click();
+        await assertCloseIcon(page,'.menu-lang-modal-close',theme);
+          await page.locator('.menu-lang-modal-close').click();
         await page.waitForFunction(()=>document.querySelector('.menu-lang-modal').hidden);
         await page.keyboard.press('Escape');
       });
@@ -134,8 +155,9 @@ try {
         await panel(page,'.interal-select-modal-panel',width);
         await assertContrast(page,'.interal-select-modal-title');
         await assertContrast(page,'.interal-select-option.is-selected');
-        await assertContrast(page,'.interal-select-option.is-selected',3,'border');
-        await page.locator('.interal-select-modal-close').click();
+        await assertNoBorder(page,'.interal-select-option.is-selected');
+        await assertCloseIcon(page,'.interal-select-modal-close',theme);
+          await page.locator('.interal-select-modal-close').click();
         await page.waitForFunction(()=>document.querySelector('.interal-select-modal').hidden);
         await page.evaluate(()=>{window.__resetResult=window.InteralUI.confirmReset({message:'Fixture'});});
         await panel(page,'.interal-confirm-dialog',width);
@@ -163,13 +185,15 @@ try {
         await page.keyboard.press('Tab');
         assert.equal(await copyButton.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
         await assertContrast(page, '#modal-copy-json', 3, 'focus');
-        await page.locator('#json-modal-x').click();
+        await assertCloseIcon(page,'#json-modal-x',theme);
+          await page.locator('#json-modal-x').click();
         await page.waitForFunction(()=>document.querySelector('#json-modal').getAttribute('aria-hidden')==='true');
         await fixtureModal(page,'#giscus-modal');
         await panel(page,'.giscus-modal-card',width);
         await assertContrast(page,'#giscus-modal-title');
         await assertContrast(page,'#giscus-modal-x');
-        await page.locator('#giscus-modal-x').click();
+        await assertCloseIcon(page,'#giscus-modal-x',theme);
+          await page.locator('#giscus-modal-x').click();
       });
       await page.close();
     } await c.close();

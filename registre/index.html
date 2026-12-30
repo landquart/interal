@@ -16,7 +16,7 @@
   <title>Реестр лексических карточек</title>
   <meta name="description" content="Реестр лексических карточек Interal: просмотр и систематизация данных о словах, их происхождении, анализе и статусе в проекте языка.">
   <link rel="canonical" href="https://interal.vercel.app/registre/">
-  <link rel="stylesheet" href="../shared/ui.css?v=form-ux-20261230-1" />
+  <link rel="stylesheet" href="../shared/ui.css?v=modal-surfaces-20261230-1" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; }
@@ -25,7 +25,6 @@
       --registry-surface: #f4f3f1;
       --registry-inset: #fdfcfb;
       --registry-button-bg: #e6e6e6;
-      --dialog-border: transparent;
     }
     body.registry-body.dark-theme {
       --registry-surface: #1d1c1b;
@@ -270,7 +269,7 @@
     <div class="registry-modal-card" role="dialog" aria-modal="true" aria-labelledby="json-modal-title">
       <div class="registry-modal-head">
         <h2 class="registry-modal-title" id="json-modal-title" data-i18n="fullJsonTitle">Полная JSON-карточка</h2>
-        <button class="registry-btn" type="button" id="json-modal-x" aria-label="Закрыть" data-i18n-attr="aria-label:close">×</button>
+        <button class="registry-btn interal-dialog-close" type="button" id="json-modal-x" aria-label="Закрыть" data-i18n-attr="aria-label:close"></button>
       </div>
       <textarea class="registry-json-view" id="json-view" readonly spellcheck="false"></textarea>
       <div class="registry-modal-actions">
@@ -291,7 +290,7 @@
     <div class="giscus-modal-card" role="dialog" aria-modal="true" aria-labelledby="giscus-modal-title">
       <div class="giscus-modal-head">
         <h2 class="giscus-modal-title" id="giscus-modal-title">Обсуждение</h2>
-        <button class="registry-btn" type="button" id="giscus-modal-x" aria-label="Закрыть" data-i18n-attr="aria-label:close">×</button>
+        <button class="registry-btn interal-dialog-close" type="button" id="giscus-modal-x" aria-label="Закрыть" data-i18n-attr="aria-label:close"></button>
       </div>
 
       <div class="giscus-container" id="giscus-container"></div>
@@ -302,7 +301,7 @@
 
   <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
   <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="../shared/ui.js?v=form-ux-20261230-1" defer></script>
+  <script src="../shared/ui.js?v=modal-surfaces-20261230-1" defer></script>
   <script>
     (function () {
       const TEXT_I18N = {

@@ -346,7 +346,7 @@
     </div>
     <div class="menu-lang-modal select-modal-overlay profile-language-modal" hidden>
       <div class="menu-lang-modal-content profile-language-modal-card" role="dialog" aria-modal="true" aria-labelledby="interal-language-title">
-        <div class="menu-lang-head"><h2 class="menu-lang-title" id="interal-language-title">Выбрать язык</h2><button class="menu-lang-modal-close" type="button" aria-label="Закрыть">×</button></div>
+        <div class="menu-lang-head"><h2 class="menu-lang-title" id="interal-language-title">Выбрать язык</h2><button class="menu-lang-modal-close interal-dialog-close" type="button" aria-label="Закрыть"></button></div>
         <button class="menu-lang-btn" type="button" data-lang="ru"><img class="menu-lang-flag" src="${joinUrl('elements/russia_flag_duolingo_minimal.svg')}" alt="" aria-hidden="true" /><span class="menu-lang-name">Русский</span></button>
         <button class="menu-lang-btn" type="button" data-lang="en"><img class="menu-lang-flag" src="${joinUrl('elements/uk_flag_duolingo_minimal.svg')}" alt="" aria-hidden="true" /><span class="menu-lang-name">English</span></button>
       </div>
@@ -1181,7 +1181,7 @@ function setupModalSelects(root = document) {
       <div class="interal-select-modal-panel" role="dialog" aria-modal="true" aria-labelledby="interalSelectModalTitle" tabindex="-1">
         <div class="interal-select-modal-head">
           <strong class="interal-select-modal-title" id="interalSelectModalTitle"></strong>
-          <button class="interal-select-modal-close" type="button" data-select-close aria-label="Закрыть">×</button>
+          <button class="interal-select-modal-close interal-dialog-close" type="button" data-select-close aria-label="Закрыть"></button>
         </div>
         <div class="interal-select-modal-options" role="listbox" tabindex="-1"></div>
       </div>

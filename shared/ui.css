@@ -1358,7 +1358,6 @@ body.dark-theme #jsonCardModal{background:rgba(0,0,0,.62);}
 .json-card-close-btn{position:absolute;top:18px;right:18px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--button-secondary-border);border-radius:999px;background:var(--button-secondary-bg);color:var(--button-secondary-text);cursor:pointer;}
 .json-card-close-btn:hover{background:var(--surface-hover);}
 .json-card-close-btn:focus-visible{outline:2px solid var(--focus-outline);outline-offset:3px;box-shadow:0 0 0 5px var(--focus-ring);}
-.json-card-close-btn svg{width:20px;height:20px;stroke:currentColor;}
 @media (max-width:560px){#jsonCardModal .modal-inner{padding:20px;}.json-card-form .tool-btn:not(#generateJsonCardBtn){width:100%;}.json-card-form #generateJsonCardBtn{justify-self:center;width:fit-content;max-width:100%;}.json-card-actions{justify-content:stretch;}.json-card-icon-btn{flex:1 1 0;border-radius:var(--radius-md);}}
 
 
@@ -1710,7 +1709,9 @@ body.interal-tool-page :is(.interal-panel, .card, .panel, .interal-card, .intera
   --dialog-text: #171717;
   --dialog-muted: #4B5563;
   --dialog-placeholder: #595959;
-  --dialog-border: #767676;
+  --dialog-border: transparent;
+  --dialog-close-bg: #000;
+  --dialog-close-icon: #fff;
   --dialog-hover: #E7E7E7;
   --dialog-selected: #DEDEDE;
   --dialog-success: #166534;
@@ -1726,7 +1727,8 @@ body.dark-theme {
   --dialog-text: #F5F5F5;
   --dialog-muted: #C7CBD1;
   --dialog-placeholder: #BABABA;
-  --dialog-border: #A0A0A0;
+  --dialog-close-bg: #fff;
+  --dialog-close-icon: #000;
   --dialog-hover: #383838;
   --dialog-selected: #444444;
   --dialog-success: #166534;
@@ -1761,6 +1763,7 @@ body :is(#jsonCardModal .modal-inner, #explainModal .modal-inner, .interal-modal
   --text-muted: var(--dialog-muted);
   --muted-text: var(--dialog-muted);
   --placeholder: var(--dialog-placeholder);
+  --border-subtle: var(--dialog-border);
   --border-control: var(--dialog-border);
   --border-strong: var(--dialog-border);
   --control-bg: var(--dialog-field);
@@ -1853,7 +1856,7 @@ body #explainModal #explainText { color:var(--dialog-text); font-size:.95rem; }
 body #explainModal .explain-section h4 { font-size:1rem; color:var(--dialog-text); }
 
 body :is(#jsonCardModal .json-card-icon-btn, #jsonCardModal .json-card-close-btn,
-    .interal-select-modal-close, .menu-lang-modal-close, #json-modal-x, #giscus-modal-x, #modal-copy-json) {
+    .interal-dialog-close, #modal-copy-json) {
   box-sizing: border-box;
   display: inline-flex;
   justify-content:center;
@@ -1874,7 +1877,7 @@ body :is(#jsonCardModal .json-card-icon-btn, #jsonCardModal .json-card-close-btn
 }
 body #jsonCardModal .json-card-close-btn { top:var(--dialog-padding); right:var(--dialog-padding); }
 body :is(#jsonCardModal .json-card-icon-btn, #jsonCardModal .json-card-close-btn,
-    .interal-select-modal-close, .menu-lang-modal-close, #json-modal-x, #giscus-modal-x, #modal-copy-json):hover {
+    .interal-dialog-close, #modal-copy-json):hover {
   transform:none;
   background:var(--dialog-hover);
   color:var(--dialog-text);
@@ -1885,7 +1888,7 @@ body :is(#jsonCardModal .json-card-icon-btn, #modal-copy-json).is-copied,
 body :is(#jsonCardModal .json-card-icon-btn, #modal-copy-json).is-copied:hover {
   background:var(--dialog-success);
   color:#FFFFFF;
-  border-color:var(--dialog-success);
+  border-color:var(--dialog-border);
   box-shadow:none;
 }
 body :is(#jsonCardModal .json-card-icon-btn, #modal-copy-json).is-copied .menu-copy-icon-check { stroke:#FFFFFF; }
@@ -1896,10 +1899,10 @@ body :is(#jsonCardModal, #explainModal, .interal-confirm-dialog, .interal-modal-
   min-height:44px;
   background:var(--dialog-primary);
   color:var(--dialog-primary-text);
-  border-color:var(--dialog-primary);
+  border-color:var(--dialog-border);
 }
 body :is(#jsonCardModal, #explainModal, .interal-confirm-dialog, .interal-modal-card,
-    .registry-modal-card, .giscus-modal-card) :is(.interal-btn--secondary,#closeExplainBtn) {
+    .registry-modal-card, .giscus-modal-card) .interal-btn--secondary {
   min-height:44px;
   color:var(--dialog-text);
   background:var(--dialog-field);
@@ -1911,12 +1914,12 @@ body #jsonCardModal .author-data-delete-button {
   min-height:44px;
   color:#8C1D18;
   background:#FCE8E6;
-  border-color:#8C1D18;
+  border-color:var(--dialog-border);
 }
 body.dark-theme #jsonCardModal .author-data-delete-button {
   color:#FFDAD6;
   background:#482421;
-  border-color:#FFDAD6;
+  border-color:var(--dialog-border);
 }
 body .interal-select-modal .interal-select-option {
   min-height:48px;
@@ -1960,6 +1963,23 @@ body .interal-select-modal--language .interal-select-option {
 }
 body .interal-select-modal .interal-select-option:disabled { color:var(--dialog-muted); opacity:.75; }
 body .interal-select-empty { color:var(--dialog-muted); background:var(--dialog-bg); border:0; }
+
+body :is(#jsonCardModal, #explainModal, .interal-select-modal-panel, .menu-lang-modal-content,
+    .registry-modal-card, .giscus-modal-card) .interal-dialog-close,
+body :is(#jsonCardModal, #explainModal, .interal-select-modal-panel, .menu-lang-modal-content,
+    .registry-modal-card, .giscus-modal-card) .interal-dialog-close:hover {
+  border: 0 solid transparent;
+  background: var(--dialog-close-bg);
+  color: var(--dialog-close-icon);
+}
+.interal-dialog-close::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  mask: url("../elements/Close.svg") center / contain no-repeat;
+}
+body #explainModal #closeExplainBtn { align-self: flex-end; margin-bottom: var(--space-2); }
 
 /* Visibility, not just pointer-events, keeps closed modal controls out of Tab order. */
 #jsonCardModal[aria-hidden="true"]:not(.show),
