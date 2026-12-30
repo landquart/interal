@@ -49,6 +49,18 @@ async function assertNoBorder(page, selector) {
   });
   assert.ok(edges.every(([width,color])=>width==='0px'||color==='rgba(0, 0, 0, 0)'),selector+' has a visible border');
 }
+async function assertUnderlinedSelection(page, selected, unselected, label) {
+  const appearance = selector => page.locator(selector).first().evaluate((el, labelSelector) => {
+    const css = getComputedStyle(el), text = getComputedStyle(el.querySelector(labelSelector));
+    return { background: css.backgroundColor, weight: text.fontWeight, color: text.color,
+      decoration: text.textDecorationLine, check: !!el.querySelector('.interal-select-option-check') };
+  }, label);
+  const inactive = await appearance(unselected);
+  assert.deepEqual(await appearance(selected), { ...inactive, decoration: 'underline', check: false });
+  assert.equal(inactive.background, 'rgba(0, 0, 0, 0)');
+  assert.equal(inactive.decoration, 'none');
+  await assertNoBorder(page, selected);
+}
 async function assertCloseIcon(page, selector, theme) {
   const style=await page.locator(selector).evaluate(el=>{
     const css=getComputedStyle(el),icon=getComputedStyle(el,'::before');
@@ -141,7 +153,8 @@ try {
         await panel(page,'.menu-lang-modal-content',width);
         await assertContrast(page,'.menu-lang-title');
         await assertContrast(page,'.menu-lang-btn[data-lang="'+lang+'"]');
-        await assertNoBorder(page,'.menu-lang-btn[data-lang="'+lang+'"]');
+        await assertUnderlinedSelection(page,'.menu-lang-btn[data-lang][aria-pressed="true"]',
+          '.menu-lang-btn[data-lang][aria-pressed="false"]','.menu-lang-name');
         assert.equal(await page.locator('.menu-lang-btn[data-lang="'+lang+'"]').getAttribute('aria-pressed'),'true');
         assert.ok(['none','normal','""'].includes(await page.locator('.menu-lang-btn[data-lang="'+lang+'"]').evaluate(e=>getComputedStyle(e,'::after').content)),'active language must have no checkmark');
         await assertCloseIcon(page,'.menu-lang-modal-close',theme);
@@ -155,7 +168,8 @@ try {
         await panel(page,'.interal-select-modal-panel',width);
         await assertContrast(page,'.interal-select-modal-title');
         await assertContrast(page,'.interal-select-option.is-selected');
-        await assertNoBorder(page,'.interal-select-option.is-selected');
+        await assertUnderlinedSelection(page,'.interal-select-option[aria-selected="true"]',
+          '.interal-select-option[aria-selected="false"]','.interal-select-option-text');
         await assertCloseIcon(page,'.interal-select-modal-close',theme);
           await page.locator('.interal-select-modal-close').click();
         await page.waitForFunction(()=>document.querySelector('.interal-select-modal').hidden);

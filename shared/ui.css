@@ -1616,19 +1616,6 @@ body.dark-theme .secondary-btn.gradient-hover:hover:not(:disabled) {
   box-shadow: 0 0 0 5px var(--focus-ring);
 }
 
-.interal-select-modal .interal-select-option-check {
-  display: block;
-  width: 18px;
-  height: 18px;
-  opacity: 0;
-  flex: 0 0 auto;
-  filter: var(--menu-icon-filter, none);
-}
-
-.interal-select-modal .interal-select-option.is-selected .interal-select-option-check {
-  opacity: 1;
-}
-
 .interal-select-empty {
   padding: 14px;
   border-radius: 16px;
@@ -1713,7 +1700,6 @@ body.interal-tool-page :is(.interal-panel, .card, .panel, .interal-card, .intera
   --dialog-close-bg: #000;
   --dialog-close-icon: #fff;
   --dialog-hover: #E7E7E7;
-  --dialog-selected: #DEDEDE;
   --dialog-success: #166534;
   --dialog-focus: #171717;
   --dialog-primary: #171717;
@@ -1730,7 +1716,6 @@ body.dark-theme {
   --dialog-close-bg: #fff;
   --dialog-close-icon: #000;
   --dialog-hover: #383838;
-  --dialog-selected: #444444;
   --dialog-success: #166534;
   --dialog-focus: #F5F5F5;
   --dialog-primary: #FFFFFF;
@@ -1921,33 +1906,10 @@ body.dark-theme #jsonCardModal .author-data-delete-button {
   background:#482421;
   border-color:var(--dialog-border);
 }
-body .interal-select-modal .interal-select-option {
-  min-height:48px;
-  border:1px solid var(--dialog-border);
-  border-radius:var(--radius-sm);
-  background:var(--dialog-field);
-  color:var(--dialog-text);
-  text-align:start;
-  gap:12px;
-  padding:12px 14px;
-  box-shadow:none;
-}
-body .interal-select-modal:not(:where(.interal-select-modal--language)) .interal-select-option:hover:not(:disabled):not(.is-selected) {
-  background:var(--dialog-hover);
-  color:var(--dialog-text);
-  border-color:var(--dialog-border);
-  transform:none;
-}
-body .interal-select-modal:not(:where(.interal-select-modal--language)) .interal-select-option.is-selected {
-  background:var(--dialog-selected);
-  color:var(--dialog-text);
-  border-color:var(--dialog-border);
-  box-shadow:none;
-  font-weight:600;
-  transform:none;
-}
 body .menu-lang-modal .menu-lang-btn,
-body .interal-select-modal--language .interal-select-option {
+body .interal-select-modal .interal-select-option {
+  min-height: 48px;
+  padding: 12px 14px;
   border: 0;
   background: transparent;
   color: var(--dialog-text);
@@ -1957,7 +1919,7 @@ body .interal-select-modal--language .interal-select-option {
   transform: none;
 }
 .menu-lang-modal .menu-lang-btn.is-active .menu-lang-name,
-.interal-select-modal--language .interal-select-option.is-selected .interal-select-option-text {
+.interal-select-modal .interal-select-option.is-selected .interal-select-option-text {
   text-decoration: underline;
   text-underline-offset: .22em;
 }

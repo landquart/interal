@@ -1276,8 +1276,6 @@ function setupModalSelects(root = document) {
   }
 
   function buildModalOptions(select) {
-    const isLanguageSelect = select.hasAttribute('data-language-select');
-    modal.classList.toggle('interal-select-modal--language', isLanguageSelect);
     optionsBox.replaceChildren();
     ensureSelectHasValidSelection(select);
 
@@ -1305,19 +1303,6 @@ function setupModalSelects(root = document) {
       labelText.textContent = option.textContent || option.label || option.value;
 
       btn.append(labelText);
-      if (!isLanguageSelect) {
-        const check = document.createElement('img');
-        check.className = 'interal-select-option-check';
-        check.src = joinUrl('elements/Unread.svg');
-        check.alt = '';
-        check.setAttribute('aria-hidden', 'true');
-        check.draggable = false;
-        check.width = 18;
-        check.height = 18;
-        check.style.display = 'block';
-        check.style.filter = 'var(--menu-icon-filter, none)';
-        btn.append(check);
-      }
 
       if (option.selected) {
         btn.classList.add('is-selected');
