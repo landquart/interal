@@ -148,46 +148,74 @@
     return pageLoader;
   }
 
-  function initHomepageScrollReveal() {
-    const body = document.body;
-    if (!body?.classList.contains('homepage')) return;
+  function initHomepageCardMotion() {
+    if (!document.body?.classList.contains('homepage')) return;
 
-    const cards = Array.from(document.querySelectorAll('.home-about-card'));
-    if (!cards.length) return;
+    const grid = document.querySelector('.home-about-cards');
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.home-about-card'));
+    const mobile = window.matchMedia('(max-width: 860px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const clampProgress = (value) => Math.min(1, Math.max(0, value));
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      cards.forEach((card) => card.classList.add('is-revealed'));
-      return;
+    let frame = null;
+
+    function updateMotion() {
+      frame = null;
+      const stack = grid.classList.contains('home-card-stack');
+      const columns = grid.classList.contains('home-card-columns');
+      if (!stack && !columns) return;
+
+      const viewport = window.innerHeight;
+      const { top, bottom } = grid.getBoundingClientRect();
+      if (top > viewport + 64 || bottom < -64) return;
+
+      if (stack) {
+        const positions = cards.map((card) => ({
+          top: card.getBoundingClientRect().top,
+          height: card.offsetHeight
+        }));
+        cards.slice(0, -1).forEach((card, index) => {
+          const { top: cardTop, height } = positions[index];
+          const overlap = cardTop + height - positions[index + 1].top;
+          const progress = clampProgress(overlap / (height * .82));
+          card.style.setProperty('--card-stack-scale', (1 - progress * .06).toFixed(3));
+          card.style.setProperty('--card-stack-tilt', `${(-progress * 6).toFixed(2)}deg`);
+        });
+        return;
+      }
+
+      const cardTops = cards.map((card) => top + card.offsetTop);
+      cards.forEach((card, index) => {
+        const progress = clampProgress((viewport - cardTops[index]) / (viewport * .46));
+        const distance = index % 2 === 0 ? 48 : -28;
+        card.style.setProperty('--card-scroll-offset', `${((1 - progress) ** 2 * distance).toFixed(2)}px`);
+      });
     }
 
-    body.classList.add('home-scroll-reveal-ready');
+    function scheduleMotion() {
+      if (frame === null) frame = requestAnimationFrame(updateMotion);
+    }
 
-    const revealCard = (card) => {
-      if (card.classList.contains('is-revealed')) return;
-      card.classList.add('is-revealed');
-    };
+    function updateMode() {
+      const enabled = !reducedMotion.matches;
+      const viewport = window.visualViewport?.height || window.innerHeight;
+      const stackFits = cards.every((card) => card.offsetHeight + 160 <= viewport);
+      grid.classList.toggle('home-card-stack', enabled && mobile.matches && stackFits);
+      grid.classList.toggle('home-card-columns', enabled && !mobile.matches);
+      scheduleMotion();
+    }
 
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        revealCard(entry.target);
-        observer.unobserve(entry.target);
-      }
-    }, {
-      threshold: 0.16,
-      rootMargin: '0px 0px -8% 0px'
-    });
-
-    const immediateBoundary = window.innerHeight * 0.82;
-    cards.forEach((card) => {
-      const rect = card.getBoundingClientRect();
-      if (rect.top < immediateBoundary && rect.bottom > 0) {
-        revealCard(card);
-      } else {
-        observer.observe(card);
-      }
-    });
+    window.addEventListener('scroll', scheduleMotion, { passive: true });
+    window.addEventListener('resize', updateMode, { passive: true });
+    window.visualViewport?.addEventListener('resize', updateMode, { passive: true });
+    mobile.addEventListener('change', updateMode);
+    reducedMotion.addEventListener('change', updateMode);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(updateMode);
+      cards.forEach((card) => observer.observe(card));
+    }
+    updateMode();
   }
 
   mountInitialPageLoader();
@@ -212,7 +240,7 @@
     const homeRevealStylesheet = document.createElement('link');
     homeRevealStylesheet.rel = 'stylesheet';
     homeRevealStylesheet.dataset.interalHomeScrollRevealCss = 'true';
-    homeRevealStylesheet.href = new URL('home-scroll-reveal.css?v=20260820-1', sharedRoot).href;
+    homeRevealStylesheet.href = new URL('home-scroll-reveal.css?v=card-motion-20261230-1', sharedRoot).href;
     document.head.appendChild(homeRevealStylesheet);
   }
 
@@ -264,14 +292,9 @@
     document.body.classList.remove('instrumentes-pending');
   }
 
-  const startHomepageReveal = () => {
-    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(initHomepageScrollReveal);
-    else initHomepageScrollReveal();
-  };
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startHomepageReveal, { once: true });
+    document.addEventListener('DOMContentLoaded', initHomepageCardMotion, { once: true });
   } else {
-    startHomepageReveal();
+    initHomepageCardMotion();
   }
 })();
