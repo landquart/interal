@@ -638,17 +638,27 @@ body.dark-theme .top-brand-logo{filter:none!important}
   }
 }
 .side-menu-backdrop {
+  --sidebar-blur: 24px;
+  --sidebar-swipe-progress: 0;
+  --sidebar-overlay-rgb: 255 255 255;
+  --sidebar-overlay-strength: .42;
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-sidebar) - 1);
   visibility: hidden;
   pointer-events: none;
-  -webkit-backdrop-filter: blur(var(--sidebar-blur, 0px));
-  backdrop-filter: blur(var(--sidebar-blur, 0px));
+  background-color: rgb(var(--sidebar-overlay-rgb) / calc(var(--sidebar-overlay-strength) * var(--sidebar-swipe-progress)));
+  -webkit-backdrop-filter: blur(calc(var(--sidebar-blur) * var(--sidebar-swipe-progress)));
+  backdrop-filter: blur(calc(var(--sidebar-blur) * var(--sidebar-swipe-progress)));
   transition:
     -webkit-backdrop-filter var(--sidebar-duration) var(--sidebar-easing),
     backdrop-filter var(--sidebar-duration) var(--sidebar-easing),
+    background-color var(--sidebar-duration) var(--sidebar-easing),
     visibility 0s linear var(--sidebar-duration);
+}
+body.dark-theme .side-menu-backdrop {
+  --sidebar-overlay-rgb: 0 0 0;
+  --sidebar-overlay-strength: .56;
 }
 .side-menu {
   position: fixed;
@@ -666,7 +676,7 @@ body.dark-theme .top-brand-logo{filter:none!important}
     visibility 0s linear var(--sidebar-duration);
 }
 body.menu-open .side-menu-backdrop {
-  --sidebar-blur: 24px;
+  --sidebar-swipe-progress: 1;
   visibility: visible;
   transition-delay: 0s;
 }

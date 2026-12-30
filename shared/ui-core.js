@@ -1067,7 +1067,7 @@
     menu.style.removeProperty('--sidebar-swipe-x');
     menu.style.removeProperty('--sidebar-swipe-progress');
     menuBackdrop.removeAttribute('data-swipe-dragging');
-    menuBackdrop.style.removeProperty('--sidebar-blur');
+    menuBackdrop.style.removeProperty('--sidebar-swipe-progress');
   }
 
   function beginMenuSwipe(point, id, isOpen, startTime) {
@@ -1097,7 +1097,7 @@
     const progress = 1 + offset / width;
     menu.style.setProperty('--sidebar-swipe-x', `${offset}px`);
     menu.style.setProperty('--sidebar-swipe-progress', progress);
-    menuBackdrop.style.setProperty('--sidebar-blur', `${24 * progress}px`);
+    menuBackdrop.style.setProperty('--sidebar-swipe-progress', progress);
     return true;
   }
 
