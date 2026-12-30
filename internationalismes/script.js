@@ -266,23 +266,26 @@ async function analyze() {
   if (!window.InteralToolForm.requireFields(['wordInput'], currentLang() === 'en' ? 'Enter a word.' : 'Введите слово.')) return;
   const runId = nextRunId();
   state.isSearching = true;
+  state.checked = false;
   state.searchError = '';
   render();
+  window.InteralFormDraft?.save?.();
+  window.InteralToolForm.setStatus('busy');
   setButtonStatus('#checkBtn', currentLang() === 'en' ? 'Calculating...' : 'Расчёт...', true, { loading: true });
   try {
     if (!hasFrequencyConfiguration()) throw new Error('Missing frequency-source configuration');
     await searchAllLanguages(runId, { onProgress: text => setButtonStatus('#checkBtn', text, true, { loading: true }) });
     if (!isCurrentRun(runId)) return;
+    state.checked = true;
+    window.InteralToolForm.setStatus('complete');
   } catch (error) {
     if (!isCurrentRun(runId)) return;
     console.error(error);
     state.searchError = error.message === 'Missing frequency-source configuration' ? t('configError') : t('searchError');
-    setButtonStatus('#checkBtn', t('buttonError'), false, { loading: false });
+    window.InteralToolForm.setStatus('failed');
   } finally {
     if (!isCurrentRun(runId)) return;
     state.isSearching = false;
-    state.checked = true;
-    setButtonStatus('#checkBtn', currentLang() === 'en' ? 'Calculating result...' : 'Расчёт результата...', true, { loading: true });
     render();
     window.InteralFormDraft?.save?.();
     setButtonStatus('#checkBtn', t('check'), false, { loading: false });
@@ -332,7 +335,10 @@ function setJsonEnabled(enabled) {
 }
 function resetSuccessfulCheck() {
   if (window.InteralFormDraft?.isRestoring?.()) return;
+  if (state.isSearching) { nextRunId(); window.InteralToolForm.setStatus(); }
+  state.isSearching = false;
   state.checked = false;
+  state.searchError = '';
   state.semanticConfirmed = false;
   byId('semanticConfirmed').checked = false;
   state.autoPassed = emptyLangMap(false);
@@ -365,7 +371,7 @@ function renderResult() {
   const accepted = checked && r.accepted;
   byId('resultBox').innerHTML = `<span class="status-pill ${r.accepted ? 'ok' : 'bad'}">${r.accepted ? t('accept') : t('reject')}</span><dl><div><dt>${t('coverage')}</dt><dd>${r.passed}/${r.total}</dd></div><div><dt>${t('required')}</dt><dd>5/6</dd></div><div><dt>${t('semanticConfirmed')}</dt><dd>${r.semanticConfirmed ? '✓' : '×'}</dd></div></dl>${r.semanticConfirmed ? '' : `<p class="muted">${escapeHtml(t('semanticRequired'))}</p>`}`;
   const evidenceSection = byId('evidenceSection');
-  if (evidenceSection) evidenceSection.hidden = !checked;
+  if (evidenceSection) evidenceSection.hidden = !checked && !state.searchError;
   const resultSection = byId('resultSection');
   if (resultSection) resultSection.hidden = !checked;
   setJsonEnabled(accepted);
@@ -378,7 +384,6 @@ function render() {
     posInput.value = state.part_of_speech || 'noun';
     window.refreshCustomSelect?.(posInput);
   }
-  byId('noticeBox').innerHTML = `${state.isSearching ? `<div class="notice">${escapeHtml(t('searching'))}</div>` : ''}${state.searchError ? `<div class="notice notice--warning">${escapeHtml(state.searchError)}</div>` : ''}`;
   byId('evidenceBox').innerHTML = `<div class="language-grid">${renderEvidenceRows()}</div>`; LANGUAGES.forEach(lang => { const pass = byId(`pass_${lang.code}`); if (pass && (state.manualOverride[lang.code] === null || state.manualOverride[lang.code] === undefined)) pass.indeterminate = true; });
   renderResult(); updateResetButtonVisibility();
 }

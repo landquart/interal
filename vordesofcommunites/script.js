@@ -81,8 +81,8 @@ const QUESTIONS = {
   ]
 };
 const I18N = {
-  ru: { title:'Слова каких-либо сообществ', lead:'', params:'Параметры слова', word:'Слово в Интерaле', pos:'Часть речи', domain:'Область / сообщество', translations:'Переводы', criteria:'Критерии', result:'Итог', card:'JSON-карточка', adverb:'наречие', noun:'существительное', adjective:'прилагательное', expression:'выражение', check:'Проверить', json:'Сформировать JSON-карточку', copy:'Скопировать', download:'Скачать', passed:'Пройдено', decision:'Решение', accept:'ПРИНЯТО', reject:'НЕ ПРИНЯТО', table:{language:'Язык', translation:'Перевод'}, answer:'Ответ', passes:'Проходит', criterion:'Критерий', passedOne:'пройден', failedOne:'не пройден', formRecommendation:'Рекомендация формы', keepUnchanged:'Сохранить без изменений', lightAdaptation:'Лёгкая адаптация', notCommunityWord:'Не относится к словам каких-либо сообществ', final:'Итог', answerYes:'да', answerPartially:'частично', answerNo:'нет', reset:'Сбросить', incompleteMode:'Неполный режим', validationRequired:'Заполните слово, область/сообщество, часть речи и переводы либо включите неполный режим.', qwenError:'Автоматическая проверка недоступна. Используйте ручной режим.', jsonModuleUnavailable:'Модуль создания JSON-карточек не загружен. Перезагрузите страницу.' },
-  en: { title:'Words of communities', lead:'', params:'Word parameters', word:'Interal word', pos:'Part of speech', domain:'Domain / community', translations:'Translations', criteria:'Criteria', result:'Decision', card:'JSON card', adverb:'adverb', noun:'noun', adjective:'adjective', expression:'expression', check:'Check', json:'Generate JSON card', copy:'Copy', download:'Download', passed:'Passed', decision:'Decision', accept:'ACCEPTED', reject:'NOT ACCEPTED', table:{language:'Language', translation:'Translation'}, answer:'Answer', passes:'Passes', criterion:'Criterion', passedOne:'passed', failedOne:'not passed', formRecommendation:'Form recommendation', keepUnchanged:'Keep unchanged', lightAdaptation:'Light adaptation', notCommunityWord:'Not a community word', final:'Result', answerYes:'yes', answerPartially:'partially', answerNo:'no', reset:'Reset', incompleteMode:'Incomplete mode', validationRequired:'Fill word, domain/community, part of speech and translations or enable incomplete mode.', qwenError:'Automatic check is unavailable. Use manual mode.', jsonModuleUnavailable:'The JSON card module is unavailable. Reload the page.' }
+  ru: { title:'Слова каких-либо сообществ', lead:'', params:'Параметры слова', word:'Слово в Интерaле', pos:'Часть речи', domain:'Область / сообщество', translations:'Переводы', criteria:'Критерии', result:'Итог', card:'JSON-карточка', adverb:'наречие', noun:'существительное', adjective:'прилагательное', expression:'выражение', check:'Проверить', json:'Сформировать JSON-карточку', copy:'Скопировать', download:'Скачать', passed:'Пройдено', decision:'Решение', accept:'ПРИНЯТО', reject:'НЕ ПРИНЯТО', table:{language:'Язык', translation:'Перевод'}, answer:'Ответ', passes:'Проходит', criterion:'Критерий', passedOne:'пройден', failedOne:'не пройден', formRecommendation:'Рекомендация формы', keepUnchanged:'Сохранить без изменений', lightAdaptation:'Лёгкая адаптация', notCommunityWord:'Не относится к словам каких-либо сообществ', final:'Итог', answerYes:'да', answerPartially:'частично', answerNo:'нет', reset:'Сбросить', incompleteMode:'Неполный режим', validationRequired:'Заполните слово, область/сообщество, часть речи и переводы либо включите неполный режим.', jsonModuleUnavailable:'Модуль создания JSON-карточек не загружен. Перезагрузите страницу.' },
+  en: { title:'Words of communities', lead:'', params:'Word parameters', word:'Interal word', pos:'Part of speech', domain:'Domain / community', translations:'Translations', criteria:'Criteria', result:'Decision', card:'JSON card', adverb:'adverb', noun:'noun', adjective:'adjective', expression:'expression', check:'Check', json:'Generate JSON card', copy:'Copy', download:'Download', passed:'Passed', decision:'Decision', accept:'ACCEPTED', reject:'NOT ACCEPTED', table:{language:'Language', translation:'Translation'}, answer:'Answer', passes:'Passes', criterion:'Criterion', passedOne:'passed', failedOne:'not passed', formRecommendation:'Form recommendation', keepUnchanged:'Keep unchanged', lightAdaptation:'Light adaptation', notCommunityWord:'Not a community word', final:'Result', answerYes:'yes', answerPartially:'partially', answerNo:'no', reset:'Reset', incompleteMode:'Incomplete mode', validationRequired:'Fill word, domain/community, part of speech and translations or enable incomplete mode.', jsonModuleUnavailable:'The JSON card module is unavailable. Reload the page.' }
 };
 function getDefaultState() {
   return {
@@ -92,11 +92,12 @@ function getDefaultState() {
     translations: { en:'', de:'', fr:'', es:'', it:'', ru:'' },
     criteria: [false, false, false],
     answers: ['', '', ''],
-    checked: false, incompleteMode: false, needsTranslations: false, qwenError: ''
+    checked: false, incompleteMode: false, needsTranslations: false
   };
 }
 function setButtonStatus(selector, text, disabled = true, options = {}) { return window.InteralButtonStatus?.setButtonStatus(selector, text, disabled, options) ?? false; }
 let state = getDefaultState();
+let checking = false;
 function readState() { state.word=byId('wordInput')?.value.trim()||''; state.part_of_speech=byId('posInput')?.value||'adverb'; state.domain=byId('domainInput')?.value.trim()||''; for(const lang of LANGUAGES) state.translations[lang.code]=byId(`tr_${lang.code}`)?.value.trim()||''; const questions = QUESTIONS[currentLang()]; state.answers = questions.map((_,i)=>byId(`ans_${i}`)?.value||'yes'); state.criteria = state.answers.map((answer,i)=> i === 0 ? answer === 'yes' : i === 1 ? answer === 'yes' : answer === 'yes' || answer === 'partially'); state.incompleteMode=Boolean(byId('incompleteMode')?.checked); }
 
 
@@ -121,24 +122,28 @@ function makeCard(author){ return makeCardDraft(author); }
 function generateJson(){ openJsonModal(); }
 function renderCriteria(){ const questions = QUESTIONS[currentLang()]; return `<div class="criteria-list">${questions.map((q,i)=>`<div class="criterion"><p>${escapeHtml(q)}</p><select class="interal-select js-custom-select" id="ans_${i}"><option value="yes">${t('answerYes')}</option>${i===2?`<option value="partially">${t('answerPartially')}</option>`:''}<option value="no">${t('answerNo')}</option></select></div>`).join('')}</div>`; }
 
-async function autoCheckWithQwen() {
-  state.qwenError='';
-  try {
-    const response = await fetch('/api/qwen-analyze', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ task:'community_word_check', interfaceLanguage: currentLang(), payload:{ candidate:state.word, domain:state.domain, partOfSpeech:state.part_of_speech, translations:state.translations, questions:QUESTIONS[currentLang()] } }) });
-    const data = await response.json().catch(()=>null);
-    const answers = data?.analysis?.answers;
-    if (response.ok && Array.isArray(answers)) {
-      answers.slice(0,3).forEach((entry,i)=>{ if (['yes','partially','no'].includes(entry.answer)) state.answers[i]=entry.answer; });
-      state.criteria = state.answers.map((answer,i)=> i === 0 ? answer === 'yes' : i === 1 ? answer === 'yes' : answer === 'yes' || answer === 'partially');
-      return true;
-    }
-    throw new Error(data?.error || `HTTP ${response.status}`);
-  } catch (error) { state.qwenError=t('qwenError'); console.warn('community_word_check unavailable; manual mode remains active', error); return false; }
+function checkPayload() {
+  return { candidate: state.word, domain: state.domain, partOfSpeech: state.part_of_speech,
+      translations: state.translations, questions: QUESTIONS[currentLang()] };
+}
+
+async function autoCheckWithQwen(body) {
+  const apiBase = location.hostname === 'landquart.github.io' ? 'https://interal.vercel.app' : '';
+  const response = await fetch(`${apiBase}/api/qwen-analyze`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body
+  });
+  const data = await response.json().catch(() => null);
+  const answers = data?.analysis?.answers;
+  if (!response.ok || !Array.isArray(answers) || answers.length < 3
+      || !answers.slice(0, 3).every(entry => ['yes', 'partially', 'no'].includes(entry?.answer))) {
+    throw new Error('Incomplete community-word analysis');
+  }
+  return answers.slice(0, 3).map(entry => entry.answer);
 }
 
 function renderResult() { const r = result(); byId('resultBox').innerHTML = `<span class="status-pill ${r.accepted?'ok':'bad'}">${r.accepted?t('accept'):t('reject')}</span><dl>${r.criteria.map((passed,i)=>`<div><dt>${t('criterion')} ${i+1}</dt><dd>${passed?t('passedOne'):t('failedOne')}</dd></div>`).join('')}<div><dt>${t('formRecommendation')}</dt><dd>${recommendationLabel(r.formRecommendation)}</dd></div><div><dt>${t('final')}</dt><dd>${r.accepted?t('accept'):t('reject')}</dd></div></dl>`; }
 function updateCheckedVisibility() { const checked = Boolean(state.checked); const accepted = checked && result().accepted; byId('evidenceSection').hidden = !(checked || state.needsTranslations); ['criteriaSection', 'resultSection'].forEach(id => { const element = byId(id); if (element) element.hidden = !checked; }); const jsonActions = byId('jsonActions'); if (jsonActions) jsonActions.hidden = !accepted; const jsonBtn = byId('jsonBtn'); if (jsonBtn) { jsonBtn.hidden = !accepted; jsonBtn.disabled = !accepted; } }
-function render(){ renderChrome(); document.title=t('title'); byId('pageTitle').textContent=t('title'); byId('pageLead').textContent=t('lead'); byId('paramsTitle').textContent=t('params'); byId('wordLabel').textContent=t('word'); byId('posLabel').textContent=t('pos'); byId('domainLabel').textContent=t('domain'); setButtonStatus('#checkBtn', t('check'), false); byId('translationsTitle').textContent=t('translations'); byId('criteriaTitle').textContent=t('criteria'); byId('decisionTitle').textContent=t('decision'); byId('jsonBtn').textContent=t('json'); byId('resetBtn').title=t('reset'); byId('resetBtn').setAttribute('aria-label', t('reset')); byId('posInput').innerHTML=`<option value="adverb">${t('adverb')}</option><option value="noun">${t('noun')}</option><option value="adjective">${t('adjective')}</option><option value="expression">${t('expression')}</option>`; byId('posInput').value=state.part_of_speech; byId('posInput')._customSelectRefresh?.(); byId('translationsBox').innerHTML=renderTranslations(state.translations); byId('incompleteMode').checked = state.incompleteMode; byId('incompleteModeLabel').textContent = t('incompleteMode'); byId('criteriaBox').innerHTML=renderCriteria(); window.initCustomSelects?.(byId('criteriaBox')); state.answers.forEach((ans,i)=>{ if(byId(`ans_${i}`)) byId(`ans_${i}`).value=ans; }); renderResult(); if(state.qwenError) byId('resultBox').insertAdjacentHTML('beforeend', `<p class="muted">${escapeHtml(state.qwenError)}</p>`); updateCheckedVisibility(); updateResetButtonVisibility(); }
+function render(){ renderChrome(); document.title=t('title'); byId('pageTitle').textContent=t('title'); byId('pageLead').textContent=t('lead'); byId('paramsTitle').textContent=t('params'); byId('wordLabel').textContent=t('word'); byId('posLabel').textContent=t('pos'); byId('domainLabel').textContent=t('domain'); if (!checking) setButtonStatus('#checkBtn', t('check'), false); byId('translationsTitle').textContent=t('translations'); byId('criteriaTitle').textContent=t('criteria'); byId('decisionTitle').textContent=t('decision'); byId('jsonBtn').textContent=t('json'); byId('resetBtn').title=t('reset'); byId('resetBtn').setAttribute('aria-label', t('reset')); byId('posInput').innerHTML=`<option value="adverb">${t('adverb')}</option><option value="noun">${t('noun')}</option><option value="adjective">${t('adjective')}</option><option value="expression">${t('expression')}</option>`; byId('posInput').value=state.part_of_speech; byId('posInput')._customSelectRefresh?.(); byId('translationsBox').innerHTML=renderTranslations(state.translations); byId('incompleteMode').checked = state.incompleteMode; byId('incompleteModeLabel').textContent = t('incompleteMode'); byId('criteriaBox').innerHTML=renderCriteria(); window.initCustomSelects?.(byId('criteriaBox')); state.answers.forEach((ans,i)=>{ if(byId(`ans_${i}`)) byId(`ans_${i}`).value=ans; }); renderResult(); updateCheckedVisibility(); updateResetButtonVisibility(); }
 
 
 function collectCommunityPageState() { readState(); const r = result(); return { version: 2, page: location.pathname, fields: { word: state.word, partOfSpeech: state.part_of_speech, domain: state.domain, translations: { ...state.translations }, answers: [...state.answers], incompleteMode: Boolean(state.incompleteMode) }, result: state.checked ? { criteria: [...r.criteria], formRecommendation: r.formRecommendation, accepted: r.accepted } : null, flags: { checked: Boolean(state.checked), accepted: Boolean(state.checked && r.accepted) }, ui: { activeTab: null, selectedLanguage: null }, savedAt: new Date().toISOString() }; }
@@ -164,21 +169,56 @@ function bindJsonModal() {
   const clearTranslationError = () => window.InteralToolForm.clear(`tr_${LANGUAGES[0].code}`);
   byId('translationsBox').addEventListener('input', clearTranslationError);
   byId('incompleteMode').addEventListener('change', clearTranslationError);
-  byId('checkBtn')?.addEventListener('click', async () => { readState(); const english = currentLang() === 'en';
+  byId('checkBtn')?.addEventListener('click', async () => {
+    if (checking) return;
+    readState();
+    const english = currentLang() === 'en';
     if (!window.InteralToolForm.requireFields(['wordInput','posInput','domainInput'], {
       wordInput: english ? 'Enter the Interal word.' : 'Введите слово на Интерале.',
       posInput: english ? 'Choose a part of speech.' : 'Выберите часть речи.',
       domainInput: english ? 'Enter a domain or community.' : 'Укажите область или сообщество.',
-    })) return; if (!validateForm()) {
+    })) return;
+    if (!validateForm()) {
       state.needsTranslations = true;
       updateCheckedVisibility();
       window.InteralToolForm.show(`tr_${LANGUAGES[0].code}`, english
         ? 'Add at least one translation or enable incomplete mode.'
         : 'Добавьте хотя бы один перевод или включите неполный режим.');
       return;
-    } setButtonStatus('#checkBtn', currentLang() === 'en' ? 'Calculating...' : 'Расчёт...', true, { loading: true }); try { const ok=await autoCheckWithQwen(); if (ok) { state.checked = true; state.needsTranslations = false; } render(); updateCheckedVisibility(); updateResetButtonVisibility(); window.InteralFormDraft?.save?.(); } finally { setButtonStatus('#checkBtn', t('check'), false, { loading: false }); } });
-  byId('app')?.addEventListener('input', () => { updateResetButtonVisibility(); if (state.checked && !window.InteralFormDraft?.isRestoring?.()) { state.checked = false; readState(); render(); window.InteralFormDraft?.save?.(); return; } if (state.checked) { readState(); renderResult(); if(state.qwenError) byId('resultBox').insertAdjacentHTML('beforeend', `<p class="muted">${escapeHtml(state.qwenError)}</p>`); updateCheckedVisibility(); window.InteralFormDraft?.save?.(); } });
-  byId('app')?.addEventListener('change', () => { updateResetButtonVisibility(); if (state.checked && !window.InteralFormDraft?.isRestoring?.()) { state.checked = false; readState(); render(); window.InteralFormDraft?.save?.(); return; } if (state.checked) { readState(); renderResult(); if(state.qwenError) byId('resultBox').insertAdjacentHTML('beforeend', `<p class="muted">${escapeHtml(state.qwenError)}</p>`); updateCheckedVisibility(); window.InteralFormDraft?.save?.(); } });
+    }
+    const request = () => JSON.stringify({ task: 'community_word_check',
+      interfaceLanguage: currentLang(), payload: checkPayload() });
+    const body = request();
+    checking = true;
+    state.checked = false;
+    updateCheckedVisibility();
+    window.InteralFormDraft?.save?.();
+    window.InteralToolForm.setStatus('busy');
+    setButtonStatus('#checkBtn', english ? 'Calculating...' : 'Расчёт...', true, { loading: true });
+    try {
+      const analysis = await autoCheckWithQwen(body);
+      readState();
+      if (request() !== body) {
+        window.InteralToolForm.setStatus();
+        return;
+      }
+      state.answers = analysis;
+      state.criteria = analysis.map((answer, index) => answer === 'yes' || (index === 2 && answer === 'partially'));
+      state.needsTranslations = false;
+      state.checked = true;
+      render();
+      window.InteralFormDraft?.save?.();
+      window.InteralToolForm.setStatus('complete');
+    } catch (error) {
+      console.warn('Automatic word check failed', error);
+      window.InteralToolForm.setStatus('failed');
+    } finally {
+      checking = false;
+      setButtonStatus('#checkBtn', t('check'), false, { loading: false });
+    }
+  });
+  byId('app')?.addEventListener('input', () => { updateResetButtonVisibility(); if (state.checked && !window.InteralFormDraft?.isRestoring?.()) { state.checked = false; readState(); render(); window.InteralFormDraft?.save?.(); return; } if (state.checked) { readState(); renderResult(); updateCheckedVisibility(); window.InteralFormDraft?.save?.(); } });
+  byId('app')?.addEventListener('change', () => { updateResetButtonVisibility(); if (state.checked && !window.InteralFormDraft?.isRestoring?.()) { state.checked = false; readState(); render(); window.InteralFormDraft?.save?.(); return; } if (state.checked) { readState(); renderResult(); updateCheckedVisibility(); window.InteralFormDraft?.save?.(); } });
 }
 try { bindJsonModal(); } catch (error) { console.error('Could not initialize JSON card module:', error); alert(currentLang() === 'en' ? 'Could not load the JSON card module. Reload the page.' : 'Не удалось загрузить модуль JSON-карточек. Обновите страницу.'); }
 render();

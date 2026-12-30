@@ -90,6 +90,7 @@ function getDefaultState() {
 }
 function setButtonStatus(selector, text, disabled = true, options = {}) { return window.InteralButtonStatus?.setButtonStatus(selector, text, disabled, options) ?? false; }
 let state = getDefaultState();
+let checking = false;
 function readState(){ state.word=byId('wordInput')?.value.trim()||''; state.part_of_speech=byId('posInput')?.value||'preposition'; state.meaning=byId('meaningInput')?.value.trim()||''; state.arguments=byId('argumentsInput')?.value.trim()||''; for(const lang of LANGUAGES) state.translations[lang.code]=byId(`tr_${lang.code}`)?.value.trim()||''; state.criteria=CRITERIA.map((_,i)=>Boolean(byId(`crit_${i}`)?.checked)); state.comments=CRITERIA.map((_,i)=>(byId(`comment_${i}`)?.value.trim()||'')); }
 
 
@@ -120,24 +121,38 @@ function makeCard(author){ return makeCardDraft(author); }
 function generateJson(){ openJsonModal(); }
 function renderCriteria(){ return `<div class="criteria-list grammar-criteria-list">${CRITERIA.map((criterion,i)=>`<div class="criterion grammar-criterion"><div class="criterion-head"><strong>${escapeHtml(criterion[currentLang()])}</strong></div><label class="criterion-check"><input id="crit_${i}" type="checkbox" ${state.criteria[i] ? 'checked' : ''}><span>${t('criterionPass')}</span></label><label class="field criterion-comment"><span>${t('comment')}</span><textarea class="interal-textarea" id="comment_${i}">${escapeHtml(state.comments[i])}</textarea></label></div>`).join('')}</div>`; }
 
-async function autoCheckWithQwen() {
-  try {
-    const response = await fetch('/api/qwen-analyze', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ task:'grammar_short_word_check', interfaceLanguage: currentLang(), payload:{ candidate:state.word, meaning:state.meaning, partOfSpeech:state.part_of_speech, translations:state.translations, criteria:CRITERIA, comment:state.arguments, explanations:state.comments } }) });
-    const data = await response.json().catch(()=>null);
-    const criteria = data?.analysis?.criteria;
-    if (response.ok && criteria && typeof criteria === 'object') {
-      CRITERIA.forEach((criterion,i)=>{ const item=criteria[criterion.id]; if (item && typeof item.passed === 'boolean') { state.criteria[i]=item.passed; state.comments[i]=String(item.explanation||state.comments[i]||''); } }); state.aiChecked=true; state.finalized=true;
-    }
-  } catch (error) { console.warn('grammar_short_word_check unavailable; manual mode remains active', error); }
+function checkPayload() {
+  return { candidate: state.word, meaning: state.meaning, partOfSpeech: state.part_of_speech,
+      translations: state.translations, criteria: CRITERIA, comment: state.arguments, explanations: state.comments };
+}
+
+async function autoCheckWithQwen(body) {
+  const apiBase = location.hostname === 'landquart.github.io' ? 'https://interal.vercel.app' : '';
+  const response = await fetch(`${apiBase}/api/qwen-analyze`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body
+  });
+  const data = await response.json().catch(() => null);
+  const criteria = data?.analysis?.criteria;
+  if (!response.ok || !CRITERIA.every(({ id }) => typeof criteria?.[id]?.passed === 'boolean')) {
+    throw new Error('Incomplete grammar analysis');
+  }
+  return CRITERIA.map(({ id }) => criteria[id]);
 }
 
 function renderResult() { const r = result(); const checked = Boolean(state.checked); const accepted = checked && r.accepted; byId('resultBox').innerHTML = `<span class="status-pill ${r.accepted?'ok':'bad'}">${r.accepted?t('accept'):t('reject')}</span><dl><div><dt>${t('passed')}</dt><dd>${r.passed} ${currentLang()==='en'?'of':'из'} ${r.total}</dd></div><div><dt>${t('requiredForAcceptance')}</dt><dd>${r.required}</dd></div></dl><p class="muted">${t('recogNote')}</p>`; ['evidenceSection', 'criteriaSection', 'resultSection'].forEach(id => { const element = byId(id); if (element) element.hidden = !checked; }); const jsonBtn = byId('jsonBtn'); if (jsonBtn) { jsonBtn.hidden = !accepted; jsonBtn.disabled = !accepted; } }
-function render(){ renderChrome(); document.title=t('title'); byId('pageTitle').textContent=t('title'); byId('pageLead').textContent=t('lead'); byId('paramsTitle').textContent=t('params'); byId('wordLabel').textContent=t('word'); byId('posLabel').textContent=t('pos'); byId('meaningLabel').textContent=t('meaning'); byId('argumentsLabel').textContent=t('arguments'); setButtonStatus('#checkBtn', t('check'), false); byId('translationsTitle').textContent=t('translations'); byId('criteriaTitle').textContent=t('criteria'); byId('decisionTitle').textContent=t('decision'); byId('jsonBtn').textContent=t('json'); byId('resetBtn').title=t('reset'); byId('resetBtn').setAttribute('aria-label', t('reset')); byId('posInput').innerHTML=`<option value="preposition">${t('preposition')}</option><option value="conjunction">${t('conjunction')}</option><option value="particle">${t('particle')}</option><option value="adverb">${t('adverb')}</option>`; byId('posInput').value=state.part_of_speech; byId('posInput')._customSelectRefresh?.(); byId('translationsBox').innerHTML=renderTranslations(state.translations); byId('criteriaBox').innerHTML=renderCriteria(); renderResult(); updateResetButtonVisibility(); }
+function render(){ renderChrome(); document.title=t('title'); byId('pageTitle').textContent=t('title'); byId('pageLead').textContent=t('lead'); byId('paramsTitle').textContent=t('params'); byId('wordLabel').textContent=t('word'); byId('posLabel').textContent=t('pos'); byId('meaningLabel').textContent=t('meaning'); byId('argumentsLabel').textContent=t('arguments'); if (!checking) setButtonStatus('#checkBtn', t('check'), false); byId('translationsTitle').textContent=t('translations'); byId('criteriaTitle').textContent=t('criteria'); byId('decisionTitle').textContent=t('decision'); byId('jsonBtn').textContent=t('json'); byId('resetBtn').title=t('reset'); byId('resetBtn').setAttribute('aria-label', t('reset')); byId('posInput').innerHTML=`<option value="preposition">${t('preposition')}</option><option value="conjunction">${t('conjunction')}</option><option value="particle">${t('particle')}</option><option value="adverb">${t('adverb')}</option>`; byId('posInput').value=state.part_of_speech; byId('posInput')._customSelectRefresh?.(); byId('translationsBox').innerHTML=renderTranslations(state.translations); byId('criteriaBox').innerHTML=renderCriteria(); renderResult(); updateResetButtonVisibility(); }
 
 
 
 function collectGrammarPageState() { readState(); const r = result(); return { version: 2, page: location.pathname, fields: { word: state.word, partOfSpeech: state.part_of_speech, meaning: state.meaning, translations: { ...state.translations }, arguments: state.arguments, criteria: [...state.criteria], comments: [...state.comments] }, result: state.checked ? { passed: r.passed, total: r.total, accepted: r.accepted } : null, flags: { checked: Boolean(state.checked), aiChecked: Boolean(state.aiChecked), manuallyEdited: Boolean(state.manuallyEdited), finalized: Boolean(state.finalized), accepted: Boolean(state.checked && r.accepted) }, ui: { activeTab: null, selectedLanguage: null }, savedAt: new Date().toISOString() }; }
-function importGrammarPageState(saved = {}) { const fields = saved.version === 2 && saved.fields ? saved.fields : saved; state = getDefaultState(); state.word = fields.word || ''; state.part_of_speech = fields.partOfSpeech || fields.part_of_speech || 'preposition'; state.meaning = fields.meaning || ''; state.translations = { ...state.translations, ...(fields.translations || {}) }; state.arguments = fields.arguments || ''; state.criteria = Array.isArray(fields.criteria) ? fields.criteria.map(Boolean).slice(0, CRITERIA_NAMES.length) : state.criteria; state.comments = Array.isArray(fields.comments) ? fields.comments.slice(0, CRITERIA_NAMES.length) : state.comments; state.checked = Boolean(saved.flags?.checked || saved.checked || saved.result); state.aiChecked = Boolean(saved.flags?.aiChecked); state.manuallyEdited = Boolean(saved.flags?.manuallyEdited); state.finalized = Boolean(saved.flags?.finalized); render(); return true; }
+function importGrammarPageState(saved = {}) { const fields = saved.version === 2 && saved.fields ? saved.fields : saved; state = getDefaultState(); state.word = fields.word || ''; state.part_of_speech = fields.partOfSpeech || fields.part_of_speech || 'preposition'; state.meaning = fields.meaning || ''; state.translations = { ...state.translations, ...(fields.translations || {}) }; state.arguments = fields.arguments || ''; state.criteria = Array.isArray(fields.criteria) ? fields.criteria.map(Boolean).slice(0, CRITERIA_NAMES.length) : state.criteria; state.comments = Array.isArray(fields.comments) ? fields.comments.slice(0, CRITERIA_NAMES.length) : state.comments; state.checked = Boolean(saved.flags?.checked || saved.checked || saved.result); state.aiChecked = Boolean(saved.flags?.aiChecked); state.manuallyEdited = Boolean(saved.flags?.manuallyEdited); state.finalized = Boolean(saved.flags?.finalized);
+  // Old failed automatic checks could save a finished verdict without any evaluation.
+  if (saved.flags?.aiChecked === false && saved.flags?.manuallyEdited === false) {
+    state.checked = false;
+    state.finalized = false;
+  }
+  render();
+  return true; }
 window.InteralPageStateExport = collectGrammarPageState;
 window.InteralPageStateImport = importGrammarPageState;
 
@@ -156,12 +171,54 @@ function bindJsonModal() {
   });
   document.addEventListener('interal:languagechange', () => { document.documentElement.lang = currentLang(); readState(); render(); });
   byId('resetBtn')?.addEventListener('click', resetState);
-  byId('checkBtn')?.addEventListener('click', async () => { readState(); const english = currentLang() === 'en';
+  byId('checkBtn')?.addEventListener('click', async () => {
+    if (checking) return;
+    readState();
+    const english = currentLang() === 'en';
     if (!window.InteralToolForm.requireFields(['wordInput','posInput','meaningInput'], {
       wordInput: english ? 'Enter the Interal word.' : 'Введите слово на Интерале.',
       posInput: english ? 'Choose a part of speech.' : 'Выберите часть речи.',
       meaningInput: english ? 'Enter the meaning.' : 'Введите значение.',
-    })) return; if(!validateForm()){ window.InteralToolForm.show('wordInput', t('validationRequired')); return; } setButtonStatus('#checkBtn', currentLang() === 'en' ? 'Calculating...' : 'Расчёт...', true, { loading: true }); try { await autoCheckWithQwen(); state.checked = true; state.finalized = true; render(); updateResetButtonVisibility(); window.InteralFormDraft?.save?.(); } finally { setButtonStatus('#checkBtn', t('check'), false, { loading: false }); } });
+    })) return;
+    if (!validateForm()) {
+      window.InteralToolForm.show('wordInput', t('validationRequired'));
+      return;
+    }
+    const request = () => JSON.stringify({ task: 'grammar_short_word_check',
+      interfaceLanguage: currentLang(), payload: checkPayload() });
+    const body = request();
+    checking = true;
+    state.checked = false;
+    state.aiChecked = false;
+    state.finalized = false;
+    state.manuallyEdited = false;
+    renderResult();
+    window.InteralFormDraft?.save?.();
+    window.InteralToolForm.setStatus('busy');
+    setButtonStatus('#checkBtn', english ? 'Calculating...' : 'Расчёт...', true, { loading: true });
+    try {
+      const analysis = await autoCheckWithQwen(body);
+      readState();
+      if (request() !== body) {
+        window.InteralToolForm.setStatus();
+        return;
+      }
+      state.criteria = analysis.map(item => item.passed);
+      state.comments = analysis.map((item, index) => String(item.explanation || state.comments[index] || ''));
+      state.aiChecked = true;
+      state.finalized = true;
+      state.checked = true;
+      render();
+      window.InteralFormDraft?.save?.();
+      window.InteralToolForm.setStatus('complete');
+    } catch (error) {
+      console.warn('Automatic word check failed', error);
+      window.InteralToolForm.setStatus('failed');
+    } finally {
+      checking = false;
+      setButtonStatus('#checkBtn', t('check'), false, { loading: false });
+    }
+  });
   byId('app')?.addEventListener('input', () => { if(state.checked && !window.InteralFormDraft?.isRestoring?.()){ state.checked=false; readState(); state.manuallyEdited=true; state.finalized=false; render(); window.InteralFormDraft?.save?.(); return; } if(state.checked){ readState(); state.manuallyEdited=true; state.finalized=true; renderResult(); window.InteralFormDraft?.save?.(); } updateResetButtonVisibility();  });
   byId('app')?.addEventListener('change', () => { if(state.checked && !window.InteralFormDraft?.isRestoring?.()){ state.checked=false; readState(); state.manuallyEdited=true; state.finalized=false; render(); window.InteralFormDraft?.save?.(); return; } if(state.checked){ readState(); state.manuallyEdited=true; state.finalized=true; renderResult(); window.InteralFormDraft?.save?.(); } updateResetButtonVisibility();  });
 }

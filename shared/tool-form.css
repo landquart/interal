@@ -63,9 +63,18 @@ body.interal-tool-page .interal-page-shell .tool-submit-actions > .interal-btn--
   min-height: 48px;
   padding: 10px var(--space-5);
   justify-content: center;
-  font-weight: var(--type-weight-label);
-  line-height: 1.25;
+  font: var(--type-weight-label) 1rem/1.25 var(--font-interface);
+  border-radius: var(--radius-pill);
 }
+.tool-status {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-size-label);
+  line-height: 1.4;
+}
+.tool-status:not(:empty) { margin-block: var(--space-3); }
+.tool-status[data-state="failed"] { color: var(--form-error-text); }
+
 body.interal-tool-page .stage4-error { margin: 0; font-size: var(--type-size-label, .875rem); color: var(--form-error-text); line-height: 1.4; }
 body.interal-tool-page [aria-invalid="true"] { border-color: var(--form-error-border) !important; }
 body.interal-tool-page .stage4-semantic { display: flex; align-items: flex-start; gap: var(--space-3, 12px); padding: var(--space-3, 12px); margin-block: var(--space-3, 12px); border: 0; border-radius: var(--radius-md, 12px); background: transparent; }

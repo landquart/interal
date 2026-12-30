@@ -74,7 +74,30 @@
   ['input', 'change'].forEach(event => document.addEventListener(event, e => {
     if (e.target?.id && document.getElementById(e.target.id + '-stage4-error')) clear(e.target);
   }));
-  document.addEventListener('interal:languagechange', reset);
+  const statusMessages = {
+    ru: { busy: 'Проверяем данные…', failed: 'Не удалось завершить проверку. Нажмите кнопку проверки ещё раз.', complete: 'Результат проверки готов.' },
+    en: { busy: 'Checking…', failed: 'The check could not be completed. Press the check button to try again.', complete: 'The result is ready.' }
+  };
+
+  let statusDetail;
+  function setStatus(state, detail) {
+    const target = document.getElementById('tool-status');
+    if (!target) return;
+    statusDetail = detail;
+    if (state) target.dataset.state = state;
+    else delete target.dataset.state;
+    const language = document.documentElement.lang === 'en' ? 'en' : 'ru';
+    const message = statusDetail?.(language) || statusMessages[language][state] || '';
+    if (target.textContent !== message) target.textContent = message;
+  }
+
+  document.addEventListener('interal:languagechange', () => {
+    reset();
+    setStatus(document.getElementById('tool-status')?.dataset.state, statusDetail);
+  });
+  document.addEventListener('input', event => {
+    if (event.target.closest?.('main') && document.getElementById('tool-status')?.dataset.state !== 'busy') setStatus();
+  });
   document.addEventListener('click', event => { if (event.target.closest?.('#resetBtn')) reset(); });
-  window.InteralToolForm = Object.freeze({ show, requireFields, reset, clear: id => clear(document.getElementById(id)) });
+  window.InteralToolForm = Object.freeze({ show, requireFields, reset, setStatus, clear: id => clear(document.getElementById(id)) });
 })();

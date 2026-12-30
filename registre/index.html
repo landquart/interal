@@ -16,7 +16,7 @@
   <title>Реестр лексических карточек</title>
   <meta name="description" content="Реестр лексических карточек Interal: просмотр и систематизация данных о словах, их происхождении, анализе и статусе в проекте языка.">
   <link rel="canonical" href="https://interal.vercel.app/registre/">
-  <link rel="stylesheet" href="../shared/ui.css?v=modal-selection-20261230-1" />
+  <link rel="stylesheet" href="../shared/ui.css?v=tool-consistency-20261230-1" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; }
@@ -200,7 +200,7 @@
 
     /* Shared layout normalization */
     body.has-global-menu.interal-tool-page { padding-top: 86px; }
-    .registry-title.interal-page-title { margin: 0; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1; letter-spacing: -0.05em; font-weight: var(--type-weight-page); }
+
     .registry-panel.interal-panel { width: 100%; margin: 0; padding: var(--panel-padding, 18px); border-radius: var(--radius-lg); background: var(--registry-surface); border: 0; box-shadow: none; }
     @media (max-width: 640px) { .registry-panel.interal-panel { padding: 14px; border-radius: var(--radius-md); } }
   </style>
@@ -750,7 +750,9 @@
           render();
         });
 
-        el.addEventListener('change', () => {
+        // Search is already applied on input. Rendering again on blur replaces the
+        // empty-state reset button before its click event reaches it.
+        if (el !== els.search) el.addEventListener('change', () => {
           readFiltersFromDom();
           render();
         });

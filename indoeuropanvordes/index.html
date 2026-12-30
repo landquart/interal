@@ -18,7 +18,7 @@
 <title>Общие индоевропейские слова</title>
   <meta name="description" content="Анализ индоевропейской лексики в Interal: сравнение слов разных языков, их сходства и пригодности для международного вспомогательного языка.">
   <link rel="canonical" href="https://interal.vercel.app/indoeuropanvordes/">
-<link rel="stylesheet" href="../shared/ui.css?v=modal-selection-20261230-1" />
+<link rel="stylesheet" href="../shared/ui.css?v=tool-consistency-20261230-1" />
 
 <style>
 .internationalita-page {
@@ -606,12 +606,12 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
 
 .internationalita-page .internationalita-shell { display: grid; gap: var(--page-section-gap, 18px); }
 .internationalita-page .interal-panel.card { width: 100%; max-width: none; margin: 0; padding: var(--panel-padding, 18px); border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-md); }
-.internationalita-page .interal-page-title.page-title { margin: 0; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1; letter-spacing: -0.05em; font-weight: var(--type-weight-page); }
+
 .internationalita-page .json-card-bottom-actions { margin-top: 14px; }
 @media (max-width: 640px) { .internationalita-page .interal-panel.card { padding: 14px; border-radius: var(--radius-md); } }
 </style>
-  <link rel="stylesheet" href="../shared/tool-form.css?v=form-ux-20261230-1">
-  <script src="../shared/tool-form.js?v=form-ux-20261230-1"></script>
+  <link rel="stylesheet" href="../shared/tool-form.css?v=tool-consistency-20261230-1">
+  <script src="../shared/tool-form.js?v=tool-consistency-20261230-1"></script>
 </head>
 
 <body class="interal-tool-page internationalita-page" data-page-state="on">
@@ -687,6 +687,7 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
     <button id="calcBtn" class="tool-btn interal-btn interal-btn--primary gradient-hover" type="button">Рассчитать</button>
   </div>
 
+  <p id="tool-status" class="tool-status" role="status" aria-atomic="true"></p>
   <div id="resultBox" class="result" style="display:none"></div>
 
   <div class="interal-actions interal-actions--center json-card-bottom-actions">
@@ -2184,13 +2185,6 @@ async function fillRowsFromPieItem(item) {
   tableWrap.style.display = "block";
 }
 
-function showMessage(html) {
-  resultBox.style.display = "block";
-  resultBox.innerHTML = html;
-  explainBtn.style.display = "none";
-  jsonCardBtn.style.display = "none";
-}
-
 function abortActiveRun() {
   if (activeController) {
     activeController.abort();
@@ -2205,9 +2199,7 @@ function createRunSignal() {
 }
 
 async function calculateInternationality() {
-  lastCalculationPayload = null;
-  jsonCardBtn.style.display = "none";
-  jsonCardOutput.value = "";
+  if (calcBtn.disabled) return;
   const interalWord = wordInput.value.trim();
   const semanticOk = semanticOkInput.checked === true;
   const autoIpa = true;
@@ -2219,32 +2211,34 @@ async function calculateInternationality() {
     return;
   }
 
-  const lookupWord = lookupWordInput.value.trim();
-  const lookupLang = lookupLangSelect.value;
-  let matchedPieItem = null;
-
-  if (lookupWord) {
-    const data = await loadPieVordes();
-    const rowMatch = findPieRowByNationalWord(data, lookupWord, lookupLang);
-
-    if (rowMatch && rowMatch.item) {
-      matchedPieItem = rowMatch.item;
-      await fillRowsFromPieItem(rowMatch.item);
-    } else {
-      tableWrap.style.display = "block";
-      window.InteralToolForm.show("lookupWord", currentLang() === "en" ? "No matching entry. Fill in the language table manually." : "Строка не найдена. Заполните таблицу вручную.");
-      return;
-    }
-  } else {
-    tableWrap.style.display = "block";
-  }
-
+  invalidateRestoredIndoeuropanResult();
+  window.InteralFormDraft?.save?.();
   const signal = createRunSignal();
-  clearScores();
-  showMessage("Расчёт...");
-  tableWrap.style.display = "block";
+  calcBtn.disabled = true;
+  calcBtn.setAttribute("aria-busy", "true");
+  window.InteralToolForm.setStatus("busy");
 
   try {
+    const lookupWord = lookupWordInput.value.trim();
+    const lookupLang = lookupLangSelect.value;
+    let matchedPieItem = null;
+    tableWrap.style.display = "block";
+
+    if (lookupWord) {
+      const data = await loadPieVordes();
+      if (signal.aborted) return;
+      const rowMatch = findPieRowByNationalWord(data, lookupWord, lookupLang);
+      if (rowMatch?.item) {
+        matchedPieItem = rowMatch.item;
+        await fillRowsFromPieItem(matchedPieItem);
+        if (signal.aborted) return;
+      } else {
+        window.InteralToolForm.setStatus();
+        window.InteralToolForm.show("lookupWord", currentLang() === "en" ? "No matching entry. Fill in the language table manually." : "Строка не найдена. Заполните таблицу вручную.");
+        return;
+      }
+    }
+
     const interalRoot = getInteralComparisonRoot(interalWord, matchedPieItem?.part_of_speech || "");
     const interalGraphic = normalizeGraphicInput(interalRoot, "interal");
     const interalIPA = interalToIPA(interalWord);
@@ -2360,15 +2354,22 @@ async function calculateInternationality() {
       accepted
     };
 
+    if (signal.aborted) return;
     lastCalculationPayload = payload;
     renderResult(payload);
     buildExplanation(payload);
     explainBtn.style.display = "block";
     jsonCardBtn.style.display = payload.accepted === true ? "block" : "none";
     window.InteralFormDraft?.save?.();
+    window.InteralToolForm.setStatus("complete");
   } catch (error) {
-    if (error && error.name === "AbortError") return;
-    showMessage(escapeHTML(error.message || String(error)));
+    if (signal.aborted || error?.name === "AbortError") return;
+    console.warn("Indo-European word check failed", error);
+    window.InteralToolForm.setStatus("failed");
+  } finally {
+    if (activeController?.signal === signal) activeController = null;
+    calcBtn.disabled = false;
+    calcBtn.setAttribute("aria-busy", "false");
   }
 }
 
@@ -3010,6 +3011,10 @@ function importIndoeuropanPageState(saved = {}) {
 }
 function invalidateRestoredIndoeuropanResult() {
   if (window.InteralFormDraft?.isRestoring?.()) return;
+  if (activeController) {
+    abortActiveRun();
+    window.InteralToolForm.setStatus();
+  }
   lastCalculationPayload = null;
   resultBox.style.display = "none";
   explainBtn.style.display = "none";

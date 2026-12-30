@@ -677,6 +677,7 @@ const TEXT_I18N = {
         window.InteralToolForm.show('targetMeaningInput', textGroup('alerts').targetMeaningRequired);
         return false;
       }
+      window.InteralToolForm.setStatus('busy');
       const signal = currentRunSignal();
       clearTargetMeaningTranslationCache();
       const languageScore = (language, candidates) => {
@@ -820,9 +821,14 @@ const TEXT_I18N = {
       const runId = nextRunId();
       resetRunDiagnostics(runId);
       try {
-        await runCalculation({ runId });
+        if (await runCalculation({ runId }) && isCurrentRun(runId)) window.InteralToolForm.setStatus('complete');
       } catch (error) {
-        if (isAbortError(error, currentRunSignal()) || !isCurrentRun(runId)) return;
+        if (!isCurrentRun(runId)) return;
+        if (isAbortError(error, currentRunSignal())) {
+          window.InteralToolForm.setStatus();
+          return;
+        }
+        window.InteralToolForm.setStatus('failed');
         console.error(error);
       }
     }

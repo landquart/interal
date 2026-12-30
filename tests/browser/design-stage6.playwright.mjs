@@ -142,11 +142,45 @@ try {
           const filter=page.locator('#registry-filter-toggle');
           await filter.click();
           assert.equal(await filter.getAttribute('aria-expanded'),'true');
-          await page.locator('#registry-search').fill('zzzz-test-not-in-registry');
+          const search = page.locator('#registry-search');
+          await search.fill('zzzz-test-not-in-registry');
+          await page.locator('#registry-message button').click();
+          assert.equal(await search.inputValue(),'');
+          assert.ok(await search.evaluate(el=>el===document.activeElement));
+          await search.fill('zzzz-test-not-in-registry');
           await page.locator('#registry-reset').click();
-          assert.equal(await page.locator('#registry-search').inputValue(),'');
+          assert.equal(await search.inputValue(),'');
           assert.equal(unexpectedDialogs.length,0);
         });
+        if (['grammaticebrevivordes', 'vordesofcommunites'].includes(path)) {
+          await check(`${lang}/${theme}/${path} failed analysis and retry`, async () => {
+            let fail = true;
+            await page.route('**/api/qwen-analyze', async route => {
+              if (fail) return route.fulfill({ status: 503, json: { error: 'server fixture' } });
+              const body = route.request().postDataJSON();
+              const analysis = path === 'grammaticebrevivordes'
+                ? { criteria: Object.fromEntries(body.payload.criteria.map(({ id }) => [id, { passed: false }])) }
+                : { answers: [{ answer: 'yes' }, { answer: 'yes' }, { answer: 'yes' }] };
+              return route.fulfill({ json: { analysis } });
+            });
+            await page.locator('#wordInput').fill('fixture');
+            if (path === 'grammaticebrevivordes') await page.locator('#meaningInput').fill('test');
+            else {
+              await page.locator('#domainInput').fill('phonetics');
+              await page.locator('#checkBtn').click();
+              await page.locator('#incompleteMode').check();
+            }
+            await page.locator('#checkBtn').click();
+            await page.locator('#tool-status[data-state="failed"]').waitFor();
+            assert.ok(await page.locator('#resultSection').isHidden());
+            assert.notEqual(await page.locator('#interal-copy-page-state').getAttribute('hidden'), null);
+            fail = false;
+            await page.locator('#checkBtn').click();
+            await page.locator('#tool-status[data-state="complete"]').waitFor();
+            assert.ok(await page.locator('#resultSection').isVisible());
+            assert.equal(await page.locator('#interal-copy-page-state').getAttribute('hidden'), null);
+          });
+        }
         if (path === 'registre') await check(`${lang}/${theme} registry JSON keyboard focus`, async () => {
           await page.locator('.card-details > summary').first().click();
           const opener = page.locator('.registry-card .registry-btn--primary').first();
