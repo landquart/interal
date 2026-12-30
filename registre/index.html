@@ -16,7 +16,7 @@
   <title>Реестр лексических карточек</title>
   <meta name="description" content="Реестр лексических карточек Interal: просмотр и систематизация данных о словах, их происхождении, анализе и статусе в проекте языка.">
   <link rel="canonical" href="https://interal.vercel.app/registre/">
-  <link rel="stylesheet" href="../shared/ui.css?v=menu-contrast-20261230-1" />
+  <link rel="stylesheet" href="../shared/ui.css?v=form-ux-1" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; }
@@ -39,9 +39,10 @@
       box-shadow: var(--shadow-sm);
     }
     .registry-panel {
-      --control-bg: var(--registry-inset);
-      --select-trigger-bg: var(--registry-inset);
-      --select-trigger-hover-bg: var(--registry-inset);
+      --control-bg: var(--form-field-bg);
+      --registry-search-bg: color-mix(in srgb, var(--registry-surface) 85%, var(--text));
+      --select-trigger-bg: var(--form-field-bg);
+      --select-trigger-hover-bg: var(--form-field-bg);
     }
     .registry-toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: end; gap: 12px; }
     .registry-toolbar .field--search { grid-column: auto; }
@@ -71,13 +72,13 @@
     .field label { color: var(--text-muted); font-size: .85rem; font-weight: var(--type-weight-label); }
     .field input,
     .field select {
-      width: 100%; min-height: var(--control-min-height); border-radius: var(--radius-sm); border: 1px solid transparent;
+      width: 100%; min-height: var(--field-min-height); border-radius: var(--radius-sm); border: 1px solid transparent;
       background: var(--control-bg); color: var(--control-text); padding: 0 12px; font: inherit; outline: none;
     }
-    .registry-panel .field .interal-select-trigger { border-color: transparent; }
+    .registry-panel .field .interal-select-trigger { min-height: var(--field-min-height); padding-block: 0; border-color: transparent; }
     .field input::placeholder { color: var(--placeholder); }
     .registry-search-wrap { position: relative; }
-    .registry-search-wrap input { padding-left: 42px; }
+    .registry-search-wrap input { padding-left: 42px; background: var(--registry-search-bg); scroll-margin-top: calc(var(--global-header-offset) + 32px); }
     .registry-search-icon { position: absolute; left: 13px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none; filter: var(--icon-filter, var(--menu-icon-filter, none)); opacity: .72; }
     .field input:focus-visible,
     .field select:focus-visible,
@@ -301,7 +302,7 @@
 
   <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
   <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="../shared/ui.js?v=menu-contrast-20261230-1" defer></script>
+  <script src="../shared/ui.js?v=form-ux-1" defer></script>
   <script>
     (function () {
       const TEXT_I18N = {
@@ -798,6 +799,7 @@
       });
 
       applyFiltersToDom();
+      if (location.hash === '#registry-search') els.search.focus({ preventScroll: true });
       loadRegistry();
     })();
   </script>

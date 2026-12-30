@@ -18,7 +18,7 @@
 <title>Общие индоевропейские слова</title>
   <meta name="description" content="Анализ индоевропейской лексики в Interal: сравнение слов разных языков, их сходства и пригодности для международного вспомогательного языка.">
   <link rel="canonical" href="https://interal.vercel.app/indoeuropanvordes/">
-<link rel="stylesheet" href="../shared/ui.css?v=menu-contrast-20261230-1" />
+<link rel="stylesheet" href="../shared/ui.css?v=form-ux-1" />
 
 <style>
 .internationalita-page {
@@ -610,8 +610,8 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
 .internationalita-page .json-card-bottom-actions { margin-top: 14px; }
 @media (max-width: 640px) { .internationalita-page .interal-panel.card { padding: 14px; border-radius: var(--radius-md); } }
 </style>
-  <link rel="stylesheet" href="../shared/tool-form.css?v=registry-actions-20261229-1">
-  <script src="../shared/tool-form.js?v=stage4-20261229-1"></script>
+  <link rel="stylesheet" href="../shared/tool-form.css?v=form-ux-1">
+  <script src="../shared/tool-form.js?v=form-ux-1"></script>
 </head>
 
 <body class="interal-tool-page internationalita-page" data-page-state="on">
@@ -629,7 +629,7 @@ body.dark-theme .internationalita-page .json-card-icon-btn.is-copied {
 <section class="interal-panel card">
   <div class="stage4-form">
     <div class="stage4-field stage4-wide">
-      <label for="interalWord" id="interalWordLabel">Слово-гипотеза на Интерале</label>
+      <label for="interalWord" id="interalWordLabel">Предлагаемое слово на Интерале</label>
       <input class="interal-input" id="interalWord" type="text" autocomplete="off">
     </div>
     <div class="stage4-field">
@@ -846,7 +846,7 @@ let jsonCardOpener = null;
 const TEXT_I18N = {
   ru: {
     lead: "Система считает процент международности гипотезы по формуле: PI = Σ(N × S) / ΣN × 100, где S = (графическая похожесть + фонетическая похожесть) / 2.",
-    interalWordLabel: "Слово-гипотеза на Интерале",
+    interalWordLabel: "Предлагаемое слово на Интерале",
     lookupWordLabel: "Слово на другом языке",
     lookupLangLabel: "Язык поиска",
     semanticOkLabel: "Семантическое соответствие слов подтверждено",
@@ -958,7 +958,7 @@ const TEXT_I18N = {
   },
   en: {
     lead: "The system calculates the internationality percentage of a hypothesis using the formula: PI = Σ(N × S) / ΣN × 100, where S = (graphic similarity + phonetic similarity) / 2.",
-    interalWordLabel: "Word-hypothesis in Interal",
+    interalWordLabel: "Proposed Interal word",
     lookupWordLabel: "Word in another language",
     lookupLangLabel: "Search language",
     semanticOkLabel: "Semantic correspondence of the words is confirmed",
@@ -2219,7 +2219,7 @@ async function calculateInternationality() {
   const minPercent = 40;
 
   if (!interalWord) {
-    window.InteralToolForm.show("interalWord", currentLang() === "en" ? "Enter the proposed Interal word." : "Введите гипотезу слова на Интерале.");
+    window.InteralToolForm.show("interalWord", currentLang() === "en" ? "Enter the proposed Interal word." : "Введите предлагаемое слово на Интерале.");
     return;
   }
 
@@ -3152,7 +3152,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <script src="./download-json-card.js?v=contact-types-20260713-1"></script>
 <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
 <script src="../shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-<script src="../shared/ui.js?v=menu-contrast-20261230-1" defer></script>
+<script src="../shared/ui.js?v=form-ux-1" defer></script>
   <script src="../shared/form-draft.js?v=copy-result-20261229-2" defer></script>
 
 </body>

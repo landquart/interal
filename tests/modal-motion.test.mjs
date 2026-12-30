@@ -13,7 +13,7 @@ const [motion, motionCss, core, uiCss, runtime, associative, international, regi
 ]);
 
 assert.match(runtime, /modal-motion\.css\?v=modal-motion-20260820-2/, 'the shared runtime loads the modal motion stylesheet');
-assert.match(runtime, /modal-motion\.js\?v=modal-motion-20260820-2/, 'the shared runtime loads modal motion before UI core');
+assert.match(runtime, /loadSource\('modal-motion\.js\?v=[^']+'\)[\s\S]*loadSource\('ui-core\.js\?v=[^']+'\)/, 'the shared runtime loads modal motion before UI core');
 assert.match(motion, /FULL:\s*'full'[\s\S]*LITE:\s*'lite'[\s\S]*OFF:\s*'off'/, 'the controller exposes Full, Lite and Off modes');
 assert.match(motion, /prefers-reduced-motion: reduce/, 'system reduced-motion is authoritative');
 assert.match(motion, /navigator\.deviceMemory/, 'device memory is only a preliminary signal');

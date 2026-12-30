@@ -244,10 +244,10 @@
     document.head.appendChild(homeRevealStylesheet);
   }
 
-  const modalMotion = loadSource('modal-motion.js?v=modal-motion-20260820-2');
+  const modalMotion = loadSource('modal-motion.js?v=form-ux-1');
   (0, eval)(`${modalMotion.source}\n//# sourceURL=${modalMotion.url.href}`);
 
-  const core = loadSource('ui-core.js?v=menu-contrast-20261230-1');
+  const core = loadSource('ui-core.js?v=form-ux-1');
   const coreSource = core.source.replace(
     'const currentScript = document.currentScript;',
     'const currentScript = document.querySelector(\'script[data-interal-ui-loader="true"]\');'

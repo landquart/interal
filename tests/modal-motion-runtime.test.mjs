@@ -35,6 +35,7 @@ function createRuntime(mode) {
     }
     getBoundingClientRect() { return { ...this.rect }; }
     querySelector() { return null; }
+    matches() { return false; }
     setAttribute() {}
     removeAttribute() {}
     dispatchEvent() {}
@@ -50,6 +51,7 @@ function createRuntime(mode) {
     body,
     documentElement,
     activeElement: body,
+    addEventListener() {},
     createElement: (name) => new FakeElement(name),
   };
   const mediaQuery = { matches: false, addEventListener() {} };

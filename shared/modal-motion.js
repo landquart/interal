@@ -5,6 +5,7 @@
   const MODES = Object.freeze({ FULL: 'full', LITE: 'lite', OFF: 'off' });
   const MINIMUM_QUALITY_INTERVAL = 1000 / 60;
   const DOWNGRADE_STREAK = Object.freeze({ [MODES.FULL]: 2, [MODES.LITE]: 3 });
+  const activeDialogs = [];
   const PANEL_SELECTORS = [
     '[role="dialog"]',
     '.modal-card',
@@ -397,6 +398,32 @@
     }
   }
 
+  function dialogTabStops(panel) {
+    return Array.from(panel.querySelectorAll('button, input, select, textarea, a[href], summary, iframe, [tabindex]'))
+      .filter(element => element.tabIndex >= 0 && !element.matches(':disabled')
+        && !element.closest('[inert], [hidden], [aria-hidden="true"]')
+        && element.getClientRects().length && getComputedStyle(element).visibility === 'visible');
+  }
+
+  function focusDialog(panel, preferred) {
+    focusElement(preferred);
+    if (panel.contains(document.activeElement)) return;
+    if (!panel.hasAttribute('tabindex')) panel.tabIndex = -1;
+    focusElement(dialogTabStops(panel)[0] || panel);
+  }
+
+  document.addEventListener('keydown', event => {
+    const panel = activeDialogs.at(-1);
+    if (!panel || event.key !== 'Tab' || event.defaultPrevented) return;
+    const stops = dialogTabStops(panel);
+    const active = document.activeElement;
+    const boundary = event.shiftKey ? stops[0] : stops.at(-1);
+    if (stops.includes(active) && active !== boundary) return;
+    event.preventDefault();
+    event.stopPropagation();
+    focusDialog(panel, (event.shiftKey ? stops.at(-1) : stops[0]) || panel);
+  }, true);
+
   function animateBackdrop(backdrop, direction, mode) {
     if (!backdrop) return Promise.resolve();
     const duration = direction === 'open'
@@ -441,6 +468,11 @@
       const panel = resolvePanel(container, options.panel);
       const modalRect = cloneRect(panel.getBoundingClientRect());
       state.panel = panel;
+      const managesFocus = panel.matches('[role="dialog"][aria-modal="true"]');
+      if (managesFocus) {
+        activeDialogs.push(panel);
+        focusDialog(panel, options.focusTarget);
+      }
       state.modalRect = modalRect;
       const mode = performanceController.getMode();
       const backdrop = resolveBackdrop(container, panel, options.backdrop);
@@ -484,7 +516,10 @@
       }
 
       options.afterOpen?.();
-      focusElement(options.focusTarget);
+      if (!managesFocus) focusElement(options.focusTarget);
+      else if (!panel.contains(document.activeElement) && activeDialogs.at(-1) === panel) {
+        focusDialog(panel, options.focusTarget);
+      }
       container.dispatchEvent(new CustomEvent('interal:modalmotionopen', { bubbles: true, detail: { mode } }));
       return true;
     })();
@@ -550,6 +585,8 @@
           container.setAttribute('aria-hidden', 'true');
         }
         state.phase = 'closed';
+        const dialogIndex = activeDialogs.lastIndexOf(panel);
+        if (dialogIndex >= 0) activeDialogs.splice(dialogIndex, 1);
         cleanContainerState(container);
       }
 

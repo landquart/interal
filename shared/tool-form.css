@@ -4,10 +4,9 @@ body.interal-tool-page .interal-page-shell {
   --surface-elevated: #f4f3f1;
   --surface-soft: #e8e6e3;
   --surface-hover: #e4e1dd;
-  --tool-field-bg: #fdfcfb;
-  --control-bg: var(--tool-field-bg);
-  --select-trigger-bg: var(--tool-field-bg);
-  --select-trigger-hover-bg: var(--tool-field-bg);
+  --control-bg: var(--form-field-bg);
+  --select-trigger-bg: var(--form-field-bg);
+  --select-trigger-hover-bg: var(--form-field-bg);
   --placeholder: #605e5b;
 }
 body.interal-tool-page.dark-theme .interal-page-shell {
@@ -15,7 +14,6 @@ body.interal-tool-page.dark-theme .interal-page-shell {
   --surface-elevated: #252423;
   --surface-soft: #292827;
   --surface-hover: #323130;
-  --tool-field-bg: #30302f;
   --placeholder: #bdbab7;
 }
 body.interal-tool-page .interal-page-shell :is(.interal-panel, .interal-result-card, .result-card, .note, .components-list, .table-wrap, .derivatives-table-wrap, .interal-data-table) {
@@ -39,11 +37,16 @@ body.interal-tool-page .stage4-form .field,
 body.interal-tool-page .stage4-form .stage4-field { min-width: 0; margin: 0; display: grid; gap: var(--field-label-gap); }
 body.interal-tool-page .stage4-form .field-label-row { min-height: 0; align-items: end; }
 body.interal-tool-page .stage4-form label:not(.checkbox-line) { color: var(--text); font: var(--type-weight-label, 600) var(--type-size-label, .875rem)/1.35 var(--font-interface); margin: 0; }
-body.interal-tool-page .stage4-form :is(.interal-input, .interal-select, .interal-textarea) { width: 100%; min-width: 0; min-height: 44px; margin: 0; box-sizing: border-box; }
+body.interal-tool-page .stage4-form :is(.interal-input, .interal-select, .interal-textarea) { width: 100%; min-width: 0; min-height: var(--field-min-height); margin: 0; box-sizing: border-box; }
 body.interal-tool-page .stage4-form :is(.interal-input, .interal-select, .interal-textarea, .interal-select-trigger) {
   margin: 0;
-  background: var(--tool-field-bg);
+  background: var(--form-field-bg);
   border-color: transparent;
+}
+body.interal-tool-page .stage4-form :is(input.interal-input, select.interal-select:not([aria-hidden="true"]), .interal-select-trigger) {
+  block-size: var(--field-min-height);
+  min-block-size: var(--field-min-height);
+  padding-block: 0;
 }
 body.interal-tool-page .stage4-form textarea { min-height: 88px; resize: vertical; }
 body.interal-tool-page .stage4-form :is(input, select, textarea, button, [role="combobox"]):focus-visible {
@@ -63,10 +66,8 @@ body.interal-tool-page .interal-page-shell .tool-submit-actions > .interal-btn--
   font-weight: var(--type-weight-label);
   line-height: 1.25;
 }
-body.interal-tool-page .stage4-error { margin: 0; font-size: var(--type-size-label, .875rem); color: #962e2e; line-height: 1.4; }
-body.interal-tool-page.dark-theme .stage4-error { color: #ffb1a8; }
-body.interal-tool-page [aria-invalid="true"] { border-color: #b33838 !important; }
-body.interal-tool-page.dark-theme [aria-invalid="true"] { border-color: #ffb1a8 !important; }
+body.interal-tool-page .stage4-error { margin: 0; font-size: var(--type-size-label, .875rem); color: var(--form-error-text); line-height: 1.4; }
+body.interal-tool-page [aria-invalid="true"] { border-color: var(--form-error-border) !important; }
 body.interal-tool-page .stage4-semantic { display: flex; align-items: flex-start; gap: var(--space-3, 12px); padding: var(--space-3, 12px); margin-block: var(--space-3, 12px); border: 0; border-radius: var(--radius-md, 12px); background: transparent; }
 body.interal-tool-page .stage4-semantic input { flex: 0 0 auto; }
 body.interal-tool-page #tableWrap[style*="display:none"] + .stage4-semantic,

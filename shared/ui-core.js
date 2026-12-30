@@ -479,7 +479,7 @@
         panel,
         trigger: source || trigger,
         applyOpen,
-        focusTarget: () => list.querySelector('.menu-lang-btn.is-active, .menu-lang-btn[data-lang]')
+        focusTarget: () => list.querySelector('.menu-lang-btn.is-active') || list.querySelector('.menu-lang-btn[data-lang]')
       });
     }
 
@@ -1256,11 +1256,6 @@ function setupModalSelects(root = document) {
     });
   }
 
-  function cssEscape(value) {
-    if (window.CSS && typeof window.CSS.escape === 'function') return window.CSS.escape(value);
-    return String(value).replace(/["\\]/g, '\\$&');
-  }
-
   function getVisibleOptions(select) {
     return Array.from(select.options).filter((option) => !option.hidden);
   }
@@ -1351,8 +1346,8 @@ function setupModalSelects(root = document) {
     state.previousFocus = document.activeElement;
     state.scrollY = window.scrollY || document.documentElement.scrollTop || 0;
 
-    const label = select.id ? document.querySelector(`label[for="${cssEscape(select.id)}"]`) : null;
-    title.textContent = label?.textContent?.trim() || getUiText('selectChoose');
+    const label = trigger.labels?.[0];
+    title.textContent = label?.textContent?.trim() || select.getAttribute('aria-label') || getUiText('selectChoose');
     closeButton?.setAttribute('aria-label', getUiText('close'));
     buildModalOptions(select);
 
@@ -1415,6 +1410,17 @@ function setupModalSelects(root = document) {
 
     const text = document.createElement('span');
     text.className = 'interal-select-trigger-text';
+    const labels = Array.from(select.labels || []);
+    if (select.id && labels.length) {
+      trigger.id = select.id + '-trigger';
+      text.id = trigger.id + '-value';
+      const labelIds = labels.map((label, index) => {
+        if (!label.id) label.id = trigger.id + '-label-' + index;
+        if (label.htmlFor === select.id) label.htmlFor = trigger.id;
+        return label.id;
+      });
+      trigger.setAttribute('aria-labelledby', [...labelIds, text.id].join(' '));
+    }
 
     const icon = document.createElement('span');
     icon.className = 'interal-select-trigger-icon';

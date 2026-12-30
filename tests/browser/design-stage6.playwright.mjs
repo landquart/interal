@@ -24,7 +24,7 @@ const origin = 'http://127.0.0.1:'+server.address().port;
 const forms = {
   associativvordes:['#calculateBtn','#rootInput'],
   affixes:['#checkButton','#formInput'],
-  altervordes:['#checkBtn','#translationInput'],
+  altervordes:['#checkBtn','#candidateInput'],
   grammaticebrevivordes:['#checkBtn','#wordInput'],
   indoeuropanvordes:['#calcBtn','#interalWord'],
   internationalismes:['#checkBtn','#wordInput'],
@@ -83,8 +83,8 @@ try {
           }
         });
         if (forms[path]) await check(`${lang}/${theme}/${path} empty input`,async()=>{
-          const [button,field]=forms[path];
-          await page.locator(button).click();
+          const [,field]=forms[path];
+          await page.locator(field).press('Enter');
           await page.waitForFunction(id=>document.querySelector(id)?.getAttribute('aria-invalid')==='true',field,{timeout:10000});
           assert.equal(unexpectedDialogs.length,0);
           const f=page.locator(field);
@@ -146,6 +146,19 @@ try {
           await page.locator('#registry-reset').click();
           assert.equal(await page.locator('#registry-search').inputValue(),'');
           assert.equal(unexpectedDialogs.length,0);
+        });
+        if (path === 'registre') await check(`${lang}/${theme} registry JSON keyboard focus`, async () => {
+          await page.locator('.card-details > summary').first().click();
+          const opener = page.locator('.registry-card .registry-btn--primary').first();
+          await opener.press('Enter');
+          await page.waitForFunction(() => document.activeElement.id === 'json-view');
+          for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab']) {
+            await page.keyboard.press(key);
+            assert.ok(await page.evaluate(() => document.activeElement.closest('.registry-modal-card')));
+          }
+          await page.keyboard.press('Escape');
+          await page.locator('.registry-modal-card').waitFor({ state: 'hidden' });
+          assert.ok(await opener.evaluate(element => document.activeElement === element));
         });
         if(path==='logotypenomine') await check(`${lang}/${theme} logo SVG download`,async()=>{
           await page.locator('[data-format="svg"]').click();

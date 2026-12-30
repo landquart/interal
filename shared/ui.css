@@ -98,6 +98,9 @@
   --layout-wide: 1180px;
   --control-min-height: 44px;
   --field-min-height: 48px;
+  --form-field-bg: #fdfcfb;
+  --form-error-text: #962e2e;
+  --form-error-border: #b33838;
   --focus-width: 2px;
   --focus-offset: 2px;
 }
@@ -112,6 +115,9 @@
 
 body.dark-theme {
   color-scheme: dark;
+  --form-field-bg: #30302f;
+  --form-error-text: #ffb1a8;
+  --form-error-border: #ffb1a8;
   --bg: #090603;
   --surface: #20170F;
   --surface-elevated: #2A1F15;

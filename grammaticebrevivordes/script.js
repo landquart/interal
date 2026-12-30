@@ -156,7 +156,12 @@ function bindJsonModal() {
   });
   document.addEventListener('interal:languagechange', () => { document.documentElement.lang = currentLang(); readState(); render(); });
   byId('resetBtn')?.addEventListener('click', resetState);
-  byId('checkBtn')?.addEventListener('click', async () => { readState(); if (!window.InteralToolForm.requireFields(['wordInput','posInput','meaningInput'], t('validationRequired'))) return; if(!validateForm()){ window.InteralToolForm.show('wordInput', t('validationRequired')); return; } setButtonStatus('#checkBtn', currentLang() === 'en' ? 'Calculating...' : 'Расчёт...', true, { loading: true }); try { await autoCheckWithQwen(); state.checked = true; state.finalized = true; render(); updateResetButtonVisibility(); window.InteralFormDraft?.save?.(); } finally { setButtonStatus('#checkBtn', t('check'), false, { loading: false }); } });
+  byId('checkBtn')?.addEventListener('click', async () => { readState(); const english = currentLang() === 'en';
+    if (!window.InteralToolForm.requireFields(['wordInput','posInput','meaningInput'], {
+      wordInput: english ? 'Enter the Interal word.' : 'Введите слово на Интерале.',
+      posInput: english ? 'Choose a part of speech.' : 'Выберите часть речи.',
+      meaningInput: english ? 'Enter the meaning.' : 'Введите значение.',
+    })) return; if(!validateForm()){ window.InteralToolForm.show('wordInput', t('validationRequired')); return; } setButtonStatus('#checkBtn', currentLang() === 'en' ? 'Calculating...' : 'Расчёт...', true, { loading: true }); try { await autoCheckWithQwen(); state.checked = true; state.finalized = true; render(); updateResetButtonVisibility(); window.InteralFormDraft?.save?.(); } finally { setButtonStatus('#checkBtn', t('check'), false, { loading: false }); } });
   byId('app')?.addEventListener('input', () => { if(state.checked && !window.InteralFormDraft?.isRestoring?.()){ state.checked=false; readState(); state.manuallyEdited=true; state.finalized=false; render(); window.InteralFormDraft?.save?.(); return; } if(state.checked){ readState(); state.manuallyEdited=true; state.finalized=true; renderResult(); window.InteralFormDraft?.save?.(); } updateResetButtonVisibility();  });
   byId('app')?.addEventListener('change', () => { if(state.checked && !window.InteralFormDraft?.isRestoring?.()){ state.checked=false; readState(); state.manuallyEdited=true; state.finalized=false; render(); window.InteralFormDraft?.save?.(); return; } if(state.checked){ readState(); state.manuallyEdited=true; state.finalized=true; renderResult(); window.InteralFormDraft?.save?.(); } updateResetButtonVisibility();  });
 }

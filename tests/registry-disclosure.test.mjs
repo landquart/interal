@@ -18,7 +18,7 @@ class Element {
   setAttribute(name, value) { this.attrs[name] = value; }
   addEventListener(name, fn) { (this.events[name] ??= []).push(fn); }
   dispatch(name) { for (const fn of this.events[name] || []) fn({target:this}); }
-  focus() {}
+  focus() { doc.activeElement = this; }
 }
 const nodes = new Map([...html.matchAll(/<([a-z]+)[^>]*\bid="([^"]+)"[^>]*>/g)].map(([source, tag, id]) => { const el = new Element(tag); el.hidden = / hidden(?:\s|>)/.test(source); return [id, el]; }));
 const byId = id => nodes.get(id);
@@ -26,9 +26,10 @@ const doc = { documentElement: {}, activeElement: null, createElement: tag => ne
 let lang = 'ru';
 const storage = { getItem: () => lang };
 const fetch = async () => ({ok:true,json:async()=>registry});
-new Function('document','window','localStorage','fetch','navigator',script)(doc,{},storage,fetch,{});
+new Function('document','window','localStorage','fetch','navigator','location',script)(doc,{},storage,fetch,{}, { hash: '#registry-search' });
 for (let i=0;i<5;i++) await Promise.resolve();
 const list = byId('registry-list'), search = byId('registry-search'), toggle = byId('registry-filter-toggle'), panel = byId('registry-filter-panel'), chips = byId('registry-active-filters');
+assert.equal(doc.activeElement, search);
 assert.equal(list.children.length, registry.cards.length);
 assert.equal(panel.hidden,true);
 toggle.dispatch('click'); assert.equal(panel.hidden,false); assert.equal(toggle.attrs['aria-expanded'],'true');
