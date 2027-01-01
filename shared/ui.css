@@ -71,7 +71,7 @@
   --scrollbar-thumb-hover: rgba(25, 25, 30, .38);
   --scrollbar-thumb-active: rgba(25, 25, 30, .50);
   --scrollbar-track: transparent;
-  --loader-color: var(--brand-gold-control);
+  --loader-color: #F0A850;
   --danger-bg: color-mix(in srgb, #dc2626 9%, transparent);
   --danger-text: #b91c1c;
   --space-1: 4px;
@@ -174,7 +174,6 @@ body.dark-theme {
   --scrollbar-thumb: rgba(255, 255, 255, .24);
   --scrollbar-thumb-hover: rgba(255, 255, 255, .38);
   --scrollbar-thumb-active: rgba(255, 255, 255, .50);
-  --loader-color: var(--brand-gold);
   --danger-bg: color-mix(in srgb, #f87171 14%, transparent);
   --danger-text: #fca5a5;
   --menu-icon-filter: brightness(0) invert(1);
@@ -713,32 +712,16 @@ body.menu-open .side-menu {
 @media (min-width: 980px) {
   .side-menu .menu-nav {
     font-size: clamp(1.45rem, 1.85vw, 1.8rem);
-    text-align: center;
+    text-align: start;
   }
   .side-menu .menu-nav-link,
   .side-menu .menu-copy-btn {
-    position: relative;
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
-    padding-inline: 46px;
+    padding-inline: 14px;
     font: inherit;
     font-weight: 500;
-    text-align: center;
-  }
-  .side-menu .menu-nav-icon,
-  .side-menu .menu-copy-icon-stack {
-    position: absolute;
-    inset-inline-start: 14px;
-  }
-  .side-menu .menu-instruments-row {
-    position: relative;
-  }
-  .side-menu .menu-instruments-toggle {
-    position: absolute;
-    inset-inline-end: 0;
-  }
-  .side-menu .menu-instruments-list {
-    padding-inline-start: 0;
+    text-align: start;
   }
   .side-menu .menu-preferences-row,
   .side-menu .menu-socials {
@@ -798,11 +781,6 @@ body.menu-modal-open .side-menu-scroll {
   display: inline-flex;
   align-items: center;
 }
-.top-desktop-dropdown > .top-desktop-link { padding-inline-end: 4px; }
-.top-desktop-dropdown-trigger {
-  width: 36px;
-  height: 44px;
-}
 .top-desktop-dropdown-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -820,8 +798,27 @@ body.menu-modal-open .side-menu-scroll {
   backdrop-filter: blur(24px) saturate(1.6);
   -webkit-backdrop-filter: blur(24px) saturate(1.6);
 }
-.top-desktop-dropdown-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;color:var(--text);text-decoration:none;font-weight:600;background:transparent;border:1px solid transparent;transition:transform .18s ease,background-color .18s ease,border-color .18s ease;}
-.top-desktop-dropdown-link:hover{transform:translateY(-1px);border-color:var(--border-subtle);}
+.top-desktop-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0 100%;
+}
+.top-desktop-dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  background: transparent;
+}
+.top-desktop-dropdown-link:hover .top-desktop-link-main,
+.top-desktop-dropdown-link:focus-visible .top-desktop-link-main {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.top-desktop-dropdown-link:focus-visible { outline: none; box-shadow: none; }
 .top-desktop-dropdown-icon{width:22px;height:22px;object-fit:contain;filter:var(--menu-icon-filter, none);}
 
 .menu-nav-heading{padding:2px 12px 8px;color:var(--text-muted);font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
@@ -854,7 +851,7 @@ body.menu-modal-open .side-menu-scroll {
 body.dark-theme .top-current-page-link:hover,body.dark-theme .menu-theme-toggle:hover,body.dark-theme .menu-lang-trigger:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 18px rgba(0,0,0,.22)}
 .menu-nav-link:hover,.menu-copy-btn:hover{transform:translateY(-2px) scale(1.01)}
 .top-current-page-link:active,.menu-theme-toggle:active,.menu-lang-trigger:active,.menu-nav-link:active,.menu-copy-btn:active,.top-desktop-link:active,.top-desktop-dropdown-link:active{transform:scale(.98)}
-.top-current-page-link:focus-visible,.menu-theme-toggle:focus-visible,.menu-lang-trigger:focus-visible,.menu-nav-link:focus-visible,.menu-copy-btn:focus-visible,.top-desktop-link:focus-visible,.top-desktop-dropdown-link:focus-visible{outline:2px solid var(--focus-outline);outline-offset:2px;box-shadow:0 0 0 5px var(--focus-ring)}
+.top-current-page-link:focus-visible,.menu-theme-toggle:focus-visible,.menu-lang-trigger:focus-visible,.menu-nav-link:focus-visible,.menu-copy-btn:focus-visible,.top-desktop-link:focus-visible{outline:2px solid var(--focus-outline);outline-offset:2px;box-shadow:0 0 0 5px var(--focus-ring)}
 .top-menu-btn:focus{outline:none;box-shadow:none}
 .top-menu-btn:focus-visible .top-menu-btn-icon{box-shadow:0 2px var(--focus-outline)}
 .menu-nav-link,.menu-copy-btn,.top-desktop-link,.top-desktop-dropdown-link{color:var(--text)}
@@ -1393,18 +1390,6 @@ body.dark-theme #jsonCardModal{background:rgba(0,0,0,.62);}
   display: inline;
 }
 
-:root {
-  --button-loader-filter: brightness(0) invert(1);
-}
-
-body.dark-theme {
-  --button-loader-filter: none;
-}
-
-.interal-btn--primary .btn-loader {
-  filter: var(--button-loader-filter);
-}
-
 .btn-text {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1668,7 +1653,7 @@ body.dark-theme .secondary-btn.gradient-hover:hover:not(:disabled) {
   text-align: center;
 }
 
-/* Navigation selections are text-only; disclosure chevrons are independent controls. */
+/* Navigation selections are indicated on the label. */
 :is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link)[aria-current="page"],
 :is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link)[aria-current="page"]:hover,
 body.dark-theme .top-current-page-link[aria-current="page"]:hover {
@@ -1677,7 +1662,7 @@ body.dark-theme .top-current-page-link[aria-current="page"]:hover {
   box-shadow: none;
   transform: none;
 }
-:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link)[aria-current="page"]:focus-visible {
+:is(.menu-nav-link, .top-desktop-link, .top-current-page-link)[aria-current="page"]:focus-visible {
   outline: var(--focus-width) solid var(--focus-outline);
   outline-offset: var(--focus-offset);
   box-shadow: 0 0 0 5px var(--focus-ring);

@@ -12,12 +12,10 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link rel="icon" type="image/svg+xml" href="favicon/favicon%20interal%20contrast.svg?v=favicon-contrast-20260812-1" />
-  <link rel="apple-touch-icon" sizes="512x512" href="favicon/favicon%20interal%20512.png" />
   <title>Interal</title>
   <meta name="description" content="Interal — международный вспомогательный язык с международной лексикой, регулярной грамматикой и прозрачным словообразованием.">
   <link rel="canonical" href="https://interal.vercel.app/">
-  <link rel="stylesheet" href="shared/ui.css?v=tool-consistency-20261230-1" />
+  <link rel="stylesheet" href="shared/ui.css?v=hero-navigation-20270101-1" />
   <link rel="stylesheet" data-interal-home-scroll-reveal-css="true" href="shared/home-scroll-reveal.css?v=card-motion-20261230-1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -71,7 +69,7 @@
       position: relative;
       z-index: 2;
       height: auto;
-      min-height: min(100svh, 800px);
+      min-height: 100svh;
       display: grid;
       align-items: center;
     }
@@ -81,10 +79,11 @@
       margin-inline: auto;
       padding: calc(var(--global-header-offset) + var(--space-5)) clamp(8px, 2vw, 36px) clamp(36px, 6svh, 72px);
       display: grid;
-      grid-template-columns: minmax(0, 1.24fr) minmax(220px, .76fr);
-      grid-template-areas: "copy logo";
+      grid-template-columns: minmax(0, 1.65fr) minmax(220px, 1fr);
+      grid-template-areas: "copy logo" "actions actions";
       align-items: center;
-      gap: clamp(24px, 5vw, 100px);
+      column-gap: clamp(24px, 4vw, 72px);
+      row-gap: clamp(24px, 4svh, 48px);
     }
 
     .hero-copy {
@@ -129,7 +128,7 @@
       display: grid;
       row-gap: var(--hero-line-gap);
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(2.75rem, 4.15vw, 5.5rem);
+      font-size: clamp(2.3rem, 3.75vw, 4.65rem);
       font-style: italic;
       font-weight: 400;
       line-height: .98;
@@ -139,8 +138,10 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      grid-area: actions;
+      justify-content: center;
       gap: var(--space-3);
-      margin-top: var(--space-5);
+      width: 100%;
     }
 
     .hero-actions .interal-btn {
@@ -151,7 +152,10 @@
       --button-secondary-border: transparent;
       --focus-outline: #fffaf5;
       --focus-ring: #2a0813;
-      min-inline-size: 0;
+      min-inline-size: min(100%, 180px);
+      min-height: 56px;
+      padding: 12px clamp(20px, 2.4vw, 34px);
+      font-size: clamp(1.05rem, 1.2vw, 1.2rem);
       text-decoration: none;
       text-align: center;
     }
@@ -163,9 +167,13 @@
 
     .hero-logo-wrap {
       grid-area: logo;
+      margin: 0;
       display: grid;
-      place-items: center;
+      justify-items: center;
+      gap: clamp(8px, 1.7svh, 18px);
       min-width: 0;
+      text-align: center;
+      text-shadow: 0 1px 3px #68102cbd, 0 2px 12px #68102c73;
     }
 
     .hero-logo {
@@ -605,7 +613,7 @@
 
       .hero-inner {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "logo" "copy";
+        grid-template-areas: "logo" "copy" "actions";
         justify-items: center;
         gap: clamp(12px, 3svh, 28px);
         padding: calc(var(--global-header-offset) + var(--space-3)) var(--space-2) var(--space-5);
@@ -621,7 +629,11 @@
       .hero-brand-line { font-size: clamp(2.35rem, 10.8vw, 3.15rem); }
       .hero-main-lines { font-size: clamp(1.45rem, 6.9vw, 2.55rem); line-height: 1.02; }
       .hero-accent-lines { font-size: clamp(1.55rem, 7.6vw, 2.75rem); line-height: 1.02; }
-      .hero-actions { justify-content: center; }
+      .hero-actions .interal-btn {
+        min-inline-size: 0;
+        min-height: 52px;
+        padding-inline: 16px;
+      }
 
       .home-intro {
         gap: 14px;
@@ -755,15 +767,14 @@
       .hero-logo { width: clamp(116px, min(36vw, 25svh), 184px); }
     }
 
-    @media (max-width: 360px) {
-      .hero-actions .interal-btn { flex-basis: 100%; }
+    @media (max-width: 480px) {
+      .hero-actions .interal-btn { flex-basis: min(100%, 300px); }
 
     }
 
     @media (max-height: 560px) and (max-width: 860px) {
       .hero-inner { gap: var(--space-3); }
       .hero-logo { width: clamp(70px, 18svh, 94px); }
-      .hero-actions { margin-top: var(--space-4); }
     }
 
     @media (max-height: 560px) and (max-width: 600px) {
@@ -783,6 +794,9 @@
 
     }
   </style>
+  <link rel="icon" sizes="any" href="favicon.ico?v=hero-navigation-20270101-1" />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon%20interal%20contrast.svg?v=hero-navigation-20270101-1" />
+  <link rel="apple-touch-icon" sizes="512x512" href="favicon/favicon%20interal%20512.png?v=hero-navigation-20270101-1" />
 </head>
 <body class="homepage">
   <script>
@@ -796,9 +810,13 @@
 
     <section class="hero" aria-labelledby="home-hero-title">
       <div class="hero-inner">
+        <h1 class="hero-logo-wrap" id="home-hero-title">
+          <img class="hero-logo" src="elements/interalen%20logo%20white.svg" alt="" />
+          <span class="hero-brand-line" data-i18n="home.heroBrand">Interal</span>
+        </h1>
+
         <div class="hero-copy">
-          <h1 class="hero-title" id="home-hero-title">
-            <span class="hero-brand-line" data-i18n="home.heroBrand">Interal</span>
+          <p class="hero-title">
             <span class="hero-main-lines">
               <span data-i18n="home.heroMainLine1">Индоевропейский</span>
               <span data-i18n="home.heroMainLine2">вспомогательный язык</span>
@@ -807,15 +825,12 @@
               <span data-i18n="home.heroAccentLine1">для международных</span>
               <span data-i18n="home.heroAccentLine2">отношений</span>
             </span>
-          </h1>
-          <div class="hero-actions">
-            <a class="interal-btn interal-btn--primary" href="instrumentes/" data-i18n="home.openTools">Открыть инструменты</a>
-            <a class="interal-btn interal-btn--secondary" href="registre/#registry-search" data-i18n="home.findWord">Найти слово</a>
-          </div>
+          </p>
         </div>
 
-        <div class="hero-logo-wrap">
-          <img class="hero-logo" src="elements/interalen%20logo%20white.svg" alt="Interal" />
+        <div class="hero-actions">
+          <a class="interal-btn interal-btn--primary" href="instrumentes/" data-i18n="home.openTools">Открыть инструменты</a>
+          <a class="interal-btn interal-btn--secondary" href="registre/#registry-search" data-i18n="home.findWord">Найти слово</a>
         </div>
       </div>
     </section>
@@ -954,8 +969,8 @@
   </footer>
 
   <script src="./shared/copy-plain.js?v=homepage-fixes-20260724-2"></script>
-  <script src="shared/loader-paint-fix.js?v=native-navigation-20261229-1"></script>
-  <script src="shared/ui.js?v=modal-selection-20261230-1" defer></script>
+  <script src="shared/loader-paint-fix.js?v=hero-navigation-20270101-1"></script>
+  <script src="shared/ui.js?v=hero-navigation-20270101-1" defer></script>
   <script>
     (function () {
       const dict = {

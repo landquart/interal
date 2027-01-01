@@ -49,7 +49,7 @@
 
   let expressiveLoaderSource = '';
   try {
-    expressiveLoaderSource = loadSource('../elements/material3_expressive_loader.svg?v=interal-loader-20260809-2').source;
+    expressiveLoaderSource = loadSource('../elements/material3_expressive_loader.svg?v=hero-navigation-20270101-1').source;
   } catch (error) {
     console.warn('Could not load the expressive loading indicator.', error);
   }
@@ -247,7 +247,7 @@
   const modalMotion = loadSource('modal-motion.js?v=form-ux-20261230-1');
   (0, eval)(`${modalMotion.source}\n//# sourceURL=${modalMotion.url.href}`);
 
-  const core = loadSource('ui-core.js?v=modal-selection-20261230-1');
+  const core = loadSource('ui-core.js?v=hero-navigation-20270101-1');
   const coreSource = core.source.replace(
     'const currentScript = document.currentScript;',
     'const currentScript = document.querySelector(\'script[data-interal-ui-loader="true"]\');'
@@ -269,7 +269,7 @@
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.dataset.interalInstrumentesCss = 'true';
-    stylesheet.href = new URL('instrumentes.css?v=brown-press-20261229-1', sharedRoot).href;
+    stylesheet.href = new URL('instrumentes.css?v=hero-navigation-20270101-1', sharedRoot).href;
     document.head.appendChild(stylesheet);
   }
 

@@ -39,7 +39,7 @@
 
   const sharedRoot = new URL("./", script.src);
 
-  const imageUrl = new URL("../elements/material3_expressive_loader.svg?v=interal-loader-20260819-3", sharedRoot).href;
+  const imageUrl = new URL("../elements/material3_expressive_loader.svg?v=hero-navigation-20270101-1", sharedRoot).href;
   let overlay = null;
   let revealTimer = 0;
 

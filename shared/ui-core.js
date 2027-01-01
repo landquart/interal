@@ -148,8 +148,6 @@
       navAffixes: 'Аффиксы',
       navLogoName: 'Логотип и название',
       instrumentsLabel: 'Инструменты',
-      showInstruments: 'Показать страницы инструментов',
-      hideInstruments: 'Скрыть страницы инструментов',
       navAriaLabel: 'Разделы сайта',
       projectLinks: 'Ссылки проекта',
       telegramBot: 'Telegram-бот',
@@ -189,8 +187,6 @@
       navAffixes: 'Affixes',
       navLogoName: 'Logo and name',
       instrumentsLabel: 'Tools',
-      showInstruments: 'Show tool pages',
-      hideInstruments: 'Hide tool pages',
       navAriaLabel: 'Site sections',
       projectLinks: 'Project links',
       telegramBot: 'Telegram bot',
@@ -249,10 +245,9 @@
   desktopControls.className = 'top-desktop-controls';
   desktopControls.innerHTML = `
     <div class="top-desktop-dropdown" data-instruments-menu>
-      <a class="top-desktop-link" href="${joinUrl(pageNavItems.instruments.path)}" data-nav="instruments">
+      <a class="top-desktop-link" href="${joinUrl(pageNavItems.instruments.path)}" data-nav="instruments" aria-expanded="false" aria-controls="interal-desktop-instrument-pages">
         <span class="top-desktop-link-main"></span>
       </a>
-      <button class="top-desktop-dropdown-trigger instrument-disclosure" type="button" aria-expanded="false" aria-controls="interal-desktop-instrument-pages"></button>
       <div class="top-desktop-dropdown-menu" id="interal-desktop-instrument-pages" hidden>
         ${instrumentNavKeys.map((key) => {
           const item = pageNavItems[key];
@@ -302,11 +297,8 @@
     <div class="side-menu-scroll">
       <nav class="menu-nav" aria-label="Site sections">
         <div class="menu-nav-section" data-menu-section="instruments">
-          <div class="menu-instruments-row">
-            <a class="menu-nav-link menu-instruments-page-link" href="${joinUrl(pageNavItems.instruments.path)}" data-nav="instruments"><span class="menu-nav-main"></span></a>
-            <button class="menu-instruments-toggle instrument-disclosure" type="button" aria-expanded="false" aria-controls="interal-instrument-pages"></button>
-          </div>
-          <div class="menu-instruments-list" id="interal-instrument-pages" hidden>
+          <a class="menu-nav-link" href="${joinUrl(pageNavItems.instruments.path)}" data-nav="instruments"><span class="menu-nav-main"></span></a>
+          <div class="menu-instruments-list">
             ${instrumentNavKeys.map((key) => {
               const item = pageNavItems[key];
               return `<a class="menu-nav-link" href="${joinUrl(item.path)}" data-nav="${key}">${navIconHtml(item, 'menu-nav-icon')}<span class="menu-nav-main"></span></a>`;
@@ -356,19 +348,12 @@
 
   const menuScroll = menu.querySelector('.side-menu-scroll');
   const desktopInstrumentMenu = desktopControls.querySelector('[data-instruments-menu]');
-  const desktopInstrumentToggle = desktopInstrumentMenu.querySelector('.instrument-disclosure');
-  const sideInstrumentToggle = menu.querySelector('.instrument-disclosure');
-  const instrumentToggles = [desktopInstrumentToggle, sideInstrumentToggle];
+  const desktopInstrumentLink = desktopInstrumentMenu.querySelector('.top-desktop-link');
+  const desktopInstrumentList = desktopInstrumentMenu.querySelector('.top-desktop-dropdown-menu');
 
-  function updateInstrumentToggle(button, expanded) {
-    const labels = i18n[getLang()];
-    button.setAttribute('aria-expanded', String(expanded));
-    button.setAttribute('aria-label', expanded ? labels.hideInstruments : labels.showInstruments);
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
-  }
-
-  function isInstrumentListOpen(button) {
-    return button.getAttribute('aria-expanded') === 'true';
+  function setDesktopInstrumentListOpen(open) {
+    desktopInstrumentLink.setAttribute('aria-expanded', String(open));
+    desktopInstrumentList.hidden = !open;
   }
 
   function currentLang() {
@@ -437,7 +422,7 @@
   function openMenu(focusToggle = false) {
     if (!document.body.classList.contains('menu-open')) {
       lockPageScroll();
-      updateInstrumentToggle(desktopInstrumentToggle, false);
+      setDesktopInstrumentListOpen(false);
     }
     document.body.classList.add('menu-open');
     syncMenuButtonState();
@@ -511,7 +496,7 @@
   }
 
   function applyAdaptiveTextContrast() {
-    const targets = document.querySelectorAll('.menu-nav-link, .menu-copy-btn, .top-desktop-link, .top-desktop-dropdown-link, .instrument-disclosure, .menu-lang-modal .menu-lang-btn');
+    const targets = document.querySelectorAll('.menu-nav-link, .menu-copy-btn, .top-desktop-link, .top-desktop-dropdown-link, .menu-lang-modal .menu-lang-btn');
     targets.forEach((el) => {
       const bg = getComputedStyle(el).backgroundColor;
       const color = getContrastColorForBackground(bg);
@@ -647,7 +632,6 @@
       const main = link.querySelector('.menu-nav-main, .top-desktop-link-main');
       if (main) main.textContent = label;
     });
-    instrumentToggles.forEach((button) => updateInstrumentToggle(button, isInstrumentListOpen(button)));
     document.querySelectorAll('[data-interal-page-title]').forEach((heading) => {
       const label = t[heading.dataset.interalPageTitle];
       heading.textContent = label;
@@ -899,7 +883,6 @@
 
     const currentItem = currentNav ? pageNavItems[currentNav] : null;
     const hideMobileCurrentPageLink = !currentItem || currentNav === 'logoName' || currentNav === 'instruments';
-    updateInstrumentToggle(sideInstrumentToggle, currentItem?.group === 'instruments');
     mobileCurrentPageLink.hidden = hideMobileCurrentPageLink;
     if (currentItem) {
       const t = i18n[getLang()];
@@ -978,7 +961,7 @@
   }
 
   document.addEventListener('mouseover', (event) => {
-    const target = event.target.closest?.('.menu-nav-link, .menu-copy-btn, .top-desktop-link, .top-desktop-dropdown-link, .instrument-disclosure, .menu-lang-modal .menu-lang-btn');
+    const target = event.target.closest?.('.menu-nav-link, .menu-copy-btn, .top-desktop-link, .top-desktop-dropdown-link, .menu-lang-modal .menu-lang-btn');
     if (target) requestAnimationFrame(applyAdaptiveTextContrast);
   });
 
@@ -988,23 +971,24 @@
   // Shared page-state restore is intentionally disabled: reset must not reapply URL/hash state.
 
 
-  instrumentToggles.forEach((button) => {
-    button.addEventListener('click', () => updateInstrumentToggle(button, !isInstrumentListOpen(button)));
+  desktopInstrumentMenu.addEventListener('mouseenter', () => setDesktopInstrumentListOpen(true));
+  desktopInstrumentMenu.addEventListener('mouseleave', () => {
+    if (!desktopInstrumentMenu.contains(document.activeElement)) setDesktopInstrumentListOpen(false);
   });
-
-  desktopInstrumentMenu.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !isInstrumentListOpen(desktopInstrumentToggle)) return;
-    event.preventDefault();
-    updateInstrumentToggle(desktopInstrumentToggle, false);
-    desktopInstrumentToggle.focus();
+  desktopInstrumentLink.addEventListener('focus', () => setDesktopInstrumentListOpen(true));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || desktopInstrumentList.hidden) return;
+    if (desktopInstrumentMenu.contains(document.activeElement)) {
+      event.preventDefault();
+      desktopInstrumentLink.focus();
+    }
+    setDesktopInstrumentListOpen(false);
   });
   desktopInstrumentMenu.addEventListener('focusout', (event) => {
-    if (!desktopInstrumentMenu.contains(event.relatedTarget)) updateInstrumentToggle(desktopInstrumentToggle, false);
+    if (!desktopInstrumentMenu.contains(event.relatedTarget)) setDesktopInstrumentListOpen(false);
   });
   document.addEventListener('click', (event) => {
-    if (!desktopInstrumentMenu.contains(event.target) && isInstrumentListOpen(desktopInstrumentToggle)) {
-      updateInstrumentToggle(desktopInstrumentToggle, false);
-    }
+    if (!desktopInstrumentMenu.contains(event.target)) setDesktopInstrumentListOpen(false);
   });
 
   menuButton.addEventListener('click', function (event) {
