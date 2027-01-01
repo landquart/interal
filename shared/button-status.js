@@ -1,5 +1,5 @@
 (function () {
-  const BUTTON_LOADER_FILENAME = 'loader_video_fitted_0_1s_triangle_fixed_centered.svg';
+  const BUTTON_LOADER_FILENAME = 'loader_video_fitted_0_1s_triangle_fixed_centered.svg?v=hero-navigation-20270101-1';
   const currentScript = document.currentScript;
   const buttonLoaderUrl = currentScript
     ? new URL(`../elements/${BUTTON_LOADER_FILENAME}`, currentScript.src).href
@@ -40,10 +40,6 @@
       button.interal-btn[aria-busy="true"] > .btn-loader,
       button.tool-btn[aria-busy="true"] > .btn-loader {
         display: block;
-      }
-
-      button.interal-btn--primary > .btn-loader {
-        filter: var(--button-loader-filter, brightness(0) invert(1));
       }
 
       button.interal-btn > .btn-text,
