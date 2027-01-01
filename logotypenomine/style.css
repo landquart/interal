@@ -3,11 +3,12 @@
   --identity-cream: #F0E1CE;
   --identity-ink: #090603;
   --brand-gold: var(--identity-gold);
+}
+.logo-page:not(.dark-theme) {
   --bg: var(--identity-cream);
   --text: var(--identity-ink);
 }
 .logo-page.dark-theme {
-  --bg: var(--identity-ink);
   --text: var(--identity-cream);
 }
 .logo-page-shell {
