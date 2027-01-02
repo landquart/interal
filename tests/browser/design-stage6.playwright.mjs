@@ -81,8 +81,9 @@ try {
               const nav=getComputedStyle(document.querySelector('.top-nav-window'));
               return {background:rgba(getComputedStyle(document.body).backgroundColor),root,glass:['--glass-bg-top','--glass-bg-bottom'].map(token=>rgba(nav.getPropertyValue(token).trim()))};
             });
-            assert.ok(palette.background.slice(0,3).every(v=>v>=245) && Math.max(...palette.background.slice(0,3))-Math.min(...palette.background.slice(0,3))<=4, 'Page background must be near-white and neutral');
-            for(const [name,color] of Object.entries(palette.root)) assert.ok(color.slice(0,3).every(v=>v>=225)&&Math.max(...color.slice(0,3))-Math.min(...color.slice(0,3))<=4,name+' must be neutral and light');
+            assert.deepEqual(palette.background.slice(0,3),[247,239,228], 'Page background must use the softened warm palette');
+            const expected={'--surface':[241,230,216],'--surface-elevated':[251,245,237],'--surface-soft':[243,233,221],'--surface-hover':[237,225,211],'--form-field-bg':[251,245,237]};
+            for(const [name,color] of Object.entries(palette.root)) assert.deepEqual(color.slice(0,3),expected[name],name+' must match the softened warm palette');
             for(const color of palette.glass) assert.ok(color.slice(0,3).every(v=>v>=235)&&Math.max(...color.slice(0,3))-Math.min(...color.slice(0,3))<=4,'Glass shell must be neutral and light');
           }
         });
@@ -142,7 +143,7 @@ try {
           if (theme==='light') {
             const color=await page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
             const rgb=color.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
-            assert.ok(rgb && [1,2,3].every(i=>+rgb[i]>=245) && Math.max(...rgb.slice(1).map(Number))-Math.min(...rgb.slice(1).map(Number))<=4, 'light page uses a near-white neutral background: '+color);
+            assert.ok(rgb && rgb.slice(1).map(Number).join(',')==='247,239,228', 'light page uses the softened warm background: '+color);
           }
           await page.setViewportSize({width:390,height:844});
           await page.locator('.top-menu-btn').click();

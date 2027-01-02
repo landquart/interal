@@ -81,7 +81,7 @@ for (const signal of ['deviceMemory', 'hardwareConcurrency', 'saveData']) {
 assert.doesNotMatch(core, /--glass-highlight-x/, 'topbar highlight has no pointer-driven position');
 assert.doesNotMatch(core, /(?:topNav|topNavWindow)\.addEventListener\(['"]pointermove/, 'the topbar does not listen for pointer movement');
 assert.match(core, /addEventListener\(\s*['"]scroll['"][\s\S]*passive:\s*true/, 'scroll state uses a passive listener');
-assert.match(loader, /liquid-glass\.css\?v=neutral-light-20270102-2/, 'glass CSS cache key is current');
+assert.match(loader, /liquid-glass\.css\?v=warm-light-20270102-3/, 'glass CSS cache key is current');
 assert.match(loader, /liquid-glass\.js\?v=ayu-material-20260804-1/, 'glass runtime cache key is current');
 
 console.log('liquid glass theme parity tests passed');
