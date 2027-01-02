@@ -2,22 +2,22 @@
 
 :root {
   color-scheme: light;
-  --bg: #F0E1CE;
-  --surface: #E3CEB3;
-  --surface-elevated: #ECD9C1;
-  --surface-soft: #E8D4BB;
-  --surface-hover: #DCC2A3;
+  --bg: #FBFBFA;
+  --surface: #F0F0EF;
+  --surface-elevated: #FFFFFF;
+  --surface-soft: #F4F4F3;
+  --surface-hover: #E8E8E7;
   --text: #111111;
   --text-muted: #4b5563;
-  --placeholder: #615343;
+  --placeholder: #5D5D5D;
   --border-subtle: #d1d5db;
-  --border-control: #746658;
+  --border-control: #6E6E6E;
   --border-strong: #6b7280;
   --focus-outline: #111111;
   --focus-ring: rgba(17,17,17,.18);
   --nav-bg: color-mix(in srgb, var(--surface-elevated) 86%, transparent);
   --selection-bg: linear-gradient(122deg, rgb(176 24 61 / .12) 12%, rgb(226 60 100 / .14) 37%, rgb(255 94 94 / .18) 61%, rgb(255 212 100 / .23) 86%, rgb(252 237 216 / .28));
-  --nav-glass-reflection: linear-gradient(145deg, rgb(255 255 255 / .52), rgb(255 255 255 / .13));
+  --nav-glass-bg: rgb(17 17 17 / .065);
   --nav-glass-edge: rgb(255 255 255 / .53);
   --nav-pill-bg: color-mix(in srgb, var(--surface-elevated) 72%, transparent);
   --nav-pill-border: color-mix(in srgb, var(--text) 16%, transparent);
@@ -136,7 +136,7 @@ body.dark-theme {
   --focus-ring: rgba(255,255,255,.22);
   --nav-bg: color-mix(in srgb, var(--surface-elevated) 88%, transparent);
   --selection-bg: linear-gradient(122deg, rgb(176 24 61 / .22) 12%, rgb(226 60 100 / .19) 37%, rgb(255 94 94 / .16) 61%, rgb(255 212 100 / .14) 86%, rgb(252 237 216 / .12));
-  --nav-glass-reflection: linear-gradient(145deg, rgb(255 255 255 / .20), rgb(255 255 255 / .055));
+  --nav-glass-bg: rgb(255 255 255 / .10);
   --nav-glass-edge: rgb(255 255 255 / .23);
   --nav-pill-bg: color-mix(in srgb, var(--surface-elevated) 68%, transparent);
   --nav-pill-border: color-mix(in srgb, #ffffff 18%, transparent);
@@ -1651,15 +1651,15 @@ body.dark-theme .secondary-btn.gradient-hover:hover:not(:disabled) {
   text-align: center;
 }
 
-/* Glass for the current page; the hero tint stays visible under the reflection. */
+/* Neutral glass for the current page. */
 :is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link--text)[aria-current="page"],
 :is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link--text)[aria-current="page"]:hover,
 body.dark-theme .top-current-page-link--text[aria-current="page"]:hover {
-  background: var(--nav-glass-reflection), var(--selection-bg);
+  background: var(--nav-glass-bg);
   border-color: transparent;
   box-shadow: inset 0 1px 0 var(--nav-glass-edge), inset 0 -1px 0 rgb(0 0 0 / .055);
-  -webkit-backdrop-filter: blur(14px) saturate(1.12);
-  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   transform: none;
 }
 :is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link--text)[aria-current="page"]:focus-visible {
