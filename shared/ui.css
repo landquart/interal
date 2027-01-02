@@ -16,7 +16,7 @@
   --focus-outline: #111111;
   --focus-ring: rgba(17,17,17,.18);
   --nav-bg: color-mix(in srgb, var(--surface-elevated) 86%, transparent);
-  --nav-current-bg: linear-gradient(125deg, rgb(255 255 255 / .54), rgb(255 255 255 / .22));
+  --selection-bg: linear-gradient(122deg, rgb(176 24 61 / .12) 12%, rgb(226 60 100 / .14) 37%, rgb(255 94 94 / .18) 61%, rgb(255 212 100 / .23) 86%, rgb(252 237 216 / .28));
   --nav-pill-bg: color-mix(in srgb, var(--surface-elevated) 72%, transparent);
   --nav-pill-border: color-mix(in srgb, var(--text) 16%, transparent);
   --nav-pill-highlight: color-mix(in srgb, #ffffff 58%, transparent);
@@ -133,7 +133,7 @@ body.dark-theme {
   --focus-outline: #f5f5f5;
   --focus-ring: rgba(255,255,255,.22);
   --nav-bg: color-mix(in srgb, var(--surface-elevated) 88%, transparent);
-  --nav-current-bg: linear-gradient(125deg, rgb(255 255 255 / .17), rgb(255 255 255 / .07));
+  --selection-bg: linear-gradient(122deg, rgb(176 24 61 / .22) 12%, rgb(226 60 100 / .19) 37%, rgb(255 94 94 / .16) 61%, rgb(255 212 100 / .14) 86%, rgb(252 237 216 / .12));
   --nav-pill-bg: color-mix(in srgb, var(--surface-elevated) 68%, transparent);
   --nav-pill-border: color-mix(in srgb, #ffffff 18%, transparent);
   --nav-pill-highlight: color-mix(in srgb, #ffffff 14%, transparent);
@@ -1647,17 +1647,16 @@ body.dark-theme .secondary-btn.gradient-hover:hover:not(:disabled) {
   text-align: center;
 }
 
-/* Keep the active surface translucent over both the sidebar and the top bar. */
-:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link)[aria-current="page"],
-:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link)[aria-current="page"]:hover,
-body.dark-theme .top-current-page-link[aria-current="page"]:hover,
-.top-desktop-dropdown:has(.top-desktop-dropdown-link[aria-current="page"]) > .top-desktop-link[aria-expanded="false"] {
-  background: var(--nav-current-bg);
+/* A translucent version of the hero palette for selected menu items. */
+:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link--text)[aria-current="page"],
+:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link--text)[aria-current="page"]:hover,
+body.dark-theme .top-current-page-link--text[aria-current="page"]:hover {
+  background: var(--selection-bg);
   border-color: transparent;
   box-shadow: none;
   transform: none;
 }
-:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link)[aria-current="page"]:focus-visible {
+:is(.menu-nav-link, .top-desktop-link, .top-desktop-dropdown-link, .top-current-page-link--text)[aria-current="page"]:focus-visible {
   outline: var(--focus-width) solid var(--focus-outline);
   outline-offset: var(--focus-offset);
   box-shadow: 0 0 0 5px var(--focus-ring);
@@ -1898,10 +1897,9 @@ body .interal-select-modal .interal-select-option {
   font-weight: 400;
   transform: none;
 }
-.menu-lang-modal .menu-lang-btn.is-active .menu-lang-name,
-.interal-select-modal .interal-select-option.is-selected .interal-select-option-text {
-  text-decoration: underline;
-  text-underline-offset: .22em;
+body .menu-lang-modal .menu-lang-btn.is-active,
+body .interal-select-modal .interal-select-option.is-selected {
+  background: var(--selection-bg);
 }
 body .interal-select-modal .interal-select-option:disabled { color:var(--dialog-muted); opacity:.75; }
 body .interal-select-empty { color:var(--dialog-muted); background:var(--dialog-bg); border:0; }
