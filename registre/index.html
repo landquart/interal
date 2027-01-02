@@ -347,6 +347,7 @@
       function currentLang() {
         return localStorage.getItem('interal.lang') === 'en' ? 'en' : 'ru';
       }
+      const linkedCardId = (new URLSearchParams(location.search).get('card') || '').trim();
       const DEFAULT_FILTERS = {
         search: '',
         type: '',
@@ -519,10 +520,11 @@
       function cardMatches(card) {
         const filters = state.filters;
 
+        if (linkedCardId && filters.search === linkedCardId && card.id !== linkedCardId) return false;
         const query = normalize(filters.search);
         const author = normalize(filters.author);
         const minPi = filters.minPi === '' ? null : Number(filters.minPi);
-        const haystack = normalize(`${card.search_blob || ''} ${codeOf(card)} ${card.vord_type || ''} ${typeLabel(card)} ${INTERAL_TYPE_LABELS[codeOf(card)] || ''}`);
+        const haystack = normalize(`${card.id || ''} ${card.search_blob || ''} ${codeOf(card)} ${card.vord_type || ''} ${typeLabel(card)} ${INTERAL_TYPE_LABELS[codeOf(card)] || ''}`);
         if (query && !haystack.includes(query)) return false;
         if (filters.type && codeOf(card) !== filters.type) return false;
         if (filters.pos && card.part_of_speech !== filters.pos) return false;
@@ -800,6 +802,7 @@
         render();
       });
 
+      if (linkedCardId) state.filters.search = linkedCardId;
       applyFiltersToDom();
       if (location.hash === '#registry-search') els.search.focus({ preventScroll: true });
       loadRegistry();
