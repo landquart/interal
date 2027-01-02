@@ -224,7 +224,7 @@
     const liquidGlassStylesheet = document.createElement('link');
     liquidGlassStylesheet.rel = 'stylesheet';
     liquidGlassStylesheet.dataset.interalLiquidGlassCss = 'true';
-    liquidGlassStylesheet.href = new URL('liquid-glass.css?v=neutral-light-20270102-2', sharedRoot).href;
+    liquidGlassStylesheet.href = new URL('liquid-glass.css?v=warm-light-20270102-3', sharedRoot).href;
     document.head.appendChild(liquidGlassStylesheet);
   }
 

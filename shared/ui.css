@@ -2,13 +2,13 @@
 
 :root {
   color-scheme: light;
-  --bg: #FBFBFA;
-  --surface: #F0F0EF;
-  --surface-elevated: #FFFFFF;
-  --surface-soft: #F4F4F3;
-  --surface-hover: #E8E8E7;
-  --text: #111111;
-  --text-muted: #4b5563;
+  --bg: #F7EFE4;
+  --surface: #F1E6D8;
+  --surface-elevated: #FBF5ED;
+  --surface-soft: #F3E9DD;
+  --surface-hover: #EDE1D3;
+  --text: #090603;
+  --text-muted: #574D44;
   --placeholder: #5D5D5D;
   --border-subtle: #d1d5db;
   --border-control: #6E6E6E;
@@ -101,7 +101,7 @@
   --layout-wide: 1180px;
   --control-min-height: 44px;
   --field-min-height: 48px;
-  --form-field-bg: #FFFFFF;
+  --form-field-bg: #FBF5ED;
   --form-error-text: #962e2e;
   --form-error-border: #b33838;
   --focus-width: 2px;
@@ -1674,17 +1674,17 @@ body.interal-tool-page :is(.interal-panel, .card, .panel, .interal-card, .intera
 }
 
 /* Dialog surfaces only. Site/page backgrounds and card styles stay unchanged.
-   Opaque neutral panels keep contrast independent of the page beneath them. */
+   Opaque light panels keep contrast independent of the page beneath them. */
 :root {
-  --dialog-bg: #FAFAFA;
-  --dialog-field: #FFFFFF;
-  --dialog-text: #171717;
-  --dialog-muted: #4B5563;
+  --dialog-bg: #F7EFE4;
+  --dialog-field: #FBF5ED;
+  --dialog-text: #090603;
+  --dialog-muted: #574D44;
   --dialog-placeholder: #595959;
   --dialog-border: transparent;
   --dialog-close-bg: #000;
   --dialog-close-icon: #fff;
-  --dialog-hover: #E7E7E7;
+  --dialog-hover: #EDE1D3;
   --dialog-success: #166534;
   --dialog-focus: #171717;
   --dialog-primary: #171717;

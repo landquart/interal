@@ -80,7 +80,7 @@ async function panel(page, selector, width) {
   assert.ok(await el.isVisible(), selector+' hidden');
   const metrics=await el.evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {bg:s.backgroundColor, border:s.borderTopWidth,left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
   assert.equal(metrics.border,'0px','decorative panel border returned');
-  assert.ok(metrics.bg==='rgb(250, 250, 250)'||metrics.bg==='rgb(33, 33, 33)','panel is not opaque neutral: '+metrics.bg);
+  assert.ok(metrics.bg==='rgb(247, 239, 228)'||metrics.bg==='rgb(33, 33, 33)','panel is not opaque and theme-consistent: '+metrics.bg);
   assert.ok(metrics.left>=-1&&metrics.right<=width+1,selector+' overflows width');
 }
 async function fixtureModal(page, selector) {
