@@ -112,14 +112,29 @@ try {
           await page.mouse.move(0,0);
           const desktop=page.locator('.top-desktop-link[data-nav="instruments"]');
           assert.equal(await desktop.getAttribute('aria-current'),'page');
-          assert.equal(await desktop.locator('.top-desktop-link-main').evaluate(e=>getComputedStyle(e).textDecorationLine),'underline');
-          assert.equal(await desktop.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+          const assertNeutralGlass = async (item, mainSelector) => {
+            assert.equal(await item.locator(mainSelector).evaluate(e=>getComputedStyle(e).textDecorationLine),'none');
+            const css = await item.evaluate(e=>{
+              const s=getComputedStyle(e);
+              return {background:s.backgroundColor,image:s.backgroundImage,blur:s.backdropFilter};
+            });
+            assert.equal(css.image,'none','navigation glass must not use a gradient');
+            const rgba=css.background.match(/^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/);
+            assert.ok(rgba && +rgba[1]===+rgba[2] && +rgba[2]===+rgba[3] && +rgba[4]>0 && +rgba[4]<1, 'navigation glass must have a neutral translucent background: '+css.background);
+            assert.match(css.blur,/blur\([1-9][\d.]*px\)/,'navigation glass must blur the background');
+          };
+          await assertNeutralGlass(desktop,'.top-desktop-link-main');
+          if (theme==='light') {
+            const color=await page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+            const rgb=color.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+            assert.ok(rgb && [1,2,3].every(i=>+rgb[i]>=245) && Math.max(...rgb.slice(1).map(Number))-Math.min(...rgb.slice(1).map(Number))<=4, 'light page uses a near-white neutral background: '+color);
+          }
           await page.setViewportSize({width:390,height:844});
           await page.locator('.top-menu-btn').click();
           await page.waitForFunction(()=>document.querySelector('.top-menu-btn').getAttribute('aria-expanded')==='true');
           const mobile=page.locator('.menu-nav-link[data-nav="instruments"]');
-          assert.equal(await mobile.locator('.menu-nav-main').evaluate(e=>getComputedStyle(e).textDecorationLine),'underline');
-          assert.equal(await mobile.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+          assert.equal(await mobile.getAttribute('aria-current'),'page');
+          await assertNeutralGlass(mobile,'.menu-nav-main');
           await page.keyboard.press('Escape');
           const contrast=await page.locator('.instrumentes-lexeme-goal-percent').evaluate(e=>{
             const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
