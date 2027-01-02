@@ -9,6 +9,9 @@ const loader = await readFile('shared/ui.js', 'utf8');
 
 assert.match(material, /--glass-blur:\s*18px;/, 'normal glass uses an 18px blur');
 assert.match(material, /--glass-saturation:\s*135%;/, 'normal glass uses 135% saturation');
+assert.match(material, /--glass-bg-top:\s*rgb\(255 255 255 \//, 'light glass uses neutral white tint');
+assert.match(material, /--glass-bg-bottom:\s*rgb\(244 244 243 \//, 'light glass uses a near-white neutral bottom tint');
+assert.doesNotMatch(material, /rgb\((?:240 225 206|233 212 184) \//, 'legacy cream tints are absent from every light glass tier');
 assert.match(
   material,
   /data-liquid-glass-tier="lite"[\s\S]*--glass-blur:\s*12px;[\s\S]*--glass-saturation:\s*125%;/,
@@ -78,7 +81,7 @@ for (const signal of ['deviceMemory', 'hardwareConcurrency', 'saveData']) {
 assert.doesNotMatch(core, /--glass-highlight-x/, 'topbar highlight has no pointer-driven position');
 assert.doesNotMatch(core, /(?:topNav|topNavWindow)\.addEventListener\(['"]pointermove/, 'the topbar does not listen for pointer movement');
 assert.match(core, /addEventListener\(\s*['"]scroll['"][\s\S]*passive:\s*true/, 'scroll state uses a passive listener');
-assert.match(loader, /liquid-glass\.css\?v=home-contrast-20261229-1/, 'glass CSS cache key is current');
+assert.match(loader, /liquid-glass\.css\?v=neutral-light-20270102-2/, 'glass CSS cache key is current');
 assert.match(loader, /liquid-glass\.js\?v=ayu-material-20260804-1/, 'glass runtime cache key is current');
 
 console.log('liquid glass theme parity tests passed');
