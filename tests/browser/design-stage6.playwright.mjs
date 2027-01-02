@@ -70,6 +70,21 @@ try {
           await page.waitForFunction(({lang,theme})=>document.documentElement.lang===lang&&document.body.classList.contains('dark-theme')===(theme==='dark'),{lang,theme});
           assert.ok(await page.locator('h1').first().isVisible());
           assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);
+          if(theme==='light') {
+            await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--glass-bg-top').trim()!=='');
+            const palette=await page.evaluate(()=>{
+              const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true});
+              const rgba=value=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=value;ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data);};
+              const shell=document.querySelector('.interal-page-shell')||document.body;
+              const tokens=['--surface','--surface-elevated','--surface-soft','--surface-hover','--form-field-bg'];
+              const root=Object.fromEntries(tokens.map(token=>[token,rgba(getComputedStyle(shell).getPropertyValue(token).trim())]));
+              const nav=getComputedStyle(document.querySelector('.top-nav-window'));
+              return {background:rgba(getComputedStyle(document.body).backgroundColor),root,glass:['--glass-bg-top','--glass-bg-bottom'].map(token=>rgba(nav.getPropertyValue(token).trim()))};
+            });
+            assert.ok(palette.background.slice(0,3).every(v=>v>=245) && Math.max(...palette.background.slice(0,3))-Math.min(...palette.background.slice(0,3))<=4, 'Page background must be near-white and neutral');
+            for(const [name,color] of Object.entries(palette.root)) assert.ok(color.slice(0,3).every(v=>v>=225)&&Math.max(...color.slice(0,3))-Math.min(...color.slice(0,3))<=4,name+' must be neutral and light');
+            for(const color of palette.glass) assert.ok(color.slice(0,3).every(v=>v>=235)&&Math.max(...color.slice(0,3))-Math.min(...color.slice(0,3))<=4,'Glass shell must be neutral and light');
+          }
         });
         for(const width of [320,390,768,1440]) await check(`${lang}/${theme}/${path||'home'} width ${width}`,async()=>{
           await page.setViewportSize({width,height:width<768?844:900});
@@ -112,14 +127,29 @@ try {
           await page.mouse.move(0,0);
           const desktop=page.locator('.top-desktop-link[data-nav="instruments"]');
           assert.equal(await desktop.getAttribute('aria-current'),'page');
-          assert.equal(await desktop.locator('.top-desktop-link-main').evaluate(e=>getComputedStyle(e).textDecorationLine),'underline');
-          assert.equal(await desktop.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+          const assertNeutralGlass = async (item, mainSelector) => {
+            assert.equal(await item.locator(mainSelector).evaluate(e=>getComputedStyle(e).textDecorationLine),'none');
+            const css = await item.evaluate(e=>{
+              const s=getComputedStyle(e);
+              return {background:s.backgroundColor,image:s.backgroundImage,blur:s.backdropFilter};
+            });
+            assert.equal(css.image,'none','navigation glass must not use a gradient');
+            const rgba=css.background.match(/^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/);
+            assert.ok(rgba && +rgba[1]===+rgba[2] && +rgba[2]===+rgba[3] && +rgba[4]>0 && +rgba[4]<1, 'navigation glass must have a neutral translucent background: '+css.background);
+            assert.match(css.blur,/blur\([1-9][\d.]*px\)/,'navigation glass must blur the background');
+          };
+          await assertNeutralGlass(desktop,'.top-desktop-link-main');
+          if (theme==='light') {
+            const color=await page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+            const rgb=color.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+            assert.ok(rgb && [1,2,3].every(i=>+rgb[i]>=245) && Math.max(...rgb.slice(1).map(Number))-Math.min(...rgb.slice(1).map(Number))<=4, 'light page uses a near-white neutral background: '+color);
+          }
           await page.setViewportSize({width:390,height:844});
           await page.locator('.top-menu-btn').click();
           await page.waitForFunction(()=>document.querySelector('.top-menu-btn').getAttribute('aria-expanded')==='true');
           const mobile=page.locator('.menu-nav-link[data-nav="instruments"]');
-          assert.equal(await mobile.locator('.menu-nav-main').evaluate(e=>getComputedStyle(e).textDecorationLine),'underline');
-          assert.equal(await mobile.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+          assert.equal(await mobile.getAttribute('aria-current'),'page');
+          await assertNeutralGlass(mobile,'.menu-nav-main');
           await page.keyboard.press('Escape');
           const contrast=await page.locator('.instrumentes-lexeme-goal-percent').evaluate(e=>{
             const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});

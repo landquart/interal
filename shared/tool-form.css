@@ -1,13 +1,8 @@
 /* Shared form presentation, scoped to the seven calculator pages. */
 body.interal-tool-page .interal-page-shell {
-  --surface: #eeecea;
-  --surface-elevated: #f4f3f1;
-  --surface-soft: #e8e6e3;
-  --surface-hover: #e4e1dd;
   --control-bg: var(--form-field-bg);
   --select-trigger-bg: var(--form-field-bg);
   --select-trigger-hover-bg: var(--form-field-bg);
-  --placeholder: #605e5b;
 }
 body.interal-tool-page.dark-theme .interal-page-shell {
   --surface: #1d1c1b;

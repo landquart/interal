@@ -5,7 +5,6 @@
   --brand-gold: var(--identity-gold);
 }
 .logo-page:not(.dark-theme) {
-  --bg: var(--identity-cream);
   --text: var(--identity-ink);
 }
 .logo-page.dark-theme {
@@ -17,6 +16,7 @@
   --logo-preview-dark: #252423;
   --logo-preview-light: #f4f3f1;
 }
+.logo-page:not(.dark-theme) .logo-page-shell { --logo-preview-light: var(--surface-soft); }
 .logo-page-hero { margin-bottom: 0; text-align: left; }
 .logo-download-panel, .colors-panel { background: var(--surface); }
 .logo-download-panel { display: grid; gap: 14px; }

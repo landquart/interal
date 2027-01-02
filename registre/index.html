@@ -14,15 +14,15 @@
   <title>Реестр лексических карточек</title>
   <meta name="description" content="Реестр лексических карточек Interal: просмотр и систематизация данных о словах, их происхождении, анализе и статусе в проекте языка.">
   <link rel="canonical" href="https://interal.vercel.app/registre/">
-  <link rel="stylesheet" href="../shared/ui.css?v=neutral-dark-20270101-1" />
+  <link rel="stylesheet" href="../shared/ui.css?v=neutral-light-20270102-2" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; }
     body.has-global-menu { padding-top: 94px; }
     body.registry-body {
-      --registry-surface: #f4f3f1;
-      --registry-inset: #fdfcfb;
-      --registry-button-bg: #e6e6e6;
+      --registry-surface: var(--surface);
+      --registry-inset: var(--surface-elevated);
+      --registry-button-bg: var(--surface-hover);
     }
     body.registry-body.dark-theme {
       --registry-surface: #1d1c1b;
@@ -40,6 +40,9 @@
       --registry-search-bg: color-mix(in srgb, var(--registry-surface) 85%, var(--text));
       --select-trigger-bg: var(--form-field-bg);
       --select-trigger-hover-bg: var(--form-field-bg);
+    }
+    body.registry-body:not(.dark-theme) .registry-panel {
+      --registry-search-bg: var(--form-field-bg);
     }
     .registry-toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: end; gap: 12px; }
     .registry-toolbar .field--search { grid-column: auto; }
@@ -302,7 +305,7 @@
 
   <script src="../shared/copy-plain.js?v=contact-types-20260713-1"></script>
   <script src="../shared/loader-paint-fix.js?v=hero-navigation-20270101-1"></script>
-  <script src="../shared/ui.js?v=hero-navigation-20270101-1" defer></script>
+  <script src="../shared/ui.js?v=neutral-light-20270102-2" defer></script>
   <script>
     (function () {
       const TEXT_I18N = {
