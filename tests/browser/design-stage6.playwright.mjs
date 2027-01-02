@@ -70,6 +70,21 @@ try {
           await page.waitForFunction(({lang,theme})=>document.documentElement.lang===lang&&document.body.classList.contains('dark-theme')===(theme==='dark'),{lang,theme});
           assert.ok(await page.locator('h1').first().isVisible());
           assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);
+          if(theme==='light') {
+            await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--glass-bg-top').trim()!=='');
+            const palette=await page.evaluate(()=>{
+              const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true});
+              const rgba=value=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=value;ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data);};
+              const shell=document.querySelector('.interal-page-shell')||document.body;
+              const tokens=['--surface','--surface-elevated','--surface-soft','--surface-hover','--form-field-bg'];
+              const root=Object.fromEntries(tokens.map(token=>[token,rgba(getComputedStyle(shell).getPropertyValue(token).trim())]));
+              const nav=getComputedStyle(document.querySelector('.top-nav-window'));
+              return {background:rgba(getComputedStyle(document.body).backgroundColor),root,glass:['--glass-bg-top','--glass-bg-bottom'].map(token=>rgba(nav.getPropertyValue(token).trim()))};
+            });
+            assert.ok(palette.background.slice(0,3).every(v=>v>=245) && Math.max(...palette.background.slice(0,3))-Math.min(...palette.background.slice(0,3))<=4, 'Page background must be near-white and neutral');
+            for(const [name,color] of Object.entries(palette.root)) assert.ok(color.slice(0,3).every(v=>v>=225)&&Math.max(...color.slice(0,3))-Math.min(...color.slice(0,3))<=4,name+' must be neutral and light');
+            for(const color of palette.glass) assert.ok(color.slice(0,3).every(v=>v>=235)&&Math.max(...color.slice(0,3))-Math.min(...color.slice(0,3))<=4,'Glass shell must be neutral and light');
+          }
         });
         for(const width of [320,390,768,1440]) await check(`${lang}/${theme}/${path||'home'} width ${width}`,async()=>{
           await page.setViewportSize({width,height:width<768?844:900});
